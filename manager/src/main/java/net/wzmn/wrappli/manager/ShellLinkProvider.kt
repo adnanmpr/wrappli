@@ -31,12 +31,13 @@ class ShellLinkProvider : ContentProvider() {
         val record = AppStore.get(ctx, caller) ?: return null
         return when (method) {
             "report" -> extras?.let { report(ctx, caller, record, it) }
+            "largerIcon" -> { LargerIcons.answer(ctx, caller, extras ?: Bundle()); Bundle() }
             "status" -> {
                 AppUsage.opened(ctx, record.packageName)
                 val r = takeLocalSettings(ctx, record, extras)
                 status(ctx, r).apply { putString("config", AppFactory.liveConfig(ctx, r)); OtherAppLinks.putInto(ctx, this) }
             }
-            "prepareSettings" -> prepareSettings(ctx, record, extras?.getString("url"), extras?.getBoolean("adBlock") == true)
+            "prepareSettings" -> prepareSettings(ctx, record, extras?.getString("url"), extras?.getBoolean("adBlock") == true, extras?.getString("page"))
             "setSetting" -> setSetting(ctx, record, extras)
             // Settings that need no new APK, after Wrappli told the app they changed.
             "config" -> Bundle().apply { putString("config", AppFactory.liveConfig(ctx, record)) }
@@ -48,13 +49,25 @@ class ShellLinkProvider : ContentProvider() {
                     runCatching { android.os.ParcelFileDescriptor.open(it, android.os.ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
                 }?.let { putParcelable("file", it) }
             }
+            // Only one that is on in the calling app.
+            "extension" -> Bundle().apply {
+                val id = extras?.getString("id").orEmpty()
+                if (ExtensionStore.isValidId(id) && ExtensionStore.isOn(ctx, record.packageName, id)) {
+                    runCatching { android.os.ParcelFileDescriptor.open(ExtensionStore.file(ctx, id), android.os.ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()?.let { putParcelable("file", it) }
+                }
+            }
+            "extData" -> extras?.let { runCatching { ExtensionData.call(ctx, caller, it) }.getOrNull() }
             "otherAddresses" -> otherAddresses(ctx, record, extras)
             "linkPattern" -> linkPattern(ctx, record, extras)
             "pushResult" -> {
                 extras?.getString("token")?.let { MozillaPush.result(ctx, caller, it, extras.getBoolean("shown"), extras.getString("detail").orEmpty()) }
                 null
             }
+            "refreshed" -> { SaverRefresh.finished(caller); null }
+            // The list as it is now: an app may have been made or updated since this one was opened.
+            "otherApps" -> Bundle().apply { OtherAppLinks.putInto(ctx, this) }
             "otherAppChoice" -> OtherAppLinks.fromApp(ctx, extras)
+            "otherSiteChoice" -> OtherAppLinks.siteFromApp(ctx, extras)
             else -> null
         }
     }
@@ -144,7 +157,7 @@ class ShellLinkProvider : ContentProvider() {
             }
         } else {
             val current = AppFactory.templateVersion(ctx)
-            if (record.templateVersion != current) {
+            if (record.templateVersion != current || AppStore.isBehind(ctx, record)) {
                 out.putString("kind", "template")
                 out.putString("id", current)
                 out.putStringArrayList("notes", ArrayList(TemplateNotes.since(ctx, record.notesSeen)))
@@ -200,6 +213,9 @@ class ShellLinkProvider : ContentProvider() {
             "desktop" -> record.copy(desktop = on)
             "fullScreen" -> record.copy(fullScreen = on)
             "tvLinks" -> record.copy(tvLinks = on)
+            // The app offers these two when its sound stopped because it was left.
+            "backgroundPlay" -> record.copy(backgroundPlay = on)
+            "pictureInPicture" -> record.copy(pictureInPicture = on)
             else -> return null
         }.copy(updatedAt = System.currentTimeMillis())
         AppStore.save(ctx, r)
@@ -210,9 +226,9 @@ class ShellLinkProvider : ContentProvider() {
      * A one-time key to Wrappli's settings screen for this app only, opened over the app (not in
      * a new task: Back returns to it). The screen is not exported; this is the only way in.
      */
-    private fun prepareSettings(ctx: Context, record: AppRecord, url: String?, adBlock: Boolean = false): Bundle {
+    private fun prepareSettings(ctx: Context, record: AppRecord, url: String?, adBlock: Boolean = false, page: String? = null): Bundle {
         val intent = Intent(ctx, AppSettingsActivity::class.java).putExtra(AppSettingsActivity.EXTRA_PKG, record.packageName)
-            .putExtra(AppSettingsActivity.EXTRA_AD_BLOCK, adBlock)
+            .putExtra(AppSettingsActivity.EXTRA_AD_BLOCK, adBlock).putExtra(AppSettingsActivity.EXTRA_PAGE, page)
             .putExtra(AppSettingsActivity.EXTRA_URL, url?.takeIf { it.startsWith("https://") && it.length < 8192 })
         val pi = PendingIntent.getActivity(
             ctx, record.packageName.hashCode() xor 0x5e77, intent,
@@ -257,9 +273,17 @@ class ShellLinkProvider : ContentProvider() {
             record = record.copy(siteHosts = meta.scopeHosts)
             AppStore.save(ctx, record)
         }
-        val icon = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)
-        val iconUrl = extras.getString("iconUrl")?.takeIf { icon != null }
+        var icon = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)
+        var iconUrl = extras.getString("iconUrl")?.takeIf { icon != null }
         SiteReports.publish(SiteReports.Report(caller, meta, icon, iconUrl, extras.getBoolean("iconMaskable")))
+        val side = SiteFetcher.iconSide(icon)
+        val kept = SiteFetcher.iconSide(AppStore.siteIcon(ctx, caller))
+        // A larger one taken from the site's full site before stays: the app's small one is no news.
+        if (icon != null && side < SiteFetcher.SMALL_ICON && kept > side) { icon = null; iconUrl = null }
+        // Looked for whenever the icon Wrappli has is small, whatever the app sent (it sends one only when it read
+        // one); not for an icon the user chose, which the site's are never offered in place of.
+        val have = if (icon != null) maxOf(side, kept) else kept
+        if (have in 1 until SiteFetcher.SMALL_ICON && Field.ICON !in record.overrides) LargerIcons.lookLater(ctx, caller, record.startUrl, have)
 
         val reported = SiteSnapshot(meta.label, iconUrl ?: record.site.iconUrl, meta.themeColor, meta.backgroundColor)
         if (reported == record.site) return Bundle().apply { putBoolean("changed", false) }
@@ -301,4 +325,56 @@ class ShellLinkProvider : ContentProvider() {
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
     override fun delete(uri: Uri, s: String?, a: Array<out String>?) = 0
     override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<out String>?) = 0
+}
+
+/**
+ * An app reported a small icon (its site's mobile pages name only a favicon): Wrappli looks for a larger one on the
+ * site's full site ([SiteFetcher.largerIcon]), at most once a day per app, and offers it as any new icon of the site.
+ */
+object LargerIcons {
+    private const val DAY_MS = 24 * 60 * 60 * 1000L
+    private val busy = java.util.Collections.synchronizedSet(HashSet<String>())
+
+    /** What an app found when asked ([ask]); null: nothing. Waited for by the icon screen's button. */
+    class Found(val pkg: String, val icon: SiteFetcher.LargerIcon?)
+    private val flow = kotlinx.coroutines.flow.MutableSharedFlow<Found>(extraBufferCapacity = 8)
+    val found: kotlinx.coroutines.flow.SharedFlow<Found> = flow
+
+    /** Once a day for a small icon: Wrappli looks itself, and when it finds none asks the app (signed in, its own network), which answers through the provider ([answer]). */
+    fun lookLater(ctx: Context, pkg: String, url: String, side: Int) {
+        val prefs = ctx.getSharedPreferences("largerIcon", Context.MODE_PRIVATE)
+        if (System.currentTimeMillis() - prefs.getLong(pkg, 0) < DAY_MS || !busy.add(pkg)) return
+        prefs.edit().putLong(pkg, System.currentTimeMillis()).apply()
+        kotlin.concurrent.thread(name = "wrappli-larger-icon") {
+            try {
+                val found = runCatching { kotlinx.coroutines.runBlocking { SiteFetcher.largerIcon(ctx, url, side) } }.getOrNull()
+                if (found != null) offer(ctx, pkg, found) else ask(ctx, pkg, side, auto = true)
+            } catch (e: Exception) {
+                android.util.Log.w("Wrappli", "$pkg: no larger icon: $e")
+            } finally { busy.remove(pkg) }
+        }
+    }
+
+    /** Asks the app to look, from its own network and with its sign-in. */
+    fun ask(ctx: Context, pkg: String, than: Int, auto: Boolean) {
+        ctx.sendBroadcast(android.content.Intent("net.wzmn.wrappli.shell.action.FIND_ICON").setClassName(pkg, SiteReports.READ_SITE_RECEIVER)
+            .addFlags(android.content.Intent.FLAG_INCLUDE_STOPPED_PACKAGES).putExtra("than", than).putExtra("auto", auto))
+    }
+
+    /** An app's answer: offered as the site's new icon when Wrappli looked by itself; else for the waiting icon screen. */
+    fun answer(ctx: Context, pkg: String, extras: android.os.Bundle) {
+        val png = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)
+        val url = extras.getString("iconUrl")
+        val icon = if (png != null && url != null) SiteFetcher.LargerIcon(url, png, extras.getBoolean("iconMaskable")) else null
+        if (extras.getBoolean("auto")) { if (icon != null) offer(ctx, pkg, icon) } else flow.tryEmit(Found(pkg, icon))
+    }
+
+    private fun offer(ctx: Context, pkg: String, found: SiteFetcher.LargerIcon) {
+        val r = AppStore.get(ctx, pkg) ?: return
+        // An icon the user chose stays: the site's are not offered in its place.
+        if (found.url == r.site.iconUrl || Field.ICON in r.overrides) return
+        val reported = r.site.copy(iconUrl = found.url)
+        if (siteChanges(ctx, r, reported, AppStore.sameAsSiteIcon(ctx, pkg, found.png)).isNotEmpty()) AppStore.savePending(ctx, PendingUpdate(pkg, reported, found.maskable), found.png)
+        else AppStore.save(ctx, r.copy(site = reported), siteIconPng = found.png)
+    }
 }

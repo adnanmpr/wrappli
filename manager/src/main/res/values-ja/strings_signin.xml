@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">ほかのアプリでのログイン</string>
+    <string name="oal_sign_intro">サイトがほかのサイトのアカウントでのログインを提供していて、そのサイトの Wrappli アプリがある場合：</string>
+    <string name="oal_note_57">サイトがほかのサイトでのログイン（「GitHub でログイン」など）を提供しているとき、すでにログイン済みのそのサイトのアプリで行えます。最初に確認が表示されます。両方のアプリの更新が必要です。</string>
+</resources>

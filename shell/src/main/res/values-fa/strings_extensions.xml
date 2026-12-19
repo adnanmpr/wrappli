@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extensions">افزونه‌ها</string>
+    <string name="extension_starting">در حال راه‌اندازی %1$s…</string>
+</resources>

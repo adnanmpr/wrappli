@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">Il menu della pressione prolungata ora permette anche di copiare, condividere e scaricare immagini, e di scaricare link e video.</string>
+    <string name="press_note_64">Quando la pagina aperta è un\'immagine o un video, si può scaricare dal menu dell\'app.</string>
+    <string name="press_note_65">L\'apertura nel browser non riapre più la pagina nell\'app stessa.</string>
+    <string name="press_note_66">Dopo un aggiornamento avviato dall\'app, questa torna alla stessa pagina con la cronologia, quindi si può ancora tornare indietro.</string>
+    <string name="press_note_67">Il menu della pressione prolungata mostra un\'icona accanto a ogni azione.</string>
+    <string name="press_note_68">Una pagina si può stampare o salvare in PDF dal pulsante nel menu.</string>
+</resources>

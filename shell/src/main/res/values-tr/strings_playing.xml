@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Arka planda oynatmaya devam edilsin mi?</string>
+    <string name="keep_video_title">Küçük bir pencerede izlemeye devam edilsin mi?</string>
+    <string name="keep_playing_text">Uygulamadan çıkınca oynatma durdu. Bunu uygulamanın ayarlarından açabilirsiniz.</string>
+    <string name="keep_playing_no">Hayır, teşekkürler</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">The long-press menu can now also copy, share and download pictures, and download links and videos.</string>
+    <string name="press_note_64">When the page is itself a picture or a video, the app\'s menu offers to download it.</string>
+    <string name="press_note_65">\"Open in browser\" no longer opens the page in the app itself.</string>
+    <string name="press_note_66">After an update started from inside the app, it returns to the same page with its history, so Back still works.</string>
+    <string name="press_note_67">The long-press menu shows an icon next to each action.</string>
+    <string name="press_note_68">A page can be printed, or saved as a PDF, from the button in the menu.</string>
+</resources>

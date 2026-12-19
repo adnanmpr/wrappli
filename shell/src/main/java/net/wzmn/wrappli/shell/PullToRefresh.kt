@@ -28,8 +28,33 @@ class ShellWebView(context: Context) : WebView(context) {
         super.onWindowVisibilityChanged(if (keepVisible) android.view.View.VISIBLE else visibility)
     }
 
+    /** [keepVisible] changed while the window is hidden: the engine hears it now, not at the next change. */
+    fun tellEngine() = super.onWindowVisibilityChanged(if (keepVisible) android.view.View.VISIBLE else windowVisibility)
+
     /** This touch began on the strip where Android's home gesture starts: the page never sees it. */
     private var systemSwipe = false
+
+    /** Adds to the bar over selected text (what the extensions offer for it). */
+    var selectionItems: ((android.view.Menu, android.view.ActionMode) -> Unit)? = null
+
+    override fun startActionMode(callback: android.view.ActionMode.Callback, type: Int): android.view.ActionMode? =
+        super.startActionMode(if (type == android.view.ActionMode.TYPE_FLOATING) WithItems(callback) else callback, type)
+
+    private inner class WithItems(val own: android.view.ActionMode.Callback) : android.view.ActionMode.Callback2() {
+        override fun onCreateActionMode(mode: android.view.ActionMode, menu: android.view.Menu) = own.onCreateActionMode(mode, menu).also { if (it) selectionItems?.invoke(menu, mode) }
+        override fun onPrepareActionMode(mode: android.view.ActionMode, menu: android.view.Menu): Boolean {
+            val changed = own.onPrepareActionMode(mode, menu)
+            // The engine makes the menu anew each time.
+            if (changed) selectionItems?.invoke(menu, mode)
+            return changed
+        }
+        // Ours have listeners of their own and never get here.
+        override fun onActionItemClicked(mode: android.view.ActionMode, item: android.view.MenuItem) = own.onActionItemClicked(mode, item)
+        override fun onDestroyActionMode(mode: android.view.ActionMode) = own.onDestroyActionMode(mode)
+        override fun onGetContentRect(mode: android.view.ActionMode, view: android.view.View, out: android.graphics.Rect) {
+            if (own is android.view.ActionMode.Callback2) own.onGetContentRect(mode, view, out) else super.onGetContentRect(mode, view, out)
+        }
+    }
 
     /** Where the last touch began, in this view's pixels (for a long press: what is under it). */
     var downX = 0f

@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Liens dans d’autres applis…</string>
-    <string name="oal_title">Liens dans d’autres applis</string>
-    <string name="oal_intro">Quand vous touchez, dans une de vos applis, un lien vers un autre site et qu’une appli du téléphone ouvre ce site (cartes, vidéos ou une autre appli Wrappli), pas seulement un navigateur :</string>
+    <string name="oal_title">Liens externes</string>
+    <string name="oal_intro">Lorsque le téléphone a une application pour ce lien, comme YouTube ou une application de cartes.</string>
     <string name="oal_mode_ask">Demander à chaque fois</string>
-    <string name="oal_mode_open">Toujours ouvrir dans l’autre appli</string>
-    <string name="oal_mode_stay">Toujours rester dans Wrappli</string>
-    <string name="oal_apps">Applis pour lesquelles vous avez choisi</string>
+    <string name="oal_mode_open">Toujours</string>
+    <string name="oal_mode_stay">Jamais</string>
+    <string name="oal_apps">Choix enregistrés</string>
     <string name="oal_apps_none">Aucune pour l’instant. Quand une appli demande, cochez « Toujours faire ainsi » et l’appli s’ajoute ici.</string>
     <string name="oal_app_open">S’ouvre dans cette appli</string>
     <string name="oal_app_stay">Reste dans Wrappli</string>
     <string name="oal_change">Modifier</string>
     <string name="oal_forget">Oublier %1$s</string>
     <string name="oal_mode_note">Le choix pour une appli précise passe avant le choix général.</string>
-    <string name="oal_note_50">Un lien vers un autre site qu’une appli de votre téléphone ouvre (cartes, vidéos…) peut s’ouvrir dans cette appli ; on vous demande d’abord. Pour changer : Wrappli → Liens dans d’autres applis.</string>
+    <string name="oal_note_50">Un lien vers un autre site qu’une appli de votre téléphone ouvre (cartes, vidéos…) peut s’ouvrir dans cette appli ; on vous demande d’abord. Pour changer : Wrappli → Liens externes.</string>
+    <string name="oal_sites">Sites sélectionnés</string>
+    <string name="oal_sites_help">Les liens vers ces sites s\'ouvrent dans l\'application ou le navigateur de votre choix, depuis toutes vos applications.</string>
+    <string name="oal_site_add">Ajouter un site</string>
+    <string name="oal_site_app">Ouvrir avec</string>
+    <string name="oal_note_59">Les liens vers les sites de votre choix peuvent s\'ouvrir dans un navigateur ou une application, toujours ou après confirmation. Pour régler : Wrappli → Paramètres → Liens externes.</string>
+    <string name="oal_installed">Ouvrir dans les applications installées</string>
 </resources>

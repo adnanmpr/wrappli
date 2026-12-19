@@ -14,6 +14,15 @@ class SelfUpdateTest {
         assertFalse(SelfUpdate.newer("1.0", "1.0.0"))
     }
 
+    @Test fun aReleaseComesAfterItsPreReleases() {
+        assertTrue(SelfUpdate.newer("0.1.12", "0.1.12-beta.1"))
+        assertFalse(SelfUpdate.newer("0.1.12-beta.1", "0.1.12"))
+        assertTrue(SelfUpdate.newer("0.1.12-beta.2", "0.1.12-beta.1"))
+        assertFalse(SelfUpdate.newer("0.1.12-beta.1", "0.1.12-beta.1"))
+        assertTrue(SelfUpdate.newer("0.1.12-beta.1", "0.1.11"))
+        assertFalse(SelfUpdate.newer("0.1.11", "0.1.12-beta.1"))
+    }
+
     @Test fun storesTellAboutUpdatesThemselves() {
         assertTrue(SelfUpdate.isStore("dev.imranr.obtainium"))
         assertTrue(SelfUpdate.isStore("dev.imranr.obtainium.fdroid"))

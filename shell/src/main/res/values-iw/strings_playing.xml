@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">להמשיך לנגן ברקע?</string>
+    <string name="keep_video_title">להמשיך לצפות בחלון קטן?</string>
+    <string name="keep_playing_text">הניגון נעצר כשיצאת מהאפליקציה. אפשר להפעיל את זה בהגדרות האפליקציה.</string>
+    <string name="keep_playing_no">לא תודה</string>
+</resources>

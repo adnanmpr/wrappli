@@ -106,9 +106,39 @@ object LinkDomains {
      * (a script's own list: Telegram Web names t.me, telegram.me and telegram.dog there).
      */
     fun linksIn(html: String): List<String> {
-        val anchors = Regex("""<a\s[^>]*href=["'](https://[^"'\s>]+)""", RegexOption.IGNORE_CASE).findAll(html).map { it.groupValues[1] }
-        val any = Regex("""https://[A-Za-z0-9.-]+""").findAll(html).map { it.value }
-        return (anchors + any).distinct().take(2000).toList()
+        // A plain walk through the text, no regular expressions: on Android's engine the patterns this replaced took
+        // 23 s on Pinterest's main page (1.1 MB), against a fifth of a second on a computer.
+        val anchors = LinkedHashSet<String>()
+        val any = LinkedHashSet<String>()
+        var i = 0
+        val n = html.length
+        while (i < n && anchors.size + any.size < 4000) {
+            val lt = html.indexOf('<', i)
+            val hs = html.indexOf("https://", i)
+            if (lt < 0 && hs < 0) break
+            if (lt >= 0 && (hs < 0 || lt < hs)) {
+                i = lt + 1
+                // <a followed by a space: the tag runs to its '>', within a sane length.
+                if (lt + 2 < n && (html[lt + 1] == 'a' || html[lt + 1] == 'A') && html[lt + 2].isWhitespace()) {
+                    val end = html.indexOf('>', lt).let { if (it < 0 || it - lt > 4096) minOf(n, lt + 4096) else it }
+                    val h = html.indexOf("href=", lt, ignoreCase = true).takeIf { it in 0 until end }
+                    if (h != null && h + 5 < end && (html[h + 5] == '"' || html[h + 5] == '\'')) {
+                        val start = h + 6
+                        if (html.startsWith("https://", start, ignoreCase = true)) {
+                            var e = start
+                            while (e < end && html[e] != '"' && html[e] != '\'' && !html[e].isWhitespace() && html[e] != '>') e++
+                            anchors += html.substring(start, e)
+                        }
+                    }
+                }
+            } else {
+                var e = hs + 8
+                while (e < n && (html[e].isLetterOrDigit() && html[e].code < 128 || html[e] == '.' || html[e] == '-')) e++
+                if (e > hs + 8) any += html.substring(hs, e)
+                i = e
+            }
+        }
+        return (anchors + any).distinct().take(2000)
     }
 
     /** The app link a page of such an address declares (App Links: `al:android:url`), e.g. tg://resolve?domain=x. */
@@ -132,7 +162,7 @@ object LinkDomains {
     private fun hostOf(site: String): String? = runCatching { URI(site).host?.lowercase()?.trimEnd('.') }.getOrNull()
 
     /** The last two labels, or three for a two-letter country code under a short second level (co.il, co.uk). */
-    internal fun registrable(host: String): String {
+    fun registrable(host: String): String {
         val l = host.lowercase().trimEnd('.').split('.')
         if (l.size <= 2) return l.joinToString(".")
         val second = l[l.size - 2]

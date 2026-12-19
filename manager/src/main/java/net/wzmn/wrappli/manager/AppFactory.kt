@@ -41,7 +41,8 @@ object AppFactory {
 
     fun build(context: Context, record: AppRecord, iconPng: ByteArray?): File {
         val dir = File(context.cacheDir, "build").apply { mkdirs() }
-        val template = File(dir, TEMPLATE_ASSET)
+        // One per app: several are built at the same time ("Update all").
+        val template = File(dir, "${record.packageName}.template")
         context.assets.open(TEMPLATE_ASSET).use { input -> template.outputStream().use { input.copyTo(it) } }
 
         val config = config(context, record)
@@ -57,7 +58,7 @@ object AppFactory {
             icon = iconPng?.let { Icons.launcherIcon(it, record.iconMaskable, record.effectiveIconBackground, record.iconShape, record.iconBackground != null, record.iconScale, record.iconCutout, record.iconTint, record.iconTintMode) },
         )
         val out = File(dir, "${record.packageName}.apk")
-        ApkEngine.build(template, spec, KeyRepository.getOrCreate(context), out)
+        try { ApkEngine.build(template, spec, KeyRepository.getOrCreate(context), out) } finally { template.delete() }
         return out
     }
 
@@ -88,9 +89,11 @@ object AppFactory {
         "readerAlways" to record.readerAlways,
         "autoRefresh" to record.autoRefresh,
         "autoRefreshBackground" to record.autoRefreshBackground,
+        "autoRefreshSaver" to record.autoRefreshSaver,
         "autoRefreshEvery" to record.autoRefreshEvery,
         "readerLinks" to record.readerLinks,
         "tvLinks" to record.tvLinks,
+        "clearOnOpen" to record.clearOnOpen,
         "cameraSpace" to record.cameraSpace,
         "cameraSpaceTall" to record.cameraSpaceTall,
         "appLock" to record.appLock,
@@ -98,6 +101,8 @@ object AppFactory {
         "language" to record.language,
         // Only the scripts' hash: the app fetches the list itself when it changed (ShellLinkProvider "userScripts").
         "userScripts" to AppStore.userScriptsHash(context, record.packageName),
+        // Apps from before note 70 cannot read a shared one's mark, and would drop it.
+        "extensions" to ExtensionStore.configOf(context, record.packageName, sharedKnown = record.notesSeen >= 70),
         "headerShown" to record.headerShown,
         "showAddress" to record.showAddress,
         "pullAction" to record.effectivePull,

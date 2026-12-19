@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">Şu an çalan kartı, kapak resmini ve sürüklenebilen bir ilerleme çubuğunu gösterir.</string>
+    <string name="media_note_62">Video izlerken uygulamadan çıkınca video, tam ekran olmasa da küçük bir pencerede devam eder ve pencerede yalnızca video görünür.</string>
+</resources>

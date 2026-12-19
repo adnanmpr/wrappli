@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Yenilikleri görmek ve güncellemek için dokunun</string>
     <string name="upd_blocked">Yeni sürüm bildirimleri Android\'de kapalı</string>
     <string name="upd_allow">İzin ver</string>
+    <string name="upd_pre">Ön sürümleri de dahil et</string>
+    <string name="upd_pre_desc">Herkese ulaşmadan önce test sürümleri. Hata içerebilirler.</string>
 </resources>

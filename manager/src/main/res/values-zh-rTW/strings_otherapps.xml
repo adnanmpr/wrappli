@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">其他應用程式中的連結…</string>
-    <string name="oal_title">其他應用程式中的連結</string>
-    <string name="oal_intro">當你在自己的應用程式中輕觸指向其他網站的連結，而手機上有應用程式能開啟該網站（地圖、影片或其他 Wrappli 應用程式，而不只是瀏覽器）時：</string>
+    <string name="oal_title">外部連結</string>
+    <string name="oal_intro">手機上有適合該連結的應用程式時，例如 YouTube 或地圖應用程式。</string>
     <string name="oal_mode_ask">每次都詢問</string>
-    <string name="oal_mode_open">一律在其他應用程式中開啟</string>
-    <string name="oal_mode_stay">一律留在 Wrappli</string>
-    <string name="oal_apps">已做決定的應用程式</string>
+    <string name="oal_mode_open">一律</string>
+    <string name="oal_mode_stay">永不</string>
+    <string name="oal_apps">已儲存的選擇</string>
     <string name="oal_apps_none">目前沒有。應用程式詢問時勾選「一律這樣做」，該應用程式就會加到這裡。</string>
     <string name="oal_app_open">在該應用程式中開啟</string>
     <string name="oal_app_stay">留在 Wrappli</string>
     <string name="oal_change">變更</string>
     <string name="oal_forget">忘記 %1$s</string>
     <string name="oal_mode_note">針對特定應用程式的選擇優先於整體選擇。</string>
-    <string name="oal_note_50">指向其他網站、且手機上有應用程式能開啟的連結（地圖、影片…）可以在該應用程式中開啟；會先詢問你。變更：Wrappli → 其他應用程式中的連結。</string>
+    <string name="oal_note_50">指向其他網站、且手機上有應用程式能開啟的連結（地圖、影片…）可以在該應用程式中開啟；會先詢問你。變更：Wrappli → 外部連結。</string>
+    <string name="oal_sites">所選網站</string>
+    <string name="oal_sites_help">在您的所有應用程式中，連往這些網站的連結都會在您選擇的應用程式或瀏覽器中開啟。</string>
+    <string name="oal_site_add">新增網站</string>
+    <string name="oal_site_app">開啟方式</string>
+    <string name="oal_note_59">連往所選網站的連結可以在指定的瀏覽器或應用程式中開啟，一律開啟或先詢問。設定：Wrappli → 設定 → 外部連結。</string>
+    <string name="oal_installed">在已安裝的應用程式中開啟</string>
 </resources>

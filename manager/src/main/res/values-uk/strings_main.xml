@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Оновлення від ваших застосунків</string>
     <string name="main_reorder_hint">Перетягніть застосунки в потрібному порядку.</string>
     <string name="main_your_apps">Ваші застосунки</string>
-    <string name="main_add_app">"+  Додати застосунок"</string>
+    <string name="main_add_app">"Додати застосунок"</string>
     <string name="main_confirm_install">Підтвердити встановлення</string>
     <string name="main_open_app">Відкрити застосунок</string>
     <string name="main_open_this_link">Відкрити це посилання</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Відтворювати у фоні</string>
     <string name="main_bg_play_desc">Звук і відео тривають, коли ви виходите із застосунку</string>
     <string name="main_floating_video">Плаваюче вікно відео</string>
-    <string name="main_floating_video_desc">Відео на повному екрані продовжується в малому вікні, коли ви виходите із застосунку</string>
+    <string name="main_floating_video_desc">Відео, яке ви дивитеся, продовжується в малому вікні, коли ви виходите із застосунку</string>
     <string name="main_notif_ask">Сайт, який хоче надсилати сповіщення, спершу питає вас</string>
     <string name="main_notif_off_desc">Вимкнено: жоден сайт у цьому застосунку не може запитувати, підписки завершуються</string>
     <string name="main_site_permissions_help">Наперед нічого не дозволено: коли сайту щось із цього потрібно, застосунок питає вас, лише для цього сайту. Вимкніть тип, і жоден сайт у цьому застосунку не зможе навіть запитувати.</string>
@@ -285,4 +285,8 @@
         <item quantity="many">%1$d адрес</item>
         <item quantity="other">%1$d адреси</item>
     </plurals>
+    <string name="main_larger_icon">Знайти значок у високій роздільній здатності</string>
+    <string name="main_larger_icon_searching">Пошук…</string>
+    <string name="main_larger_icon_none">На сайті немає більшого значка.</string>
+    <string name="main_larger_icon_found">Знайдено значок %1$d пікселів. Збережіть, щоб залишити його.</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Inloggen via een andere app</string>
+    <string name="oal_sign_intro">Als een site aanbiedt om in te loggen met het account van een andere site en je een Wrappli-app voor die andere site hebt:</string>
+    <string name="oal_note_57">Als een site aanbiedt om met een andere site in te loggen (\"Inloggen met GitHub\"), kan dat in je app voor die site, waar je al bent ingelogd; het wordt je eerst gevraagd. Beide apps moeten zijn bijgewerkt.</string>
+</resources>

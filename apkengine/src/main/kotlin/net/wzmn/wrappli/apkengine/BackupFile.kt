@@ -100,7 +100,7 @@ object BackupFile {
     }
 
     /** A plain file name: no folders, no "..", only what the manager itself writes. */
-    fun validName(name: String) = Regex("""[A-Za-z0-9_][A-Za-z0-9_.]{0,200}""").matches(name) && ".." !in name
+    fun validName(name: String) = Regex("""[A-Za-z0-9_][A-Za-z0-9_.-]{0,200}""").matches(name) && ".." !in name
 
     private fun derive(password: CharArray, salt: ByteArray, iterations: Int): SecretKeySpec {
         val spec = PBEKeySpec(password, salt, iterations, 256)

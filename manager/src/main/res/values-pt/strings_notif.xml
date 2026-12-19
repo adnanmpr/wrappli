@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Limpar ao abrir</string>
+    <string name="notif_clear_desc">Abrir o aplicativo pelo ícone remove as notificações dele da lista do telefone</string>
+    <string name="notif_note_55">Abrir um aplicativo pelo ícone pode limpar as notificações dele (desativado por padrão: Configurações, Notificações). Um site também pode remover as próprias notificações.</string>
+    <string name="notif_note_56">As notificações chegam também com a economia de bateria ativada.</string>
+</resources>

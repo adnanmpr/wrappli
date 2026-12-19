@@ -56,6 +56,9 @@ object WebPush {
     private const val BRIDGE = "__wrappliPush"
     const val NOTIFY_PATH = "/__wrappli__/notify"
     const val PUSH_PATH = "/__wrappli__/push"
+    /** registration.getNotifications() of the site's service worker, and close() of one of them. */
+    const val LIST_PATH = "/__wrappli__/notifications"
+    const val CLOSE_PATH = "/__wrappli__/close"
     /** clients.openWindow() of the site's service worker (after a notification tap). */
     const val OPEN_PATH = "/__wrappli__/open"
     /** A script the service worker imports from another site, fetched by the app (see [intercept]). */
@@ -323,6 +326,8 @@ object WebPush {
             "getSubscription" -> answer((args["scope"] as? String)?.let { byScope(activity, it) }?.takeIf { it.endpoint != null }?.json())
             "unsubscribe" -> { (args["scope"] as? String)?.let { unsubscribe(activity, it) }; answer(true) }
             "show" -> if (state(origin) == "granted") { (args["n"] as? Map<*, *>)?.let { notify(activity, config, it) }; answer(null) } else fail("No permission")
+            "list" -> answer(open(activity, origin, args["tag"] as? String ?: ""))
+            "close" -> { (args["nid"] as? String)?.let { close(activity, origin, it) }; answer(null) }
         }
     }
 
@@ -352,6 +357,14 @@ object WebPush {
             url.getQueryParameter("n")?.let { n -> runCatching { notify(ctx, config, Json.parseObject(n)) } }
             return WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
+        if (url.path == LIST_PATH) {
+            val list = Json.write(open(ctx, origin, url.getQueryParameter("tag").orEmpty()))
+            return WebResourceResponse("application/json", "utf-8", 200, "OK", mapOf("Cache-Control" to "no-store"), ByteArrayInputStream(list.toByteArray()))
+        }
+        if (url.path == CLOSE_PATH) {
+            url.getQueryParameter("nid")?.let { close(ctx, origin, it) }
+            return WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+        }
         if (url.path == IMPORT_PATH) return imported(url.getQueryParameter("u"), request)
         val isScript = request.requestHeaders.entries.any { it.key.equals("Service-Worker", true) && it.value == "script" }
         if (!isScript || request.method != "GET") return null
@@ -376,7 +389,7 @@ object WebPush {
                 val headers = mutableMapOf<String, String>()
                 conn.getHeaderField("Service-Worker-Allowed")?.let { headers["Service-Worker-Allowed"] = it }
                 Log.i(TAG, "push: service worker $url")
-                WebResourceResponse("text/javascript", "utf-8", 200, "OK", headers, ByteArrayInputStream(serviceWorkerScript.toByteArray() + "\n".toByteArray() + body))
+                WebResourceResponse("text/javascript", "utf-8", 200, "OK", headers, ByteArrayInputStream(workerScript.toByteArray() + "\n".toByteArray() + body))
             } finally { conn.disconnect() }
         }.getOrNull()
     }
@@ -407,12 +420,44 @@ object WebPush {
         val app = ctx.applicationContext
         ServiceWorkerController.getInstance().setServiceWorkerClient(object : ServiceWorkerClient() {
             override fun shouldInterceptRequest(request: WebResourceRequest): WebResourceResponse? =
-                intercept(app, config, request)
+                Extensions.forSite(request, worker = true) ?: intercept(app, config, request)
                     ?: if (config.plainHttp == PlainHttp.LOCAL) LocalNetwork.filter(request) else null
         })
     }
 
     // ---- Android's notification ----
+
+    /** The notifications of the site at [origin] that are still shown, with [tag] when one is given, oldest first. */
+    private fun open(ctx: Context, origin: String, tag: String): List<Map<String, Any?>> =
+        shownNow(ctx, origin).sortedBy { it.first.postTime }.map { it.second }.filter { tag.isEmpty() || it["tag"] == tag }
+
+    /** Takes one away, as the site asked. A newer one that took its place stays: it has another [nid]. */
+    private fun close(ctx: Context, origin: String, nid: String) {
+        if (nid.isEmpty()) return
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        for ((sbn, n) in shownNow(ctx, origin)) if (n["nid"] == nid) {
+            nm.cancel(sbn.tag, sbn.id)
+            Log.i(TAG, "push: the site closed a notification")
+        }
+    }
+
+    private fun shownNow(ctx: Context, origin: String): List<Pair<android.service.notification.StatusBarNotification, Map<String, Any?>>> =
+        runCatching {
+            ctx.getSystemService(NotificationManager::class.java).activeNotifications.mapNotNull { sbn ->
+                val n = sbn.notification.extras.getString(EXTRA_NOTIFICATION)?.let { runCatching { Json.parseObject(it) }.getOrNull() }
+                if (n == null || n["site"] != origin) null else sbn to n
+            }
+        }.getOrDefault(emptyList())
+
+    /** Takes all the sites' notifications away (not the "now playing" card): the app was opened from its icon. */
+    fun clearShown(ctx: Context) {
+        runCatching {
+            val nm = ctx.getSystemService(NotificationManager::class.java)
+            val ours = nm.activeNotifications.filter { it.notification.channelId == CHANNEL }
+            ours.forEach { nm.cancel(it.tag, it.id) }
+            if (ours.isNotEmpty()) Log.i(TAG, "push: opened from the icon, ${ours.size} notifications cleared")
+        }
+    }
 
     /** Shows a notification from the site: title, body, icon, and the page a tap opens. */
     fun notify(ctx: Context, config: ShellConfig, n: Map<*, *>) {
@@ -423,12 +468,13 @@ object WebPush {
         val title = (n["title"] as? String).orEmpty().take(200)
         val body = (n["body"] as? String).orEmpty().take(2000)
         val tag = (n["tag"] as? String).orEmpty()
+        val json = Json.write(n.entries.associate { (k, v) -> k.toString() to v })
         // A tap opens the page the notification names when it is on the app's site.
         val target = (n["url"] as? String)?.let(Uri::parse)?.takeIf { u -> u.host != null && origins(config).any { u.toString().startsWith("$it/") || u.toString() == it } }
         // A tap opens the app (on the page the notification names, if any), which then tells the
         // site's service worker ("notificationclick"), as a browser does.
         val open = Intent(ctx, MainActivity::class.java).setAction(ACTION_NOTIFICATION_CLICK).setData(target)
-            .putExtra(EXTRA_NOTIFICATION, Json.write(n.entries.associate { (k, v) -> k.toString() to v }))
+            .putExtra(EXTRA_NOTIFICATION, json)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val id = if (tag.isNotEmpty()) tag.hashCode() else (System.currentTimeMillis() and 0x7fffffff).toInt()
         val builder = Notification.Builder(ctx, CHANNEL)
@@ -437,6 +483,8 @@ object WebPush {
             .setContentText(body)
             .setStyle(Notification.BigTextStyle().bigText(body))
             .setAutoCancel(true)
+            // What the site may ask for later: getNotifications(), close().
+            .addExtras(android.os.Bundle().apply { putString(EXTRA_NOTIFICATION, json) })
             .setContentIntent(PendingIntent.getActivity(ctx, id, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         NotificationIcon.color?.let(builder::setColor)
         if (n["silent"] == true) builder.setOnlyAlertOnce(true)
@@ -462,14 +510,38 @@ object WebPush {
         var d = opts.data, url = '';
         try { if (d && typeof d === 'object') url = abs(d.url || d.link || d.href || d.click_action || ''); else if (typeof d === 'string' && /^https?:/.test(d)) url = d; } catch(e){}
         var data = ''; try { data = d === undefined ? '' : JSON.stringify(d); if (data.length > 2000) data = ''; } catch(e) {}
-        return {title: String(title || ''), body: String(opts.body || ''), tag: String(opts.tag || ''), icon: abs(opts.icon), url: url, silent: !!opts.silent, data: data};
+        return {title: String(title || ''), body: String(opts.body || ''), tag: String(opts.tag || ''), icon: abs(opts.icon), url: url, silent: !!opts.silent, data: data,
+          nid: Date.now().toString(36) + Math.random().toString(36).slice(2), site: new URL(base).origin};
+      }
+      // One the app still shows, as the site sees it.
+      function __wrappliShown(n, close){
+        var data = null; try { data = n.data ? JSON.parse(n.data) : null; } catch(e) {}
+        return {title: n.title || '', body: n.body || '', tag: n.tag || '', icon: n.icon || '', silent: !!n.silent, data: data,
+          actions: [], onclick: null, onclose: null, close: function(){ close(n.nid || ''); }, addEventListener: function(){}, removeEventListener: function(){}};
       }
     """
 
-    /** Put in front of the site's service worker script. */
+    /**
+     * Which version of our part a service worker holds. The WebView keeps a worker as it was and looks
+     * for a new one only when a page of the site opens, so after an update of the app the old part
+     * could go on answering messages for days ([PushDelivery] asks it, and renews it).
+     */
+    val workerVersion: String by lazy { Integer.toHexString(serviceWorkerScript.hashCode()) }
+
+    private val workerScript: String by lazy { serviceWorkerScript.replace("%VERSION%", workerVersion) }
+
+    /** Put in front of the site's service worker script, with its version ([workerScript]). */
     private val serviceWorkerScript = """
         (function(){
           if (self.__wrappliSW) return; self.__wrappliSW = true;
+          // The page that delivers a message asks which version this is, and may put a new one to work
+          // at once instead of when the last page of the site closes.
+          self.addEventListener('message', function(e){
+            var d = e.data; if (!d || !(d.__wrappliVersion || d.__wrappliSkipWaiting)) return;
+            e.stopImmediatePropagation();
+            if (d.__wrappliSkipWaiting) e.waitUntil(self.skipWaiting());
+            else if (e.source) e.source.postMessage({__wrappliVersion: '%VERSION%'});
+          });
           // Scripts from other sites come through the site's own address (see WebPush.imported).
           var imp = self.importScripts;
           if (imp) self.importScripts = function(){
@@ -485,7 +557,14 @@ object WebPush {
             return fetch(self.location.origin + '$NOTIFY_PATH?n=' + encodeURIComponent(JSON.stringify(n)), {cache: 'no-store'}).then(function(){});
           }
           try { ServiceWorkerRegistration.prototype.showNotification = show; } catch(e){}
-          try { ServiceWorkerRegistration.prototype.getNotifications = function(){ return Promise.resolve([]); }; } catch(e){}
+          function close(nid){ fetch(self.location.origin + '$CLOSE_PATH?nid=' + encodeURIComponent(nid), {cache: 'no-store'}).catch(function(){}); }
+          try {
+            ServiceWorkerRegistration.prototype.getNotifications = function(o){
+              return fetch(self.location.origin + '$LIST_PATH?tag=' + encodeURIComponent(o && o.tag || ''), {cache: 'no-store'})
+                .then(function(r){ return r.json(); }).then(function(l){ return l.map(function(n){ return __wrappliShown(n, close); }); })
+                .catch(function(){ return []; });
+            };
+          } catch(e){}
           // clients.openWindow(): the app opens the page itself.
           try {
             self.clients.openWindow = function(u){
@@ -497,8 +576,7 @@ object WebPush {
           self.addEventListener('message', function(e){
             var c = e.data && e.data.__wrappliClick; if (!c) return;
             e.stopImmediatePropagation();
-            var n = {title: c.title || '', body: c.body || '', tag: c.tag || '', icon: c.icon || '', close: function(){},
-              data: (function(){ try { return c.data ? JSON.parse(c.data) : null; } catch(x) { return null; } })()};
+            var n = __wrappliShown(c, close);
             var waits = [];
             var ev = new Event('notificationclick');
             Object.defineProperty(ev, 'notification', {value: n});
@@ -594,11 +672,11 @@ object WebPush {
 
           function N(title, opts){
             if (state !== 'granted') throw new TypeError('Notification permission has not been granted.');
-            call('show', {n: __wrappliNorm(title, opts, location.href)});
+            var n = __wrappliNorm(title, opts, location.href), shown = call('show', {n: n});
+            this.close = function(){ shown.then(function(){ return call('close', {nid: n.nid}); }).catch(function(){}); };
             var o = opts || {}; this.title = String(title); this.body = o.body || ''; this.tag = o.tag || ''; this.icon = o.icon || ''; this.data = o.data;
             this.onclick = this.onshow = this.onclose = this.onerror = null;
           }
-          N.prototype.close = function(){};
           N.prototype.addEventListener = function(){}; N.prototype.removeEventListener = function(){};
           Object.defineProperty(N, 'permission', {get: function(){ return state; }});
           N.maxActions = 2;
@@ -624,7 +702,9 @@ object WebPush {
             ServiceWorkerRegistration.prototype.showNotification = function(t, o){
               return state === 'granted' ? call('show', {n: __wrappliNorm(t, o, location.href)}).then(function(){}) : Promise.reject(new TypeError('No permission'));
             };
-            ServiceWorkerRegistration.prototype.getNotifications = function(){ return Promise.resolve([]); };
+            ServiceWorkerRegistration.prototype.getNotifications = function(o){
+              return call('list', {tag: String(o && o.tag || '')}).then(function(l){ return l.map(function(n){ return __wrappliShown(n, function(nid){ call('close', {nid: nid}); }); }); });
+            };
           }
           if (navigator.permissions && navigator.permissions.query) {
             var query = navigator.permissions.query.bind(navigator.permissions);

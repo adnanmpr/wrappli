@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">The card of what is playing now shows the cover, and a progress bar you can drag.</string>
+    <string name="media_note_62">Leaving the app while watching a video: it goes on in a small window, also without full screen, and only the video is in it.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Keep playing in the background?</string>
+    <string name="keep_video_title">Keep watching in a small window?</string>
+    <string name="keep_playing_text">Playback stopped when you left the app. You can turn this on in the app’s settings.</string>
+    <string name="keep_playing_no">No thanks</string>
+</resources>

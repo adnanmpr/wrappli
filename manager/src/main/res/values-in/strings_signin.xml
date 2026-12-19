@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Masuk melalui aplikasi lain</string>
+    <string name="oal_sign_intro">Saat situs menawarkan masuk dengan akun situs lain, dan Anda punya aplikasi Wrappli untuk situs lain itu:</string>
+    <string name="oal_note_57">Saat situs menawarkan masuk dengan situs lain (\"Masuk dengan GitHub\"), itu bisa dilakukan di aplikasi Anda untuk situs tersebut, tempat Anda sudah masuk; Anda ditanya dulu. Kedua aplikasi harus diperbarui.</string>
+</resources>

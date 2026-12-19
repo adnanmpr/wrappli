@@ -74,6 +74,8 @@ class AutoRefresh(
         private const val QUIET_MS = 10_000L
         private const val RETRY_MS = 5_000L
         private const val JOB = 7301
+        private const val KEY_SAVER = "autoRefreshSaverLast"
+        private const val SAVER_LEAST_MS = 10 * 60_000L
 
         /** The app is on the screen: no need for a refresh in the background. */
         @Volatile internal var visible = false
@@ -91,6 +93,21 @@ class AutoRefresh(
             if (jobs.getPendingJob(JOB)?.intervalMillis == every) return
             jobs.schedule(JobInfo.Builder(JOB, ComponentName(c, RefreshJob::class.java))
                 .setPeriodic(every).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build())
+        }
+
+        /**
+         * Wrappli's request, with the battery saver on (manager `SaverRefresh`), which holds this app
+         * meanwhile so it has the network. Anyone may send it, so it counts only when the app is set
+         * to it and some minutes have passed. Wrappli is told when it is over.
+         */
+        fun refreshForSaver(c: Context) {
+            val config = ShellConfig.load(c)
+            val done = { kotlin.concurrent.thread(name = "wrappli-refreshed") { ManagerLink(c, config).call("refreshed") }; Unit }
+            val now = System.currentTimeMillis()
+            val since = now - prefs(c).getLong(KEY_SAVER, 0)
+            if (visible || !isOn(c, config) || !config.autoRefreshBackground || !config.autoRefreshSaver || since in 0 until SAVER_LEAST_MS) { done(); return }
+            prefs(c).edit().putLong(KEY_SAVER, now).apply()
+            BackgroundRead(c) { CookieManager.getInstance().flush(); done() }.start()
         }
 
         /** Text is being written, or sound or video plays. */

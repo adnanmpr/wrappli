@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">复制链接文字</string>
+    <string name="download_link">下载链接</string>
+    <string name="copy_image">复制图片</string>
+    <string name="share_image">分享图片</string>
+    <string name="download_image">下载图片</string>
+    <string name="download_video">下载视频</string>
+    <string name="copy_video_address">复制视频地址</string>
+    <string name="image">图片</string>
+    <string name="download">下载</string>
+    <string name="print">打印</string>
+</resources>

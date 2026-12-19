@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Signing in through another app</string>
+    <string name="oal_sign_intro">When a site offers to sign in with another site\'s account, and you have a Wrappli app for that other site:</string>
+    <string name="oal_note_57">When a site offers to sign in with another site (\"Log in with GitHub\"), it can be done in your app for that site, where you are already signed in; you are asked first. Both apps must be updated. To change: Wrappli, External links.</string>
+</resources>

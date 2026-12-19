@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">Trình đơn nhấn giữ nay còn có thể sao chép, chia sẻ và tải ảnh xuống, cũng như tải liên kết và video xuống.</string>
+    <string name="press_note_64">Khi trang đang mở chính là ảnh hoặc video, có thể tải xuống từ trình đơn của ứng dụng.</string>
+    <string name="press_note_65">Mở trong trình duyệt không còn mở trang trong chính ứng dụng này.</string>
+    <string name="press_note_66">Sau khi cập nhật từ bên trong ứng dụng, ứng dụng trở lại đúng trang cũ kèm lịch sử, nên vẫn có thể quay lại.</string>
+    <string name="press_note_67">Trình đơn nhấn giữ hiển thị biểu tượng bên cạnh mỗi thao tác.</string>
+    <string name="press_note_68">Có thể in trang hoặc lưu thành PDF bằng nút trong trình đơn.</string>
+</resources>

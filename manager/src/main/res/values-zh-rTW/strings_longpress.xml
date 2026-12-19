@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">長按選單現在也可以複製、分享和下載圖片，以及下載連結和影片。</string>
+    <string name="press_note_64">當開啟的頁面本身就是圖片或影片時，可以從應用程式選單下載。</string>
+    <string name="press_note_65">在瀏覽器中開啟時，頁面不會再回到本應用程式中開啟。</string>
+    <string name="press_note_66">從應用程式內更新後，應用程式會帶著歷史記錄回到同一頁面，因此仍可返回上一頁。</string>
+    <string name="press_note_67">長按選單的每個動作旁都會顯示圖示。</string>
+    <string name="press_note_68">可以用選單中的按鈕列印頁面或將其儲存為 PDF。</string>
+</resources>

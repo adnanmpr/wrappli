@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">O menu ao tocar e segurar agora também permite copiar, compartilhar e baixar imagens, e baixar links e vídeos.</string>
+    <string name="press_note_64">Quando a página aberta é uma imagem ou um vídeo, dá para baixá-la pelo menu do app.</string>
+    <string name="press_note_65">Abrir no navegador não abre mais a página no próprio app.</string>
+    <string name="press_note_66">Após uma atualização iniciada no app, ele volta à mesma página com o histórico, então ainda dá para voltar.</string>
+    <string name="press_note_67">O menu ao tocar e segurar mostra um ícone ao lado de cada ação.</string>
+    <string name="press_note_68">Uma página pode ser impressa ou salva como PDF pelo botão no menu.</string>
+</resources>

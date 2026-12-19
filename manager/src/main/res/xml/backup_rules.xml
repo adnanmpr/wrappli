@@ -4,4 +4,5 @@
     <include domain="file" path="apps/" requireFlags="clientSideEncryption" />
     <include domain="file" path="signing-backup.p12" requireFlags="clientSideEncryption" />
     <include domain="sharedpref" path="wrappli-manager.xml" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="otherApps.xml" requireFlags="clientSideEncryption" />
 </full-backup-content>

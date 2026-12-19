@@ -10,7 +10,7 @@ object SiteMetadataResolver {
         // The site's own name before the title of whatever page was open ("Newest Questions").
         val label = manifest?.shortName ?: manifest?.name ?: page.siteName ?: page.title?.let { shortenTitle(it, host) } ?: host
 
-        val start = manifest?.startUrl ?: page.url
+        val start = StartUrls.clean(manifest?.startUrl ?: page.url)
         val scope = manifest?.scope ?: (Urls.origin(page.url)?.plus("/") ?: page.url)
 
         return SiteMetadata(

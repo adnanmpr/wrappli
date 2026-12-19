@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Salin teks tautan</string>
+    <string name="download_link">Download tautan</string>
+    <string name="copy_image">Salin gambar</string>
+    <string name="share_image">Bagikan gambar</string>
+    <string name="download_image">Download gambar</string>
+    <string name="download_video">Download video</string>
+    <string name="copy_video_address">Salin alamat video</string>
+    <string name="image">gambar</string>
+    <string name="download">Download</string>
+    <string name="print">Cetak</string>
+</resources>

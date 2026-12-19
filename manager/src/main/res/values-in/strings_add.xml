@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Aplikasi baru</string>
+    <string name="add_field">Nama atau alamat situs</string>
+    <string name="add_hint">Contoh: Wikipedia, atau wikipedia.org</string>
+    <string name="add_open_address">Buka alamat ini</string>
+    <string name="add_none">Tidak ada situs dengan nama ini. Ketik alamatnya, misalnya example.com</string>
+    <string name="add_failed">Tidak bisa mencari saat ini. Ketik alamat situs, misalnya example.com</string>
+    <string name="add_source">Nama dan alamat dari Wikidata</string>
+    <string name="add_confusable">Alamat ini memuat huruf dari abjad lain: pastikan ini situs yang dimaksud</string>
+    <string name="add_official">Situs resmi</string>
+    <string name="add_ready">%1$s siap</string>
+    <string name="add_creating">Membuat %1$s…</string>
+    <string name="add_step_read">Membaca situs</string>
+    <string name="add_step_icon">Membuat ikon</string>
+    <string name="add_step_install">Memasang</string>
+    <string name="add_open">Buka</string>
+    <string name="read_reading">Membaca situs…</string>
+    <string name="read_step_open">Membuka situs</string>
+    <string name="read_step_name">Nama dan warna</string>
+    <string name="read_step_icon">Ikon</string>
+</resources>

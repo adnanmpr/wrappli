@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Terus putar di latar belakang?</string>
+    <string name="keep_video_title">Terus menonton di jendela kecil?</string>
+    <string name="keep_playing_text">Pemutaran berhenti saat Anda keluar dari aplikasi. Anda dapat mengaktifkannya di setelan aplikasi.</string>
+    <string name="keep_playing_no">Tidak, terima kasih</string>
+</resources>

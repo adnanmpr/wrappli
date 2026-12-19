@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Ứng dụng mới</string>
+    <string name="add_field">Tên hoặc địa chỉ trang web</string>
+    <string name="add_hint">Ví dụ: Wikipedia hoặc wikipedia.org</string>
+    <string name="add_open_address">Mở địa chỉ này</string>
+    <string name="add_none">Không tìm thấy trang nào có tên này. Hãy nhập địa chỉ, ví dụ example.com</string>
+    <string name="add_failed">Hiện không tìm được. Hãy nhập địa chỉ trang, ví dụ example.com</string>
+    <string name="add_source">Tên và địa chỉ từ Wikidata</string>
+    <string name="add_confusable">Địa chỉ này có chữ của bảng chữ cái khác: hãy kiểm tra đúng trang</string>
+    <string name="add_official">Trang chính thức</string>
+    <string name="add_ready">%1$s đã sẵn sàng</string>
+    <string name="add_creating">Đang tạo %1$s…</string>
+    <string name="add_step_read">Đang đọc trang</string>
+    <string name="add_step_icon">Đang tạo biểu tượng</string>
+    <string name="add_step_install">Đang cài đặt</string>
+    <string name="add_open">Mở</string>
+    <string name="read_reading">Đang đọc trang…</string>
+    <string name="read_step_open">Mở trang</string>
+    <string name="read_step_name">Tên và màu sắc</string>
+    <string name="read_step_icon">Biểu tượng</string>
+</resources>

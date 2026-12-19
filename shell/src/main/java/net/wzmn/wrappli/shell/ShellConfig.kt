@@ -82,14 +82,19 @@ data class ShellConfig(
     val readerLinks: Boolean = true,
     /** [TvRemote]: the arrows jump between links, or move a pointer. */
     val tvLinks: Boolean = true,
+    /** Opening the app from its icon takes its notifications away ([WebPush.clearShown]). */
+    val clearOnOpen: Boolean = false,
     /** [AutoRefresh]: every this many seconds; also while the app is closed. */
     val autoRefresh: Boolean = false,
     val autoRefreshEvery: Int = 60,
     val autoRefreshBackground: Boolean = false,
+    val autoRefreshSaver: Boolean = false,
     /** What pulling down does when it is on (refresh or reader), also while it is off. */
     val pullKind: String? = null,
     /** SHA-256 of the app's user scripts as Wrappli keeps them ([UserScriptRunner]); "" = none. */
     val userScripts: String = "",
+    /** The app's extensions ([Extensions]): `id:sha256` of each package, `id:` for one turned off, separated by commas. */
+    val extensions: String = "",
     /** The live settings this config was read with (raw text, "" for none): to notice a change. */
     val live: String = "",
 ) {
@@ -134,7 +139,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "extensions",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -229,11 +234,14 @@ data class ShellConfig(
                 readerAlways = json["readerAlways"] == true,
                 readerLinks = json["readerLinks"] != false,
                 tvLinks = json["tvLinks"] != false,
+                clearOnOpen = json["clearOnOpen"] == true,
                 autoRefresh = json["autoRefresh"] == true,
                 autoRefreshEvery = ((json["autoRefreshEvery"] as? Number)?.toInt() ?: 60).coerceAtLeast(10),
                 autoRefreshBackground = json["autoRefreshBackground"] == true,
+                autoRefreshSaver = json["autoRefreshSaver"] == true,
                 pullKind = (json["pullKind"] as? String)?.takeIf { it == PULL_REFRESH || it == PULL_READER },
                 userScripts = (json["userScripts"] as? String)?.takeIf { it.matches(Regex("[0-9a-f]{64}")) } ?: "",
+                extensions = json["extensions"] as? String ?: "",
                 live = liveText,
             )
         }

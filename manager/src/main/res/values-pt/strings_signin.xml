@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Entrar por outro aplicativo</string>
+    <string name="oal_sign_intro">Quando um site oferece entrar com a conta de outro site e você tem um aplicativo do Wrappli desse outro site:</string>
+    <string name="oal_note_57">Quando um site oferece entrar com outro (\"Entrar com GitHub\"), isso pode ser feito no seu aplicativo desse site, onde você já entrou; antes você é perguntado. Os dois aplicativos precisam estar atualizados.</string>
+</resources>

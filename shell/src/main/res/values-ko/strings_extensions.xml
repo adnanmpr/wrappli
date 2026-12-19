@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extensions">확장 프로그램</string>
+    <string name="extension_starting">%1$s 시작 중…</string>
+</resources>

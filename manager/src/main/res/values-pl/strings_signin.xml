@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Logowanie przez inną aplikację</string>
+    <string name="oal_sign_intro">Gdy strona proponuje logowanie kontem innej strony, a masz aplikację Wrappli tej drugiej strony:</string>
+    <string name="oal_note_57">Gdy strona proponuje logowanie przez inną (\"Zaloguj przez GitHub\"), można to zrobić w twojej aplikacji tej strony, w której logowanie już się odbyło; najpierw pojawia się pytanie. Obie aplikacje muszą być zaktualizowane.</string>
+</resources>

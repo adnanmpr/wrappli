@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">Kartu pemutaran menampilkan sampul dan bilah progres yang dapat digeser.</string>
+    <string name="media_note_62">Saat Anda keluar dari aplikasi ketika menonton video, video tetap berjalan di jendela kecil, juga tanpa layar penuh, dan hanya video yang tampil di dalamnya.</string>
+</resources>

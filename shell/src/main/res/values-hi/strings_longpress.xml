@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">लिंक का टेक्स्ट कॉपी करें</string>
+    <string name="download_link">लिंक डाउनलोड करें</string>
+    <string name="copy_image">तस्वीर कॉपी करें</string>
+    <string name="share_image">तस्वीर शेयर करें</string>
+    <string name="download_image">तस्वीर डाउनलोड करें</string>
+    <string name="download_video">वीडियो डाउनलोड करें</string>
+    <string name="copy_video_address">वीडियो का पता कॉपी करें</string>
+    <string name="image">तस्वीर</string>
+    <string name="download">डाउनलोड करें</string>
+    <string name="print">प्रिंट करें</string>
+</resources>

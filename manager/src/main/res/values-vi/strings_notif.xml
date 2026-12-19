@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Xóa khi mở</string>
+    <string name="notif_clear_desc">Mở ứng dụng từ biểu tượng sẽ xóa thông báo của nó khỏi danh sách trên điện thoại</string>
+    <string name="notif_note_55">Mở ứng dụng từ biểu tượng có thể xóa thông báo của nó (mặc định tắt: Cài đặt, Thông báo). Trang web cũng có thể tự xóa thông báo của mình.</string>
+    <string name="notif_note_56">Thông báo vẫn đến khi bật trình tiết kiệm pin.</string>
+</resources>

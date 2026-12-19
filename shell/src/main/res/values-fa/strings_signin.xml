@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">ورود از طریق %1$s؟</string>
+    <string name="sign_in_title_many">ورود از طریق یکی از برنامه‌هایتان؟</string>
+</resources>

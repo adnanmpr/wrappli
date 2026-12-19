@@ -16,4 +16,6 @@
     <string name="upd_notif_text">לחצו כדי לראות מה חדש ולעדכן</string>
     <string name="upd_blocked">ההתראות על גרסאות חדשות כבויות באנדרואיד</string>
     <string name="upd_allow">אישור</string>
+    <string name="upd_pre">גם גרסאות ניסיון (פרה-ריליס)</string>
+    <string name="upd_pre_desc">גרסאות לבדיקה, לפני שהן יוצאות לכולם. ייתכנו בהן תקלות.</string>
 </resources>

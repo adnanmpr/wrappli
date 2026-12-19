@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Effacer à l\'ouverture</string>
+    <string name="notif_clear_desc">Ouvrir l\'application depuis son icône retire ses notifications de la liste du téléphone</string>
+    <string name="notif_note_55">Ouvrir une application depuis son icône peut effacer ses notifications (désactivé par défaut : Paramètres, Notifications). Un site peut aussi retirer ses propres notifications.</string>
+    <string name="notif_note_56">Les notifications arrivent aussi lorsque l\'économiseur de batterie est activé.</string>
+</resources>

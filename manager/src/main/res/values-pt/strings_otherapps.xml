@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Links em outros apps…</string>
-    <string name="oal_title">Links em outros apps</string>
-    <string name="oal_intro">Quando você toca em um de seus apps num link para outro site e um app do celular abre esse site (mapas, vídeos ou outro app do Wrappli), não apenas um navegador:</string>
+    <string name="oal_title">Links externos</string>
+    <string name="oal_intro">Quando o telefone tem um app para o link, como o YouTube ou um app de mapas.</string>
     <string name="oal_mode_ask">Perguntar sempre</string>
-    <string name="oal_mode_open">Sempre abrir no outro app</string>
-    <string name="oal_mode_stay">Sempre ficar no Wrappli</string>
-    <string name="oal_apps">Apps sobre os quais você decidiu</string>
+    <string name="oal_mode_open">Sempre</string>
+    <string name="oal_mode_stay">Nunca</string>
+    <string name="oal_apps">Escolhas salvas</string>
     <string name="oal_apps_none">Nenhum ainda. Quando um app perguntar, marque \"Sempre fazer isso\" e o app aparecerá aqui.</string>
     <string name="oal_app_open">Abre nesse app</string>
     <string name="oal_app_stay">Fica no Wrappli</string>
     <string name="oal_change">Alterar</string>
     <string name="oal_forget">Esquecer %1$s</string>
     <string name="oal_mode_note">A escolha para um app específico vem antes da escolha geral.</string>
-    <string name="oal_note_50">Um link para outro site que um app do seu celular abre (mapas, vídeos…) pode abrir nesse app; antes você é perguntado. Para mudar: Wrappli → Links em outros apps.</string>
+    <string name="oal_note_50">Um link para outro site que um app do seu celular abre (mapas, vídeos…) pode abrir nesse app; antes você é perguntado. Para mudar: Wrappli → Links externos.</string>
+    <string name="oal_sites">Sites selecionados</string>
+    <string name="oal_sites_help">Links para estes sites abrem no app ou navegador que você escolher, a partir de todos os seus apps.</string>
+    <string name="oal_site_add">Adicionar site</string>
+    <string name="oal_site_app">Abrir com</string>
+    <string name="oal_note_59">Links para os sites que você escolher podem abrir em um navegador ou app, sempre ou após perguntar. Para definir: Wrappli → Configurações → Links externos.</string>
+    <string name="oal_installed">Abrir em apps instalados</string>
 </resources>

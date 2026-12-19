@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Продовжувати відтворення у фоні?</string>
+    <string name="keep_video_title">Продовжувати перегляд у малому вікні?</string>
+    <string name="keep_playing_text">Відтворення зупинилося після виходу із застосунку. Це можна ввімкнути в налаштуваннях застосунку.</string>
+    <string name="keep_playing_no">Ні, дякую</string>
+</resources>

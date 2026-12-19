@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Touchez pour voir les nouveautés et mettre à jour</string>
     <string name="upd_blocked">Les notifications de nouvelles versions sont désactivées dans Android</string>
     <string name="upd_allow">Autoriser</string>
+    <string name="upd_pre">Inclure les préversions</string>
+    <string name="upd_pre_desc">Des versions de test, avant tout le monde. Elles peuvent contenir des bugs.</string>
 </resources>

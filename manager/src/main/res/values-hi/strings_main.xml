@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">आपके ऐप से अपडेट</string>
     <string name="main_reorder_hint">ऐप को अपने मनचाहे क्रम में खींचें।</string>
     <string name="main_your_apps">आपके ऐप</string>
-    <string name="main_add_app">"+  ऐप जोड़ें"</string>
+    <string name="main_add_app">"ऐप जोड़ें"</string>
     <string name="main_confirm_install">इंस्टॉल की पुष्टि करें</string>
     <string name="main_open_app">ऐप खोलें</string>
     <string name="main_open_this_link">यह लिंक खोलें</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">बैकग्राउंड में चलाते रहें</string>
     <string name="main_bg_play_desc">ऐप छोड़ने पर भी ऑडियो और वीडियो चलते रहते हैं</string>
     <string name="main_floating_video">फ़्लोटिंग वीडियो विंडो</string>
-    <string name="main_floating_video_desc">फ़ुल स्क्रीन वीडियो, ऐप छोड़ने पर छोटी विंडो में चलता रहता है</string>
+    <string name="main_floating_video_desc">देखा जा रहा वीडियो, ऐप छोड़ने पर छोटी विंडो में चलता रहता है</string>
     <string name="main_notif_ask">सूचनाएँ भेजना चाहने वाली साइट पहले आपसे पूछती है</string>
     <string name="main_notif_off_desc">बंद: इस ऐप की कोई साइट पूछ नहीं सकती, और सदस्यताएँ समाप्त हो जाती हैं</string>
     <string name="main_site_permissions_help">पहले से कुछ भी अनुमत नहीं है: जब किसी साइट को इनमें से कुछ चाहिए, तो ऐप आपसे पूछता है, सिर्फ़ उसी साइट के लिए। कोई प्रकार बंद करें तो इस ऐप की कोई साइट पूछ भी नहीं सकती।</string>
@@ -277,4 +277,8 @@
         <item quantity="one">%1$d पता</item>
         <item quantity="other">%1$d पते</item>
     </plurals>
+    <string name="main_larger_icon">उच्च रिज़ॉल्यूशन वाला आइकन खोजें</string>
+    <string name="main_larger_icon_searching">खोज रहे हैं…</string>
+    <string name="main_larger_icon_none">साइट पर कोई बड़ा आइकन नहीं है।</string>
+    <string name="main_larger_icon_found">%1$d पिक्सेल का आइकन मिला। रखने के लिए सहेजें।</string>
 </resources>

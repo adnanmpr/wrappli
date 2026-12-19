@@ -15,6 +15,8 @@
     <!-- "Now playing" card while the page plays (MediaService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Between two songs with the screen off: the next one has to load (MediaService). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Notifications from the site (WebPush), only after the user allows that site. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -32,6 +34,10 @@
         <!-- Wrappli's own name for the same (any build of Wrappli, whatever its package name). -->
         <intent>
             <action android:name="net.wzmn.wrappli.action.PUSH_REGISTER" />
+        </intent>
+        <!-- The other apps Wrappli made: signing in through one of them (SignIn). -->
+        <intent>
+            <action android:name="net.wzmn.wrappli.action.SHELL" />
         </intent>
         <!-- Selected text: the engine offers "Web search" and other apps' text actions (Translate…)
              only when it can see an app for them. -->
@@ -95,6 +101,8 @@
             <intent-filter>
                 <action android:name="net.wzmn.wrappli.shell.action.READ_SITE" />
                 <action android:name="net.wzmn.wrappli.shell.action.CONFIG" />
+                <action android:name="net.wzmn.wrappli.shell.action.REFRESH" />
+                <action android:name="net.wzmn.wrappli.shell.action.FIND_ICON" />
             </intent-filter>
         </receiver>
 
@@ -110,6 +118,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- Held by Wrappli while a push message is handled, so the site can use the network. -->
+        <service
+            android:name="net.wzmn.wrappli.shell.PushHoldService"
+            android:exported="true" />
+
         <!-- What the app keeps itself (site permissions, certificates, text size), for Wrappli's
              settings screen; it checks that the caller is Wrappli. The authority starts with the
              template's package name, so the engine renames it per app. -->
@@ -118,10 +131,28 @@
             android:authorities="net.wzmn.wrappli.template.sitedata"
             android:exported="true" />
 
+        <!-- A picture copied or shared from the long-press menu (PictureProvider.kt). -->
+        <provider
+            android:name="net.wzmn.wrappli.shell.PictureProvider"
+            android:authorities="net.wzmn.wrappli.template.pictures"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- Reader view: the page's article alone (Reader.kt). -->
         <activity
             android:name="net.wzmn.wrappli.shell.ReaderActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:exported="false" />
+
+        <!-- An extension's own window and settings page (ExtensionActivity.kt). -->
+        <activity
+            android:name="net.wzmn.wrappli.shell.ExtensionActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:exported="false" />
+        <activity
+            android:name="net.wzmn.wrappli.shell.ExtensionSheetActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:theme="@style/ShellSheet"
             android:exported="false" />
 
         <!-- A new window of the site (a link opened in a new window, on the same site): another
@@ -131,6 +162,13 @@
             android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="false" />
+
+        <!-- Another Wrappli app's site signs in with this site's account; opens over that app, which
+             gets the answer (SignIn). It checks that the caller was made by the same Wrappli. -->
+        <activity
+            android:name="net.wzmn.wrappli.shell.SignInActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:exported="true" />
 
         <!-- Fully qualified class name: the manifest package attribute is rewritten per app. -->
         <activity

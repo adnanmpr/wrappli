@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">برنامه جدید</string>
+    <string name="add_field">نام یا نشانی سایت</string>
+    <string name="add_hint">مثلاً: Wikipedia یا wikipedia.org</string>
+    <string name="add_open_address">باز کردن این نشانی</string>
+    <string name="add_none">سایتی با این نام پیدا نشد. نشانی آن را وارد کنید، مثلاً example.com</string>
+    <string name="add_failed">الان جستجو ممکن نیست. نشانی سایت را وارد کنید، مثلاً example.com</string>
+    <string name="add_source">نام‌ها و نشانی‌ها از Wikidata</string>
+    <string name="add_confusable">در این نشانی حروفی از الفبای دیگر هست: مطمئن شوید همان سایت است</string>
+    <string name="add_official">سایت رسمی</string>
+    <string name="add_ready">%1$s آماده است</string>
+    <string name="add_creating">در حال ساختن %1$s…</string>
+    <string name="add_step_read">خواندن سایت</string>
+    <string name="add_step_icon">ساختن نماد</string>
+    <string name="add_step_install">نصب</string>
+    <string name="add_open">باز کردن</string>
+    <string name="read_reading">در حال خواندن سایت…</string>
+    <string name="read_step_open">باز کردن سایت</string>
+    <string name="read_step_name">نام و رنگ‌ها</string>
+    <string name="read_step_icon">نماد</string>
+</resources>

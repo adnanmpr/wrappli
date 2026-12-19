@@ -12,10 +12,12 @@
         <include domain="file" path="apps/" />
         <include domain="file" path="signing-backup.p12" />
         <include domain="sharedpref" path="wrappli-manager.xml" />
+        <include domain="sharedpref" path="otherApps.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="apps/" />
         <include domain="file" path="signing-backup.p12" />
         <include domain="sharedpref" path="wrappli-manager.xml" />
+        <include domain="sharedpref" path="otherApps.xml" />
     </device-transfer>
 </data-extraction-rules>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Bağlantı metnini kopyala</string>
+    <string name="download_link">Bağlantıyı indir</string>
+    <string name="copy_image">Görseli kopyala</string>
+    <string name="share_image">Görseli paylaş</string>
+    <string name="download_image">Görseli indir</string>
+    <string name="download_video">Videoyu indir</string>
+    <string name="copy_video_address">Video adresini kopyala</string>
+    <string name="image">görsel</string>
+    <string name="download">İndir</string>
+    <string name="print">Yazdır</string>
+</resources>

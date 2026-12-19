@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Sao chép văn bản liên kết</string>
+    <string name="download_link">Tải liên kết xuống</string>
+    <string name="copy_image">Sao chép ảnh</string>
+    <string name="share_image">Chia sẻ ảnh</string>
+    <string name="download_image">Tải ảnh xuống</string>
+    <string name="download_video">Tải video xuống</string>
+    <string name="copy_video_address">Sao chép địa chỉ video</string>
+    <string name="image">ảnh</string>
+    <string name="download">Tải xuống</string>
+    <string name="print">In</string>
+</resources>

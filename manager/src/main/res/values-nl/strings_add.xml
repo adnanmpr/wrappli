@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Nieuwe app</string>
+    <string name="add_field">Naam of adres van de site</string>
+    <string name="add_hint">Bijvoorbeeld: Wikipedia of wikipedia.org</string>
+    <string name="add_open_address">Dit adres openen</string>
+    <string name="add_none">Geen site met deze naam gevonden. Typ het adres, bijvoorbeeld example.com</string>
+    <string name="add_failed">Zoeken lukt nu niet. Typ het adres van de site, bijvoorbeeld example.com</string>
+    <string name="add_source">Namen en adressen uit Wikidata</string>
+    <string name="add_confusable">Dit adres bevat letters uit een ander alfabet: controleer of het de juiste site is</string>
+    <string name="add_official">Officiële site</string>
+    <string name="add_ready">%1$s is klaar</string>
+    <string name="add_creating">%1$s wordt gemaakt…</string>
+    <string name="add_step_read">Site lezen</string>
+    <string name="add_step_icon">Pictogram maken</string>
+    <string name="add_step_install">Installeren</string>
+    <string name="add_open">Openen</string>
+    <string name="read_reading">Site lezen…</string>
+    <string name="read_step_open">Site openen</string>
+    <string name="read_step_name">Naam en kleuren</string>
+    <string name="read_step_icon">Pictogram</string>
+</resources>

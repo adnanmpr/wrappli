@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">نسخ نص الرابط</string>
+    <string name="download_link">تنزيل الرابط</string>
+    <string name="copy_image">نسخ الصورة</string>
+    <string name="share_image">مشاركة الصورة</string>
+    <string name="download_image">تنزيل الصورة</string>
+    <string name="download_video">تنزيل الفيديو</string>
+    <string name="copy_video_address">نسخ عنوان الفيديو</string>
+    <string name="image">الصورة</string>
+    <string name="download">تنزيل</string>
+    <string name="print">طباعة</string>
+</resources>

@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">קישורים באפליקציות אחרות…</string>
-    <string name="oal_title">קישורים באפליקציות אחרות</string>
-    <string name="oal_intro">כשמקישים באחת האפליקציות שלך על קישור לאתר אחר, ויש בטלפון אפליקציה שפותחת את האתר הזה (מפות, וידאו או אפליקציה אחרת של Wrappli), ולא רק דפדפן:</string>
+    <string name="oal_title">קישורים חיצוניים</string>
+    <string name="oal_intro">כשיש בטלפון אפליקציה שמתאימה לקישור, למשל YouTube או מפות.</string>
     <string name="oal_mode_ask">לשאול בכל פעם</string>
-    <string name="oal_mode_open">לפתוח תמיד באפליקציה האחרת</string>
-    <string name="oal_mode_stay">להישאר תמיד ב-Wrappli</string>
-    <string name="oal_apps">אפליקציות שכבר החלטת לגביהן</string>
+    <string name="oal_mode_open">תמיד</string>
+    <string name="oal_mode_stay">אף פעם</string>
+    <string name="oal_apps">בחירות שמורות</string>
     <string name="oal_apps_none">עדיין אין. כשאפליקציה שואלת, סמן \"תמיד לעשות כך\" והיא תתווסף לכאן.</string>
     <string name="oal_app_open">נפתח באפליקציה</string>
     <string name="oal_app_stay">נשאר ב-Wrappli</string>
     <string name="oal_change">שינוי</string>
     <string name="oal_forget">שכח את %1$s</string>
     <string name="oal_mode_note">בחירה לאפליקציה מסוימת קודמת לבחירה הכללית.</string>
-    <string name="oal_note_50">קישור לאתר אחר שאפליקציה בטלפון פותחת (מפות, וידאו…) יכול להיפתח בה; קודם שואלים אותך. לשינוי: Wrappli ← קישורים באפליקציות אחרות.</string>
+    <string name="oal_note_50">קישור לאתר אחר שאפליקציה בטלפון פותחת (מפות, וידאו…) יכול להיפתח בה; קודם שואלים אותך. לשינוי: Wrappli ← קישורים חיצוניים.</string>
+    <string name="oal_sites">אתרים שבחרתם</string>
+    <string name="oal_sites_help">קישורים לאתרים האלה נפתחים באפליקציה או בדפדפן שתבחרו, מכל האפליקציות שלכם.</string>
+    <string name="oal_site_add">הוספת אתר</string>
+    <string name="oal_site_app">פתיחה באמצעות</string>
+    <string name="oal_note_59">קישורים לאתרים שתבחרו יכולים להיפתח בדפדפן או באפליקציה לבחירתכם, תמיד או אחרי שאלה. להגדרה: Wrappli ← הגדרות ← קישורים חיצוניים.</string>
+    <string name="oal_installed">פתיחה באפליקציות מותקנות</string>
 </resources>

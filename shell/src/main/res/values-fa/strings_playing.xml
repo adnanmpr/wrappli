@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">پخش در پس‌زمینه ادامه یابد؟</string>
+    <string name="keep_video_title">تماشا در پنجره‌ای کوچک ادامه یابد؟</string>
+    <string name="keep_playing_text">با خروج از برنامه پخش متوقف شد. می‌توانید این را در تنظیمات برنامه روشن کنید.</string>
+    <string name="keep_playing_no">نه، ممنون</string>
+</resources>

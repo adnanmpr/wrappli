@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">La scheda di riproduzione mostra la copertina e una barra di avanzamento trascinabile.</string>
+    <string name="media_note_62">Se esci dall\'app mentre guardi un video, questo continua in una piccola finestra, anche senza schermo intero, e vi appare solo il video.</string>
+</resources>

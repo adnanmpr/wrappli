@@ -9,7 +9,7 @@ apksig = "9.5.3"
 bouncycastle = "1.87"
 junit = "4.13.2"
 swiperefresh = "1.2.0"
-webkit = "1.14.0"
+webkit = "1.18.0"
 jsoup = "1.24.1"
 
 [libraries]

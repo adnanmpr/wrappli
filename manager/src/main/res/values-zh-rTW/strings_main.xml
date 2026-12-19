@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">來自應用程式的更新</string>
     <string name="main_reorder_hint">將應用程式拖曳到你想要的順序。</string>
     <string name="main_your_apps">我的應用程式</string>
-    <string name="main_add_app">"+  新增應用程式"</string>
+    <string name="main_add_app">"新增應用程式"</string>
     <string name="main_confirm_install">確認安裝</string>
     <string name="main_open_app">開啟應用程式</string>
     <string name="main_open_this_link">開啟此連結</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">在背景繼續播放</string>
     <string name="main_bg_play_desc">離開應用程式後,音訊和影片會繼續播放</string>
     <string name="main_floating_video">懸浮影片視窗</string>
-    <string name="main_floating_video_desc">全螢幕影片在你離開應用程式後會在小視窗中繼續播放</string>
+    <string name="main_floating_video_desc">正在觀看的影片在你離開應用程式後會在小視窗中繼續播放</string>
     <string name="main_notif_ask">想要傳送通知的網站會先詢問你</string>
     <string name="main_notif_off_desc">已關閉:此應用程式中的任何網站都無法請求,現有訂閱也會結束</string>
     <string name="main_site_permissions_help">不會預先允許任何內容:網站需要其中某項時,應用程式會詢問你,且僅針對該網站。關閉某一類後,此應用程式中的任何網站都無法再請求。</string>
@@ -273,4 +273,8 @@
     <plurals name="main_addresses">
         <item quantity="other">%1$d 個位址</item>
     </plurals>
+    <string name="main_larger_icon">尋找高解析度圖示</string>
+    <string name="main_larger_icon_searching">正在尋找…</string>
+    <string name="main_larger_icon_none">網站上沒有更大的圖示。</string>
+    <string name="main_larger_icon_found">找到 %1$d 像素的圖示。儲存後即可使用。</string>
 </resources>

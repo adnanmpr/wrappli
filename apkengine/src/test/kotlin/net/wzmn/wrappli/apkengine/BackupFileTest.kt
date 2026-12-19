@@ -49,6 +49,7 @@ class BackupFileTest {
     @Test
     fun fileNames() {
         assertTrue(BackupFile.validName("net.wzmn.wrappli.w.habc.site.png"))
+        assertTrue(BackupFile.validName("wrappli-settings.json"))
         assertFalse(BackupFile.validName("../x.json"))
         assertFalse(BackupFile.validName("a/b.json"))
         assertFalse(BackupFile.validName(".hidden"))

@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Actualizaciones de tus apps</string>
     <string name="main_reorder_hint">Arrastra las apps al orden que quieras.</string>
     <string name="main_your_apps">Tus apps</string>
-    <string name="main_add_app">"+  Añadir app"</string>
+    <string name="main_add_app">"Añadir app"</string>
     <string name="main_confirm_install">Confirmar instalación</string>
     <string name="main_open_app">Abrir app</string>
     <string name="main_open_this_link">Abrir este enlace</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Seguir reproduciendo en segundo plano</string>
     <string name="main_bg_play_desc">El audio y el vídeo continúan al salir de la app</string>
     <string name="main_floating_video">Ventana de vídeo flotante</string>
-    <string name="main_floating_video_desc">Un vídeo en pantalla completa continúa en una ventana pequeña al salir de la app</string>
+    <string name="main_floating_video_desc">El vídeo que estás viendo continúa en una ventana pequeña al salir de la app</string>
     <string name="main_notif_ask">Un sitio que quiere enviar notificaciones te pregunta primero</string>
     <string name="main_notif_off_desc">Desactivadas: ningún sitio de esta app puede pedirlas y las suscripciones terminan</string>
     <string name="main_site_permissions_help">Nada se permite de antemano: cuando un sitio necesita alguno de estos permisos, la app te pregunta, solo para ese sitio. Si desactivas un tipo, ningún sitio de esta app podrá ni pedirlo.</string>
@@ -281,4 +281,8 @@
         <item quantity="many">%1$d de direcciones</item>
         <item quantity="other">%1$d direcciones</item>
     </plurals>
+    <string name="main_larger_icon">Buscar un icono en alta resolución</string>
+    <string name="main_larger_icon_searching">Buscando…</string>
+    <string name="main_larger_icon_none">No hay un icono más grande en el sitio.</string>
+    <string name="main_larger_icon_found">Se encontró un icono de %1$d píxeles. Guarda para conservarlo.</string>
 </resources>

@@ -16,11 +16,19 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The phone stays awake until an app has shown a message's notification, 45 seconds at most (PushHold). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Generated apps declare this action, so the manager can see them without QUERY_ALL_PACKAGES. -->
     <queries>
         <intent>
             <action android:name="net.wzmn.wrappli.action.SHELL" />
+        </intent>
+        <!-- The browsers and apps a site's links can be sent to (OtherAppLinks). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
         </intent>
     </queries>
 
@@ -119,6 +127,26 @@
         <receiver android:name=".InstallReceiver" android:exported="false" />
         <!-- The daily look for a new Wrappli version (can be turned off). -->
         <service android:name=".SelfUpdateJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Refreshing closed apps with the battery saver on, for the apps set to it (SaverRefresh). -->
+        <service android:name=".SaverRefreshJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name=".SaverRefreshService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Refreshes the web apps the user chose to keep fresh, also while the battery saver is on." />
+        </service>
+        <!-- Until "Update all" is done (UpdateService.kt). -->
+        <service
+            android:name=".UpdateService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Finishes updating the apps the user chose to update" />
+        </service>
 
         <!-- Push notifications for the apps' sites: a UnifiedPush distributor for our own apps
              only (callers checked in code), one connection to Mozilla's push server. -->

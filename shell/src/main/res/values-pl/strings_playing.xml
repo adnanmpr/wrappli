@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Odtwarzać dalej w tle?</string>
+    <string name="keep_video_title">Oglądać dalej w małym oknie?</string>
+    <string name="keep_playing_text">Odtwarzanie zatrzymało się po opuszczeniu aplikacji. Można to włączyć w ustawieniach aplikacji.</string>
+    <string name="keep_playing_no">Nie, dziękuję</string>
+</resources>

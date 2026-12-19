@@ -21,6 +21,9 @@ class ManagerLink(private val context: Context, private val config: ShellConfig)
         false
     }
 
+    /** The manager's provider, for change notices ([android.content.ContentResolver.registerContentObserver]). */
+    val authority: String? get() = config.managerPackage?.takeIf { isGenuine() }?.let { "$it.link" }
+
     fun call(method: String, extras: Bundle = Bundle()): Bundle? {
         val pm = context.packageManager
         val manager = config.managerPackage ?: return null

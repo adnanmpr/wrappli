@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Accesso tramite un\'altra app</string>
+    <string name="oal_sign_intro">Quando un sito propone di accedere con l\'account di un altro sito e hai un\'app Wrappli di quell\'altro sito:</string>
+    <string name="oal_note_57">Quando un sito propone di accedere con un altro (\"Accedi con GitHub\"), si può fare nella tua app di quel sito, dove hai già effettuato l\'accesso; prima ti viene chiesto. Entrambe le app vanno aggiornate.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">長押しメニューから、画像のコピー、共有、ダウンロードと、リンクや動画のダウンロードができるようになりました。</string>
+    <string name="press_note_64">開いているページが画像や動画そのものの場合、アプリのメニューからダウンロードできます。</string>
+    <string name="press_note_65">ブラウザで開く操作で、ページがこのアプリ自体で開かれることはなくなりました。</string>
+    <string name="press_note_66">アプリ内から更新した後、履歴を保ったまま同じページに戻るため、引き続き前のページに戻れます。</string>
+    <string name="press_note_67">長押しメニューの各項目にアイコンが表示されます。</string>
+    <string name="press_note_68">メニューのボタンからページを印刷したり、PDF として保存したりできます。</string>
+</resources>

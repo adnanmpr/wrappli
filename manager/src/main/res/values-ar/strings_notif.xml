@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">المسح عند الفتح</string>
+    <string name="notif_clear_desc">فتح التطبيق من أيقونته يزيل إشعاراته من قائمة الهاتف</string>
+    <string name="notif_note_55">يمكن أن يمسح فتح التطبيق من أيقونته إشعاراته (متوقف حتى تشغّله: الإعدادات، الإشعارات). ويمكن للموقع أيضًا إزالة إشعاراته بنفسه.</string>
+    <string name="notif_note_56">تصل الإشعارات أيضًا عند تشغيل توفير شحن البطارية.</string>
+</resources>

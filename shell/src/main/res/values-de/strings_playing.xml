@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Im Hintergrund weiter abspielen?</string>
+    <string name="keep_video_title">In einem kleinen Fenster weiterschauen?</string>
+    <string name="keep_playing_text">Die Wiedergabe wurde beim Verlassen der App gestoppt. Du kannst das in den Einstellungen der App einschalten.</string>
+    <string name="keep_playing_no">Nein danke</string>
+</resources>

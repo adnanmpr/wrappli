@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">दूसरे ऐप के ज़रिए साइन इन</string>
+    <string name="oal_sign_intro">जब कोई साइट किसी दूसरी साइट के खाते से साइन इन करने को कहे और आपके पास उस साइट का Wrappli ऐप हो:</string>
+    <string name="oal_note_57">जब कोई साइट दूसरी साइट से साइन इन की सुविधा दे (\"GitHub से लॉग इन\"), तो यह उस साइट के आपके ऐप में हो सकता है, जहाँ आप पहले से साइन इन हैं; पहले आपसे पूछा जाता है। दोनों ऐप अपडेट होने चाहिए।</string>
+</resources>

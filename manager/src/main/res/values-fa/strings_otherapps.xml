@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">پیوندها در برنامه‌های دیگر…</string>
-    <string name="oal_title">پیوندها در برنامه‌های دیگر</string>
-    <string name="oal_intro">وقتی در یکی از برنامه‌هایتان روی پیوندی به سایت دیگری می‌زنید و برنامه‌ای در گوشی آن سایت را باز می‌کند (نقشه، ویدیو یا برنامهٔ دیگری از Wrappli)، نه فقط مرورگر:</string>
+    <string name="oal_title">پیوندهای خارجی</string>
+    <string name="oal_intro">وقتی برای پیوند برنامه‌ای در تلفن هست، مانند YouTube یا یک برنامه نقشه.</string>
     <string name="oal_mode_ask">هر بار بپرس</string>
-    <string name="oal_mode_open">همیشه در برنامهٔ دیگر باز کن</string>
-    <string name="oal_mode_stay">همیشه در Wrappli بمان</string>
-    <string name="oal_apps">برنامه‌هایی که برایشان تصمیم گرفته‌اید</string>
+    <string name="oal_mode_open">همیشه</string>
+    <string name="oal_mode_stay">هرگز</string>
+    <string name="oal_apps">انتخاب‌های ذخیره‌شده</string>
     <string name="oal_apps_none">هنوز هیچ. وقتی برنامه‌ای می‌پرسد، «همیشه همین کار را بکن» را علامت بزنید تا برنامه اینجا اضافه شود.</string>
     <string name="oal_app_open">در آن برنامه باز می‌شود</string>
     <string name="oal_app_stay">در Wrappli می‌ماند</string>
     <string name="oal_change">تغییر</string>
     <string name="oal_forget">فراموش کردن %1$s</string>
     <string name="oal_mode_note">انتخاب برای یک برنامهٔ مشخص بر انتخاب کلی مقدم است.</string>
-    <string name="oal_note_50">پیوند به سایت دیگری که برنامه‌ای در گوشی‌تان باز می‌کند (نقشه، ویدیو…) می‌تواند در آن برنامه باز شود؛ اول از شما پرسیده می‌شود. برای تغییر: Wrappli ← پیوندها در برنامه‌های دیگر.</string>
+    <string name="oal_note_50">پیوند به سایت دیگری که برنامه‌ای در گوشی‌تان باز می‌کند (نقشه، ویدیو…) می‌تواند در آن برنامه باز شود؛ اول از شما پرسیده می‌شود. برای تغییر: Wrappli ← پیوندهای خارجی.</string>
+    <string name="oal_sites">سایت‌های انتخاب‌شده</string>
+    <string name="oal_sites_help">پیوندهای این سایت‌ها از همه برنامه‌های شما در برنامه یا مرورگر انتخابی‌تان باز می‌شوند.</string>
+    <string name="oal_site_add">افزودن سایت</string>
+    <string name="oal_site_app">باز کردن با</string>
+    <string name="oal_note_59">پیوندهای سایت‌هایی که انتخاب می‌کنید می‌توانند همیشه یا پس از پرسش در مرورگر یا برنامه دلخواه باز شوند. برای تنظیم: Wrappli ← تنظیمات ← پیوندهای خارجی.</string>
+    <string name="oal_installed">باز کردن در برنامه‌های نصب‌شده</string>
 </resources>

@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Cập nhật từ các ứng dụng của bạn</string>
     <string name="main_reorder_hint">Kéo các ứng dụng vào thứ tự bạn muốn.</string>
     <string name="main_your_apps">Ứng dụng của bạn</string>
-    <string name="main_add_app">"+  Thêm ứng dụng"</string>
+    <string name="main_add_app">"Thêm ứng dụng"</string>
     <string name="main_confirm_install">Xác nhận cài đặt</string>
     <string name="main_open_app">Mở ứng dụng</string>
     <string name="main_open_this_link">Mở liên kết này</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Tiếp tục phát trong nền</string>
     <string name="main_bg_play_desc">Âm thanh và video vẫn chạy khi bạn rời khỏi ứng dụng</string>
     <string name="main_floating_video">Cửa sổ video nổi</string>
-    <string name="main_floating_video_desc">Video toàn màn hình tiếp tục chạy trong cửa sổ nhỏ khi bạn rời khỏi ứng dụng</string>
+    <string name="main_floating_video_desc">Video bạn đang xem tiếp tục chạy trong cửa sổ nhỏ khi bạn rời khỏi ứng dụng</string>
     <string name="main_notif_ask">Trang web muốn gửi thông báo sẽ hỏi bạn trước</string>
     <string name="main_notif_off_desc">Tắt: không trang web nào trong ứng dụng này được xin phép, và các đăng ký sẽ kết thúc</string>
     <string name="main_site_permissions_help">Không có gì được cho phép trước: khi một trang web cần một trong các quyền này, ứng dụng sẽ hỏi bạn, chỉ cho trang web đó. Tắt một loại thì không trang web nào trong ứng dụng này có thể xin phép.</string>
@@ -273,4 +273,8 @@
     <plurals name="main_addresses">
         <item quantity="other">%1$d địa chỉ</item>
     </plurals>
+    <string name="main_larger_icon">Tìm biểu tượng độ phân giải cao</string>
+    <string name="main_larger_icon_searching">Đang tìm…</string>
+    <string name="main_larger_icon_none">Trang không có biểu tượng lớn hơn.</string>
+    <string name="main_larger_icon_found">Đã tìm thấy biểu tượng %1$d pixel. Lưu để dùng.</string>
 </resources>

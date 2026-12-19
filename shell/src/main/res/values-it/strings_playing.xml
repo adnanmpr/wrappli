@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Continuare la riproduzione in background?</string>
+    <string name="keep_video_title">Continuare a guardare in una piccola finestra?</string>
+    <string name="keep_playing_text">La riproduzione si è interrotta quando sei uscito dall’app. Puoi attivarlo nelle impostazioni dell’app.</string>
+    <string name="keep_playing_no">No, grazie</string>
+</resources>

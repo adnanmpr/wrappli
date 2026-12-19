@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">تطبيق جديد</string>
+    <string name="add_field">اسم الموقع أو عنوانه</string>
+    <string name="add_hint">مثال: Wikipedia أو wikipedia.org</string>
+    <string name="add_open_address">فتح هذا العنوان</string>
+    <string name="add_none">لم يُعثر على موقع بهذا الاسم. اكتب عنوانه، مثلًا example.com</string>
+    <string name="add_failed">تعذّر البحث الآن. اكتب عنوان الموقع، مثلًا example.com</string>
+    <string name="add_source">الأسماء والعناوين من Wikidata</string>
+    <string name="add_confusable">في هذا العنوان حروف من أبجدية أخرى: تأكد أنه الموقع المقصود</string>
+    <string name="add_official">الموقع الرسمي</string>
+    <string name="add_ready">%1$s جاهز</string>
+    <string name="add_creating">جارٍ إنشاء %1$s…</string>
+    <string name="add_step_read">قراءة الموقع</string>
+    <string name="add_step_icon">إعداد الأيقونة</string>
+    <string name="add_step_install">التثبيت</string>
+    <string name="add_open">فتح</string>
+    <string name="read_reading">قراءة الموقع…</string>
+    <string name="read_step_open">فتح الموقع</string>
+    <string name="read_step_name">الاسم والألوان</string>
+    <string name="read_step_icon">الأيقونة</string>
+</resources>

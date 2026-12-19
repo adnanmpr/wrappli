@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">再生中のカードに、カバー画像とドラッグできる進行状況バーが表示されます。</string>
+    <string name="media_note_62">動画の視聴中にアプリを離れると、全画面でなくても小さなウィンドウで再生が続き、動画だけが表示されます。</string>
+</resources>

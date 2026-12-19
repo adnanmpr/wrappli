@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Торкніться, щоб побачити новинки й оновити</string>
     <string name="upd_blocked">Сповіщення про нові версії вимкнено в Android</string>
     <string name="upd_allow">Дозволити</string>
+    <string name="upd_pre">Включно з попередніми версіями</string>
+    <string name="upd_pre_desc">Тестові версії — раніше, ніж у всіх. У них можуть бути помилки.</string>
 </resources>

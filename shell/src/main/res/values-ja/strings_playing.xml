@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">バックグラウンドで再生を続けますか？</string>
+    <string name="keep_video_title">小さなウィンドウで視聴を続けますか？</string>
+    <string name="keep_playing_text">アプリを離れたため再生が停止しました。アプリの設定でオンにできます。</string>
+    <string name="keep_playing_no">いいえ</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">Im Menü beim langen Drücken lassen sich jetzt auch Bilder kopieren, teilen und herunterladen sowie Links und Videos herunterladen.</string>
+    <string name="press_note_64">Ist die geöffnete Seite selbst ein Bild oder Video, lässt es sich über das App-Menü herunterladen.</string>
+    <string name="press_note_65">Das Öffnen im Browser führt nicht mehr in die App selbst zurück.</string>
+    <string name="press_note_66">Nach einem Update aus der App heraus kehrt sie samt Verlauf zur selben Seite zurück, sodass Zurück weiter funktioniert.</string>
+    <string name="press_note_67">Das Menü beim langen Drücken zeigt neben jeder Aktion ein Symbol.</string>
+    <string name="press_note_68">Eine Seite lässt sich über die Schaltfläche im Menü drucken oder als PDF speichern.</string>
+</resources>

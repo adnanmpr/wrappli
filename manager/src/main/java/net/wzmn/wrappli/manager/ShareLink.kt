@@ -56,7 +56,7 @@ object ShareLink {
         "iconBackground", "iconShape", "iconScale", "iconCutout", "iconTint", "iconTintMode",
         "desktop", "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
         "backgroundPlay", "pictureInPicture", "fullScreen", "safeBrowsing", "keepNavigationBar",
-        "readerAlways", "readerLinks", "tvLinks", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground",
+        "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground",
         "cameraSpace", "cameraSpaceTall", "headerShown", "showAddress", "pullAction", "pullOn", "blockAds",
         "userHosts",
     )
@@ -163,6 +163,7 @@ object ShareLink {
         d.backgroundPlay = r.backgroundPlay; d.pictureInPicture = r.pictureInPicture
         d.fullScreen = r.fullScreen; d.safeBrowsing = r.safeBrowsing; d.keepNavigationBar = r.keepNavigationBar
         d.readerAlways = r.readerAlways; d.readerLinks = r.readerLinks; d.tvLinks = r.tvLinks
+        d.clearOnOpen = r.clearOnOpen
         d.autoRefresh = r.autoRefresh; d.autoRefreshEvery = r.autoRefreshEvery; d.autoRefreshBackground = r.autoRefreshBackground
         d.cameraSpace = r.cameraSpace; d.cameraSpaceTall = r.cameraSpaceTall
         r.headerShown?.let { d.headerShown = it }

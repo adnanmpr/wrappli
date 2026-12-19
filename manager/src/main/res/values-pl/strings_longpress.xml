@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">W menu po przytrzymaniu można teraz także kopiować, udostępniać i pobierać obrazy oraz pobierać linki i filmy.</string>
+    <string name="press_note_64">Gdy otwarta strona jest obrazem lub filmem, można ją pobrać z menu aplikacji.</string>
+    <string name="press_note_65">Otwieranie w przeglądarce nie otwiera już strony w tej samej aplikacji.</string>
+    <string name="press_note_66">Po aktualizacji uruchomionej z aplikacji wraca ona do tej samej strony wraz z historią, więc cofanie nadal działa.</string>
+    <string name="press_note_67">Menu po przytrzymaniu pokazuje ikonę obok każdej czynności.</string>
+    <string name="press_note_68">Stronę można wydrukować lub zapisać jako PDF przyciskiem w menu.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The loading cover's ring (LoadingCover): an animated vector, so Android turns it on its drawing thread and it
+     stays smooth while the app's main thread is busy with the site's first page. Drawn white, tinted in code. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:name="all" android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100" android:alpha="0">
+            <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.14" android:strokeWidth="1.6"
+                android:pathData="M50,1.6a48.4,48.4 0,1 1,0 96.8a48.4,48.4 0,1 1,0 -96.8z" />
+            <group android:name="spin" android:pivotX="50" android:pivotY="50">
+                <path android:name="arc" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
+                    android:trimPathEnd="0.07" android:pathData="M50,1.6a48.4,48.4 0,1 1,0 96.8a48.4,48.4 0,1 1,0 -96.8z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <!-- A moment later: an app that opens at once does not flash it. -->
+    <target android:name="all">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="alpha" android:valueFrom="0" android:valueTo="1" android:startOffset="250" android:duration="350" />
+        </aapt:attr>
+    </target>
+    <target android:name="spin">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:duration="1440"
+                android:repeatCount="infinite" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="arc">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0.07" android:valueTo="0.32" android:duration="1300"
+                android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

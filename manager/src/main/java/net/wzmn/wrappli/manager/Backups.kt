@@ -52,6 +52,7 @@ object Backups {
             "appOrder" to AppOrder.get(ctx),
             "adBlock" to ads.enabled,
             "adBlockLists" to ads.chosen.sorted(),
+            "otherApps" to OtherAppLinks.forBackup(ctx),
         )
     }
 
@@ -59,6 +60,7 @@ object Backups {
         (m["theme"] as? String)?.takeIf { it in listOf(ThemeSetting.SYSTEM, ThemeSetting.LIGHT, ThemeSetting.DARK) }?.let { ThemeSetting.set(ctx, it) }
         (m["appOrder"] as? List<*>)?.filterIsInstance<String>()?.let { AppOrder.set(ctx, it) }
         (m["adBlockLists"] as? List<*>)?.filterIsInstance<String>()?.takeIf { it.isNotEmpty() }?.let { AdBlock.setChosen(ctx, it.toSet()) }
+        (m["otherApps"] as? Map<*, *>)?.let { OtherAppLinks.fromBackup(ctx, it) }
         // On: the lists are downloaded now, as when it is turned on by hand.
         (m["adBlock"] as? Boolean)?.let { AdBlock.setEnabled(ctx, it) }
     }

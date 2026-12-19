@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Updates von deinen Apps</string>
     <string name="main_reorder_hint">Zieh die Apps in die gewünschte Reihenfolge.</string>
     <string name="main_your_apps">Deine Apps</string>
-    <string name="main_add_app">"+  App hinzufügen"</string>
+    <string name="main_add_app">"App hinzufügen"</string>
     <string name="main_confirm_install">Installation bestätigen</string>
     <string name="main_open_app">App öffnen</string>
     <string name="main_open_this_link">Diesen Link öffnen</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Im Hintergrund weiter abspielen</string>
     <string name="main_bg_play_desc">Audio und Video laufen weiter, wenn du die App verlässt</string>
     <string name="main_floating_video">Schwebendes Videofenster</string>
-    <string name="main_floating_video_desc">Ein Video im Vollbild läuft in einem kleinen Fenster weiter, wenn du die App verlässt</string>
+    <string name="main_floating_video_desc">Das Video, das du ansiehst, läuft in einem kleinen Fenster weiter, wenn du die App verlässt</string>
     <string name="main_notif_ask">Eine Website, die Benachrichtigungen senden möchte, fragt dich zuerst</string>
     <string name="main_notif_off_desc">Aus: Keine Website in dieser App kann anfragen, bestehende Abonnements enden</string>
     <string name="main_site_permissions_help">Nichts ist im Voraus erlaubt: Wenn eine Website eine davon braucht, fragt dich die App, nur für diese Website. Schaltest du eine Art aus, kann keine Website in dieser App mehr danach fragen.</string>
@@ -277,4 +277,8 @@
         <item quantity="one">%1$d Adresse</item>
         <item quantity="other">%1$d Adressen</item>
     </plurals>
+    <string name="main_larger_icon">Symbol in hoher Auflösung suchen</string>
+    <string name="main_larger_icon_searching">Suche…</string>
+    <string name="main_larger_icon_none">Keine größere Symbolgrafik auf der Website.</string>
+    <string name="main_larger_icon_found">Symbol mit %1$d Pixeln gefunden. Speichern, um es zu behalten.</string>
 </resources>

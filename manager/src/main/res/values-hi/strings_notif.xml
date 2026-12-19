@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">खोलने पर हटाएँ</string>
+    <string name="notif_clear_desc">ऐप को उसके आइकन से खोलने पर उसकी सूचनाएँ फ़ोन की सूची से हट जाती हैं</string>
+    <string name="notif_note_55">ऐप को उसके आइकन से खोलने पर उसकी सूचनाएँ हट सकती हैं (चालू करने तक बंद: सेटिंग, सूचनाएँ)। साइट भी अपनी सूचनाएँ खुद हटा सकती है।</string>
+    <string name="notif_note_56">बैटरी सेवर चालू होने पर भी सूचनाएँ आती हैं।</string>
+</resources>

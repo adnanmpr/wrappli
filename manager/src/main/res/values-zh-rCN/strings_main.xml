@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">来自应用的更新</string>
     <string name="main_reorder_hint">将应用拖动到你想要的顺序。</string>
     <string name="main_your_apps">我的应用</string>
-    <string name="main_add_app">"+  添加应用"</string>
+    <string name="main_add_app">"添加应用"</string>
     <string name="main_confirm_install">确认安装</string>
     <string name="main_open_app">打开应用</string>
     <string name="main_open_this_link">打开此链接</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">在后台继续播放</string>
     <string name="main_bg_play_desc">离开应用后,音频和视频会继续播放</string>
     <string name="main_floating_video">悬浮视频窗口</string>
-    <string name="main_floating_video_desc">全屏视频在你离开应用后会在小窗口中继续播放</string>
+    <string name="main_floating_video_desc">正在观看的视频在你离开应用后会在小窗口中继续播放</string>
     <string name="main_notif_ask">想要发送通知的网站会先询问你</string>
     <string name="main_notif_off_desc">已关闭:此应用中的任何网站都无法请求,现有订阅也会结束</string>
     <string name="main_site_permissions_help">不会预先允许任何内容:网站需要其中某项时,应用会询问你,且仅针对该网站。关闭某一类后,此应用中的任何网站都无法再请求。</string>
@@ -273,4 +273,8 @@
     <plurals name="main_addresses">
         <item quantity="other">%1$d 个地址</item>
     </plurals>
+    <string name="main_larger_icon">查找高分辨率图标</string>
+    <string name="main_larger_icon_searching">正在查找…</string>
+    <string name="main_larger_icon_none">网站上没有更大的图标。</string>
+    <string name="main_larger_icon_found">找到 %1$d 像素的图标。保存后即可使用。</string>
 </resources>

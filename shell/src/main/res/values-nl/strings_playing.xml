@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Op de achtergrond blijven afspelen?</string>
+    <string name="keep_video_title">Verder kijken in een klein venster?</string>
+    <string name="keep_playing_text">Het afspelen stopte toen je de app verliet. Je kunt dit inschakelen in de instellingen van de app.</string>
+    <string name="keep_playing_no">Nee, bedankt</string>
+</resources>

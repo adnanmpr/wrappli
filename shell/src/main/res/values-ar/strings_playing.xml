@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">هل تريد مواصلة التشغيل في الخلفية؟</string>
+    <string name="keep_video_title">هل تريد مواصلة المشاهدة في نافذة صغيرة؟</string>
+    <string name="keep_playing_text">توقف التشغيل عند مغادرة التطبيق. يمكنك تفعيل ذلك في إعدادات التطبيق.</string>
+    <string name="keep_playing_no">لا، شكرًا</string>
+</resources>

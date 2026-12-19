@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">正在播放卡片会显示封面和可拖动的进度条。</string>
+    <string name="media_note_62">观看视频时离开应用，视频会在小窗口中继续播放，无需全屏，且窗口中只显示视频。</string>
+</resources>

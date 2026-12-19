@@ -177,7 +177,9 @@ class AppUpdates(
 
     private fun start() {
         val url = currentUrl()?.takeIf { it.startsWith("https://") }
+        val keep = AfterUpdate.keep(activity, url)
         thread(name = "wrappli-update") {
+            keep()
             val b = link.call("prepareUpdate", Bundle().apply { putString("url", url) })
             val pi = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 b?.getParcelable("intent", PendingIntent::class.java)
@@ -223,10 +225,13 @@ class AppUpdates(
      * "Settings" in the menu: Wrappli's settings screen for this app, opened over it (in this
      * app's task, so Back returns here). False if Wrappli cannot open it (an older Wrappli).
      */
-    fun openSettings(onUnavailable: () -> Unit, adBlock: Boolean = false) {
+    fun openSettings(onUnavailable: () -> Unit, adBlock: Boolean = false, page: String? = null) {
         val url = currentUrl()?.takeIf { it.startsWith("https://") }
+        // Saving some settings makes a new version of the app too.
+        val keep = AfterUpdate.keep(activity, url)
         thread(name = "wrappli-settings") {
-            val b = link.call("prepareSettings", Bundle().apply { putString("url", url); if (adBlock) putBoolean("adBlock", true) })
+            keep()
+            val b = link.call("prepareSettings", Bundle().apply { putString("url", url); if (adBlock) putBoolean("adBlock", true); putString("page", page) })
             val pi = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 b?.getParcelable("intent", PendingIntent::class.java)
             } else {

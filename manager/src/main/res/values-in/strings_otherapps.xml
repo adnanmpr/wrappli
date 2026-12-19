@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Tautan di aplikasi lain…</string>
-    <string name="oal_title">Tautan di aplikasi lain</string>
-    <string name="oal_intro">Saat Anda mengetuk tautan ke situs lain di salah satu aplikasi Anda, dan ada aplikasi di ponsel yang membuka situs itu (peta, video, atau aplikasi Wrappli lain), bukan hanya browser:</string>
+    <string name="oal_title">Tautan eksternal</string>
+    <string name="oal_intro">Saat ponsel memiliki aplikasi untuk tautan tersebut, seperti YouTube atau aplikasi peta.</string>
     <string name="oal_mode_ask">Tanya setiap kali</string>
-    <string name="oal_mode_open">Selalu buka di aplikasi lain</string>
-    <string name="oal_mode_stay">Selalu tetap di Wrappli</string>
-    <string name="oal_apps">Aplikasi yang sudah Anda putuskan</string>
+    <string name="oal_mode_open">Selalu</string>
+    <string name="oal_mode_stay">Jangan pernah</string>
+    <string name="oal_apps">Pilihan tersimpan</string>
     <string name="oal_apps_none">Belum ada. Saat aplikasi bertanya, centang \"Selalu lakukan ini\" dan aplikasinya ditambahkan di sini.</string>
     <string name="oal_app_open">Dibuka di aplikasi itu</string>
     <string name="oal_app_stay">Tetap di Wrappli</string>
     <string name="oal_change">Ubah</string>
     <string name="oal_forget">Lupakan %1$s</string>
     <string name="oal_mode_note">Pilihan untuk aplikasi tertentu didahulukan dari pilihan umum.</string>
-    <string name="oal_note_50">Tautan ke situs lain yang dibuka oleh aplikasi di ponsel Anda (peta, video…) dapat dibuka di aplikasi itu; Anda ditanya dulu. Untuk mengubah: Wrappli → Tautan di aplikasi lain.</string>
+    <string name="oal_note_50">Tautan ke situs lain yang dibuka oleh aplikasi di ponsel Anda (peta, video…) dapat dibuka di aplikasi itu; Anda ditanya dulu. Untuk mengubah: Wrappli → Tautan eksternal.</string>
+    <string name="oal_sites">Situs yang dipilih</string>
+    <string name="oal_sites_help">Tautan ke situs ini terbuka di aplikasi atau browser pilihan Anda, dari semua aplikasi Anda.</string>
+    <string name="oal_site_add">Tambahkan situs</string>
+    <string name="oal_site_app">Buka dengan</string>
+    <string name="oal_note_59">Tautan ke situs yang Anda pilih dapat dibuka di browser atau aplikasi tertentu, selalu atau setelah ditanya. Untuk mengatur: Wrappli → Setelan → Tautan eksternal.</string>
+    <string name="oal_installed">Buka di aplikasi terinstal</string>
 </resources>

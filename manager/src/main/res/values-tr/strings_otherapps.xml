@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Diğer uygulamalardaki bağlantılar…</string>
-    <string name="oal_title">Diğer uygulamalardaki bağlantılar</string>
-    <string name="oal_intro">Uygulamalarınızdan birinde başka bir siteye giden bağlantıya dokunduğunuzda, telefonda o siteyi açan bir uygulama varsa (harita, video veya başka bir Wrappli uygulaması), yalnızca tarayıcı değil:</string>
+    <string name="oal_title">Harici bağlantılar</string>
+    <string name="oal_intro">Telefonda bağlantıya uygun bir uygulama varsa; örneğin YouTube veya bir harita uygulaması.</string>
     <string name="oal_mode_ask">Her seferinde sor</string>
-    <string name="oal_mode_open">Her zaman diğer uygulamada aç</string>
-    <string name="oal_mode_stay">Her zaman Wrappli\'de kal</string>
-    <string name="oal_apps">Karar verdiğiniz uygulamalar</string>
+    <string name="oal_mode_open">Her zaman</string>
+    <string name="oal_mode_stay">Hiçbir zaman</string>
+    <string name="oal_apps">Kayıtlı seçimler</string>
     <string name="oal_apps_none">Henüz yok. Bir uygulama sorduğunda \"Her zaman böyle yap\" seçeneğini işaretleyin, uygulama buraya eklenir.</string>
     <string name="oal_app_open">O uygulamada açılır</string>
     <string name="oal_app_stay">Wrappli\'de kalır</string>
     <string name="oal_change">Değiştir</string>
     <string name="oal_forget">%1$s unut</string>
     <string name="oal_mode_note">Belirli bir uygulama için seçim, genel seçimden önce gelir.</string>
-    <string name="oal_note_50">Telefonunuzdaki bir uygulamanın açtığı başka bir sitenin bağlantısı (harita, video…) o uygulamada açılabilir; önce size sorulur. Değiştirmek için: Wrappli → Diğer uygulamalardaki bağlantılar.</string>
+    <string name="oal_note_50">Telefonunuzdaki bir uygulamanın açtığı başka bir sitenin bağlantısı (harita, video…) o uygulamada açılabilir; önce size sorulur. Değiştirmek için: Wrappli → Harici bağlantılar.</string>
+    <string name="oal_sites">Seçilen siteler</string>
+    <string name="oal_sites_help">Bu sitelerin bağlantıları, tüm uygulamalarınızdan seçtiğiniz uygulamada veya tarayıcıda açılır.</string>
+    <string name="oal_site_add">Site ekle</string>
+    <string name="oal_site_app">Birlikte aç</string>
+    <string name="oal_note_59">Seçtiğiniz sitelerin bağlantıları bir tarayıcıda veya uygulamada, her zaman ya da sorarak açılabilir. Ayar: Wrappli → Ayarlar → Harici bağlantılar.</string>
+    <string name="oal_installed">Yüklü uygulamalarda aç</string>
 </resources>

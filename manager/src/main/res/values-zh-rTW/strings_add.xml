@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">新應用程式</string>
+    <string name="add_field">網站名稱或網址</string>
+    <string name="add_hint">例如：Wikipedia 或 wikipedia.org</string>
+    <string name="add_open_address">開啟此網址</string>
+    <string name="add_none">找不到這個名稱的網站。請輸入網址，例如 example.com</string>
+    <string name="add_failed">目前無法搜尋。請輸入網站網址，例如 example.com</string>
+    <string name="add_source">名稱與網址來自 Wikidata</string>
+    <string name="add_confusable">此網址含有其他字母系統的字元：請確認是你要的網站</string>
+    <string name="add_official">官方網站</string>
+    <string name="add_ready">%1$s 已就緒</string>
+    <string name="add_creating">正在建立 %1$s…</string>
+    <string name="add_step_read">正在讀取網站</string>
+    <string name="add_step_icon">正在製作圖示</string>
+    <string name="add_step_install">正在安裝</string>
+    <string name="add_open">開啟</string>
+    <string name="read_reading">正在讀取網站…</string>
+    <string name="read_step_open">開啟網站</string>
+    <string name="read_step_name">名稱與顏色</string>
+    <string name="read_step_icon">圖示</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Beim Öffnen löschen</string>
+    <string name="notif_clear_desc">Wird die App über ihr Symbol geöffnet, verschwinden ihre Benachrichtigungen aus der Liste des Telefons</string>
+    <string name="notif_note_55">Das Öffnen einer App über ihr Symbol kann ihre Benachrichtigungen löschen (aus, bis es eingeschaltet wird: Einstellungen, Benachrichtigungen). Auch eine Website kann ihre eigenen Benachrichtigungen entfernen.</string>
+    <string name="notif_note_56">Benachrichtigungen kommen auch bei eingeschaltetem Energiesparmodus an.</string>
+</resources>

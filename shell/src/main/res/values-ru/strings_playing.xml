@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Продолжать воспроизведение в фоне?</string>
+    <string name="keep_video_title">Продолжать просмотр в маленьком окне?</string>
+    <string name="keep_playing_text">Воспроизведение остановилось при выходе из приложения. Это можно включить в настройках приложения.</string>
+    <string name="keep_playing_no">Нет, спасибо</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">透過 %1$s 登入？</string>
+    <string name="sign_in_title_many">透過您的某個應用程式登入？</string>
+</resources>

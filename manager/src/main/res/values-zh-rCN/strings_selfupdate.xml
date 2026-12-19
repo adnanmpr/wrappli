@@ -16,4 +16,6 @@
     <string name="upd_notif_text">点按查看新功能并更新</string>
     <string name="upd_blocked">Android 中已关闭新版本通知</string>
     <string name="upd_allow">允许</string>
+    <string name="upd_pre">包括预发布版本</string>
+    <string name="upd_pre_desc">在正式推送给所有人之前的测试版本，可能有问题。</string>
 </resources>

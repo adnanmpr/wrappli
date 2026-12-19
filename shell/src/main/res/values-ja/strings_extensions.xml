@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extensions">拡張機能</string>
+    <string name="extension_starting">%1$s を起動しています…</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Копіювати текст посилання</string>
+    <string name="download_link">Завантажити за посиланням</string>
+    <string name="copy_image">Копіювати зображення</string>
+    <string name="share_image">Поділитися зображенням</string>
+    <string name="download_image">Завантажити зображення</string>
+    <string name="download_video">Завантажити відео</string>
+    <string name="copy_video_address">Копіювати адресу відео</string>
+    <string name="image">зображення</string>
+    <string name="download">Завантажити</string>
+    <string name="print">Друк</string>
+</resources>

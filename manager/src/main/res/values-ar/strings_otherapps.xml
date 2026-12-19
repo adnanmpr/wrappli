@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">الروابط في تطبيقات أخرى…</string>
-    <string name="oal_title">الروابط في تطبيقات أخرى</string>
-    <string name="oal_intro">عند النقر في أحد تطبيقاتك على رابط لموقع آخر، ويوجد على الهاتف تطبيق يفتح ذلك الموقع (خرائط أو فيديو أو تطبيق Wrappli آخر)، وليس متصفحًا فقط:</string>
+    <string name="oal_title">روابط خارجية</string>
+    <string name="oal_intro">عندما يوجد على الهاتف تطبيق مناسب للرابط، مثل YouTube أو تطبيق خرائط.</string>
     <string name="oal_mode_ask">السؤال في كل مرة</string>
-    <string name="oal_mode_open">الفتح دائمًا في التطبيق الآخر</string>
-    <string name="oal_mode_stay">البقاء دائمًا في Wrappli</string>
-    <string name="oal_apps">التطبيقات التي قررت بشأنها</string>
+    <string name="oal_mode_open">دائمًا</string>
+    <string name="oal_mode_stay">أبدًا</string>
+    <string name="oal_apps">الاختيارات المحفوظة</string>
     <string name="oal_apps_none">لا شيء بعد. عندما يسألك تطبيق، حدّد \"افعل هذا دائمًا\" وسيُضاف التطبيق هنا.</string>
     <string name="oal_app_open">يُفتح في ذلك التطبيق</string>
     <string name="oal_app_stay">يبقى في Wrappli</string>
     <string name="oal_change">تغيير</string>
     <string name="oal_forget">نسيان %1$s</string>
     <string name="oal_mode_note">الاختيار لتطبيق محدد يسبق الاختيار العام.</string>
-    <string name="oal_note_50">يمكن فتح رابط لموقع آخر يفتحه تطبيق على هاتفك (خرائط، فيديو…) في ذلك التطبيق، بعد سؤالك أولًا. للتغيير: Wrappli ← الروابط في تطبيقات أخرى.</string>
+    <string name="oal_note_50">يمكن فتح رابط لموقع آخر يفتحه تطبيق على هاتفك (خرائط، فيديو…) في ذلك التطبيق، بعد سؤالك أولًا. للتغيير: Wrappli ← روابط خارجية.</string>
+    <string name="oal_sites">المواقع المحددة</string>
+    <string name="oal_sites_help">تُفتح روابط هذه المواقع في التطبيق أو المتصفح الذي تختاره، من جميع تطبيقاتك.</string>
+    <string name="oal_site_add">إضافة موقع</string>
+    <string name="oal_site_app">فتح باستخدام</string>
+    <string name="oal_note_59">يمكن لروابط المواقع التي تختارها أن تُفتح في متصفح أو تطبيق تحدده، دائمًا أو بعد السؤال. للضبط: Wrappli ← الإعدادات ← روابط خارجية.</string>
+    <string name="oal_installed">الفتح في التطبيقات المثبّتة</string>
 </resources>

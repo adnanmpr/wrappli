@@ -41,6 +41,18 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
     fun handle(url: Uri, fromHost: String?, stay: () -> Unit, left: () -> Unit = {}, cancel: () -> Unit = {}): Boolean {
         if (url.scheme != "https") return false
         val host = url.host ?: return false
+        // A site the user listed in Wrappli, with the app or browser for it, comes before everything else.
+        siteRule(host)?.takeIf { fromHost == null || !under(fromHost, it.host) }?.let { rule ->
+            when (rule.mode) {
+                MODE_STAY -> return false
+                MODE_OPEN -> if (open(url, rule.app.pkg, browserToo = true)) { left(); return true }
+                else -> if (isInstalled(rule.app.pkg)) {
+                    if (dialog?.isShowing != true) ask(url, listOf(rule.app), stay, left, cancel, rule = rule)
+                    return true
+                }
+            }
+            // Its app is gone: as if the site was not listed.
+        }
         if (fromHost != null && sameSite(host, fromHost)) return false
         val apps = handlers(url).ifEmpty { return false }
         // The user's choice for those apps first (one chosen to open; all chosen to stay), then the general one.
@@ -66,15 +78,96 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
         return true
     }
 
+    /**
+     * This site signs in with the account of the site at [url], and there are Wrappli apps of that
+     * site: the same question, with choices of its own (links of a site may open in its app while
+     * sign-ins stay here). [open] runs with the app chosen. False: go on here.
+     */
+    fun signIn(url: Uri, open: (String) -> Boolean, stay: () -> Unit): Boolean {
+        val apps = signInApps(url).ifEmpty { return false }
+        val opens = prefs.getStringSet(KEY_SIGN_OPEN, emptySet())!!
+        val stays = prefs.getStringSet(KEY_SIGN_STAY, emptySet())!!
+        apps.firstOrNull { it.pkg in opens }?.let { return open(it.pkg) }
+        if (apps.all { it.pkg in stays }) return false
+        when (prefs.getString(KEY_SIGN_MODE, MODE_ASK)) {
+            MODE_STAY -> return false
+            MODE_OPEN -> if (apps.size == 1) return open(apps[0].pkg)
+        }
+        if (dialog?.isShowing == true) return true
+        ask(url, apps, stay, left = {}, cancel = {}, signIn = open)
+        return true
+    }
+
+    /** Whether the list kept here has an app to sign in at [url] through. */
+    fun knowsSignInApp(url: Uri): Boolean = signInApps(url).isNotEmpty()
+
+    /** Wrappli's list as it is now, then [done], once, on the main thread; also when Wrappli does not answer in time. */
+    fun refresh(done: () -> Unit) {
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        var answered = false
+        val once = Runnable { if (!answered) { answered = true; if (!activity.isDestroyed) done() } }
+        main.postDelayed(once, REFRESH_MS)
+        thread(name = "wrappli-other-apps") {
+            store(activity, link.call("otherApps"))
+            main.post(once)
+        }
+    }
+
+    /** The other Wrappli apps of [url]'s site, as Wrappli listed them. */
+    private fun signInApps(url: Uri): List<App> {
+        val host = url.host?.lowercase() ?: return emptyList()
+        val pm = activity.packageManager
+        return prefs.getStringSet(KEY_SIGN_APPS, emptySet())!!.mapNotNull { line ->
+            val (pkg, site, label) = line.split('\n', limit = 3).takeIf { it.size == 3 } ?: return@mapNotNull null
+            val same = site == host || (!isNumeric(site) && !isNumeric(host) && sameSite(site, host))
+            if (!same || pkg == activity.packageName) null
+            else App(pkg, label, runCatching { pm.getApplicationIcon(pkg) }.getOrNull())
+        }.sortedBy { it.label }
+    }
+
     private class App(val pkg: String, val label: String, val icon: Drawable?)
 
+    /** A site listed in Wrappli: links to [host] and the addresses under it go to [app]. */
+    private class SiteRule(val host: String, val app: App, val mode: String)
+
+    /** [url]'s site is listed in Wrappli, on its own and not together with [own], the app's: "docs.example.com" in the app of mail.example.com. */
+    fun isListed(url: Uri, own: String?): Boolean {
+        val h = url.host ?: return false
+        return prefs.getStringSet(KEY_SITES, emptySet())!!.map { it.substringBefore('\n') }.any { under(h, it) && (own == null || !under(own, it)) }
+    }
+
+    private fun under(host: String, site: String) = host.lowercase().trimEnd('.').let { it == site || it.endsWith(".$site") }
+
+    /** The listed site closest to [host] (music.example.com before example.com). */
+    private fun siteRule(host: String): SiteRule? {
+        val h = host.lowercase().trimEnd('.')
+        return prefs.getStringSet(KEY_SITES, emptySet())!!
+            .mapNotNull { it.split('\n', limit = 4).takeIf { p -> p.size == 4 } }
+            .filter { (site) -> h == site || h.endsWith(".$site") }
+            .maxByOrNull { (site) -> site.length }
+            ?.let { (site, pkg, mode, label) ->
+                SiteRule(site, App(pkg, label, runCatching { activity.packageManager.getApplicationIcon(pkg) }.getOrNull()), mode)
+            }
+    }
+
+    private fun isInstalled(pkg: String) = runCatching { activity.packageManager.getApplicationInfo(pkg, 0).enabled }.getOrDefault(false)
+
+    private fun rememberSite(rule: SiteRule, open: Boolean) {
+        val mode = if (open) MODE_OPEN else MODE_STAY
+        val lines = prefs.getStringSet(KEY_SITES, emptySet())!!.filterNot { it.startsWith("${rule.host}\n") }
+        prefs.edit().putStringSet(KEY_SITES, (lines + "${rule.host}\n${rule.app.pkg}\n$mode\n${rule.app.label}").toSet()).apply()
+        thread(name = "wrappli-other-app") {
+            link.call("otherSiteChoice", Bundle().apply { putString("site", rule.host); putString("mode", mode) })
+        }
+    }
+
     /** One row per app, then "Stay here", and "Always" under them: a tap on a row answers. */
-    private fun ask(url: Uri, apps: List<App>, stay: () -> Unit, left: () -> Unit, cancel: () -> Unit) {
+    private fun ask(url: Uri, apps: List<App>, stay: () -> Unit, left: () -> Unit, cancel: () -> Unit, signIn: ((String) -> Boolean)? = null, rule: SiteRule? = null) {
         val d = activity.resources.displayMetrics.density
         fun dp(v: Int) = (v * d).toInt()
         val one = apps.singleOrNull()
         val always = CheckBox(activity).apply {
-            text = if (one != null) activity.getString(R.string.other_app_always, one.label) else activity.getString(R.string.other_app_remember)
+            text = if (one != null && rule == null) activity.getString(R.string.other_app_always, one.label) else activity.getString(R.string.other_app_remember)
         }
         val textColor = activity.obtainStyledAttributes(intArrayOf(android.R.attr.textColorPrimary))
             .let { a -> try { a.getColorStateList(0) } finally { a.recycle() } }
@@ -111,17 +204,19 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
                 setPadding(dp(4), 0, dp(4), dp(8))
             })
             for (a in apps) addView(row(if (one != null) activity.getString(R.string.other_app_open, a.label) else a.label, a.icon) {
-                if (always.isChecked) remember(listOf(a), open = true)
-                if (open(url, a.pkg)) left() else stay()
+                if (always.isChecked) { if (rule != null) rememberSite(rule, open = true) else remember(listOf(a), open = true, signIn != null) }
+                if (if (signIn != null) signIn(a.pkg) else open(url, a.pkg, browserToo = rule != null)) left() else stay()
             })
             addView(row(activity.getString(R.string.other_app_stay), activity.applicationInfo.loadIcon(activity.packageManager)) {
-                if (always.isChecked) remember(apps, open = false)
+                if (always.isChecked) { if (rule != null) rememberSite(rule, open = false) else remember(apps, open = false, signIn != null) }
                 stay()
             })
             addView(always, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
         }
         shown = AlertDialog.Builder(activity)
-            .setTitle(if (one != null) activity.getString(R.string.other_app_title, one.label) else activity.getString(R.string.other_app_title_many))
+            .setTitle(
+                if (one != null) activity.getString(if (signIn != null) R.string.sign_in_title else R.string.other_app_title, one.label)
+                else activity.getString(if (signIn != null) R.string.sign_in_title_many else R.string.other_app_title_many))
             .setView(android.widget.ScrollView(activity).apply { addView(box) })
             .setOnDismissListener { if (!answered) { answered = true; cancel() } }
             .create()
@@ -145,9 +240,10 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
             .map { App(it.packageName, it.applicationInfo.loadLabel(pm).toString(), runCatching { it.applicationInfo.loadIcon(pm) }.getOrNull()) }
     }
 
-    private fun open(url: Uri, pkg: String): Boolean {
+    /** [browserToo]: the user chose this app for the site by name, so it may be a browser. */
+    private fun open(url: Uri, pkg: String, browserToo: Boolean = false): Boolean {
         var flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) flags = flags or Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER
+        if (!browserToo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) flags = flags or Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER
         return try {
             activity.startActivity(Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE).setPackage(pkg).addFlags(flags))
             true
@@ -158,9 +254,11 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
         }
     }
 
-    private fun remember(apps: List<App>, open: Boolean) {
-        val add = if (open) KEY_OPEN else KEY_STAY
-        val drop = if (open) KEY_STAY else KEY_OPEN
+    private fun remember(apps: List<App>, open: Boolean, signIn: Boolean) {
+        val yes = if (signIn) KEY_SIGN_OPEN else KEY_OPEN
+        val no = if (signIn) KEY_SIGN_STAY else KEY_STAY
+        val add = if (open) yes else no
+        val drop = if (open) no else yes
         val pkgs = apps.map { it.pkg }.toSet()
         prefs.edit()
             .putStringSet(add, prefs.getStringSet(add, emptySet())!! + pkgs)
@@ -171,6 +269,7 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
                 putString("package", a.pkg)
                 putString("label", a.label)
                 putBoolean("open", open)
+                putBoolean("signIn", signIn)
             })
         }
     }
@@ -180,8 +279,16 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
         const val MODE_OPEN = "open"
         const val MODE_STAY = "stay"
         private const val KEY_MODE = "otherApps.mode"
+        private const val REFRESH_MS = 2_000L
         private const val KEY_OPEN = "otherApps.open"
         private const val KEY_STAY = "otherApps.stay"
+        /** One line per listed site: host, package, mode, the app's name. */
+        private const val KEY_SITES = "otherApps.sites"
+        private const val KEY_SIGN_MODE = "otherApps.signMode"
+        private const val KEY_SIGN_OPEN = "otherApps.signOpen"
+        private const val KEY_SIGN_STAY = "otherApps.signStay"
+        /** One line per app: package, host, name. */
+        private const val KEY_SIGN_APPS = "otherApps.signApps"
         /** A site no app claims: whatever opens it is a browser. */
         private const val ANY_SITE = "https://any-site.wrappli.invalid/"
 
@@ -193,10 +300,23 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
                 .putStringSet(KEY_OPEN, b.getStringArrayList("otherAppsOpen").orEmpty().toSet())
                 .putStringSet(KEY_STAY, b.getStringArrayList("otherAppsStay").orEmpty().toSet())
                 .apply()
+            b.getStringArrayList("otherAppsSites")?.let { sites ->
+                context.getSharedPreferences("wrappli", Context.MODE_PRIVATE).edit().putStringSet(KEY_SITES, sites.toSet()).apply()
+            }
+            val signMode = b.getString("signInMode") ?: return
+            context.getSharedPreferences("wrappli", Context.MODE_PRIVATE).edit()
+                .putString(KEY_SIGN_MODE, signMode)
+                .putStringSet(KEY_SIGN_OPEN, b.getStringArrayList("signInOpen").orEmpty().toSet())
+                .putStringSet(KEY_SIGN_STAY, b.getStringArrayList("signInStay").orEmpty().toSet())
+                .putStringSet(KEY_SIGN_APPS, b.getStringArrayList("signInApps").orEmpty().toSet())
+                .apply()
         }
 
         /** Same site: equal hosts, or one under the other's registrable part (m.example.com, example.com). */
         fun sameSite(a: String, b: String): Boolean = site(a) == site(b)
+
+        /** An IP address has no site above it. */
+        private fun isNumeric(host: String) = ':' in host || host.all { it.isDigit() || it == '.' }
 
         private fun site(host: String): String {
             val parts = host.lowercase().trimEnd('.').split('.')

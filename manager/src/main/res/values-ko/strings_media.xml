@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">재생 중 카드에 커버 이미지와 드래그할 수 있는 진행 표시줄이 표시됩니다.</string>
+    <string name="media_note_62">동영상을 보다가 앱을 나가면 전체 화면이 아니어도 작은 창에서 계속 재생되며, 창에는 동영상만 표시됩니다.</string>
+</resources>

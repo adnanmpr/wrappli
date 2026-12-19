@@ -98,13 +98,50 @@ class MetadataReporter(
             }
             val userAgent = web.settings.userAgentString ?: WebSettings.getDefaultUserAgent(context)
             thread(name = "wrappli-metadata") {
-                try { collectAndSend(web, page, userAgent) } finally { main.post { done(true) } }
+                var read = true
+                try { read = collectAndSend(web, page, userAgent) } finally { main.post { done(read) } }
             }
         }
     }
 
-    private fun collectAndSend(web: WebView, page: PageInfo, userAgent: String) {
+    /**
+     * Wrappli's search for a sharper icon: the first of the page's icons wider than [than] pixels, sent as "largerIcon"
+     * ([auto]: Wrappli's own daily look, else the user's button). [done] is told whether one was found.
+     */
+    fun findLarger(web: WebView, than: Int, auto: Boolean, done: (Boolean) -> Unit) {
+        val main = Handler(Looper.getMainLooper())
+        web.evaluateJavascript(READ_PAGE_JS) { result ->
+            val page = runCatching { PageInfo.fromJson(Json.parseObject(Json.parse(result) as String)) }.getOrNull()
+            if (page == null || page.blocked || !page.url.startsWith("https://")) { done(false); return@evaluateJavascript }
+            val userAgent = web.settings.userAgentString ?: WebSettings.getDefaultUserAgent(context)
+            thread(name = "wrappli-larger-icon") {
+                var found = false
+                try {
+                    val manifest = page.manifestUrl?.let { url ->
+                        (fetch(url, userAgent, MAX_MANIFEST_BYTES, manifest = true) ?: fetchInPage(web, url, MAX_MANIFEST_BYTES))
+                            ?.let { runCatching { WebManifestParser.parse(it.decodeToString(), url, page.url) }.getOrNull() }
+                    }
+                    for (icon in SiteMetadataResolver.resolve(page, manifest).icons.take(10)) {
+                        val png = (if (icon.decodable) fetch(icon.url, userAgent, MAX_ICON_BYTES)?.let(::normalizeIcon) else null)
+                            ?: rasterizeInPage(web, icon.url)?.let(::normalizeIcon) ?: continue
+                        val side = BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { BitmapFactory.decodeByteArray(png, 0, png.size, it) }.let { minOf(it.outWidth, it.outHeight) }
+                        Log.i(TAG, "larger icon? ${icon.url}: $side px (more than $than wanted)")
+                        if (side <= than) continue
+                        link.call("largerIcon", Bundle().apply { putByteArray("icon", png); putString("iconUrl", icon.url); putBoolean("iconMaskable", icon.maskable); putBoolean("auto", auto) })
+                        found = true
+                        break
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "larger icon: $e")
+                } finally { main.post { done(found) } }
+            }
+        }
+    }
+
+    /** False when the site's files are behind a login that has ended, or its manifest did not load: nothing is reported then, rather than half of it. */
+    private fun collectAndSend(web: WebView, page: PageInfo, userAgent: String): Boolean {
         Log.i(TAG, "page ${page.url}: manifest=${page.manifestUrl}, ${page.links.size} icon links")
+        if (page.manifestUrl?.let { leadsToSignIn(it, userAgent, manifest = true) } == true) return false
         val manifest = page.manifestUrl?.let { url ->
             // A bot manager may refuse the plain request (its TLS handshake is not a browser's)
             // but not the page itself, which has passed the check: ask the page (yad2, 2026-11-29).
@@ -117,6 +154,9 @@ class MetadataReporter(
             }
         }
         Log.i(TAG, if (manifest != null) "manifest read: ${manifest.icons.size} icons, ${manifest.shortcuts.size} shortcuts, share=${manifest.shareTarget != null}" else "no manifest")
+        // The page links a manifest that did not load: what the page says instead (its color tag, its icons) is not the
+        // site's, so nothing is reported this time. Facebook's failed and its page's white tag became an offer (2026-12-19).
+        if (manifest == null && page.manifestUrl != null) return false
         // Only apply "no actions" when the manifest is really missing, not when it failed to load.
         if (manifest != null || page.manifestUrl == null) {
             actions.apply(manifest) { url -> fetch(url, userAgent, MAX_ICON_BYTES) }
@@ -130,6 +170,11 @@ class MetadataReporter(
             // Android cannot decode SVG, and some icons need the page's own session: then let the
             // WebView draw the icon into a canvas inside the page.
             val native = if (icon.decodable) fetch(icon.url, userAgent, MAX_ICON_BYTES)?.let(::normalizeIcon) else null
+            if (native == null && leadsToSignIn(icon.url, userAgent)) {
+                // The site's own file: its login has ended. A picture kept elsewhere is just not there.
+                if (sameHost(URL(icon.url).host, Uri.parse(page.url).host)) return false
+                continue
+            }
             val png = native ?: rasterizeInPage(web, icon.url)?.let(::normalizeIcon)
             Log.i(TAG, "icon ${icon.url} (${icon.source}, ${icon.size}px, maskable=${icon.maskable}): " +
                 when { native != null -> "ok"; png != null -> "ok, drawn in page"; else -> "failed" })
@@ -144,12 +189,13 @@ class MetadataReporter(
             putString("iconUrl", iconUrl)
             putBoolean("iconMaskable", maskable)
         }
-        if (config.managerPackage == null || config.managerCertSha256 == null) return
+        if (config.managerPackage == null || config.managerCertSha256 == null) return true
         val reply = link.call("report", extras)
         Log.i(TAG, "sent to manager: label=${meta.label}, icon=${iconUrl ?: "none"}, reply=${reply?.getBoolean("changed")}")
-        if (reply == null) return
+        if (reply == null) return true
         prefs.edit().putLong(KEY_LAST, System.currentTimeMillis()).apply()
         if (reply.getBoolean("changed")) Handler(context.mainLooper).post(onChanged)
+        return true
     }
 
     /**
@@ -196,21 +242,61 @@ class MetadataReporter(
             conn.readTimeout = 15_000
             conn.setRequestProperty("User-Agent", userAgent)
             CookieManager.getInstance().getCookie(url)?.let { conn.setRequestProperty("Cookie", it) }
-            // As the browser asks for a manifest; some sites (Facebook) refuse requests without it.
-            if (manifest) {
-                conn.setRequestProperty("Sec-Fetch-Mode", "cors")
-                conn.setRequestProperty("Sec-Fetch-Dest", "manifest")
-                conn.setRequestProperty("Sec-Fetch-Site", "same-origin")
-            }
+            if (manifest) asManifest(conn)
             try {
-                if (conn.responseCode !in 200..299) return null
-                if (!conn.url.protocol.equals("https", true)) return null
+                val code = conn.responseCode
+                if (code !in 200..299 || !conn.url.protocol.equals("https", true)) {
+                    if (manifest) Log.i(TAG, "manifest $url: HTTP $code at ${conn.url}")
+                    return null
+                }
                 conn.inputStream.use { readLimited(it, maxBytes) }
             } finally {
                 conn.disconnect()
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (manifest) Log.i(TAG, "manifest $url: $e")
             null
+        }
+    }
+
+    /**
+     * As the browser asks for a manifest. Facebook answers a request without these with an error page (HTML, 400) on
+     * m.facebook.com, which the check for a sign-in page took for one (2026-12-19), and the manifest with them.
+     */
+    private fun asManifest(conn: HttpURLConnection) {
+        conn.setRequestProperty("Sec-Fetch-Mode", "cors")
+        conn.setRequestProperty("Sec-Fetch-Dest", "manifest")
+        conn.setRequestProperty("Sec-Fetch-Site", "same-origin")
+    }
+
+    /** With and without www. is the same site. */
+    private fun sameHost(a: String?, b: String?) = a?.lowercase()?.removePrefix("www.") == b?.lowercase()?.removePrefix("www.")
+
+    /**
+     * Whether [url] now sends to a page of another site: the login in front of the site has ended.
+     * Asked from inside the page, it would begin a sign-in of its own, whose cookie replaces the one
+     * of the sign-in the user is in the middle of, and the login server then refuses the user's
+     * (oauth2-proxy: 403). This request keeps no cookies, so it changes nothing.
+     */
+    private fun leadsToSignIn(url: String, userAgent: String, manifest: Boolean = false): Boolean {
+        if (!url.startsWith("https://", ignoreCase = true)) return false
+        return try {
+            val conn = URL(url).openConnection() as HttpURLConnection
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
+            conn.setRequestProperty("User-Agent", userAgent)
+            CookieManager.getInstance().getCookie(url)?.let { conn.setRequestProperty("Cookie", it) }
+            if (manifest) asManifest(conn)
+            try {
+                conn.responseCode
+                val away = !sameHost(conn.url.host, URL(url).host) && !BOT_CHECK.containsMatchIn(conn.url.host) && conn.contentType.orEmpty().startsWith("text/html", ignoreCase = true)
+                if (away) Log.i(TAG, "$url leads to a page of ${conn.url.host}: not asked from the page")
+                away
+            } finally {
+                conn.disconnect()
+            }
+        } catch (_: Exception) {
+            false
         }
     }
 
@@ -273,6 +359,8 @@ class MetadataReporter(
 
     companion object {
         private const val TAG = "Wrappli"
+        /** Where bot managers send a request that is not a browser's; the page itself has passed the check. */
+        private val BOT_CHECK = Regex("perfdrive|captcha|challenge", RegexOption.IGNORE_CASE)
         private const val KEY_LAST = "lastMetadataReport"
         /** Not again within this time, even if the app is opened again (it is cheap, not free). */
         private const val INTERVAL_MS = 10L * 60 * 1000

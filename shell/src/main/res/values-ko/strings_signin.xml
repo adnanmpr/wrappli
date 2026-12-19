@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">%1$s 앱으로 로그인할까요?</string>
+    <string name="sign_in_title_many">내 앱 중 하나로 로그인할까요?</string>
+</resources>

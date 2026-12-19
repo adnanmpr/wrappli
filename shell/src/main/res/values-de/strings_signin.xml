@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">Über %1$s anmelden?</string>
+    <string name="sign_in_title_many">Über eine deiner Apps anmelden?</string>
+</resources>

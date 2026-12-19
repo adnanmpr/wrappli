@@ -173,6 +173,7 @@ class PushBootReceiver : BroadcastReceiver() {
         // Right after an update too: older apps find Wrappli by the standard names at once.
         runCatching { LegacyPushNames.update(context) }
         PushListenerService.start(context)
+        runCatching { SaverRefresh.schedule(context) }
         runCatching { SelfUpdate.schedule(context); SelfUpdate.load(context) }
     }
 }

@@ -11,6 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import net.wzmn.wrappli.webmanifest.PlainHttp
@@ -22,6 +25,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import net.wzmn.wrappli.apkengine.PackageNames
 import net.wzmn.wrappli.webmanifest.CssColor
 import net.wzmn.wrappli.webmanifest.LinkHandler
@@ -54,9 +59,11 @@ interface AppSettingsState {
     var readerAlways: Boolean
     var autoRefresh: Boolean
     var autoRefreshBackground: Boolean
+    var autoRefreshSaver: Boolean
     var autoRefreshEvery: Int
     var readerLinks: Boolean
     var tvLinks: Boolean
+    var clearOnOpen: Boolean
     var cameraSpace: String
     var cameraSpaceTall: Boolean
     var appLock: Boolean
@@ -84,6 +91,14 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var userHosts by mutableStateOf<List<String>>(emptyList())
     override var siteHosts by mutableStateOf<List<String>>(emptyList())
     var fetching by mutableStateOf(true)
+    /** How far the reading got: 1 the page, 2 its name and colors, 3 its icon (the reading screen's steps). */
+    var stage by mutableStateOf(0)
+    /** The reading screen has shown what it found (the site's icon turning up): the form may show. */
+    var revealed by mutableStateOf(false)
+    /** "Find a high-resolution icon" is looking, and what it said last (none found, or the size found). */
+    var searchingIcon by mutableStateOf(false)
+    var iconNote by mutableStateOf<String?>(null)
+    val iconIsSmall get() = iconPng != null && SiteFetcher.iconSide(iconPng) < SiteFetcher.SMALL_ICON
     /** The reading's current step (a known longest wait shows as a progress bar), and since when. */
     var step by mutableStateOf<SiteFetcher.Step?>(null)
     var stepSince by mutableStateOf(0L)
@@ -132,9 +147,11 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var readerAlways by mutableStateOf(false)
     override var autoRefresh by mutableStateOf(false)
     override var autoRefreshBackground by mutableStateOf(false)
+    override var autoRefreshSaver by mutableStateOf(false)
     override var autoRefreshEvery by mutableStateOf(60)
     override var readerLinks by mutableStateOf(true)
     override var tvLinks by mutableStateOf(true)
+    override var clearOnOpen by mutableStateOf(false)
     override var cameraSpace by mutableStateOf(CameraSpace.OFF)
     override var cameraSpaceTall by mutableStateOf(false)
     override var appLock by mutableStateOf(false)
@@ -183,9 +200,11 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var readerAlways by mutableStateOf(record.readerAlways)
     override var autoRefresh by mutableStateOf(record.autoRefresh)
     override var autoRefreshBackground by mutableStateOf(record.autoRefreshBackground)
+    override var autoRefreshSaver by mutableStateOf(record.autoRefreshSaver)
     override var autoRefreshEvery by mutableStateOf(record.autoRefreshEvery)
     override var readerLinks by mutableStateOf(record.readerLinks)
     override var tvLinks by mutableStateOf(record.tvLinks)
+    override var clearOnOpen by mutableStateOf(record.clearOnOpen)
     override var cameraSpace by mutableStateOf(record.cameraSpace)
     override var cameraSpaceTall by mutableStateOf(record.cameraSpaceTall)
     override var appLock by mutableStateOf(record.appLock)
@@ -219,6 +238,10 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     var pickedIcon: ByteArray? = null
     /** "Read the site again" met a sign-in page: ask the app to read its site itself. */
     var askApp = false
+    /** "Find a sharper icon" is looking. */
+    var searchingIcon by mutableStateOf(false)
+    /** The icon is small: blurred on large screens; a sharper one may be found. */
+    val iconIsSmall get() = iconPng != null && pickedIcon?.let { iconPng === it } != true && SiteFetcher.iconSide(iconPng) < SiteFetcher.SMALL_ICON
 
     // What differs from the site: each such field gets a "back to the site's" button.
     val labelIsOwn get() = site.label != null && label.trim() != site.label
@@ -227,8 +250,26 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     val iconIsOwn get() = siteIcon != null && iconPng?.contentEquals(siteIcon) != true
 }
 
-/** Holds the manager's screen state and runs its actions. One per activity. */
+/** "Update all" builds and installs this many apps at the same time. */
+private const val UPDATES_AT_ONCE = 3
+
+/** Holds the manager's screen state and runs its actions. One per activity; the main screen's outlives it while "Update all" runs ([leave]). */
 class ManagerController(private val ctx: Context, private val scope: CoroutineScope) {
+    val context: Context get() = ctx
+    companion object {
+        /** Updating apps after its screen was closed. */
+        private var working: ManagerController? = null
+        /** One build at a time of each app, whoever asked. Main thread. */
+        private val buildLocks = HashMap<String, Mutex>()
+
+        /** The main screen's: the one still updating apps, else a new one. */
+        fun forMainScreen(ctx: Context): ManagerController = working?.also { working = null }
+            ?: ManagerController(ctx, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)).also { c -> c.scope.launch { Installer.events.collect(c::onInstallEvent) } }
+    }
+
+    /** The main screen is gone, often because Android wanted its memory: what it was doing ends with it, but not "Update all". */
+    fun leave() { if (updateTotal > 0) working = this else scope.cancel() }
+
     var apps by mutableStateOf<List<AppRow>>(emptyList())
         private set
     /** Installed apps built from an older template. */
@@ -237,20 +278,49 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     /** Apps still waiting in "Update all", and how many it started with. */
     private val updateQueue = ArrayDeque<AppRecord>()
     private var updateTotal = 0
+    private var onlyInstalled = true
+    /** "Update all": the apps being built or installed now. */
+    private var updating by mutableStateOf(emptySet<String>())
+    /** Android asked about an update in this round: the rest one by one, so its questions do not pile up. */
+    private var asksEveryTime = false
+    /** More of Android's questions, for after the one on the screen. */
+    private val confirmations = ArrayDeque<Pair<String?, Intent>>()
+    private var confirmingPackage: String? = null
+
+    fun isInstalling(pkg: String) = installing == pkg || pkg in updating
+    /**
+     * This app's actions are off: something is being built, and during "Update all" only for the apps still waiting or
+     * being updated. One already updated (or not in the round) is fully usable (owner, 2026-12-19).
+     */
+    fun locked(pkg: String) = busy && (updateTotal == 0 || installing == pkg || pkg in updating || updateQueue.any { it.packageName == pkg })
     var pending by mutableStateOf<List<PendingRow>>(emptyList())
         private set
     var draft by mutableStateOf<Draft?>(null)
         private set
+    /** The new-app screen: a site's name or address, with what Wikidata knows by that name. */
+    var showAdd by mutableStateOf(false)
+    /** A new app being made, shown on its own screen until it is ready ([Creating]). */
+    var creating by mutableStateOf<Creating?>(null)
+        private set
+    /** Just made: it glows on the home screen, and a message offers to open it. */
+    var newApp by mutableStateOf<String?>(null)
     /** The Notifications screen is open. */
     var showNotifications by mutableStateOf(false)
     var showAdBlock by mutableStateOf(false)
     var showOtherApps by mutableStateOf(false)
+    var showExtensions by mutableStateOf(false)
     var showUpdates by mutableStateOf(false)
+    /** Wrappli's own settings (the gear); the screens above open over it. */
+    var showSettings by mutableStateOf(false)
+    /** "Reorder apps" was chosen there: the home screen starts it. */
+    var arrangeApps by mutableStateOf(false)
     /** A shared link an existing app can open: asks which (or a new app). */
     var sharedLink by mutableStateOf<SharedLink?>(null)
         private set
     /** The apps' user scripts, and a script being added. */
     val userScripts = UserScriptsModel(ctx, scope) { pkg -> sendSettings(pkg) }
+    /** The browser extensions, and one being added. */
+    val extensions = ExtensionsModel(ctx, scope) { pkg -> sendSettings(pkg) }
     /** Apps whose sites send notifications (the home screen's card). */
     var pushApps by mutableStateOf(0)
         private set
@@ -275,8 +345,13 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     var installing by mutableStateOf<String?>(null)
         private set
 
+    private var refreshes = 0
+
     fun refresh() {
+        val mine = ++refreshes
         scope.launch {
+            // "Update all" asks for this several times an app, and it draws every app's icon: once is enough.
+            if (updateTotal > 0) { delay(700); if (mine != refreshes) return@launch }
             val (a, p) = withContext(Dispatchers.IO) {
                 val records = AppStore.all(ctx)
                 AppsWidget.refresh(ctx)
@@ -296,8 +371,16 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                     PendingRow(u, r, iconPreview(AppStore.pendingIcon(ctx, u.packageName) ?: AppStore.icon(ctx, u.packageName), u.iconMaskable, r.iconBackground ?: u.site.backgroundColor, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode), changes)
                 }
                 val current = AppFactory.templateVersion(ctx)
-                Triple(rows, pend, rows.filter { it.installed && (it.record.templateVersion != current || it.record.hostsUnbuilt) }.map { it.record })
-            }.let { (rows, pend, old) -> outdated = old; rows to pend }
+                Triple(rows, pend, rows.filter {
+                    // The record is written before the app is built: a newer number in it is an update that did not get through.
+                    it.installed && !isInstalling(it.record.packageName) &&
+                        (it.record.templateVersion != current || it.record.hostsUnbuilt || installedVersionCode(it.record.packageName) < it.record.versionCode)
+                }.map { it.record })
+            }.let { (rows, pend, old) ->
+                // A later one has started: this one read the apps as they were before, and would bring back ones just updated.
+                if (mine != refreshes) return@launch
+                outdated = old; rows to pend
+            }
             apps = a
             pending = p
             // Notifications: apps no longer on the phone are dropped; the rest are counted.
@@ -308,7 +391,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             val hidden = Backups.hiddenMissing(ctx)
             // Installed again: a later removal should be noticed again.
             a.filter { it.installed && it.record.packageName in hidden }.forEach { Backups.setMissingHidden(ctx, it.record.packageName, false) }
-            missing = a.filter { !it.installed && it.record.packageName !in hidden && it.record.packageName != installing }.map { it.record }
+            missing = a.filter { !it.installed && it.record.packageName !in hidden && !isInstalling(it.record.packageName) }.map { it.record }
         }
     }
 
@@ -413,7 +496,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         message = ""
         scope.launch {
             try {
-                val site = SiteFetcher.fetch(ctx, uri.toString()) { st -> d.step = st; d.stepSince = System.currentTimeMillis() }
+                val site = SiteFetcher.fetch(ctx, uri.toString(), { st -> d.step = st; d.stepSince = System.currentTimeMillis() }) { n -> d.stage = maxOf(d.stage, n) }
                 val m = site.metadata
                 d.label = m.label
                 d.siteLabel = m.label
@@ -431,7 +514,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 d.iconMaskable = site.iconMaskable
                 d.redirectedAway = site.redirectedAway
                 // The address the sign-in page returns to is the site itself.
-                site.realStart?.let { d.startUrl = it; d.scope = UrlInput.siteRoot(Uri.parse(it)); d.siteStart = it }
+                site.realStart?.let(net.wzmn.wrappli.webmanifest.StartUrls::clean)?.let { d.startUrl = it; d.scope = UrlInput.siteRoot(Uri.parse(it)); d.siteStart = it }
                 d.linkHandlers = m.linkHandlers
                 d.siteHosts = m.scopeHosts
                 // The site's other addresses (t.me…), checked while the user looks at the form.
@@ -567,9 +650,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerAlways = d.readerAlways,
             autoRefresh = d.autoRefresh,
             autoRefreshBackground = d.autoRefreshBackground,
+            autoRefreshSaver = d.autoRefreshSaver,
             autoRefreshEvery = d.autoRefreshEvery,
             readerLinks = d.readerLinks,
             tvLinks = d.tvLinks,
+            clearOnOpen = d.clearOnOpen,
             cameraSpace = d.cameraSpace,
             cameraSpaceTall = d.cameraSpaceTall,
             appLock = d.appLock,
@@ -596,6 +681,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             updatedAt = now,
         )
         draft = null
+        creating = Creating(pkg, label, d.preview)
+        unopened(pkg, true)
         if (d.addScripts) d.scripts.forEach { userScripts.add(pkg, it) }
         buildAndInstall(record, d.iconPng, siteIconPng = d.iconPng)
     }
@@ -709,6 +796,52 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         }
     }
 
+    /**
+     * "Find a sharper icon": a larger icon on the site, as a computer or a phone sees it. What is found becomes the
+     * user's own choice, so the site's later icons are not offered in its place.
+     */
+    fun findLargerIcon(e: EditState) {
+        if (e.searchingIcon) return
+        e.searchingIcon = true
+        scope.launch {
+            val than = SiteFetcher.iconSide(e.iconPng)
+            val pkg = e.record.packageName
+            // Wrappli itself, then the app: it is signed in, and its network may reach what Wrappli's does not.
+            val found = runCatching { SiteFetcher.largerIcon(ctx, e.startUrl, than, alsoPhone = true) }.onFailure { android.util.Log.w("Wrappli", "larger icon: $it") }.getOrNull()
+                ?: if (e.isNewCopy || apps.none { it.record.packageName == pkg && it.installed }) null else coroutineScope {
+                    val answer = async(start = CoroutineStart.UNDISPATCHED) { withTimeoutOrNull(60_000L) { LargerIcons.found.first { it.pkg == pkg } } }
+                    LargerIcons.ask(ctx, pkg, than, auto = false)
+                    answer.await()?.icon
+                }
+            e.searchingIcon = false
+            if (found == null) { message = ctx.getString(R.string.main_larger_icon_none); return@launch }
+            e.iconPng = found.png
+            e.iconMaskable = found.maskable
+            e.iconChanged = true
+            e.reset = e.reset - Field.ICON
+            message = ctx.getString(R.string.main_larger_icon_found, SiteFetcher.iconSide(found.png))
+            updateEditPreview(e)
+        }
+    }
+
+    /** The same search for a new app: Wrappli's own only, since there is no app yet to ask. */
+    fun findLargerIcon(d: Draft) {
+        if (d.searchingIcon) return
+        d.searchingIcon = true
+        d.iconNote = null
+        scope.launch {
+            val than = SiteFetcher.iconSide(d.iconPng)
+            val found = runCatching { SiteFetcher.largerIcon(ctx, d.startUrl, than, alsoPhone = true) }.onFailure { android.util.Log.w("Wrappli", "larger icon: $it") }.getOrNull()
+            d.searchingIcon = false
+            if (found == null) { d.iconNote = ctx.getString(R.string.main_larger_icon_none); return@launch }
+            d.iconPng = found.png
+            d.iconUrl = found.url
+            d.iconMaskable = found.maskable
+            d.iconNote = ctx.getString(R.string.main_larger_icon_found, SiteFetcher.iconSide(found.png))
+            updateDraftPreview(d)
+        }
+    }
+
     // One field back to what the site says. Changing it again later makes it the user's again.
     fun resetLabel(e: EditState) { e.site.label?.let { e.label = it }; e.reset += Field.LABEL }
     fun resetColor(e: EditState) { e.themeHex = e.site.themeColor?.let(CssColor::toHex).orEmpty(); e.reset += Field.COLOR }
@@ -737,7 +870,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 message = ctx.getString(R.string.core_reading_site)
                 // The address in the form: it may have just been changed.
                 val address = UrlInput.normalize(e.startUrl, e.plainHttp)?.toString() ?: e.record.startUrl
-                val s = SiteFetcher.fetch(ctx, address) { st -> message = st.maxMs?.let { ctx.getString(R.string.core_step_up_to, st.text, it / 1000) } ?: st.text }
+                val s = SiteFetcher.fetch(ctx, address, onStep = { st -> message = st.maxMs?.let { ctx.getString(R.string.core_step_up_to, st.text, it / 1000) } ?: st.text })
                 if (s.redirectedAway) {
                     // A sign-in page, not the site: the app reads it after you sign in there.
                     e.askApp = true
@@ -900,9 +1033,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerAlways = e.readerAlways,
             autoRefresh = e.autoRefresh,
             autoRefreshBackground = e.autoRefreshBackground,
+            autoRefreshSaver = e.autoRefreshSaver,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
+            clearOnOpen = e.clearOnOpen,
             cameraSpace = e.cameraSpace,
             cameraSpaceTall = e.cameraSpaceTall,
             appLock = e.appLock,
@@ -960,7 +1095,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     private fun needsNewApk(e: EditState, record: AppRecord): Boolean {
         val r = e.record
         if (e.isNewCopy || installedVersionCode(r.packageName) == 0L) return true
-        if (r.templateVersion != AppFactory.templateVersion(ctx)) return true
+        if (r.templateVersion != AppFactory.templateVersion(ctx) || AppStore.isBehind(ctx, r)) return true
         if (record.label != r.label || record.plainHttp != r.plainHttp || record.linkHandlers != r.linkHandlers || record.filterHosts != r.filterHosts) return true
         if (!Uri.parse(record.startUrl).host.equals(Uri.parse(r.startUrl).host, ignoreCase = true)) return true
         if (record.iconMaskable != r.iconMaskable || record.iconBackground != r.iconBackground || record.iconShape != r.iconShape ||
@@ -998,9 +1133,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerAlways = e.readerAlways,
             autoRefresh = e.autoRefresh,
             autoRefreshBackground = e.autoRefreshBackground,
+            autoRefreshSaver = e.autoRefreshSaver,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
+            clearOnOpen = e.clearOnOpen,
             cameraSpace = e.cameraSpace,
             cameraSpaceTall = e.cameraSpaceTall,
             appLock = e.appLock,
@@ -1038,7 +1175,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     /** Whether [r]'s app (as installed) takes [key] (with [value]) from Wrappli without a new APK. */
     fun takesLive(r: AppRecord, key: String, value: String? = null): Boolean =
-        !isInstalled(r.packageName) || SettingVersions.supported(r.notesSeen, key, value)
+        !isInstalled(r.packageName) || (!AppStore.isBehind(ctx, r) && SettingVersions.supported(r.notesSeen, key, value))
 
     /** Tells the app its settings changed; it fetches them from [ShellLinkProvider]. */
     private fun sendSettings(pkg: String) {
@@ -1078,8 +1215,31 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     fun saveOrder() = AppOrder.set(ctx, apps.map { it.record.packageName })
 
-    fun open(pkg: String) {
-        ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    /** [from]: where its card or icon is in [view], so the app grows out of it, as from the home screen. */
+    /** The new app's screen is left: back home, where it glows and can be opened from a message. */
+    fun leaveCreating() {
+        val c = creating ?: return
+        creating = null
+        if (c.phase == Creating.Phase.READY) newApp = c.packageName
+        message = ""
+    }
+
+    /** Made here and never opened yet: a dot on its icon until it is. */
+    fun isUnopened(pkg: String) = pkg in unopenedApps
+    private var unopenedApps by mutableStateOf(ctx.getSharedPreferences("settings", Context.MODE_PRIVATE).getStringSet("unopened", emptySet()).orEmpty())
+    private fun unopened(pkg: String, on: Boolean) {
+        unopenedApps = if (on) unopenedApps + pkg else unopenedApps - pkg
+        ctx.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putStringSet("unopened", unopenedApps).apply()
+    }
+
+    fun open(pkg: String, view: android.view.View? = null, from: androidx.compose.ui.geometry.Rect? = null) {
+        if (pkg in unopenedApps) unopened(pkg, false)
+        if (newApp == pkg) newApp = null
+        val options = (if (view != null && from != null) android.app.ActivityOptions.makeScaleUpAnimation(view, from.left.toInt(), from.top.toInt(), from.width.toInt(), from.height.toInt()) else android.app.ActivityOptions.makeBasic())
+            // Android's opening screen with the app's icon, as from the home screen (opened by another app it is a plain color).
+            .apply { if (android.os.Build.VERSION.SDK_INT >= 33) setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_ICON) }.toBundle()
+        // The app itself makes it grow from the middle (Android lets no other app choose how it opens).
+        ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("net.wzmn.wrappli.extra.FROM_WRAPPLI", true), options) }
             ?: run { message = ctx.getString(R.string.core_cannot_open, pkg) }
     }
 
@@ -1112,11 +1272,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         return true
     }
 
-    /** Rebuilds every outdated app with the current template, one after another. */
-    fun updateAll() = rebuildAll(outdated)
+    /** Rebuilds every outdated app with the current template. */
+    fun updateAll() = rebuildAll(outdated, installed = true)
 
     /** Installs the apps of a restored backup that are not on the phone. */
-    fun installMissing() = rebuildAll(missing)
+    fun installMissing() = rebuildAll(missing, installed = false)
 
     /** "Not now" on the notice: keep the apps listed (each can still be installed from its menu). */
     fun hideMissing() {
@@ -1124,22 +1284,38 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         missing = emptyList()
     }
 
-    private fun rebuildAll(list: List<AppRecord>) {
+    /** [installed]: one removed from the phone before its turn is left alone. */
+    private fun rebuildAll(list: List<AppRecord>, installed: Boolean) {
         if (busy || list.isEmpty() || !ensureInstallPermission()) return
         updateQueue.clear()
         updateQueue.addAll(list)
         updateTotal = updateQueue.size
-        updateNext()
+        updating = emptySet()
+        asksEveryTime = false
+        confirmations.clear()
+        onlyInstalled = installed
+        continueUpdates()
     }
 
+    /**
+     * Most of an update's time is Android's: it compiles each app as it is installed, and does several
+     * at once when asked to. Where Android asks the user about every update (before 12), one at a time.
+     */
     private fun updateNext() {
-        val r = updateQueue.removeFirstOrNull() ?: return
-        val n = updateTotal - updateQueue.size
-        buildAndInstall(
-            r.copy(versionCode = r.versionCode + 1, updatedAt = System.currentTimeMillis()),
-            AppStore.icon(ctx, r.packageName),
-            progress = ctx.getString(R.string.core_progress_of, n, updateTotal),
-        )
+        val most = if (asksEveryTime || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) 1 else UPDATES_AT_ONCE
+        while (updating.size < most) {
+            // As it is now: its settings may have changed while it waited.
+            val r = AppStore.get(ctx, (updateQueue.removeFirstOrNull() ?: break).packageName) ?: continue
+            if (onlyInstalled && !isInstalled(r.packageName)) continue
+            updating = updating + r.packageName
+            val n = updateTotal - updateQueue.size
+            UpdateService.show(ctx, r.label, n, updateTotal)
+            buildAndInstall(
+                r.copy(versionCode = r.versionCode + 1, updatedAt = System.currentTimeMillis()),
+                AppStore.icon(ctx, r.packageName),
+                progress = ctx.getString(R.string.core_progress_of, n, updateTotal),
+            )
+        }
     }
 
     /**
@@ -1155,26 +1331,39 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     }
 
     fun onInstallEvent(e: InstallEvent) {
-        if (e !is InstallEvent.NeedsConfirmation) confirmation = null
+        if (e !is InstallEvent.NeedsConfirmation && (confirmingPackage == null || confirmingPackage == e.packageName)) {
+            confirmation = null
+            confirmingPackage = null
+        }
         // Wrappli itself ([SelfUpdate]): its own screen tells; when it worked, Android restarts Wrappli.
-        if (e is InstallEvent.Failure && e.packageName == ctx.packageName) { SelfUpdate.failed(ctx.getString(R.string.core_failed, e.message)); return }
+        if (e is InstallEvent.Failure && e.packageName == ctx.packageName) { SelfUpdate.failed(ctx.getString(R.string.core_failed, e.message)); askNext(); return }
         when (e) {
             is InstallEvent.NeedsConfirmation -> {
-                confirmation = e.confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                ctx.startActivity(confirmation)
+                asksEveryTime = true
+                confirmations.addLast(e.packageName to e.confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                askNext()
             }
             is InstallEvent.Success -> {
-                busy = false
-                installing = null
+                ended(e.packageName)
                 val pkg = e.packageName
+                outdated = outdated.filter { it.packageName != pkg }
+                missing = missing.filter { it.packageName != pkg }
                 if (pkg != null && !e.uninstalled) AppStore.get(ctx, pkg)?.let { r ->
                     HomeScreen.update(ctx, r)
+                    // A small icon: the daily look for a larger one starts now, not when the app is first opened
+                    // (it asks the app too, which may reach the site where Wrappli cannot). Not during "Update all".
+                    val side = SiteFetcher.iconSide(AppStore.siteIcon(ctx, pkg))
+                    if (updateTotal == 0 && side in 1 until SiteFetcher.SMALL_ICON && Field.ICON !in r.overrides) LargerIcons.lookLater(ctx, pkg, r.startUrl, side)
                 }
                 if (pkg != null && e.uninstalled) HomeScreen.disable(ctx, pkg)
                 if (e.uninstalled) {
                     message = ctx.getString(R.string.core_removed)
                 } else if (updateTotal > 0) {
-                    message = if (updateQueue.isEmpty()) ctx.getString(R.string.core_all_done) else message
+                    message = if (updateQueue.isEmpty() && updating.isEmpty()) ctx.getString(R.string.core_all_done) else message
+                } else if (creating?.packageName == e.packageName) {
+                    // Its own screen says it is ready, with Open: no line on the home screen.
+                    creating?.phase = Creating.Phase.READY
+                    message = ""
                 } else {
                     message = ctx.getString(R.string.core_installed)
                     justInstalled = e.packageName
@@ -1189,13 +1378,41 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 continueUpdates()
             }
             is InstallEvent.Failure -> {
-                busy = false; installing = null; message = ctx.getString(R.string.core_failed, e.message); lastError = message; refresh(); continueUpdates()
+                ended(e.packageName); message = ctx.getString(R.string.core_failed, e.message); lastError = message
+                creating?.takeIf { it.packageName == e.packageName }?.let { it.phase = Creating.Phase.FAILED; it.error = message }
+                refresh(); continueUpdates()
             }
         }
     }
 
     private fun continueUpdates() {
-        if (updateQueue.isNotEmpty()) updateNext() else updateTotal = 0
+        askNext()
+        if (updateQueue.isNotEmpty()) updateNext()
+        if (updateQueue.isEmpty() && updating.isEmpty() && updateTotal > 0) {
+            updateTotal = 0
+            busy = false
+            UpdateService.stop(ctx)
+            if (working === this) { working = null; scope.cancel() }
+        }
+    }
+
+    /** One install is over, well or not. */
+    private fun ended(pkg: String?) {
+        updating = if (pkg == null) emptySet() else updating - pkg
+        // "Update all" is one job until its last app: between two of them its button stays off, or a
+        // second tap starts over (and Android asks about every app it updated less than half a minute ago).
+        busy = updating.isNotEmpty() || updateQueue.isNotEmpty()
+        if (installing == pkg || pkg == null || updating.isEmpty()) installing = updating.firstOrNull()
+    }
+
+    private fun askNext() {
+        if (confirmation != null) return
+        val (pkg, intent) = confirmations.removeFirstOrNull() ?: return
+        confirmingPackage = pkg
+        confirmation = intent
+        // From the background Android may not show it: the notification says that the rest waits for it.
+        if (updateTotal > 0) UpdateService.show(ctx, pkg?.let { AppStore.get(ctx, it)?.label }.orEmpty(), updateTotal - updateQueue.size, updateTotal, waiting = true)
+        ctx.startActivity(intent)
     }
 
     private fun buildAndInstall(record0: AppRecord, iconPng: ByteArray?, siteIconPng: ByteArray? = null, progress: String = "") {
@@ -1214,17 +1431,21 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         message = ctx.getString(R.string.core_building, record.label, progress).trim()
         scope.launch {
             try {
-                val apk = withContext(Dispatchers.IO) {
-                    AppStore.save(ctx, record, iconPng, siteIconPng)
-                    AppFactory.build(ctx, record, iconPng)
+                // The same app may be asked for twice (its own "Update app" during "Update all"): its files are one set.
+                buildLocks.getOrPut(record.packageName) { Mutex() }.withLock {
+                    val apk = withContext(Dispatchers.IO) {
+                        AppStore.save(ctx, record, iconPng, siteIconPng)
+                        AppFactory.build(ctx, record, iconPng)
+                    }
+                    message = ctx.getString(R.string.core_installing, record.label, progress).trim()
+                    creating?.takeIf { it.packageName == record.packageName }?.phase = Creating.Phase.INSTALLING
+                    withContext(Dispatchers.IO) { Installer.install(ctx, apk, record.packageName) }
                 }
-                message = ctx.getString(R.string.core_installing, record.label, progress).trim()
-                withContext(Dispatchers.IO) { Installer.install(ctx, apk, record.packageName) }
             } catch (e: Exception) {
-                busy = false
-                installing = null
+                ended(record.packageName)
                 message = ctx.getString(R.string.core_failed_detail, e.javaClass.simpleName, e.message)
                 lastError = message
+                creating?.takeIf { it.packageName == record.packageName }?.let { it.phase = Creating.Phase.FAILED; it.error = message }
                 continueUpdates()
             }
             refresh()
@@ -1306,4 +1527,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         )
         return false
     }
+}
+
+/** A new app on its way: the site was read, its icon made, then it is installed ([ManagerController.creating]). */
+class Creating(val packageName: String, val label: String, val icon: Bitmap?) {
+    enum class Phase { BUILDING, INSTALLING, READY, FAILED }
+    var phase by mutableStateOf(Phase.BUILDING)
+    var error by mutableStateOf<String?>(null)
 }

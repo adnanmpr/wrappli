@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Tik om te zien wat er nieuw is en bij te werken</string>
     <string name="upd_blocked">Meldingen over nieuwe versies staan uit in Android</string>
     <string name="upd_allow">Toestaan</string>
+    <string name="upd_pre">Ook pre-releases</string>
+    <string name="upd_pre_desc">Testversies, voordat iedereen ze krijgt. Ze kunnen fouten bevatten.</string>
 </resources>

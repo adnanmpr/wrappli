@@ -69,3 +69,29 @@ class LinkDomainsTest {
         assertTrue(LinkDomains.parse("<html>").isEmpty)
     }
 }
+
+class LinksInTest {
+    /** What the regular expressions found before the plain walk replaced them. */
+    private fun old(html: String): List<String> {
+        val anchors = Regex("""<a\s[^>]*href=["'](https://[^"'\s>]+)""", RegexOption.IGNORE_CASE).findAll(html).map { it.groupValues[1] }
+        val any = Regex("""https://[A-Za-z0-9.-]+""").findAll(html).map { it.value }
+        return (anchors + any).distinct().take(2000).toList()
+    }
+
+    @org.junit.Test fun sameAsBefore() {
+        val html = """<html><body><a class="x" href="https://t.me/channel?x=1">t</a> <A HREF='https://fb.me/page'>f</A>
+            text https://youtu.be/abc and <a
+            href="https://example.com/a b">e</a> <a data-x="1">no</a> <link href="https://cdn.example.net/x.css">
+            "https://json.example.org/path"</body></html>"""
+        org.junit.Assert.assertEquals(old(html).toSet(), LinkDomains.linksIn(html).toSet())
+    }
+
+    @org.junit.Test fun realPageIsFast() {
+        val path = System.getenv("WRAPPLI_PERF_HTML") ?: return
+        val html = java.io.File(path).readText()
+        val t = System.nanoTime()
+        val found = LinkDomains.linksIn(html)
+        println("PERF linksIn ${(System.nanoTime() - t) / 1_000_000} ms, ${found.size}")
+        org.junit.Assert.assertEquals(old(html).toSet(), found.toSet())
+    }
+}

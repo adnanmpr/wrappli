@@ -69,7 +69,11 @@ object ApkEngine {
         }
     }
 
-    /** Copies the template with the manifest patched and files replaced; no signature yet. */
+    /**
+     * Copies the template with the manifest patched and files replaced; no signature yet.
+     * One at a time: ARSCLib keeps one text decoder for everybody, and two threads in it break each other.
+     */
+    @Synchronized
     fun writeUnsigned(template: File, spec: ShellSpec, out: File) {
         ZipFile(template).use { zip ->
             val replacements = LinkedHashMap<String, ByteArray>()
@@ -112,6 +116,7 @@ object ApkEngine {
     fun drawablePaths(table: TableBlock, name: String): List<String> = resourcePaths(table, "drawable", name)
 
     /** The template's own launcher icon (what an app without an icon of its own shows). */
+    @Synchronized
     fun placeholderIcon(template: File): LauncherIcon = ZipFile(template).use { zip ->
         val table = zip.getInputStream(zip.getEntry("resources.arsc")).use { TableBlock.load(it) }
         fun read(name: String) = zip.getInputStream(zip.getEntry(drawablePaths(table, name).first())).readBytes()

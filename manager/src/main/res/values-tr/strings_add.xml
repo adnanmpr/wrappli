@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Yeni uygulama</string>
+    <string name="add_field">Site adı veya adresi</string>
+    <string name="add_hint">Örneğin: Wikipedia ya da wikipedia.org</string>
+    <string name="add_open_address">Bu adresi aç</string>
+    <string name="add_none">Bu adla bir site bulunamadı. Adresini yazın, örneğin example.com</string>
+    <string name="add_failed">Şu anda arama yapılamıyor. Sitenin adresini yazın, örneğin example.com</string>
+    <string name="add_source">Adlar ve adresler Wikidata\'dan</string>
+    <string name="add_confusable">Bu adreste başka bir alfabenin harfleri var: doğru site olduğunu kontrol edin</string>
+    <string name="add_official">Resmî site</string>
+    <string name="add_ready">%1$s hazır</string>
+    <string name="add_creating">%1$s oluşturuluyor…</string>
+    <string name="add_step_read">Site okunuyor</string>
+    <string name="add_step_icon">Simge hazırlanıyor</string>
+    <string name="add_step_install">Yükleniyor</string>
+    <string name="add_open">Aç</string>
+    <string name="read_reading">Site okunuyor…</string>
+    <string name="read_step_open">Site açılıyor</string>
+    <string name="read_step_name">Ad ve renkler</string>
+    <string name="read_step_icon">Simge</string>
+</resources>

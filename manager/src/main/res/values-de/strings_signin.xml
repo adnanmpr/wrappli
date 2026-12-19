@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Anmelden über eine andere App</string>
+    <string name="oal_sign_intro">Wenn eine Website die Anmeldung mit dem Konto einer anderen Website anbietet und du für diese eine Wrappli-App hast:</string>
+    <string name="oal_note_57">Bietet eine Website die Anmeldung über eine andere an (\"Mit GitHub anmelden\"), geht das in deiner App für diese Website, in der du schon angemeldet bist; du wirst vorher gefragt. Beide Apps müssen aktualisiert sein.</string>
+</resources>

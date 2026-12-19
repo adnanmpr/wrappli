@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Обновления ваших приложений</string>
     <string name="main_reorder_hint">Перетащите приложения в нужном порядке.</string>
     <string name="main_your_apps">Ваши приложения</string>
-    <string name="main_add_app">"+  Добавить приложение"</string>
+    <string name="main_add_app">"Добавить приложение"</string>
     <string name="main_confirm_install">Подтвердить установку</string>
     <string name="main_open_app">Открыть приложение</string>
     <string name="main_open_this_link">Открыть эту ссылку</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Продолжать воспроизведение в фоне</string>
     <string name="main_bg_play_desc">Звук и видео не прерываются, когда вы выходите из приложения</string>
     <string name="main_floating_video">Плавающее окно видео</string>
-    <string name="main_floating_video_desc">Видео на весь экран продолжается в маленьком окне, когда вы выходите из приложения</string>
+    <string name="main_floating_video_desc">Видео, которое вы смотрите, продолжается в маленьком окне, когда вы выходите из приложения</string>
     <string name="main_notif_ask">Сайт, который хочет отправлять уведомления, сначала спрашивает вас</string>
     <string name="main_notif_off_desc">Выкл.: ни один сайт в этом приложении не может запрашивать уведомления, а подписки прекращаются</string>
     <string name="main_site_permissions_help">Заранее ничего не разрешено: когда сайту нужно одно из этих разрешений, приложение спрашивает вас, только для этого сайта. Отключите тип разрешений, и ни один сайт в этом приложении не сможет даже запросить его.</string>
@@ -285,4 +285,8 @@
         <item quantity="many">%1$d адресов</item>
         <item quantity="other">%1$d адреса</item>
     </plurals>
+    <string name="main_larger_icon">Найти значок в высоком разрешении</string>
+    <string name="main_larger_icon_searching">Поиск…</string>
+    <string name="main_larger_icon_none">На сайте нет значка крупнее.</string>
+    <string name="main_larger_icon_found">Найден значок %1$d пикселей. Сохраните, чтобы оставить его.</string>
 </resources>

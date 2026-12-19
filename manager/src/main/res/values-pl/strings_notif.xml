@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Czyść przy otwarciu</string>
+    <string name="notif_clear_desc">Otwarcie aplikacji z jej ikony usuwa jej powiadomienia z listy w telefonie</string>
+    <string name="notif_note_55">Otwarcie aplikacji z jej ikony może usuwać jej powiadomienia (domyślnie wyłączone: Ustawienia, Powiadomienia). Strona może też sama usuwać swoje powiadomienia.</string>
+    <string name="notif_note_56">Powiadomienia przychodzą także przy włączonym oszczędzaniu baterii.</string>
+</resources>

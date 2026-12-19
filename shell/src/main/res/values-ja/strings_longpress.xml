@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">リンクのテキストをコピー</string>
+    <string name="download_link">リンクをダウンロード</string>
+    <string name="copy_image">画像をコピー</string>
+    <string name="share_image">画像を共有</string>
+    <string name="download_image">画像をダウンロード</string>
+    <string name="download_video">動画をダウンロード</string>
+    <string name="copy_video_address">動画のアドレスをコピー</string>
+    <string name="image">画像</string>
+    <string name="download">ダウンロード</string>
+    <string name="print">印刷</string>
+</resources>

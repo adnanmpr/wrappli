@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">אפליקציה חדשה</string>
+    <string name="add_field">שם האתר או כתובתו</string>
+    <string name="add_hint">לדוגמה: Wikipedia, או wikipedia.org</string>
+    <string name="add_open_address">פתיחת הכתובת הזו</string>
+    <string name="add_none">לא נמצא אתר בשם הזה. אפשר להקליד את הכתובת שלו, לדוגמה example.com</string>
+    <string name="add_failed">החיפוש לא זמין כרגע. אפשר להקליד את כתובת האתר, לדוגמה example.com</string>
+    <string name="add_source">שמות וכתובות מ-Wikidata</string>
+    <string name="add_confusable">בכתובת הזו יש אותיות מאלפבית אחר: כדאי לוודא שזה האתר הנכון</string>
+    <string name="add_official">האתר הרשמי</string>
+    <string name="add_ready">%1$s מוכנה</string>
+    <string name="add_creating">יוצרים את %1$s…</string>
+    <string name="add_step_read">קוראים את האתר</string>
+    <string name="add_step_icon">מכינים את הסמל</string>
+    <string name="add_step_install">מתקינים</string>
+    <string name="add_open">פתיחה</string>
+    <string name="read_reading">קוראים את האתר…</string>
+    <string name="read_step_open">פתיחת האתר</string>
+    <string name="read_step_name">שם וצבעים</string>
+    <string name="read_step_icon">סמל</string>
+</resources>

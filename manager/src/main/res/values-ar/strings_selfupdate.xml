@@ -16,4 +16,6 @@
     <string name="upd_notif_text">اضغط لرؤية الجديد والتحديث</string>
     <string name="upd_blocked">إشعارات الإصدارات الجديدة متوقفة في Android</string>
     <string name="upd_allow">سماح</string>
+    <string name="upd_pre">تضمين الإصدارات التجريبية</string>
+    <string name="upd_pre_desc">نسخ للاختبار قبل أن تصل إلى الجميع. قد تحتوي على أخطاء.</string>
 </resources>

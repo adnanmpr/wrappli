@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cover_note_69">Hasta que el sitio muestra algo, aparece su icono con un anillo de carga en lugar de una página en blanco.</string>
+    <string name="ext_note_70">Una extensión puede compartirse entre todas las apps: sus ajustes y datos se guardan una sola vez, en Wrappli.</string>
+</resources>

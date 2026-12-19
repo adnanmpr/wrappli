@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">बैकग्राउंड में चलाते रहें?</string>
+    <string name="keep_video_title">छोटी विंडो में देखते रहें?</string>
+    <string name="keep_playing_text">ऐप छोड़ने पर प्लेबैक रुक गया। इसे ऐप की सेटिंग में चालू किया जा सकता है।</string>
+    <string name="keep_playing_no">नहीं, धन्यवाद</string>
+</resources>

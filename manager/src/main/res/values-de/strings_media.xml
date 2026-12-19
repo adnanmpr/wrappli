@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">Die Karte „Aktuelle Wiedergabe“ zeigt das Cover und einen Fortschrittsbalken zum Ziehen.</string>
+    <string name="media_note_62">Verlässt du die App, während du ein Video ansiehst, läuft es in einem kleinen Fenster weiter, auch ohne Vollbild, und nur das Video ist darin zu sehen.</string>
+</resources>

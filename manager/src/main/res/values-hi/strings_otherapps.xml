@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">दूसरे ऐप्स में लिंक…</string>
-    <string name="oal_title">दूसरे ऐप्स में लिंक</string>
-    <string name="oal_intro">जब आप अपने किसी ऐप में किसी दूसरी साइट के लिंक पर टैप करते हैं और फ़ोन का कोई ऐप उस साइट को खोलता है (मैप्स, वीडियो या कोई दूसरा Wrappli ऐप), सिर्फ़ ब्राउज़र नहीं:</string>
+    <string name="oal_title">बाहरी लिंक</string>
+    <string name="oal_intro">जब फ़ोन में लिंक के लिए कोई ऐप हो, जैसे YouTube या मैप ऐप।</string>
     <string name="oal_mode_ask">हर बार पूछें</string>
-    <string name="oal_mode_open">हमेशा दूसरे ऐप में खोलें</string>
-    <string name="oal_mode_stay">हमेशा Wrappli में रहें</string>
-    <string name="oal_apps">जिन ऐप्स के बारे में आपने तय किया</string>
+    <string name="oal_mode_open">हमेशा</string>
+    <string name="oal_mode_stay">कभी नहीं</string>
+    <string name="oal_apps">सहेजे गए विकल्प</string>
     <string name="oal_apps_none">अभी कोई नहीं। जब कोई ऐप पूछे, \"हमेशा ऐसा करें\" चुनें और ऐप यहाँ जुड़ जाएगा।</string>
     <string name="oal_app_open">उस ऐप में खुलता है</string>
     <string name="oal_app_stay">Wrappli में रहता है</string>
     <string name="oal_change">बदलें</string>
     <string name="oal_forget">%1$s भूल जाएँ</string>
     <string name="oal_mode_note">किसी खास ऐप के लिए चुनाव सामान्य चुनाव से पहले आता है।</string>
-    <string name="oal_note_50">किसी दूसरी साइट का लिंक, जिसे आपके फ़ोन का कोई ऐप खोलता है (मैप्स, वीडियो…), उस ऐप में खुल सकता है; पहले आपसे पूछा जाता है। बदलने के लिए: Wrappli → दूसरे ऐप्स में लिंक।</string>
+    <string name="oal_note_50">किसी दूसरी साइट का लिंक, जिसे आपके फ़ोन का कोई ऐप खोलता है (मैप्स, वीडियो…), उस ऐप में खुल सकता है; पहले आपसे पूछा जाता है। बदलने के लिए: Wrappli → बाहरी लिंक।</string>
+    <string name="oal_sites">चुनी हुई साइटें</string>
+    <string name="oal_sites_help">इन साइटों के लिंक आपके सभी ऐप्स से आपके चुने हुए ऐप या ब्राउज़र में खुलते हैं।</string>
+    <string name="oal_site_add">साइट जोड़ें</string>
+    <string name="oal_site_app">इससे खोलें</string>
+    <string name="oal_note_59">आपकी चुनी हुई साइटों के लिंक किसी ब्राउज़र या ऐप में खुल सकते हैं, हमेशा या पूछने के बाद। सेट करने के लिए: Wrappli → सेटिंग → बाहरी लिंक।</string>
+    <string name="oal_installed">इंस्टॉल किए गए ऐप में खोलें</string>
 </resources>

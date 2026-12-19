@@ -16,4 +16,6 @@
     <string name="upd_notif_text">برای دیدن تازه‌ها و به‌روزرسانی ضربه بزنید</string>
     <string name="upd_blocked">اعلان‌های نسخه‌های تازه در Android خاموش است</string>
     <string name="upd_allow">اجازه دادن</string>
+    <string name="upd_pre">شامل نسخه‌های پیش‌انتشار</string>
+    <string name="upd_pre_desc">نسخه‌های آزمایشی، پیش از آنکه به دست همه برسند. ممکن است خطا داشته باشند.</string>
 </resources>

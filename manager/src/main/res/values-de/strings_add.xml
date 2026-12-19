@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Neue App</string>
+    <string name="add_field">Name oder Adresse der Website</string>
+    <string name="add_hint">Zum Beispiel: Wikipedia oder wikipedia.org</string>
+    <string name="add_open_address">Diese Adresse öffnen</string>
+    <string name="add_none">Keine Website mit diesem Namen gefunden. Gib ihre Adresse ein, zum Beispiel example.com</string>
+    <string name="add_failed">Suche gerade nicht möglich. Gib die Adresse der Website ein, zum Beispiel example.com</string>
+    <string name="add_source">Namen und Adressen aus Wikidata</string>
+    <string name="add_confusable">Buchstaben aus einem anderen Alphabet in dieser Adresse: prüfe, ob es die gemeinte Website ist</string>
+    <string name="add_official">Offizielle Website</string>
+    <string name="add_ready">%1$s ist bereit</string>
+    <string name="add_creating">%1$s wird erstellt…</string>
+    <string name="add_step_read">Website wird gelesen</string>
+    <string name="add_step_icon">Symbol wird erstellt</string>
+    <string name="add_step_install">Wird installiert</string>
+    <string name="add_open">Öffnen</string>
+    <string name="read_reading">Website wird gelesen…</string>
+    <string name="read_step_open">Website öffnen</string>
+    <string name="read_step_name">Name und Farben</string>
+    <string name="read_step_icon">Symbol</string>
+</resources>

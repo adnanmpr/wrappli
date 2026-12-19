@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Wissen bij openen</string>
+    <string name="notif_clear_desc">Als je de app via het pictogram opent, verdwijnen de meldingen ervan uit de lijst van de telefoon</string>
+    <string name="notif_note_55">Een app via het pictogram openen kan de meldingen ervan wissen (uit tot je het aanzet: Instellingen, Meldingen). Een site kan ook zelf zijn meldingen verwijderen.</string>
+    <string name="notif_note_56">Meldingen komen ook aan als batterijbesparing aanstaat.</string>
+</resources>

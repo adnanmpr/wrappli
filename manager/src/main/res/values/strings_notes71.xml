@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_note_71">Floating video: reels no longer stop in it, it opens without a flicker, closing it stops the video, and play works from the lock screen.</string>
+    <string name="popup_note_72">A site opened over the app: its videos go full screen and into the floating window, and its menu has everything the app\'s menu has.</string>
+</resources>

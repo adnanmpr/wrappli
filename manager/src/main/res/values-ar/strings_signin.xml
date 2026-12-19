@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">تسجيل الدخول عبر تطبيق آخر</string>
+    <string name="oal_sign_intro">عندما يعرض موقع تسجيل الدخول بحساب موقع آخر، ولديك تطبيق Wrappli لذلك الموقع:</string>
+    <string name="oal_note_57">عندما يعرض موقع تسجيل الدخول عبر موقع آخر (\"الدخول بواسطة GitHub\")، يمكن فعل ذلك في تطبيقك لذلك الموقع حيث سجّلت الدخول من قبل؛ وستُسأل أولًا. يجب تحديث التطبيقين.</string>
+</resources>

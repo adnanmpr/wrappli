@@ -198,6 +198,7 @@ class ReaderActivity : Activity() {
             settings.textZoom = prefs.getInt(KEY_SIZE, 100)
             setBackgroundColor(bg)
             webViewClient = object : WebViewClient() {
+                override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail) = RendererGone.survive().also { if (it) finish() }
                 // A link in the article: back to the app, which opens it.
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     setResult(RESULT_OK, Intent().putExtra(EXTRA_URL, request.url.toString()))

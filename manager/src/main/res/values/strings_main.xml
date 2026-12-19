@@ -31,7 +31,7 @@
     <string name="main_updates_from_apps">Updates from your apps</string>
     <string name="main_reorder_hint">Drag the apps into the order you want.</string>
     <string name="main_your_apps">Your apps</string>
-    <string name="main_add_app">"+  Add app"</string>
+    <string name="main_add_app">"Add app"</string>
     <string name="main_confirm_install">Confirm install</string>
     <string name="main_open_app">Open app</string>
     <string name="main_open_this_link">Open this link</string>
@@ -145,7 +145,7 @@
     <string name="main_bg_play">Keep playing in the background</string>
     <string name="main_bg_play_desc">Audio and video go on when you leave the app</string>
     <string name="main_floating_video">Floating video window</string>
-    <string name="main_floating_video_desc">A video in full screen goes on in a small window when you leave the app</string>
+    <string name="main_floating_video_desc">A video you are watching goes on in a small window when you leave the app</string>
     <string name="main_notif_ask">A site that wants to send notifications asks you first</string>
     <string name="main_notif_off_desc">Off: no site in this app can ask, and subscriptions end</string>
     <string name="main_site_permissions_help">Nothing is allowed in advance: when a site needs one of these, the app asks you, for that site only. Turn a kind off and no site in this app can even ask.</string>
@@ -296,4 +296,8 @@
         <item quantity="one">%1$d address</item>
         <item quantity="other">%1$d addresses</item>
     </plurals>
+    <string name="main_larger_icon">Find a high-resolution icon</string>
+    <string name="main_larger_icon_searching">Looking…</string>
+    <string name="main_larger_icon_none">No larger icon on the site.</string>
+    <string name="main_larger_icon_found">Found an icon of %1$d pixels. Save to keep it.</string>
 </resources>

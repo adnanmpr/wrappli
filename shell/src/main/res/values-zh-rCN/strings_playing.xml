@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">在后台继续播放？</string>
+    <string name="keep_video_title">在小窗口中继续观看？</string>
+    <string name="keep_playing_text">离开应用时播放已停止。你可以在应用的设置中开启此功能。</string>
+    <string name="keep_playing_no">不用了</string>
+</resources>

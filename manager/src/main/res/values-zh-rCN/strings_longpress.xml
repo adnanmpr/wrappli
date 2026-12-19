@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">长按菜单现在还可以复制、分享和下载图片，以及下载链接和视频。</string>
+    <string name="press_note_64">当打开的页面本身就是图片或视频时，可以从应用菜单下载。</string>
+    <string name="press_note_65">在浏览器中打开时，页面不会再回到本应用中打开。</string>
+    <string name="press_note_66">从应用内更新后，应用会带着历史记录回到同一页面，因此仍可返回上一页。</string>
+    <string name="press_note_67">长按菜单的每个操作旁都会显示图标。</string>
+    <string name="press_note_68">可以通过菜单中的按钮打印页面或将其保存为 PDF。</string>
+</resources>

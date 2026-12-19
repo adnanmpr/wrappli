@@ -47,6 +47,8 @@ class UpdateActivity : ComponentActivity() {
             WrappliTheme(colorScheme = appColors(ctx, ThemeSetting.isDark())) {
                 LaunchedEffect(Unit) {
                     Installer.events.collect { e ->
+                        // Another app's, from "Update all" behind this window.
+                        if (e.packageName != null && e.packageName != pkg) return@collect
                         controller.onInstallEvent(e)
                         if (e is InstallEvent.Success && e.packageName == pkg) { AppLauncher.reopen(this@UpdateActivity, pkg, record.startUrl, url); finish() }
                     }

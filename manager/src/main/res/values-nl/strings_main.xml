@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Updates van je apps</string>
     <string name="main_reorder_hint">Sleep de apps in de gewenste volgorde.</string>
     <string name="main_your_apps">Je apps</string>
-    <string name="main_add_app">"+  App toevoegen"</string>
+    <string name="main_add_app">"App toevoegen"</string>
     <string name="main_confirm_install">Installatie bevestigen</string>
     <string name="main_open_app">App openen</string>
     <string name="main_open_this_link">Deze link openen</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Op de achtergrond blijven afspelen</string>
     <string name="main_bg_play_desc">Audio en video gaan door als je de app verlaat</string>
     <string name="main_floating_video">Zwevend videovenster</string>
-    <string name="main_floating_video_desc">Een video op volledig scherm gaat door in een klein venster als je de app verlaat</string>
+    <string name="main_floating_video_desc">De video die je bekijkt gaat door in een klein venster als je de app verlaat</string>
     <string name="main_notif_ask">Een site die meldingen wil sturen, vraagt dit eerst aan jou</string>
     <string name="main_notif_off_desc">Uit: geen enkele site in deze app kan vragen, en abonnementen eindigen</string>
     <string name="main_site_permissions_help">Niets is vooraf toegestaan: als een site een van deze dingen nodig heeft, vraagt de app het jou, alleen voor die site. Zet een soort uit en geen enkele site in deze app kan er nog om vragen.</string>
@@ -277,4 +277,8 @@
         <item quantity="one">%1$d adres</item>
         <item quantity="other">%1$d adressen</item>
     </plurals>
+    <string name="main_larger_icon">Pictogram in hoge resolutie zoeken</string>
+    <string name="main_larger_icon_searching">Zoeken…</string>
+    <string name="main_larger_icon_none">Geen groter pictogram op de site.</string>
+    <string name="main_larger_icon_found">Pictogram van %1$d pixels gevonden. Sla op om het te houden.</string>
 </resources>

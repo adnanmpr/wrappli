@@ -14,7 +14,6 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
-import kotlin.concurrent.thread
 
 /**
  * The home screen widget "Wrappli apps": every app Wrappli made that is installed, as its
@@ -49,6 +48,9 @@ class AppsWidget : AppWidgetProvider() {
         }
 
         private var previewed: List<String>? = null
+        /** One at a time, and after a burst of changes ("Update all") only once: each draws every app's icon. */
+        private val previews = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "widget-preview").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } }
+        private var next: java.util.concurrent.ScheduledFuture<*>? = null
 
         /**
          * The widget picker shows the user's own apps (Android 15+; before that, and with no apps,
@@ -57,30 +59,37 @@ class AppsWidget : AppWidgetProvider() {
          */
         private fun updatePreview(ctx: Context, m: AppWidgetManager) {
             if (Build.VERSION.SDK_INT < 35) return
-            thread(name = "widget-preview") {
-                runCatching {
-                    val me = ComponentName(ctx, AppsWidget::class.java)
-                    val home = AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
-                    val apps = widgetApps(ctx).take(8)
-                    val now = apps.map { it.pkg + it.label }
-                    synchronized(this) { if (now == previewed) return@thread; previewed = now }
-                    if (apps.isEmpty()) { m.removeWidgetPreview(me, home); return@thread }
-                    val v = RemoteViews(ctx.packageName, R.layout.widget_preview)
-                    listOf(R.id.widget_preview_row1, R.id.widget_preview_row2).forEachIndexed { i, row ->
-                        v.removeAllViews(row)
-                        val part = apps.drop(i * 4).take(4)
-                        // Empty places keep the icons of a short row in their columns.
-                        if (part.isNotEmpty()) for (n in 0 until 4) v.addView(row, RemoteViews(ctx.packageName, R.layout.widget_preview_app).apply {
-                            part.getOrNull(n)?.let { e ->
-                                e.icon?.let { setImageViewBitmap(R.id.widget_app_icon, it) }
-                                setTextViewText(R.id.widget_app_label, e.label)
-                            }
-                        })
-                    }
-                    // Refused (too many this hour): the next refresh tries again.
-                    if (!m.setWidgetPreview(me, home, v)) previewed = null
-                }.onFailure { previewed = null; android.util.Log.w("Wrappli", "widget preview", it) }
+            synchronized(this) {
+                next?.cancel(false)
+                next = previews.schedule({ drawPreview(ctx, m) }, 5, java.util.concurrent.TimeUnit.SECONDS)
             }
+        }
+
+        @androidx.annotation.RequiresApi(35)
+        private fun drawPreview(ctx: Context, m: AppWidgetManager) {
+            runCatching {
+                val me = ComponentName(ctx, AppsWidget::class.java)
+                val home = AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
+                val apps = widgetApps(ctx).take(8)
+                val now = apps.map { it.pkg + it.label }
+                if (now == previewed) return
+                previewed = now
+                if (apps.isEmpty()) { m.removeWidgetPreview(me, home); return }
+                val v = RemoteViews(ctx.packageName, R.layout.widget_preview)
+                listOf(R.id.widget_preview_row1, R.id.widget_preview_row2).forEachIndexed { i, row ->
+                    v.removeAllViews(row)
+                    val part = apps.drop(i * 4).take(4)
+                    // Empty places keep the icons of a short row in their columns.
+                    if (part.isNotEmpty()) for (n in 0 until 4) v.addView(row, RemoteViews(ctx.packageName, R.layout.widget_preview_app).apply {
+                        part.getOrNull(n)?.let { e ->
+                            e.icon?.let { setImageViewBitmap(R.id.widget_app_icon, it) }
+                            setTextViewText(R.id.widget_app_label, e.label)
+                        }
+                    })
+                }
+                // Refused (too many this hour): the next refresh tries again.
+                if (!m.setWidgetPreview(me, home, v)) previewed = null
+            }.onFailure { previewed = null; android.util.Log.w("Wrappli", "widget preview", it) }
         }
     }
 }

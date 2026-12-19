@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">ניקוי בפתיחה</string>
+    <string name="notif_clear_desc">פתיחת האפליקציה מהאייקון שלה מסירה את ההתראות שלה מהרשימה של הטלפון</string>
+    <string name="notif_note_55">פתיחת אפליקציה מהאייקון שלה יכולה לנקות את ההתראות שלה (כבוי עד שמדליקים: הגדרות, התראות). גם אתר יכול להסיר את ההתראות שלו בעצמו.</string>
+    <string name="notif_note_56">התראות מגיעות גם כשחיסכון בסוללה פועל.</string>
+</resources>

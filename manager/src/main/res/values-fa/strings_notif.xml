@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">پاک کردن هنگام باز شدن</string>
+    <string name="notif_clear_desc">باز کردن برنامه از نمادش، اعلان‌های آن را از فهرست تلفن برمی‌دارد</string>
+    <string name="notif_note_55">باز کردن برنامه از نمادش می‌تواند اعلان‌های آن را پاک کند (خاموش است تا روشنش کنید: تنظیمات، اعلان‌ها). سایت هم می‌تواند اعلان‌های خودش را بردارد.</string>
+    <string name="notif_note_56">اعلان‌ها وقتی صرفه‌جویی باتری روشن است هم می‌رسند.</string>
+</resources>

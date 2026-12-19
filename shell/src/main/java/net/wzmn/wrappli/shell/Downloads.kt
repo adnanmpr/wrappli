@@ -121,7 +121,9 @@ class Downloads(private val activity: Activity) {
                 if (conn.responseCode !in 200..299) throw Exception("HTTP ${conn.responseCode}")
                 // The server's own name and type, when it gives them after redirects.
                 val name = conn.getHeaderField("Content-Disposition")
-                    ?.let { URLUtil.guessFileName(conn.url.toString(), it, conn.contentType) } ?: guessed
+                    ?.let { URLUtil.guessFileName(conn.url.toString(), it, conn.contentType) }
+                    // An address without a file name in it (most pictures): named after what the server sent.
+                    ?: if (guessed.endsWith(".bin")) URLUtil.guessFileName(conn.url.toString(), null, conn.contentType?.substringBefore(';')?.trim()) else guessed
                 val type = conn.contentType?.substringBefore(';')?.trim()?.takeIf { it.isNotEmpty() } ?: mimeType
                 conn.inputStream.use { save(it, name, type) }
             } finally {
@@ -132,14 +134,44 @@ class Downloads(private val activity: Activity) {
         }
     }
 
+    /** The picture at [url], for copying or sharing; [then] on the main thread, only if it was read. */
+    fun picture(web: WebView, url: String, then: (Uri) -> Unit) {
+        val agent = web.settings.userAgentString
+        val referer = web.url
+        thread(name = "wrappli-picture") {
+            runCatching {
+                val (bytes, type) = if (url.startsWith("data:", ignoreCase = true)) dataOf(url) else {
+                    val conn = URL(url).openConnection() as HttpURLConnection
+                    conn.connectTimeout = 20_000
+                    conn.readTimeout = 60_000
+                    conn.setRequestProperty("User-Agent", agent)
+                    CookieManager.getInstance().getCookie(url)?.let { conn.setRequestProperty("Cookie", it) }
+                    referer?.let { conn.setRequestProperty("Referer", it) }
+                    try {
+                        if (conn.responseCode !in 200..299) throw Exception("HTTP ${conn.responseCode}")
+                        conn.inputStream.use { it.readBytes() } to conn.contentType?.substringBefore(';')?.trim()
+                    } finally { conn.disconnect() }
+                }
+                // A sign-in page in place of the picture is not one.
+                if (type != null && !type.startsWith("image/") && type != "application/octet-stream") throw Exception(type)
+                PictureProvider.keep(activity, bytes, type)
+            }.onSuccess { main.post { then(it) } }.onFailure { toast(activity.getString(R.string.download_failed, activity.getString(R.string.image))) }
+        }
+    }
+
+    private fun dataOf(url: String): Pair<ByteArray, String?> {
+        val comma = url.indexOf(',')
+        val header = url.substring(5, comma)
+        val bytes = if (header.endsWith(";base64")) Base64.decode(url.substring(comma + 1), Base64.DEFAULT)
+        else Uri.decode(url.substring(comma + 1)).toByteArray()
+        return bytes to header.substringBefore(';').ifEmpty { null }
+    }
+
     private fun saveData(url: String, name: String, mimeType: String?) {
         try {
-            val comma = url.indexOf(',')
-            val header = url.substring(5, comma)
-            val bytes = if (header.endsWith(";base64")) Base64.decode(url.substring(comma + 1), Base64.DEFAULT)
-            else Uri.decode(url.substring(comma + 1)).toByteArray()
-            val type = header.substringBefore(';').ifEmpty { null } ?: mimeType
-            save(bytes.inputStream(), name, type)
+            val (bytes, own) = dataOf(url)
+            val type = own ?: mimeType
+            save(bytes.inputStream(), if (name.endsWith(".bin") && own != null) URLUtil.guessFileName("https://x/image", null, own) else name, type)
         } catch (_: Exception) {
             toast(activity.getString(R.string.download_failed, name))
         }

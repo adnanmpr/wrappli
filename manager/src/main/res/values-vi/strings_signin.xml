@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Đăng nhập qua ứng dụng khác</string>
+    <string name="oal_sign_intro">Khi một trang web cho đăng nhập bằng tài khoản của trang khác và bạn có ứng dụng Wrappli của trang đó:</string>
+    <string name="oal_note_57">Khi một trang web cho đăng nhập bằng trang khác (\"Đăng nhập bằng GitHub\"), bạn có thể làm việc đó trong ứng dụng của trang ấy, nơi bạn đã đăng nhập; bạn sẽ được hỏi trước. Cần cập nhật cả hai ứng dụng.</string>
+</resources>

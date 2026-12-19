@@ -31,6 +31,8 @@ class AppSettingsActivity : ComponentActivity() {
     companion object {
         const val EXTRA_PKG = "net.wzmn.wrappli.extra.PKG"
         const val EXTRA_URL = "net.wzmn.wrappli.extra.URL"
+        /** Opened on one group of settings: "media". */
+        const val EXTRA_PAGE = "net.wzmn.wrappli.extra.PAGE"
         /** Opened from the app's greyed "Block ads": Wrappli's ad blocking screen first. */
         const val EXTRA_AD_BLOCK = "net.wzmn.wrappli.extra.AD_BLOCK"
     }
@@ -66,7 +68,7 @@ class AppSettingsActivity : ComponentActivity() {
                     if (AdBlockNav.open) {
                         AdBlockScreen { if (fromAdBlock) finish() else AdBlockNav.open = false }
                     } else if (e != null) {
-                        EditScreen(controller, e, onBack = ::finish)
+                        EditScreen(controller, e, openOn = intent.getStringExtra(EXTRA_PAGE), onBack = ::finish)
                     } else if (controller.busy) {
                         // Saved what needs the app built again: wait for the install, then the app opens.
                         Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {

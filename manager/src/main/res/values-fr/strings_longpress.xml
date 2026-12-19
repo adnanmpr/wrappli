@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">Le menu d\'appui prolongé permet désormais aussi de copier, partager et télécharger des images, et de télécharger des liens et des vidéos.</string>
+    <string name="press_note_64">Quand la page ouverte est une image ou une vidéo, le menu de l\'application permet de la télécharger.</string>
+    <string name="press_note_65">L\'ouverture dans le navigateur n\'ouvre plus la page dans l\'application elle-même.</string>
+    <string name="press_note_66">Après une mise à jour lancée depuis l\'application, celle-ci revient à la même page avec son historique : le retour en arrière fonctionne toujours.</string>
+    <string name="press_note_67">Le menu d\'appui prolongé affiche une icône à côté de chaque action.</string>
+    <string name="press_note_68">Une page peut être imprimée ou enregistrée en PDF avec le bouton du menu.</string>
+</resources>

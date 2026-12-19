@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Ketuk untuk melihat yang baru dan memperbarui</string>
     <string name="upd_blocked">Notifikasi versi baru dimatikan di Android</string>
     <string name="upd_allow">Izinkan</string>
+    <string name="upd_pre">Sertakan pra-rilis</string>
+    <string name="upd_pre_desc">Versi uji, sebelum semua orang mendapatkannya. Mungkin ada bug.</string>
 </resources>

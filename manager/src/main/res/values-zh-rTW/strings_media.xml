@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">正在播放的卡片會顯示封面和可拖曳的進度列。</string>
+    <string name="media_note_62">觀看影片時離開應用程式，影片會在小視窗中繼續播放，無需全螢幕，且視窗中只顯示影片。</string>
+</resources>

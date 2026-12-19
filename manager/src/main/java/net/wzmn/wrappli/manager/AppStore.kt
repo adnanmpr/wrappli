@@ -138,10 +138,14 @@ data class AppRecord(
     val readerAlways: Boolean = false,
     val autoRefresh: Boolean = false,
     val autoRefreshBackground: Boolean = false,
+    /** The refresh in the background also with the battery saver on ([SaverRefresh]). */
+    val autoRefreshSaver: Boolean = false,
     val autoRefreshEvery: Int = 60,
     val readerLinks: Boolean = true,
     /** On a TV: the remote's arrows jump between links; off, they move a pointer. */
     val tvLinks: Boolean = true,
+    /** Opening the app from its icon takes its notifications away. */
+    val clearOnOpen: Boolean = false,
     /** In full screen, a strip keeps the page clear of the camera cut-out, and its color ([CameraSpace]). */
     val cameraSpace: String = CameraSpace.OFF,
     /** The strip as tall as Android gives the cut-out (the status bar's height), not just past the camera. */
@@ -259,6 +263,7 @@ object AppStore {
         writeAtomic(File(dir(ctx), "${r.packageName}.json"), Json.write(toJson(r)).toByteArray())
         _version.value++
         runCatching { LegacyPushNames.update(ctx) }
+        runCatching { SaverRefresh.schedule(ctx) }
     }
 
     fun icon(ctx: Context, pkg: String): ByteArray? = File(dir(ctx), "$pkg.png").takeIf { it.exists() }?.readBytes()
@@ -286,8 +291,10 @@ object AppStore {
         File(dir(ctx), "$pkg.png").delete()
         File(dir(ctx), "$pkg.site.png").delete()
         File(dir(ctx), "$pkg$SCRIPTS").delete()
+        runCatching { ExtensionStore.forgetApp(ctx, pkg) }
         deletePending(ctx, pkg)
         runCatching { LegacyPushNames.update(ctx) }
+        runCatching { SaverRefresh.schedule(ctx) }
     }
 
     @Synchronized fun savePending(ctx: Context, p: PendingUpdate, iconPng: ByteArray?) {
@@ -347,6 +354,10 @@ object AppStore {
      * belong to a valid record in [files] are taken.
      * @return the records written.
      */
+    /** The app on the phone is older than its record, which is written before it is built: an update that did not get through. */
+    fun isBehind(ctx: Context, r: AppRecord): Boolean =
+        runCatching { ctx.packageManager.getPackageInfo(r.packageName, 0).longVersionCode < r.versionCode }.getOrDefault(false)
+
     @Synchronized fun importFiles(ctx: Context, files: Map<String, ByteArray>): List<AppRecord> {
         val records = files.filterKeys { it.endsWith(".json") }.mapNotNull { (name, data) ->
             runCatching { fromJson(Json.parseObject(data.decodeToString())) }.getOrNull()
@@ -361,6 +372,7 @@ object AppStore {
             deletePending(ctx, r.packageName)
         }
         _version.value++
+        SaverRefresh.schedule(ctx)
         return records
     }
 
@@ -388,7 +400,7 @@ object AppStore {
         "packageName" to r.packageName, "label" to r.label, "startUrl" to r.startUrl, "scope" to r.scope,
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
         "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode,
-        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
+        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
         "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
@@ -429,9 +441,11 @@ object AppStore {
         readerAlways = m["readerAlways"] == true,
         autoRefresh = m["autoRefresh"] == true,
         autoRefreshBackground = m["autoRefreshBackground"] == true,
+        autoRefreshSaver = m["autoRefreshSaver"] == true,
         autoRefreshEvery = (m["autoRefreshEvery"] as? Number)?.toInt() ?: 60,
         readerLinks = m["readerLinks"] != false,
         tvLinks = m["tvLinks"] != false,
+        clearOnOpen = m["clearOnOpen"] == true,
         cameraSpace = (m["cameraSpace"] as? String)?.takeIf { it in CameraSpace.ALL } ?: CameraSpace.OFF,
         cameraSpaceTall = m["cameraSpaceTall"] == true,
         appLock = m["appLock"] == true,

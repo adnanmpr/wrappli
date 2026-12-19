@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Atualizações dos seus apps</string>
     <string name="main_reorder_hint">Arraste os apps para a ordem que quiser.</string>
     <string name="main_your_apps">Seus apps</string>
-    <string name="main_add_app">"+  Adicionar app"</string>
+    <string name="main_add_app">"Adicionar app"</string>
     <string name="main_confirm_install">Confirmar instalação</string>
     <string name="main_open_app">Abrir app</string>
     <string name="main_open_this_link">Abrir este link</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Continuar reproduzindo em segundo plano</string>
     <string name="main_bg_play_desc">O áudio e o vídeo continuam ao sair do app</string>
     <string name="main_floating_video">Janela de vídeo flutuante</string>
-    <string name="main_floating_video_desc">Um vídeo em tela cheia continua em uma janela pequena ao sair do app</string>
+    <string name="main_floating_video_desc">O vídeo que você está vendo continua em uma janela pequena ao sair do app</string>
     <string name="main_notif_ask">Um site que quer enviar notificações pergunta antes</string>
     <string name="main_notif_off_desc">Desativado: nenhum site deste app pode pedir, e as assinaturas terminam</string>
     <string name="main_site_permissions_help">Nada é permitido antecipadamente: quando um site precisa de uma destas permissões, o app pergunta a você, apenas para aquele site. Desative um tipo e nenhum site deste app poderá nem pedir.</string>
@@ -281,4 +281,8 @@
         <item quantity="many">%1$d de endereços</item>
         <item quantity="other">%1$d endereços</item>
     </plurals>
+    <string name="main_larger_icon">Procurar um ícone em alta resolução</string>
+    <string name="main_larger_icon_searching">Procurando…</string>
+    <string name="main_larger_icon_none">Não há um ícone maior no site.</string>
+    <string name="main_larger_icon_found">Encontrado um ícone de %1$d pixels. Salve para mantê-lo.</string>
 </resources>

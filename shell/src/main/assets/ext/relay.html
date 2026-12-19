@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><script>
+// The page between the app and the extension's service worker: registers it and passes messages both ways.
+(function () {
+  var waiting = [], worker = null, q = new URLSearchParams(location.search);
+  function pass(text) { if (worker) worker.postMessage(text); else waiting.push(text); }
+  __wx.onmessage = function (e) { pass(e.data); };
+  navigator.serviceWorker.addEventListener('message', function (e) { __wx.postMessage(e.data); });
+  navigator.serviceWorker.register(q.get('worker') + '?v=' + q.get('v'), { scope: '/', type: q.get('type') || 'classic', updateViaCache: 'none' }).then(function (reg) {
+    var w = reg.installing || reg.waiting || reg.active;
+    function ready() {
+      if (w.state === 'redundant') return __wx.postMessage(JSON.stringify({ k: 'failed', e: 'the service worker did not start' }));
+      if (w.state !== 'activated') return;
+      w.removeEventListener('statechange', ready);
+      worker = w;
+      __wx.postMessage(JSON.stringify({ k: 'ready' }));
+      waiting.splice(0).forEach(pass);
+    }
+    w.addEventListener('statechange', ready);
+    ready();
+  }).catch(function (e) { __wx.postMessage(JSON.stringify({ k: 'failed', e: String(e) })); });
+})();
+</script>

@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Pembaruan dari aplikasi Anda</string>
     <string name="main_reorder_hint">Seret aplikasi ke urutan yang Anda inginkan.</string>
     <string name="main_your_apps">Aplikasi Anda</string>
-    <string name="main_add_app">"+  Tambah aplikasi"</string>
+    <string name="main_add_app">"Tambah aplikasi"</string>
     <string name="main_confirm_install">Konfirmasi pemasangan</string>
     <string name="main_open_app">Buka aplikasi</string>
     <string name="main_open_this_link">Buka tautan ini</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Terus putar di latar belakang</string>
     <string name="main_bg_play_desc">Audio dan video tetap berjalan saat Anda keluar dari aplikasi</string>
     <string name="main_floating_video">Jendela video mengambang</string>
-    <string name="main_floating_video_desc">Video layar penuh tetap berjalan di jendela kecil saat Anda keluar dari aplikasi</string>
+    <string name="main_floating_video_desc">Video yang Anda tonton tetap berjalan di jendela kecil saat Anda keluar dari aplikasi</string>
     <string name="main_notif_ask">Situs yang ingin mengirim notifikasi akan bertanya kepada Anda lebih dulu</string>
     <string name="main_notif_off_desc">Mati: tidak ada situs di aplikasi ini yang dapat meminta, dan langganan berakhir</string>
     <string name="main_site_permissions_help">Tidak ada yang diizinkan sebelumnya: saat situs membutuhkan salah satunya, aplikasi bertanya kepada Anda, hanya untuk situs itu. Matikan satu jenis dan tidak ada situs di aplikasi ini yang bisa meminta.</string>
@@ -273,4 +273,8 @@
     <plurals name="main_addresses">
         <item quantity="other">%1$d alamat</item>
     </plurals>
+    <string name="main_larger_icon">Cari ikon resolusi tinggi</string>
+    <string name="main_larger_icon_searching">Mencari…</string>
+    <string name="main_larger_icon_none">Tidak ada ikon yang lebih besar di situs.</string>
+    <string name="main_larger_icon_found">Ditemukan ikon %1$d piksel. Simpan untuk memakainya.</string>
 </resources>

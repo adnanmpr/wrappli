@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">新しいアプリ</string>
+    <string name="add_field">サイト名またはアドレス</string>
+    <string name="add_hint">例: Wikipedia、wikipedia.org</string>
+    <string name="add_open_address">このアドレスを開く</string>
+    <string name="add_none">この名前のサイトは見つかりません。アドレスを入力してください (例: example.com)</string>
+    <string name="add_failed">今は検索できません。サイトのアドレスを入力してください (例: example.com)</string>
+    <string name="add_source">名前とアドレスは Wikidata から</string>
+    <string name="add_confusable">このアドレスには別の文字体系の文字があります。目的のサイトか確認してください</string>
+    <string name="add_official">公式サイト</string>
+    <string name="add_ready">%1$s の準備ができました</string>
+    <string name="add_creating">%1$s を作成中…</string>
+    <string name="add_step_read">サイトを読み込み中</string>
+    <string name="add_step_icon">アイコンを作成中</string>
+    <string name="add_step_install">インストール中</string>
+    <string name="add_open">開く</string>
+    <string name="read_reading">サイトを読み込み中…</string>
+    <string name="read_step_open">サイトを開く</string>
+    <string name="read_step_name">名前と色</string>
+    <string name="read_step_icon">アイコン</string>
+</resources>

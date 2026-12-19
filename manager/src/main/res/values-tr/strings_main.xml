@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Uygulamalarınızdan güncellemeler</string>
     <string name="main_reorder_hint">Uygulamaları istediğiniz sıraya sürükleyin.</string>
     <string name="main_your_apps">Uygulamalarınız</string>
-    <string name="main_add_app">"+  Uygulama ekle"</string>
+    <string name="main_add_app">"Uygulama ekle"</string>
     <string name="main_confirm_install">Yüklemeyi onayla</string>
     <string name="main_open_app">Uygulamayı aç</string>
     <string name="main_open_this_link">Bu bağlantıyı aç</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Arka planda oynatmaya devam et</string>
     <string name="main_bg_play_desc">Uygulamadan çıkınca ses ve video devam eder</string>
     <string name="main_floating_video">Yüzen video penceresi</string>
-    <string name="main_floating_video_desc">Tam ekrandaki video, uygulamadan çıkınca küçük bir pencerede devam eder</string>
+    <string name="main_floating_video_desc">İzlediğiniz video, uygulamadan çıkınca küçük bir pencerede devam eder</string>
     <string name="main_notif_ask">Bildirim göndermek isteyen site önce size sorar</string>
     <string name="main_notif_off_desc">Kapalı: bu uygulamadaki hiçbir site soramaz ve abonelikler sona erer</string>
     <string name="main_site_permissions_help">Önceden hiçbir şeye izin verilmez: bir site bunlardan birine ihtiyaç duyduğunda uygulama yalnızca o site için size sorar. Bir türü kapatırsanız bu uygulamadaki hiçbir site soramaz bile.</string>
@@ -277,4 +277,8 @@
         <item quantity="one">%1$d adres</item>
         <item quantity="other">%1$d adres</item>
     </plurals>
+    <string name="main_larger_icon">Yüksek çözünürlüklü simge bul</string>
+    <string name="main_larger_icon_searching">Aranıyor…</string>
+    <string name="main_larger_icon_none">Sitede daha büyük simge yok.</string>
+    <string name="main_larger_icon_found">%1$d piksellik simge bulundu. Kullanmak için kaydedin.</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Копировать текст ссылки</string>
+    <string name="download_link">Скачать по ссылке</string>
+    <string name="copy_image">Копировать изображение</string>
+    <string name="share_image">Поделиться изображением</string>
+    <string name="download_image">Скачать изображение</string>
+    <string name="download_video">Скачать видео</string>
+    <string name="copy_video_address">Копировать адрес видео</string>
+    <string name="image">изображение</string>
+    <string name="download">Скачать</string>
+    <string name="print">Печать</string>
+</resources>

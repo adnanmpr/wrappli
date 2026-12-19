@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Başka bir uygulamayla giriş</string>
+    <string name="oal_sign_intro">Bir site başka bir sitenin hesabıyla giriş yapmayı önerdiğinde ve o sitenin Wrappli uygulaması sizde olduğunda:</string>
+    <string name="oal_note_57">Bir site başka bir siteyle giriş yapmayı önerdiğinde (\"GitHub ile giriş\"), bu, zaten giriş yaptığınız o sitenin uygulamasında yapılabilir; önce size sorulur. İki uygulama da güncellenmelidir.</string>
+</resources>

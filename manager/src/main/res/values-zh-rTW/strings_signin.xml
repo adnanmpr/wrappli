@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">透過其他應用程式登入</string>
+    <string name="oal_sign_intro">當網站提供用另一個網站的帳號登入，而您有那個網站的 Wrappli 應用程式時：</string>
+    <string name="oal_note_57">當網站提供用另一個網站登入（「使用 GitHub 登入」）時，可以在您已登入的那個網站的應用程式中完成；會先詢問您。兩個應用程式都需要更新。</string>
+</resources>

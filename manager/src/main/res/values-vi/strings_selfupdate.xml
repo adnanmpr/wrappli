@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Nhấn để xem có gì mới và cập nhật</string>
     <string name="upd_blocked">Thông báo về phiên bản mới đang tắt trong Android</string>
     <string name="upd_allow">Cho phép</string>
+    <string name="upd_pre">Bao gồm bản phát hành trước</string>
+    <string name="upd_pre_desc">Các phiên bản thử nghiệm, trước khi đến với mọi người. Có thể có lỗi.</string>
 </resources>

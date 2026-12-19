@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_note_71">悬浮视频：短视频不再在其中停止，打开时不再闪烁，关闭它会停止视频，并可在锁屏上播放。</string>
+    <string name="popup_note_72">在应用上方打开的网站：其视频可全屏和进入悬浮窗，菜单包含应用菜单的全部项目。</string>
+</resources>

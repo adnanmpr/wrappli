@@ -36,6 +36,7 @@ home-screen shortcut:
 - **Find in page**: search for words on the page you're reading
 - **Ad blocking**: blocks ads and trackers, with the filter lists you choose
 - **User scripts**: add them from Greasy Fork, a link or a file
+- **Extensions (experimental)**: Chrome and Firefox extensions, such as uBlock Origin, added once and turned on in the apps you choose
 - **Push notifications**: from sites that offer them, also while the app is closed
 - **Background playback**: sound keeps playing with the screen off, with lock screen controls
 - **Picture-in-picture**: full-screen video continues in a small floating window
@@ -83,7 +84,7 @@ apps again. Android's own backup works too, when it is end-to-end encrypted (See
 
 Android 10 or later, on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
 the sites you ask it to read, and once a day to GitHub to see if there is a new Wrappli version (it
-sends nothing about you or your apps; turn it off under ⋮ → **Check for updates**). Installed with
+sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's menu or settings). Installed with
 Obtainium or an app store, this check starts off.
 
 ### The APK is built from this code

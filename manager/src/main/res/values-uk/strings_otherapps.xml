@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Посилання в інших застосунках…</string>
-    <string name="oal_title">Посилання в інших застосунках</string>
-    <string name="oal_intro">Коли в одному з ваших застосунків ви торкаєтеся посилання на інший сайт, а на телефоні є застосунок, що відкриває цей сайт (карти, відео або інший застосунок Wrappli), а не лише браузер:</string>
+    <string name="oal_title">Зовнішні посилання</string>
+    <string name="oal_intro">Якщо на телефоні є застосунок для цього посилання, наприклад YouTube або карти.</string>
     <string name="oal_mode_ask">Питати щоразу</string>
-    <string name="oal_mode_open">Завжди відкривати в іншому застосунку</string>
-    <string name="oal_mode_stay">Завжди залишатися у Wrappli</string>
-    <string name="oal_apps">Застосунки, щодо яких ви вирішили</string>
+    <string name="oal_mode_open">Завжди</string>
+    <string name="oal_mode_stay">Ніколи</string>
+    <string name="oal_apps">Збережені вибори</string>
     <string name="oal_apps_none">Поки немає. Коли застосунок запитає, позначте «Завжди так робити», і він з’явиться тут.</string>
     <string name="oal_app_open">Відкривається в цьому застосунку</string>
     <string name="oal_app_stay">Залишається у Wrappli</string>
     <string name="oal_change">Змінити</string>
     <string name="oal_forget">Забути %1$s</string>
     <string name="oal_mode_note">Вибір для конкретного застосунку важливіший за загальний.</string>
-    <string name="oal_note_50">Посилання на інший сайт, який відкриває застосунок на телефоні (карти, відео…), може відкритися в ньому; спершу вас запитають. Змінити: Wrappli → Посилання в інших застосунках.</string>
+    <string name="oal_note_50">Посилання на інший сайт, який відкриває застосунок на телефоні (карти, відео…), може відкритися в ньому; спершу вас запитають. Змінити: Wrappli → Зовнішні посилання.</string>
+    <string name="oal_sites">Вибрані сайти</string>
+    <string name="oal_sites_help">Посилання на ці сайти з усіх ваших застосунків відкриваються у вибраному застосунку або браузері.</string>
+    <string name="oal_site_add">Додати сайт</string>
+    <string name="oal_site_app">Відкривати за допомогою</string>
+    <string name="oal_note_59">Посилання на вибрані сайти можуть відкриватися в браузері або застосунку, завжди або після запиту. Налаштування: Wrappli → Налаштування → Зовнішні посилання.</string>
+    <string name="oal_installed">Відкривати у встановлених застосунках</string>
 </resources>

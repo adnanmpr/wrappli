@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Clear when opened</string>
+    <string name="notif_clear_desc">Opening the app from its icon removes its notifications from the phone\'s list</string>
+    <string name="notif_note_55">Opening an app from its icon can clear its notifications (off until you turn it on: Settings, Notifications). A site can also remove its own notifications.</string>
+    <string name="notif_note_56">Notifications arrive also when the battery saver is on.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">تسجيل الدخول عبر %1$s؟</string>
+    <string name="sign_in_title_many">تسجيل الدخول عبر أحد تطبيقاتك؟</string>
+</resources>

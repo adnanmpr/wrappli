@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Новое приложение</string>
+    <string name="add_field">Название или адрес сайта</string>
+    <string name="add_hint">Например: Wikipedia или wikipedia.org</string>
+    <string name="add_open_address">Открыть этот адрес</string>
+    <string name="add_none">Сайт с таким названием не найден. Введите его адрес, например example.com</string>
+    <string name="add_failed">Сейчас поиск недоступен. Введите адрес сайта, например example.com</string>
+    <string name="add_source">Названия и адреса из Викиданных</string>
+    <string name="add_confusable">В адресе есть буквы другого алфавита: проверьте, что это нужный сайт</string>
+    <string name="add_official">Официальный сайт</string>
+    <string name="add_ready">%1$s готово</string>
+    <string name="add_creating">Создаётся %1$s…</string>
+    <string name="add_step_read">Чтение сайта</string>
+    <string name="add_step_icon">Создание значка</string>
+    <string name="add_step_install">Установка</string>
+    <string name="add_open">Открыть</string>
+    <string name="read_reading">Чтение сайта…</string>
+    <string name="read_step_open">Открытие сайта</string>
+    <string name="read_step_name">Название и цвета</string>
+    <string name="read_step_icon">Значок</string>
+</resources>

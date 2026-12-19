@@ -16,4 +16,6 @@
     <string name="upd_notif_text">Tap to see what\'s new and update</string>
     <string name="upd_blocked">Notifications about new versions are off in Android</string>
     <string name="upd_allow">Allow</string>
+    <string name="upd_pre">Include pre-releases</string>
+    <string name="upd_pre_desc">Test versions, before everyone gets them. They may have bugs.</string>
 </resources>

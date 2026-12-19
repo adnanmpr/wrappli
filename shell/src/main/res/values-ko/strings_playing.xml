@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">백그라운드에서 계속 재생할까요?</string>
+    <string name="keep_video_title">작은 창에서 계속 볼까요?</string>
+    <string name="keep_playing_text">앱을 나가서 재생이 중지되었습니다. 앱 설정에서 켤 수 있습니다.</string>
+    <string name="keep_playing_no">아니요</string>
+</resources>

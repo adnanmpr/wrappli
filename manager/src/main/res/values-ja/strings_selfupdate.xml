@@ -16,4 +16,6 @@
     <string name="upd_notif_text">タップして新機能を確認し、更新します</string>
     <string name="upd_blocked">新しいバージョンの通知が Android でオフになっています</string>
     <string name="upd_allow">許可</string>
+    <string name="upd_pre">プレリリース版も含める</string>
+    <string name="upd_pre_desc">全員に配布される前のテスト版です。不具合があるかもしれません。</string>
 </resources>

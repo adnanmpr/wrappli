@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wrappli's mark in one color (the globe tied with a ribbon), at the foot of the loading cover. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="23dp" android:viewportWidth="40" android:viewportHeight="46">
+    <group android:translateX="-34" android:translateY="-31">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:fillColor="#00000000"
+            android:pathData="M54,40a17,17 0,1 1,0 34a17,17 0,1 1,0 -34z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.5" android:fillColor="#00000000"
+            android:pathData="M54,40a7,17 0,1 1,0 34a7,17 0,1 1,0 -34z M37,57H71" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M54,39C46,30 40,36 47,40Z M54,39C62,30 68,36 61,40Z M54,36a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
+    </group>
+</vector>

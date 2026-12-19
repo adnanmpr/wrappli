@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">כניסה לחשבון דרך אפליקציה אחרת</string>
+    <string name="oal_sign_intro">כשאתר מציע להתחבר עם חשבון של אתר אחר, ויש לכם אפליקציית Wrappli של האתר האחר:</string>
+    <string name="oal_note_57">כשאתר מציע להתחבר עם אתר אחר (\"כניסה עם GitHub\"), אפשר לעשות את זה באפליקציה שלכם של אותו אתר, שבה כבר התחברתם; קודם שואלים אתכם. צריך לעדכן את שתי האפליקציות. לשינוי: Wrappli ← קישורים חיצוניים.</string>
+</resources>

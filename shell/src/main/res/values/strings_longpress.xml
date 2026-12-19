@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">Copy link text</string>
+    <string name="download_link">Download link</string>
+    <string name="copy_image">Copy image</string>
+    <string name="share_image">Share image</string>
+    <string name="download_image">Download image</string>
+    <string name="download_video">Download video</string>
+    <string name="copy_video_address">Copy video address</string>
+    <string name="image">image</string>
+    <string name="download">Download</string>
+    <string name="print">Print</string>
+</resources>

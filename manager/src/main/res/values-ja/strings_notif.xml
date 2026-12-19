@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">開いたときに消去</string>
+    <string name="notif_clear_desc">アイコンからアプリを開くと、そのアプリの通知がスマートフォンの一覧から消えます</string>
+    <string name="notif_note_55">アイコンからアプリを開いたときに、そのアプリの通知を消せます（初期設定はオフ：設定、通知）。サイトが自分の通知を消すこともできます。</string>
+    <string name="notif_note_56">バッテリーセーバーがオンのときも通知が届きます。</string>
+</resources>

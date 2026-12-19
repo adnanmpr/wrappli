@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Connexion via une autre application</string>
+    <string name="oal_sign_intro">Quand un site propose de se connecter avec le compte d\'un autre site et que vous avez une application Wrappli de cet autre site :</string>
+    <string name="oal_note_57">Quand un site propose de se connecter avec un autre (\"Se connecter avec GitHub\"), cela peut se faire dans votre application de ce site, où vous êtes déjà connecté ; la question vous est d\'abord posée. Les deux applications doivent être mises à jour.</string>
+</resources>

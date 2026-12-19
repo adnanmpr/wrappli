@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Ссылки в других приложениях…</string>
-    <string name="oal_title">Ссылки в других приложениях</string>
-    <string name="oal_intro">Когда в одном из ваших приложений вы нажимаете ссылку на другой сайт, а на телефоне есть приложение, которое открывает этот сайт (карты, видео или другое приложение Wrappli), а не только браузер:</string>
+    <string name="oal_title">Внешние ссылки</string>
+    <string name="oal_intro">Если на телефоне есть приложение для этой ссылки, например YouTube или карты.</string>
     <string name="oal_mode_ask">Спрашивать каждый раз</string>
-    <string name="oal_mode_open">Всегда открывать в другом приложении</string>
-    <string name="oal_mode_stay">Всегда оставаться в Wrappli</string>
-    <string name="oal_apps">Приложения, для которых вы решили</string>
+    <string name="oal_mode_open">Всегда</string>
+    <string name="oal_mode_stay">Никогда</string>
+    <string name="oal_apps">Сохранённые решения</string>
     <string name="oal_apps_none">Пока нет. Когда приложение спросит, отметьте «Всегда так делать», и оно появится здесь.</string>
     <string name="oal_app_open">Открывается в этом приложении</string>
     <string name="oal_app_stay">Остаётся в Wrappli</string>
     <string name="oal_change">Изменить</string>
     <string name="oal_forget">Забыть %1$s</string>
     <string name="oal_mode_note">Выбор для конкретного приложения важнее общего выбора.</string>
-    <string name="oal_note_50">Ссылка на другой сайт, который открывает приложение на телефоне (карты, видео…), может открыться в нём; сначала вас спросят. Изменить: Wrappli → Ссылки в других приложениях.</string>
+    <string name="oal_note_50">Ссылка на другой сайт, который открывает приложение на телефоне (карты, видео…), может открыться в нём; сначала вас спросят. Изменить: Wrappli → Внешние ссылки.</string>
+    <string name="oal_sites">Выбранные сайты</string>
+    <string name="oal_sites_help">Ссылки на эти сайты из всех ваших приложений открываются в выбранном приложении или браузере.</string>
+    <string name="oal_site_add">Добавить сайт</string>
+    <string name="oal_site_app">Открывать с помощью</string>
+    <string name="oal_note_59">Ссылки на выбранные сайты могут открываться в браузере или приложении, всегда или после вопроса. Настройка: Wrappli → Настройки → Внешние ссылки.</string>
+    <string name="oal_installed">Открывать в установленных приложениях</string>
 </resources>

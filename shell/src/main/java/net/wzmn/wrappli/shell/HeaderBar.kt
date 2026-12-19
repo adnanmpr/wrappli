@@ -129,6 +129,9 @@ class HeaderBar(
     /** The Share row's quick button ([PageMenu.Quick]). */
     var quick: (PageMenu.Item) -> PageMenu.Quick? = { null }
 
+    /** The round buttons over the list, the page's own last. */
+    var topItems: () -> List<PageMenu.Item> = { PageMenu.TOP }
+
     /** Opens the menu as if ⋮ was pressed. */
     fun openMenu() = more.performClick()
 
@@ -145,7 +148,7 @@ class HeaderBar(
             anchor, rows,
             isOn = { item -> if (item === PageMenu.SHOW_ADDRESS) showAddress else toggles.firstOrNull { it.item === item }?.isOn?.invoke() == true },
             alignEnd = true,
-            top = PageMenu.TOP, enabled = { it.label != R.string.forward || canGoForward() },
+            top = topItems(), enabled = { it.label != R.string.forward || canGoForward() },
             overAnchor = true, quick = quick,
             dimmed = { item -> toggles.firstOrNull { it.item === item }?.dimmed?.invoke() == true },
         ) { item ->

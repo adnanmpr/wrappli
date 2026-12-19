@@ -31,12 +31,14 @@ import android.widget.LinearLayout
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 
-open class MainActivity : Activity() {
+open class MainActivity : Activity(), PageFeatures {
     /** This screen is a new window of the site ([WindowActivity]), not the app's main screen. */
     private val isWindow get() = this is WindowActivity
 
 
     companion object {
+        /** Wrappli opened this app from its list. */
+        const val EXTRA_FROM_WRAPPLI = "net.wzmn.wrappli.extra.FROM_WRAPPLI"
         /** The remote's arrows, and the edge each leads to. */
         private val EDGES = mapOf("u" to MenuTab.Edge.TOP, "d" to MenuTab.Edge.BOTTOM, "l" to MenuTab.Edge.LEFT, "r" to MenuTab.Edge.RIGHT)
         private const val ACTION_COPY = "net.wzmn.wrappli.action.COPY_LINK"
@@ -49,6 +51,10 @@ open class MainActivity : Activity() {
         private const val KEY_HEADER = "headerShown"
         private const val REQUEST_FILES = 41
         private const val REQUEST_READER = 42
+        private const val REQUEST_SIGN_IN = 43
+        private const val KEY_SIGN_IN = "signInUrl"
+        /** A sign-in the site starts by itself this soon after the last one ended goes on here: no endless trips. */
+        private const val SIGN_IN_AGAIN_MS = 15_000L
         private const val ACTION_MANAGE = "net.wzmn.wrappli.action.MANAGE"
         private const val EXTRA_PACKAGE = "net.wzmn.wrappli.extra.PACKAGE"
         private const val EXTRA_URL = "net.wzmn.wrappli.extra.URL"
@@ -91,7 +97,7 @@ open class MainActivity : Activity() {
     private val showHeader get() = headerShown && !config.fullScreen
     /** What the page plays now (audible), for the "now playing" card and the floating window. */
     private var media: MediaWatch.State? = null
-    private val mediaWatch = MediaWatch { s -> onMedia(s) }
+    private val mediaWatch = MediaWatch({ at, inPage -> if (floats && (inPage || fullscreen.isOn)) floating?.show(at) }) { s -> onMedia(s) }
     private val downloads by lazy { Downloads(this) }
     private val sitePermissions by lazy { SitePermissions(this, config) }
     private val problems by lazy { ConnectionProblems(this, config, ::openExternally, ::openManager) }
@@ -110,8 +116,12 @@ open class MainActivity : Activity() {
     private val findOpen: Boolean get() = ::find.isInitialized && find.isOpen
     /** The page waiting for files the user is picking (`<input type=file>`). */
     private var fileCallback: android.webkit.ValueCallback<Array<Uri>>? = null
-    private val blankPoster by lazy { android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888) }
-    private val fullscreen by lazy { Fullscreen(this, { config.fullScreen }, { config.keepNavigationBar }) { updateBackCallback(); updatePip(); updateMenuTab() } }
+    private val fullscreen: Fullscreen by lazy { Fullscreen(this, { config.fullScreen }, { config.keepNavigationBar }, { config.backgroundPlay }) {
+        updateBackCallback(); updatePip(); updateMenuTab()
+        fullscreen.shown?.let { floating?.watch(it) }
+        // Full screen began or ended inside the floating window: it shows the other view from now on.
+        if (floats) { floating?.show(if (fullscreen.isOn) null else media?.place); mediaWatch.float(mediaWatch.playingView ?: web, true) }
+    } }
     private var scrollWatch: ScrollWatch? = null
 
     // Android 13+ back handling. Registered only while the WebView has history, so that when it
@@ -137,6 +147,7 @@ open class MainActivity : Activity() {
         otherApps = OtherApps(this, link)
         // Before the first page: the user scripts added in Wrappli (fetched only when they changed).
         UserScriptRunner.sync(applicationContext, config, link)
+        Extensions.sync(applicationContext, config, link)
         // A report that changed something means the manager now has an update to offer.
         reporter = MetadataReporter(applicationContext, config, actions, link) { updates.check() }
         otherAddresses = OtherAddresses(applicationContext, config, link)
@@ -199,6 +210,7 @@ open class MainActivity : Activity() {
         val toggles = { listOfNotNull(remoteToggle.takeIf { tv != null }, refreshToggle.takeIf { config.autoRefresh }, headerToggle.takeIf { !config.fullScreen }, fullToggle.takeIf { !localToggles }, pullToggle(), adsToggle.takeIf { AdBlocker.available || !localToggles }, desktopToggle.takeIf { !localToggles }) }
         // The site's main color, else its background color, so the bar matches the page.
         val h = HeaderBar(this, config.name, barColor, ::onPageMenu, toggles, config.showAddress, addressInMenu = localToggles)
+        h.topItems = ::topItems
         column.addView(h.view, LinearLayout.LayoutParams(MATCH_PARENT, (64 * resources.displayMetrics.density).toInt()))
         header = h
         h.canGoForward = { (popups.webView ?: web).canGoForward() }
@@ -215,12 +227,28 @@ open class MainActivity : Activity() {
             home = { web.loadUrl(config.startUrl.toString()) },
             isStart = { it.host.equals(config.startUrl.host, true) && it.path.orEmpty().trimEnd('/') == config.startUrl.path.orEmpty().trimEnd('/') },
             titleChanged = { header?.setPageTitle(it) })
+        // Under the floating menu button: a page that does not come can still be left for another, or for the settings.
+        // Only when the app opens: a screen made again (settings changed in Wrappli, the language) keeps its page, and
+        // covered it in the site's color until the page drew again.
+        if (savedInstanceState == null) {
+            cover = LoadingCover(this, web, config, withIcon = !isWindow, midAccent()) { errors.isShown || popups.isOpen || findOpen }
+            pageBox.addView(cover, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        }
+        // Opened from Wrappli's list: Android lets only the home screen choose how another app opens, but an app may choose
+        // for itself. It grows from the middle, as from the home screen.
+        if (savedInstanceState == null && intent?.getBooleanExtra(EXTRA_FROM_WRAPPLI, false) == true) {
+            @Suppress("DEPRECATION")
+            if (Build.VERSION.SDK_INT >= 34) overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.open_from_wrappli, R.anim.stay)
+            else overridePendingTransition(R.anim.open_from_wrappli, R.anim.stay)
+        }
+        // Android's opening screen, when it showed one (its choice): its icon goes on in the cover, as it was drawn.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener(::takeSplash)
         val t = MenuTab(this, barColor, prefs) { anchor ->
             val toggles = toggles()
             val rows = listOfNotNull(PageMenu.UPDATE.takeIf { updates.current != null }) + PageMenu.ITEMS + (if (toggles.isEmpty()) emptyList() else listOf(null)) + toggles.map { it.item }
             PageMenuPopup(this).show(anchor, rows, isOn = { item -> toggles.firstOrNull { it.item === item }?.isOn?.invoke() == true },
                 dimmed = { item -> toggles.firstOrNull { it.item === item }?.dimmed?.invoke() == true },
-                alignEnd = tab?.edge == MenuTab.Edge.RIGHT, top = PageMenu.TOP, enabled = ::menuEnabled, quick = ::quickShare) { item ->
+                alignEnd = tab?.edge == MenuTab.Edge.RIGHT, top = topItems(), enabled = ::menuEnabled, quick = ::quickShare) { item ->
                 val toggle = toggles.firstOrNull { it.item === item }
                 if (toggle != null) toggle.set(!toggle.isOn()) else onPageMenu(item.label)
             }
@@ -243,6 +271,7 @@ open class MainActivity : Activity() {
         // The strip kept clear of the camera: black, the app's color or the page's.
         cameraStrip = CameraStrip(this, root, config, barColor ?: MenuTab.DEFAULT_COLOR).also { it.start() }
         setContentView(root)
+        floating = FloatingVideo(this, root, { mediaWatch.playingView?.takeIf { it === popups.webView } ?: web }) { fullscreen.shown }
         useCutout()
         // Always, also when not full screen: after full screen was turned off in Wrappli the screen
         // is made again, and Android keeps the bars hidden for the new one unless told otherwise.
@@ -265,32 +294,51 @@ open class MainActivity : Activity() {
         }
 
         updates = AppUpdates(this, config, link, { on -> header?.setUpdateAvailable(on); tab?.setUpdateAvailable(on) }, ::currentUrl, { reloadConfig() })
-        popups = PopupHost(this, root, config.themeColor, ::applySettings, ::openExternally, ::updateBackCallback, ::chooseFiles, { sitePermissions },
-            intercept = { AdBlocker.intercept(it, null) ?: if (config.plainHttp == PlainHttp.LOCAL) LocalNetwork.filter(it) else null },
+        popups = PopupHost(this, root, config.themeColor, this, ::openExternally, {
+                // The pop-up that played closed: its sound ended with it.
+                if (mediaWatch.playingView.let { it != null && it !== web && it !== popups.webView }) mediaWatch.onPageStarted(media)
+                updateBackCallback(); updatePip(); Extensions.inFront(popups.webView ?: web)
+            },
             openAsScreen = ::openWindowScreen,
             httpAllowed = { problems.httpAllowed(it) },
             httpOnly = { problems.httpOnly(null, it) },
             sslError = { v, h, e, host -> problems.onSslError(v, h, e, host) },
             pullToRefresh = { pullAction() == ShellConfig.PULL_REFRESH },
-            onNavigated = { v, url -> if (findOpen) find.onNavigated(v, url) },
-            otherApp = { u, from, stay, left, cancel -> !leavesForOwn(u) && otherApps.handle(u, from, stay, left, cancel) },
+            onNavigated = { v, url -> noteKind(v); if (findOpen) find.onNavigated(v, url) },
+            otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel) },
             showMenu = { anchor ->
-                PageMenuPopup(this).show(anchor, PageMenu.POPUP_ITEMS, isOn = { false }, alignEnd = true, top = PageMenu.TOP, enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
+                // The same menu as the main page, without the switches that change the main screen (header bar, address, pull…).
+                PageMenuPopup(this).show(anchor, listOfNotNull(PageMenu.UPDATE.takeIf { updates.current != null }) + PageMenu.ITEMS, isOn = { false }, alignEnd = true, top = topItems(), enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
             })
         // Requests made by the site's service worker do not pass through the WebViewClient: the
         // home-network filter, and the app's part of push notifications (WebPush).
         WebPush.installServiceWorkerClient(this, config)
         configureWebView()
-        registerForContextMenu(web)
         AdBlocker.changed = { if (!isFinishing && !isDestroyed) AdBlocker.recheck(this, config, link) { AdBlocker.install(web); web.reload() } }
         AdBlocker.start(this, config, link) {
             AdBlocker.install(web)
             popups.webView?.let(AdBlocker::install)
         }
 
+        signInAsked = savedInstanceState?.getString(KEY_SIGN_IN)?.let(Uri::parse)
+        if (this is SignInActivity) {
+            // Open to other apps: only for one made by the same Wrappli, and only at this app's own site.
+            val url = intent.getStringExtra(SignIn.EXTRA_URL)?.let(Uri::parse)
+            val back = url?.let(SignIn::returnAddress)
+            if (url == null || back == null || !leavesForOwn(url) || !SignIn.isSibling(this, callingPackage)) {
+                setResult(SignIn.RESULT_REFUSED)
+                finish()
+                return
+            }
+            signInReturn = back
+            // Only once an app lock is open (onResume): a site already signed in answers by itself, at once.
+            signInStart = { if (savedInstanceState == null || !KeptPage.restore(web, savedInstanceState)) web.loadUrl(url.toString()) }
+            return
+        }
+        AfterUpdate.opened(web, isWindow)
         if (isWindow) {
             val url = intent.getStringExtra(EXTRA_WINDOW_URL)?.takeIf { it.startsWith("https://") }
-            if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+            if (if (savedInstanceState == null) !AfterUpdate.restoreWindow(web, intent.getIntExtra(AfterUpdate.EXTRA_INDEX, 0)) else !KeptPage.restore(web, savedInstanceState)) {
                 if (url != null) web.loadUrl(url) else finish()
             }
             return
@@ -299,23 +347,37 @@ open class MainActivity : Activity() {
         // Notifications turned off for this app in Wrappli: no subscription stays behind.
         if (!config.permissionAllowed("notifications")) WebPush.unsubscribeAll(this)
         WebPush.openWindow = ::openFromServiceWorker
+        if (savedInstanceState == null) clearNotifications(intent)
         val opened = linkFrom(intent) ?: notificationClick(intent)
         // The icon's "Settings" shortcut: the same settings screen as the menu's (Wrappli's own form if that is not available).
-        if (intent?.action == SiteActions.ACTION_MANAGE_SELF) updates.openSettings(::openManager)
-        if (handleShare(intent)) {
+        if (savedInstanceState == null && intent?.action == SiteActions.ACTION_MANAGE_SELF) updates.openSettings(::openManager)
+        if (savedInstanceState == null && intent?.action == Extensions.ACTION_SETTINGS) intent.getStringExtra(Extensions.EXTRA_EXTENSION)?.let { Extensions.openSettings(this, it) }
+        if (AfterUpdate.restore(web, intent, again = savedInstanceState != null)) {
+            // The page from before the update, with its history, and the windows that were over it.
+            if (savedInstanceState == null) for ((i, u) in AfterUpdate.windows()) startActivity(Intent(this, WindowActivity::class.java).putExtra(EXTRA_WINDOW_URL, u).putExtra(AfterUpdate.EXTRA_INDEX, i))
+        } else if (savedInstanceState == null && handleShare(intent)) {
             // Loaded by handleShare.
+        } else if (savedInstanceState != null && KeptPage.restore(web, savedInstanceState)) {
+            // Made again: the page as it was, not the link it once began with.
         } else if (opened != null && otherAddresses.isOther(opened)) {
             otherAddresses.open(opened) { web.loadUrl(it.toString()) }
         } else if (opened != null) {
             web.loadUrl(opened.toString())
-        } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+        } else {
             web.loadUrl(config.startUrl.toString())
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        clearNotifications(intent)
         if (intent.action == SiteActions.ACTION_MANAGE_SELF) { updates.openSettings(::openManager); return }
+        if (intent.action == Extensions.ACTION_SETTINGS) {
+            // It may have been turned on just now, while this screen was open.
+            Extensions.sync(applicationContext, ShellConfig.load(this), link)
+            intent.getStringExtra(Extensions.EXTRA_EXTENSION)?.let { Extensions.openSettings(this, it) }
+            return
+        }
         if (handleShare(intent)) return
         if (intent.action == WebPush.ACTION_NOTIFICATION_CLICK) {
             val target = notificationClick(intent)
@@ -419,6 +481,13 @@ open class MainActivity : Activity() {
      * A link opened from another app (see the VIEW intent filters in the manifest): a link to the
      * site itself, or another kind of link the site takes (`tg:`…), turned into its site address.
      */
+    /** Opened from the icon (home screen, Wrappli, its widget), not from a link or a notification: what it showed is seen now. */
+    private fun clearNotifications(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_MAIN || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (!intent.hasCategory(Intent.CATEGORY_LAUNCHER) && !intent.hasCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)) return
+        if (ShellConfig.load(this).clearOnOpen) WebPush.clearShown(this)
+    }
+
     /** A notification of the site was tapped: the service worker hears of it once a page of the site is up. */
     private var pendingClick: String? = null
 
@@ -507,6 +576,8 @@ open class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     private fun applyInsets(v: android.view.View, insets: WindowInsets): WindowInsets {
+        // The floating window has no bars; the screen under it keeps the place it had.
+        if (isInPictureInPictureMode) return insets
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             // Full screen: the page goes up to the edges, around the camera too, as a full-screen
             // video does (keeping the camera's strip free left a bar the height of the status bar).
@@ -533,10 +604,9 @@ open class MainActivity : Activity() {
 
     private fun configureWebView() {
         CookieManager.getInstance().setAcceptCookie(true)
-        mediaWatch.install(web)
-        applySettings(web)
+        prepare(web)
         web.webViewClient = ShellClient()
-        web.webChromeClient = object : WebChromeClient() {
+        web.webChromeClient = object : PageChrome(this@MainActivity) {
             override fun onReceivedTitle(view: WebView, title: String?) { header?.setPageTitle(errors.title ?: title) }
 
             override fun onProgressChanged(view: WebView, newProgress: Int) {
@@ -554,34 +624,111 @@ open class MainActivity : Activity() {
                 val link = view.hitTestResult.extra?.takeIf { t == WebView.HitTestResult.SRC_ANCHOR_TYPE }?.let(Uri::parse)
                 return popups.create(resultMsg, mayBeScreen = isLink, link = link)
             }
-
-            override fun onShowFileChooser(view: WebView, callback: android.webkit.ValueCallback<Array<Uri>>, params: FileChooserParams) =
-                chooseFiles(callback, params)
-
-            override fun onPermissionRequest(request: android.webkit.PermissionRequest) = sitePermissions.onRequest(request)
-
-            override fun onGeolocationPermissionsShowPrompt(origin: String, callback: android.webkit.GeolocationPermissions.Callback) =
-                sitePermissions.onLocation(origin, callback)
-
-            override fun onShowCustomView(view: android.view.View, callback: CustomViewCallback) = fullscreen.show(view, callback)
-
-            override fun onHideCustomView() = fullscreen.hide()
-
-            // WebView's own stand-in for a video with no picture yet is a big grey play sign
-            // (Chrome shows nothing); a blank one lets the site's own preview show.
-            override fun getDefaultVideoPoster(): android.graphics.Bitmap = blankPoster
         }
     }
+
+    // ---- What every page gets, the app's own and a pop-up's (PageFeatures) ----
+
+    override fun prepare(web: WebView) {
+        applySettings(web)
+        mediaWatch.install(web)
+        (web as? ShellWebView)?.keepVisible = config.backgroundPlay
+        // Once the user has started sound in the app, the card's play button may start it again (see onMedia).
+        if (playedHere) web.settings.mediaPlaybackRequiresUserGesture = false
+    }
+
+    override val permissions: SitePermissions get() = sitePermissions
+    override fun showFullScreen(view: android.view.View, callback: WebChromeClient.CustomViewCallback) = fullscreen.show(view, callback)
+    override fun hideFullScreen() = fullscreen.hide()
+
+    override fun intercept(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+        val main = view === web
+        return Extensions.forSite(request, page = view)
+            ?: (if (main) WebPush.intercept(this, config, request) else null)
+            ?: AdBlocker.intercept(request, if (main) pageHost ?: config.startUrl.host else null)
+            ?: Extensions.filter(view, request)
+            ?: if (config.plainHttp == PlainHttp.LOCAL) LocalNetwork.filter(request) else null
+    }
+
+    override fun pageShown(view: WebView) {
+        if (view === web) installWindowClose(view)
+        VideoPosters.install(view)
+        DownloadHooks.install(view)
+    }
+
+    /**
+     * Play from the card (or the lock screen) while the app is not seen, without "keep playing in the background": the
+     * user asked for sound now, so until the next pause (or the app is opened) the engine is told the page is seen.
+     * Else the page knew it was hidden and the site stopped at once (Instagram on the lock screen, 2026-12-19).
+     */
+    private var cardPlay = false
+
+    private fun playFromCard(on: Boolean) {
+        cardPlay = on
+        listOfNotNull(web, popups.webView).forEach { w ->
+            (w as? ShellWebView)?.let { it.keepVisible = on || config.backgroundPlay; it.tellEngine() }
+            if (on) w.onResume() else if (!started) w.onPause()
+        }
+    }
+
+    /** The user has played sound in this app: from then on the card may start it again in any of its pages. */
+    private var playedHere = false
 
     /**
      * A middle tone of the wallpaper palette: visible on white pages and on dark ones alike
      * (the theme's accent is too pale on white in dark mode, too dark on black in light mode).
      */
+    /** Until the first page has drawn something. */
+    private var cover: LoadingCover? = null
+
+    /**
+     * The icon of Android's opening screen, copied pixel for pixel (it may be drawn on a surface of its own, which only a
+     * pixel copy sees) and given to the cover; then Android's screen goes. On any failure the cover keeps its own drawing.
+     */
+    @android.annotation.TargetApi(Build.VERSION_CODES.S)
+    private fun takeSplash(splash: android.window.SplashScreenView) {
+        val icon = splash.iconView
+        val c = cover
+        if (icon == null || c == null || icon.width <= 0 || icon.height <= 0 || !c.isAttachedToWindow) { splash.remove(); return }
+        val at = IntArray(2).also(icon::getLocationInWindow)
+        val rect = android.graphics.Rect(at[0], at[1], at[0] + icon.width, at[1] + icon.height)
+        val picture = android.graphics.Bitmap.createBitmap(icon.width, icon.height, android.graphics.Bitmap.Config.ARGB_8888)
+        val done = android.view.PixelCopy.OnPixelCopyFinishedListener { result ->
+            if (result == android.view.PixelCopy.SUCCESS) c.adopt(picture, rect)
+            splash.remove()
+        }
+        val main = android.os.Handler(mainLooper)
+        runCatching {
+            if (icon is android.view.SurfaceView) android.view.PixelCopy.request(icon, picture, done, main)
+            else android.view.PixelCopy.request(window, rect, picture, done, main)
+        }.onFailure { splash.remove() }
+    }
+
+    /** What holds the page up, or null: nothing any more. False: nothing here to say it on. */
+    fun sayLoading(text: String?): Boolean = cover?.say(text) == true
+
     private fun midAccent(): Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getColor(android.R.color.system_accent1_500) else 0xff6750a4.toInt()
 
     /** Forward only when the page (the pop-up's, when one is open) has somewhere to go. */
     private fun menuEnabled(item: PageMenu.Item): Boolean = item.label != R.string.forward || (popups.webView ?: web).canGoForward()
+
+    /** What each page is when it is not a site's page but a file shown alone: "image/png", "video/mp4"… */
+    private val kinds = java.util.WeakHashMap<WebView, String>()
+
+    private fun noteKind(w: WebView) {
+        kinds.remove(w)
+        w.evaluateJavascript("document.contentType") { kinds[w] = it.orEmpty().trim('"') }
+    }
+
+    /** The row of round buttons: [PageMenu.PRINT], and [PageMenu.DOWNLOAD] when the page is a file. */
+    private fun topItems(): List<PageMenu.Item> {
+        val kind = kinds[popups.webView ?: web].orEmpty()
+        val file = '/' in kind && kind != "text/html" && kind != "application/xhtml+xml"
+        // No printing from a TV, nor of a video or a sound.
+        val prints = !TvRemote.isTv(this) && !kind.startsWith("video/") && !kind.startsWith("audio/")
+        return PageMenu.TOP + listOfNotNull(PageMenu.PRINT.takeIf { prints }, PageMenu.DOWNLOAD.takeIf { file })
+    }
 
     private fun onPageMenu(item: Int) {
         when (item) {
@@ -591,8 +738,14 @@ open class MainActivity : Activity() {
             R.string.open_in_browser -> handlePageAction(ACTION_BROWSER)
             R.string.reload -> if (popups.isOpen) popups.reload() else web.reload()
             R.string.home -> { popups.close(); web.loadUrl(config.startUrl.toString()) }
+            R.string.print -> (popups.webView ?: web).let { w ->
+                val name = w.title?.takeIf { it.isNotBlank() } ?: config.name
+                runCatching { getSystemService(android.print.PrintManager::class.java)?.print(name, w.createPrintDocumentAdapter(name), null) }
+            }
+            R.string.download -> (popups.webView ?: web).let { w -> w.url?.let { downloads.start(w, it, w.settings.userAgentString, null, null) } }
             R.string.update_app -> updates.confirmFromMenu()
             R.string.app_settings -> updates.openSettings(::openManager)
+            R.string.extensions -> Extensions.openFrom(this)
             R.string.site_permissions -> sitePermissions.showList { web.clearSslPreferences(); popups.webView?.clearSslPreferences() }
             R.string.text_and_zoom -> TextAndZoom.show(this) { listOfNotNull(web, popups.webView) }
             // In the pop-up when one is open (its page), else the main page.
@@ -618,7 +771,7 @@ open class MainActivity : Activity() {
      * `<input type=file>`: Android's own picker (photos, files, other apps' documents), with the
      * kinds of files the page accepts; several when the page allows it.
      */
-    private fun chooseFiles(callback: android.webkit.ValueCallback<Array<Uri>>, params: WebChromeClient.FileChooserParams): Boolean {
+    override fun chooseFiles(callback: android.webkit.ValueCallback<Array<Uri>>, params: WebChromeClient.FileChooserParams): Boolean {
         fileCallback?.onReceiveValue(null)
         fileCallback = callback
         val intent = params.createIntent().addCategory(Intent.CATEGORY_OPENABLE)
@@ -644,6 +797,7 @@ open class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
         WebPush.onActivityResult(requestCode, resultCode)
+        if (requestCode == REQUEST_SIGN_IN) { onSignInResult(resultCode, data); return }
         if (requestCode == REQUEST_READER) {
             val inPage = !(readerInPopup && popups.webView != null)
             if (resultCode == ReaderActivity.RESULT_BACK) { autoReader.onBack(); return }
@@ -728,7 +882,7 @@ open class MainActivity : Activity() {
     private fun applyScreen() {
         useCutout()
         if (!fullscreen.isOn) fullscreen.setBars(visible = !config.fullScreen, keepNavigation = config.keepNavigationBar)
-        header?.view?.visibility = if (showHeader && !isInPictureInPictureMode) android.view.View.VISIBLE else android.view.View.GONE
+        header?.view?.visibility = if (showHeader) android.view.View.VISIBLE else android.view.View.GONE
         updateMenuTab()
         window.decorView.requestApplyInsets()
     }
@@ -790,6 +944,8 @@ open class MainActivity : Activity() {
 
     /** Same settings for the main page and for pop-up windows. */
     private fun applySettings(w: WebView) {
+        w.setOnLongClickListener { longPress.onLongPress(w) }
+        (w as? ShellWebView)?.selectionItems = { menu, mode -> longPress.selectionItems(w, menu, mode) }
         CookieManager.getInstance().setAcceptThirdPartyCookies(w, false)
         w.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             downloads.start(w, url, userAgent, contentDisposition, mimeType)
@@ -800,6 +956,7 @@ open class MainActivity : Activity() {
         DisplayMode.install(w, config)
         AdBlocker.install(w)
         UserScriptRunner.install(w)
+        Extensions.install(w)
         WebPush.installPage(w, this, config, config.name, sitePermissions::notificationState, sitePermissions::askNotifications)
         w.settings.apply {
             javaScriptEnabled = true
@@ -851,7 +1008,7 @@ open class MainActivity : Activity() {
         return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$chrome.0.0.0 Safari/537.36"
     }
 
-    private inner class ShellClient : WebViewClient() {
+    private inner class ShellClient : PageClient(this@MainActivity) {
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
             val from = upgradedFrom
             if (from == null) {
@@ -873,6 +1030,9 @@ open class MainActivity : Activity() {
 
         override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
             pageHost = url?.let { Uri.parse(it).host }
+            if (view === web) mediaWatch.onPageStarted(media)
+            // Back on this site: its next sign-in may be asked about again.
+            if (signInHere != null && url?.let { leavesForOwn(Uri.parse(it)) } == true) signInHere = null
             errors.onPageStarted(url)
             if (findOpen) find.onNavigated(view)
             tv?.pageChanged()
@@ -890,8 +1050,19 @@ open class MainActivity : Activity() {
                 // may not be on this app's VPN. Outside the scope, the header shows the address.
                 // The menu's "Open in browser" is the way out.
                 "https" -> {
+                    // Signing in for another app: the answer is that app's to open (SignInActivity).
+                    if (signInReturn?.let { SignIn.isAnswer(url, it) } == true) {
+                        // Not from behind the app lock: the answer lets the other app in as this account.
+                        AppLock.whenOpen(this@MainActivity) {
+                            setResult(RESULT_OK, Intent().putExtra(SignIn.EXTRA_URL, url.toString()))
+                            finish()
+                        }
+                        return true
+                    }
+                    // This site signs in with another site's account: through that site's app, if there is one.
+                    if (isOwnSignIn(url)) return signInElsewhere(url, request.hasGesture())
                     // A tapped link to another site that an app on the phone opens: ask (OtherApps).
-                    if (!request.hasGesture() || leavesForOwn(url)) return false
+                    if (!request.hasGesture() || staysHere(url)) return false
                     return otherApps.handle(url, pageHost, stay = { view.loadUrl(url.toString()) })
                 }
                 // Cleartext is not allowed; try the same page over https.
@@ -899,11 +1070,13 @@ open class MainActivity : Activity() {
                 // secure version, and a clear message if that fails too.
                 "http" -> {
                     if (problems.httpAllowed(url)) return false
+                    // A listed site, or one an app opens, is asked about by its secure address.
+                    val safe = url.buildUpon().scheme("https").build()
+                    if (request.hasGesture() && !staysHere(safe) && otherApps.handle(safe, pageHost, stay = { upgradedFrom = url; view.loadUrl(safe.toString()) })) return true
                     upgradedFrom = url
                     // Not from inside this callback: WebView crashes (native CHECK) when a new
                     // load starts while it is still deciding about this one (an http link on a home dashboard).
-                    val secure = url.buildUpon().scheme("https").build().toString()
-                    view.post { view.loadUrl(secure) }
+                    view.post { view.loadUrl(safe.toString()) }
                 }
                 "mailto", "tel", "sms", "geo" -> openExternally(url)
                 // A site sending to its own Android app: its web fallback, here.
@@ -915,24 +1088,22 @@ open class MainActivity : Activity() {
             return true
         }
 
-        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-            WebPush.intercept(this@MainActivity, config, request)
-                ?: AdBlocker.intercept(request, pageHost ?: config.startUrl.host)
-                ?: if (config.plainHttp == PlainHttp.LOCAL) LocalNetwork.filter(request) else null
+        override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+            if (!RendererGone.survive()) return false
+            view.post { if (!isFinishing && !isDestroyed) recreate() }
+            return true
+        }
 
         override fun onPageCommitVisible(view: WebView, url: String?) {
+            super.onPageCommitVisible(view, url)
             if (view === web) cameraStrip.sampleSoon()
-            installWindowClose(view)
-            VideoPosters.install(view)
-            DownloadHooks.install(view)
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
             refresh.isRefreshing = false
             errors.onPageFinished(view, url)
-            installWindowClose(view)
-            VideoPosters.install(view)
-            DownloadHooks.install(view)
+            if (view === web) cover?.onPageFinished()
+            super.onPageFinished(view, url)
             // A new page starts at its top: the button shows until the user scrolls down.
             tab?.onScroll(up = true)
             scrollWatch?.attach(view)
@@ -945,7 +1116,9 @@ open class MainActivity : Activity() {
         }
 
         override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+            noteKind(view)
             if (findOpen) find.onNavigated(view, url)
+            if (url != null) Extensions.wentTo(view, url)
             updateBackCallback()
             header?.setPageUrl(url, outsideScope = url != null && !config.inScope(Uri.parse(url)))
         }
@@ -978,12 +1151,85 @@ open class MainActivity : Activity() {
         return appHosts.isOwn(host) || config.startUrl.host?.let { OtherApps.sameSite(host, it) } == true
     }
 
+    /** A link that is not another app's or browser's to open: this site's, unless the user listed its address in Wrappli. */
+    private fun staysHere(url: Uri): Boolean = leavesForOwn(url) && (appHosts.isOwn(url.host ?: return true) || !otherApps.isListed(url, config.startUrl.host))
+
+    // ---- signing in with another site's account, through its own app (SignIn) ----
+
+    /** In [SignInActivity]: the address whose loading is the answer to the app that asked. */
+    private var signInReturn: Uri? = null
+    /** The sign-in another app is busy with. */
+    private var signInAsked: Uri? = null
+    private var signInEnded = 0L
+    /** The last touch or key in this screen. */
+    private var touchedAt = 0L
+    /** In [SignInActivity]: what opens its page, once the app is unlocked. */
+    private var signInStart: (() -> Unit)? = null
+    /** The user chose to sign in here: the address this sign-in comes back to. Its steps on the way are not asked about. */
+    private var signInHere: Uri? = null
+
+    private fun signInInside(url: Uri) { signInHere = SignIn.returnAddress(url); web.loadUrl(url.toString()) }
+
+    /** An OAuth request of this site to another one: its answer comes back to this site. */
+    private fun isOwnSignIn(url: Uri): Boolean = !leavesForOwn(url) && SignIn.returnAddress(url)?.let(::leavesForOwn) == true
+
+    private fun signInElsewhere(url: Uri, tapped: Boolean): Boolean {
+        if (signInHere != null && signInHere == SignIn.returnAddress(url)) return false
+        // The site went on to its sign-in by itself right after one ended: not over and over. A tap since
+        // then is the user's own new try, also when the site's button gets here through a redirect or a script.
+        val byItself = !tapped && signInEnded != 0L && touchedAt <= signInEnded
+        if (byItself && android.os.SystemClock.elapsedRealtime() - signInEnded < SIGN_IN_AGAIN_MS) {
+            signInHere = SignIn.returnAddress(url)
+            return false
+        }
+        if (otherApps.knowsSignInApp(url)) return askSignIn(url)
+        if (config.managerPackage == null) return false
+        // The other app may have been made or updated after this one was opened: ask Wrappli before going on.
+        otherApps.refresh { if (!askSignIn(url)) signInInside(url) }
+        return true
+    }
+
+    private fun askSignIn(url: Uri): Boolean {
+        return otherApps.signIn(url, open = { pkg ->
+            if (!SignIn.isSibling(this, pkg)) return@signIn false
+            AppLock.expectReturn()
+            try {
+                @Suppress("DEPRECATION") startActivityForResult(SignIn.request(pkg, url), REQUEST_SIGN_IN)
+                signInAsked = url
+                true
+            } catch (_: Exception) {
+                AppLock.expectReturn(false)
+                false
+            }
+        }, stay = { signInInside(url) })
+    }
+
+    private fun onSignInResult(resultCode: Int, data: Intent?) {
+        val asked = signInAsked ?: return
+        signInAsked = null
+        signInEnded = android.os.SystemClock.elapsedRealtime()
+        val answer = data?.getStringExtra(SignIn.EXTRA_URL)?.let(Uri::parse)
+        val back = SignIn.returnAddress(asked)
+        when {
+            resultCode == RESULT_OK && answer != null && back != null && SignIn.isAnswer(answer, back) -> web.loadUrl(answer.toString())
+            resultCode == SignIn.RESULT_REFUSED -> signInInside(asked)
+            // Left with Back: the page with the sign-in button is still here, unless the app began with the sign-in.
+            web.url == null -> web.loadUrl(asked.toString())
+        }
+    }
+
     private fun openExternally(url: Uri) {
         val intent = Intent(Intent.ACTION_VIEW, url)
             .addCategory(Intent.CATEGORY_BROWSABLE)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // With "open links in this app" on, Android gives the site's address to this app alone: then
+        // its list of browsers (a selector: whoever opens any web address).
+        val here = (url.scheme == "https" || url.scheme == "http") &&
+            packageManager.queryIntentActivities(intent, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).any { it.activityInfo.packageName == packageName }
+        if (here) intent.selector = Intent(Intent.ACTION_VIEW, Uri.fromParts("https", "", null)).addCategory(Intent.CATEGORY_BROWSABLE)
+        val open = if (here) Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) else intent
         try {
-            startActivity(intent)
+            startActivity(open)
         } catch (_: ActivityNotFoundException) {
             // Nothing can open it; ignore.
         }
@@ -1053,54 +1299,8 @@ open class MainActivity : Activity() {
 
     // ---- long press on a link or an image: a menu, as in a browser ----
 
-    /** The link under an image that was long-pressed; the WebView sends it a moment later. */
-    private var pressedHref: String? = null
-
-    /** The press was checked and is not on text: the image menu may show. */
-    private var imageMenuChecked = false
-
-    override fun onCreateContextMenu(menu: android.view.ContextMenu, v: android.view.View, menuInfo: android.view.ContextMenu.ContextMenuInfo?) {
-        val hit = (v as? WebView)?.hitTestResult ?: return
-        val extra = hit.extra?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
-        pressedHref = null
-        // The engine finds an image near the finger even when the finger is on text (a caption over
-        // a picture, a card with a background image), and its menu then took the place of selecting
-        // the text. So first ask the page whether text is right under the finger; only if not, the
-        // image menu shows (a moment later). On text, no menu: the text gets selected.
-        val image = hit.type == WebView.HitTestResult.IMAGE_TYPE || hit.type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE
-        if (image && !imageMenuChecked && v is ShellWebView) {
-            v.evaluateJavascript(TextUnder.script(v.downX, v.downY)) { r ->
-                if (r != "true" && v.isAttachedToWindow) { imageMenuChecked = true; v.showContextMenu(); imageMenuChecked = false }
-            }
-            return
-        }
-        when (hit.type) {
-            WebView.HitTestResult.SRC_ANCHOR_TYPE -> extra?.let { linkItems(menu, it) }
-            WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE -> {
-                // The hit gives the image; ask for the link around it.
-                val msg = android.os.Handler(mainLooper) { m -> pressedHref = m.data.getString("url"); true }.obtainMessage()
-                (v as WebView).requestFocusNodeHref(msg)
-                menu.setHeaderTitle(extra)
-                menu.add(R.string.open_in_new_window).setOnMenuItemClickListener { pressedHref?.let { openWindowScreen(Uri.parse(it), anyHost = true) }; true }
-                menu.add(R.string.copy_link_address).setOnMenuItemClickListener { pressedHref?.let(::copyText); true }
-                menu.add(R.string.share_link).setOnMenuItemClickListener { pressedHref?.let(::shareText); true }
-                extra?.let { imageItems(menu, it) }
-            }
-            WebView.HitTestResult.IMAGE_TYPE -> extra?.let { menu.setHeaderTitle(it); imageItems(menu, it) }
-        }
-    }
-
-    private fun linkItems(menu: android.view.ContextMenu, url: String) {
-        menu.setHeaderTitle(url)
-        menu.add(R.string.open_in_new_window).setOnMenuItemClickListener { openWindowScreen(Uri.parse(url), anyHost = true); true }
-        menu.add(R.string.copy_link_address).setOnMenuItemClickListener { copyText(url); true }
-        menu.add(R.string.share_link).setOnMenuItemClickListener { shareText(url); true }
-        menu.add(R.string.open_in_browser).setOnMenuItemClickListener { openExternally(Uri.parse(url)); true }
-    }
-
-    private fun imageItems(menu: android.view.ContextMenu, src: String) {
-        menu.add(R.string.open_image).setOnMenuItemClickListener { openWindowScreen(Uri.parse(src), anyHost = true); true }
-        menu.add(R.string.copy_image_address).setOnMenuItemClickListener { copyText(src); true }
+    private val longPress by lazy {
+        LongPressMenu(this, downloads, { openWindowScreen(it, anyHost = true) }, ::openExternally, ::copyText, ::shareText)
     }
 
     private fun copyText(text: String) {
@@ -1113,8 +1313,12 @@ open class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        MediaService.control = { a -> mediaWatch.control(web, a) }
+        AfterUpdate.forget(this)
+        signInStart?.let { signInStart = null; AppLock.whenOpen(this, it) }
+        // A window over this page had the "now playing" card; this page still plays.
+        if (media?.playing == true && !MediaService.isOf(this)) mediaWatch.control(web, "say")
         web.onResume()
+        Extensions.inFront(popups.webView ?: web)
         // Settings changed in Wrappli while the app was away: make the screen again with them (the
         // page and its history are kept, through onSaveInstanceState).
         if (ShellConfig.liveText(this) != config.live && reloadConfig()) return
@@ -1125,28 +1329,47 @@ open class MainActivity : Activity() {
             listOfNotNull(web, popups.webView).forEach { TextAndZoom.applyTo(it); it.clearSslPreferences() }
         }
         autoRefresh.onResume()
+        if (offerPlaying != null) AppLock.whenOpen(this, ::offerToKeepPlaying)
         updates.check()
         // Ad blocking may have been turned on or off in Wrappli meanwhile, or its lists updated.
         AdBlocker.recheck(this, config, link) { AdBlocker.install(web); web.reload() }
+    }
+
+    /** Between onStart and onStop. */
+    private var started = false
+
+    override fun onStart() {
+        super.onStart()
+        started = true
+        if (cardPlay) playFromCard(false)
+        // The phone's screen is on again with the floating window open: it starts again but does not resume.
+        if (isInPictureInPictureMode) web.onResume()
     }
 
     override fun onPause() {
         autoRefresh.onPause()
         // With background play the page keeps running (and playing) when the app is left; in the
         // floating window it goes on too.
-        if (!config.backgroundPlay && !isInPictureInPictureMode) web.onPause()
+        // About to float: Android may say so only after this. If it does not, onStop stops it.
+        if (!config.backgroundPlay && !isInPictureInPictureMode && !wantsPip()) web.onPause()
+        if (isInPictureInPictureMode) float(true)
         CookieManager.getInstance().flush()
         super.onPause()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        web.saveState(outState)
+        runCatching { KeptPage.save(web, outState) }
+        signInAsked?.let { outState.putString(KEY_SIGN_IN, it.toString()) }
     }
 
     override fun onStop() {
+        started = false
         // The floating window was closed, or the app left without background play: stop playing.
-        if (!config.backgroundPlay) web.onPause()
+        if (!config.backgroundPlay) {
+            offerPlaying = media?.takeIf { it.playing && !isChangingConfigurations && !isFinishing }?.let { if (it.video && (fullscreen.isOn || it.place != null) && !config.pictureInPicture) "pictureInPicture" else "backgroundPlay" }
+            web.onPause()
+        } else offerPlaying = null
         super.onStop()
     }
 
@@ -1157,8 +1380,17 @@ open class MainActivity : Activity() {
         // Once the user has started sound here, the play button of the "now playing" card (and the
         // lock screen) may start it again; that comes with no touch on the page, and WebView would
         // refuse it. Chrome likewise lets a page play once the user has interacted with it.
-        if (s.playing && web.settings.mediaPlaybackRequiresUserGesture) web.settings.mediaPlaybackRequiresUserGesture = false
-        MediaService.control = { a -> mediaWatch.control(web, a) }
+        if (s.playing && !playedHere) {
+            playedHere = true
+            listOfNotNull(web, popups.webView).forEach { it.settings.mediaPlaybackRequiresUserGesture = false }
+        }
+        MediaService.control = { a ->
+            if (a == "play" && !started && !config.backgroundPlay) playFromCard(true)
+            if (a == "pause" && cardPlay) playFromCard(false)
+            mediaWatch.control(web, a)
+        }
+        // The page that plays may have changed (the pop-up's): where it is, for the floating window.
+        if (s.playing) floating?.remember()
         MediaService.update(this, s)
         updatePip()
     }
@@ -1169,26 +1401,103 @@ open class MainActivity : Activity() {
         if (m.width > 0 && m.height > 0) {
             // Android takes ratios between 1:2.39 and 2.39:1 only.
             val r = (m.width.toFloat() / m.height).coerceIn(1 / 2.3f, 2.3f)
+            android.util.Log.i("Wrappli", "floating: video ${m.width}x${m.height}, window ratio $r")
             b.setAspectRatio(android.util.Rational((r * 1000).toInt(), 1000))
         }
+        // The window grows out of the video, not out of the whole screen.
+        floating?.onScreen(m.place)?.let { android.util.Log.i("Wrappli", "floating: grows from $it"); b.setSourceRectHint(it) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) b.setAutoEnterEnabled(wantsPip())
         return b.build()
     }
 
-    /** Only a playing video in full screen, as Chrome does: that view holds just the video. */
+    /** A video playing with sound, in full screen or in sight on the page. */
     private fun wantsPip(): Boolean {
         val m = media ?: return false
-        return config.pictureInPicture && fullscreen.isOn && m.playing && m.video
+        // On the page in front: the pop-up's when one is open, else the app's own.
+        val front = popups.webView ?: web
+        return config.pictureInPicture && m.playing && m.video && (fullscreen.isOn || (m.place != null && (mediaWatch.playingView ?: web) === front && !errors.isShown))
+    }
+
+    /** The setting that would have kept the sound or video going when the app was left just now; null: none. */
+    private var offerPlaying: String? = null
+
+    /**
+     * Back in the app after its sound stopped because it was left: offers to keep it going next time.
+     * Asked here, not while leaving: by then Android is already showing the home screen. Once per setting.
+     */
+    private fun offerToKeepPlaying() {
+        val key = offerPlaying ?: return
+        offerPlaying = null
+        val prefs = getSharedPreferences("wrappli", MODE_PRIVATE)
+        if (prefs.getBoolean("offered:$key", false) || !link.isGenuine() || isInPictureInPictureMode) return
+        prefs.edit().putBoolean("offered:$key", true).apply()
+        val video = key == "pictureInPicture"
+        offerShown = key
+        offerDialog = android.app.AlertDialog.Builder(this)
+            .setTitle(if (video) R.string.keep_video_title else R.string.keep_playing_title)
+            .setMessage(R.string.keep_playing_text)
+            // The switch itself, so the user knows where it is the next time.
+            .setPositiveButton(R.string.app_settings) { _, _ -> updates.openSettings(::openManager, page = "media") }
+            .setNegativeButton(R.string.keep_playing_no, null)
+            .show()
+    }
+
+    /** The question on screen, and its setting. */
+    private var offerDialog: android.app.Dialog? = null
+    private var offerShown: String? = null
+
+    /**
+     * The window floats while the question is up (the user went home right after coming back): it went into the small
+     * window with the video (2026-12-19). Closed, and asked again the next time the app is in front.
+     */
+    private fun putOfferAway() {
+        val d = offerDialog?.takeIf { it.isShowing } ?: return
+        d.dismiss()
+        offerShown?.let { key -> getSharedPreferences("wrappli", MODE_PRIVATE).edit().remove("offered:$key").apply(); offerPlaying = key }
+        offerDialog = null
+    }
+
+    private var floating: FloatingVideo? = null
+    private var floats = false
+
+    private fun float(on: Boolean) {
+        if (on == floats) return
+        floats = on
+        if (on) web.onResume()
+        if (on) floating?.show(if (fullscreen.isOn) null else media?.place) else floating?.end()
+        mediaWatch.float(mediaWatch.playingView ?: web, on)
     }
 
     /** With gesture navigation (Android 12+) the window shrinks smoothly on its own. */
     private fun updatePip() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && config.pictureInPicture) pipParams()?.let(::setPictureInPictureParams)
+        // The page still reports its video for a moment after the app was closed; Android then throws.
+        if (isFinishing || isDestroyed) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && config.pictureInPicture) pipParams()?.let { runCatching { setPictureInPictureParams(it) } }
+    }
+
+    private var startedOther = -10_000L
+
+    @Deprecated("Every way to start a screen from here passes through it")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        startedOther = android.os.SystemClock.uptimeMillis()
+        @Suppress("DEPRECATION") super.startActivityForResult(intent, requestCode, options)
+    }
+
+    @Deprecated("The same, for what Wrappli gives to open")
+    override fun startIntentSenderForResult(intent: android.content.IntentSender, requestCode: Int, fillInIntent: Intent?, flagsMask: Int, flagsValues: Int, extraFlags: Int, options: Bundle?) {
+        startedOther = android.os.SystemClock.uptimeMillis()
+        @Suppress("DEPRECATION") super.startIntentSenderForResult(intent, requestCode, fillInIntent, flagsMask, flagsValues, extraFlags, options)
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        touchedAt = android.os.SystemClock.elapsedRealtime()
     }
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && wantsPip()) {
+        // Told also when the app opens a screen itself (sharing, its settings): not leaving.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && android.os.SystemClock.uptimeMillis() - startedOther > 1000 && wantsPip()) {
             pipParams()?.let { runCatching { enterPictureInPictureMode(it) } }
         }
     }
@@ -1200,9 +1509,12 @@ open class MainActivity : Activity() {
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: android.content.res.Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
-        val d = resources.displayMetrics.density
-        fullscreen.pip(isInPictureInPictureMode, (newConfig.screenWidthDp * d).toInt(), (newConfig.screenHeightDp * d).toInt())
-        header?.view?.visibility = if (!isInPictureInPictureMode && showHeader) android.view.View.VISIBLE else android.view.View.GONE
+        if (isInPictureInPictureMode) putOfferAway()
+        // Closed (dragged to the X) rather than opened again: the app is already stopped then. The video stops, as
+        // other players do, also with "keep playing in the background" (owner, 2026-12-19).
+        if (!isInPictureInPictureMode && !started && media?.playing == true) mediaWatch.control(web, "pause")
+        float(isInPictureInPictureMode)
+        if (!isInPictureInPictureMode) window.decorView.requestApplyInsets()
         updateMenuTab()
     }
 
@@ -1210,9 +1522,12 @@ open class MainActivity : Activity() {
         AdBlocker.changed = null
         if (::errors.isInitialized) errors.hide()
         if (WebPush.openWindow == ::openFromServiceWorker) WebPush.openWindow = null
-        if (media != null) MediaService.stop(this)
+        if (MediaService.isOf(this)) MediaService.stop(this)
+        if (isFinishing) KeptPage.closed(web)
         popups.close()
         updates.close()
+        AfterUpdate.closed(web)
+        Extensions.closed(web)
         web.destroy()
         super.onDestroy()
     }

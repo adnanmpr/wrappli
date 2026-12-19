@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Aggiornamenti dalle tue app</string>
     <string name="main_reorder_hint">Trascina le app nell\'ordine che preferisci.</string>
     <string name="main_your_apps">Le tue app</string>
-    <string name="main_add_app">"+  Aggiungi app"</string>
+    <string name="main_add_app">"Aggiungi app"</string>
     <string name="main_confirm_install">Conferma l\'installazione</string>
     <string name="main_open_app">Apri app</string>
     <string name="main_open_this_link">Apri questo link</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Continua la riproduzione in background</string>
     <string name="main_bg_play_desc">Audio e video continuano quando esci dall\'app</string>
     <string name="main_floating_video">Finestra video flottante</string>
-    <string name="main_floating_video_desc">Un video a schermo intero continua in una piccola finestra quando esci dall\'app</string>
+    <string name="main_floating_video_desc">Il video che stai guardando continua in una piccola finestra quando esci dall\'app</string>
     <string name="main_notif_ask">Un sito che vuole inviare notifiche te lo chiede prima</string>
     <string name="main_notif_off_desc">Disattivate: nessun sito di questa app può chiederle e le iscrizioni terminano</string>
     <string name="main_site_permissions_help">Nulla è consentito in anticipo: quando un sito ha bisogno di una di queste autorizzazioni, l\'app te lo chiede, solo per quel sito. Disattiva un tipo e nessun sito di questa app potrà nemmeno chiederlo.</string>
@@ -281,4 +281,8 @@
         <item quantity="many">%1$d di indirizzi</item>
         <item quantity="other">%1$d indirizzi</item>
     </plurals>
+    <string name="main_larger_icon">Cerca un\'icona ad alta risoluzione</string>
+    <string name="main_larger_icon_searching">Ricerca…</string>
+    <string name="main_larger_icon_none">Nessuna icona più grande sul sito.</string>
+    <string name="main_larger_icon_found">Trovata un\'icona di %1$d pixel. Salva per tenerla.</string>
 </resources>

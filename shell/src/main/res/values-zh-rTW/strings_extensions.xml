@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extensions">擴充功能</string>
+    <string name="extension_starting">正在啟動 %1$s…</string>
+</resources>

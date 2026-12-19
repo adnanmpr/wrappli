@@ -18,13 +18,22 @@ import android.webkit.WebViewClient
  * [MetadataReporter] reads it and reports to the manager. Never shown; gone after the report or
  * [TIMEOUT_MS].
  */
-class BackgroundRead(private val context: Context, private val onDone: () -> Unit) {
+class BackgroundRead(
+    private val context: Context,
+    /** Over 0: only a sharper icon than this is looked for, first on the page a computer gets, then on the phone's. */
+    private val largerThan: Int = 0,
+    private val auto: Boolean = false,
+    private val onDone: () -> Unit,
+) {
+    private var desktop = largerThan > 0
     private val main = Handler(Looper.getMainLooper())
     private var web: WebView? = null
     private var finished = false
 
     fun start() {
         val config = ShellConfig.load(context)
+        // The site's worker may be checked for a new version now: without our part it could not show notifications.
+        WebPush.installServiceWorkerClient(context, config)
         val reporter = MetadataReporter(context, config, SiteActions(context), ManagerLink(context, config)) {}
         val w = WebView(context)
         web = w
@@ -37,8 +46,11 @@ class BackgroundRead(private val context: Context, private val onDone: () -> Uni
             safeBrowsingEnabled = false
         }
         Identity.apply(w, config)
+        // Many sites name only a small icon on their phone pages (m.youtube.com: 32 pixels), large ones on their full site.
+        if (desktop) w.settings.userAgentString = net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(android.webkit.WebSettings.getDefaultUserAgent(context))
         var reading = false
         w.webViewClient = object : WebViewClient() {
+            override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail) = RendererGone.survive()
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
                 !request.url.scheme.equals("https", ignoreCase = true)
 
@@ -47,7 +59,14 @@ class BackgroundRead(private val context: Context, private val onDone: () -> Uni
                 reading = true
                 // A moment for pages that add their manifest link from script.
                 main.postDelayed({
-                    if (!finished) reporter.read(view) { reported -> if (reported) finish() else reading = false }
+                    if (finished) return@postDelayed
+                    if (largerThan > 0) reporter.findLarger(view, largerThan, auto) { found ->
+                        when {
+                            found -> finish()
+                            desktop -> { desktop = false; reading = false; Identity.apply(view, config); view.loadUrl(config.startUrl.toString()) }
+                            else -> { if (!auto) ManagerLink(context, config).let { l -> kotlin.concurrent.thread { l.call("largerIcon", android.os.Bundle()) } }; finish() }
+                        }
+                    } else reporter.read(view) { reported -> if (reported) finish() else reading = false }
                 }, 1500)
             }
         }
@@ -93,10 +112,11 @@ class ReadSiteReceiver : BroadcastReceiver() {
             }
             return
         }
-        if (intent.action != ACTION || running) return
+        if (intent.action == ACTION_REFRESH) { AutoRefresh.refreshForSaver(context.applicationContext); return }
+        if (intent.action != ACTION && intent.action != ACTION_FIND_ICON || running) return
         running = true
         val pending = goAsync()
-        BackgroundRead(context.applicationContext) {
+        BackgroundRead(context.applicationContext, if (intent.action == ACTION_FIND_ICON) intent.getIntExtra("than", 0).coerceAtLeast(1) else 0, intent.getBooleanExtra("auto", false)) {
             running = false
             pending.finish()
         }.start()
@@ -104,6 +124,10 @@ class ReadSiteReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION = "net.wzmn.wrappli.shell.action.READ_SITE"
+        /** Wrappli: refresh now, the battery saver keeps this app's own job from running. */
+        const val ACTION_REFRESH = "net.wzmn.wrappli.shell.action.REFRESH"
+        /** Wrappli: look for a sharper icon than "than" pixels. */
+        const val ACTION_FIND_ICON = "net.wzmn.wrappli.shell.action.FIND_ICON"
         const val ACTION_CONFIG = "net.wzmn.wrappli.shell.action.CONFIG"
         @Volatile private var running = false
     }

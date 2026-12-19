@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Links in andere apps…</string>
-    <string name="oal_title">Links in andere apps</string>
-    <string name="oal_intro">Als je in een van je apps op een link naar een andere site tikt en een app op je telefoon die site opent (kaarten, video’s of een andere Wrappli-app), niet alleen een browser:</string>
+    <string name="oal_title">Externe links</string>
+    <string name="oal_intro">Als de telefoon een app voor de link heeft, zoals YouTube of een kaarten-app.</string>
     <string name="oal_mode_ask">Elke keer vragen</string>
-    <string name="oal_mode_open">Altijd openen in de andere app</string>
-    <string name="oal_mode_stay">Altijd in Wrappli blijven</string>
-    <string name="oal_apps">Apps waarover je hebt beslist</string>
+    <string name="oal_mode_open">Altijd</string>
+    <string name="oal_mode_stay">Nooit</string>
+    <string name="oal_apps">Opgeslagen keuzes</string>
     <string name="oal_apps_none">Nog geen. Als een app het vraagt, vink \"Altijd zo doen\" aan en de app komt hier.</string>
     <string name="oal_app_open">Opent in die app</string>
     <string name="oal_app_stay">Blijft in Wrappli</string>
     <string name="oal_change">Wijzigen</string>
     <string name="oal_forget">%1$s vergeten</string>
     <string name="oal_mode_note">Een keuze voor een bepaalde app gaat voor de algemene keuze.</string>
-    <string name="oal_note_50">Een link naar een andere site die een app op je telefoon opent (kaarten, video’s…) kan in die app openen; eerst wordt het je gevraagd. Wijzigen: Wrappli → Links in andere apps.</string>
+    <string name="oal_note_50">Een link naar een andere site die een app op je telefoon opent (kaarten, video’s…) kan in die app openen; eerst wordt het je gevraagd. Wijzigen: Wrappli → Externe links.</string>
+    <string name="oal_sites">Geselecteerde sites</string>
+    <string name="oal_sites_help">Links naar deze sites openen vanuit al je apps in de app of browser die je kiest.</string>
+    <string name="oal_site_add">Site toevoegen</string>
+    <string name="oal_site_app">Openen met</string>
+    <string name="oal_note_59">Links naar sites die je kiest kunnen in een browser of app openen, altijd of na een vraag. Instellen: Wrappli → Instellingen → Externe links.</string>
+    <string name="oal_installed">Openen in geïnstalleerde apps</string>
 </resources>

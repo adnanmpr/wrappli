@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What Android's widget picker shows: sample icons, or the user's own apps in their place (AppsWidget.updatePreview). -->
+<!-- What Android's widget picker shows: sample icons, or the user's own apps in their place (AppsWidget.updatePreview).
+     RemoteViews takes no plain View: the picker then shows nothing. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -13,22 +14,22 @@
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_chat" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_mail" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_news" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_video" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
     </LinearLayout>
@@ -37,22 +38,22 @@
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_music" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_photos" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_home" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
         <LinearLayout style="@style/WidgetSampleCell">
             <ImageView style="@style/WidgetSampleIcon" android:src="@drawable/widget_sample_star" />
-            <View style="@style/WidgetSampleName" />
+            <ImageView style="@style/WidgetSampleName" />
         </LinearLayout>
 
     </LinearLayout>

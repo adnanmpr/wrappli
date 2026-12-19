@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Liên kết trong ứng dụng khác…</string>
-    <string name="oal_title">Liên kết trong ứng dụng khác</string>
-    <string name="oal_intro">Khi bạn nhấn vào liên kết đến trang khác trong một ứng dụng của mình, và trên điện thoại có ứng dụng mở được trang đó (bản đồ, video hoặc ứng dụng Wrappli khác), không chỉ trình duyệt:</string>
+    <string name="oal_title">Liên kết ngoài</string>
+    <string name="oal_intro">Khi điện thoại có ứng dụng dành cho liên kết, như YouTube hoặc ứng dụng bản đồ.</string>
     <string name="oal_mode_ask">Hỏi mỗi lần</string>
-    <string name="oal_mode_open">Luôn mở trong ứng dụng kia</string>
-    <string name="oal_mode_stay">Luôn ở lại Wrappli</string>
-    <string name="oal_apps">Ứng dụng bạn đã chọn</string>
+    <string name="oal_mode_open">Luôn luôn</string>
+    <string name="oal_mode_stay">Không bao giờ</string>
+    <string name="oal_apps">Lựa chọn đã lưu</string>
     <string name="oal_apps_none">Chưa có. Khi ứng dụng hỏi, đánh dấu \"Luôn làm vậy\" và ứng dụng sẽ được thêm vào đây.</string>
     <string name="oal_app_open">Mở trong ứng dụng đó</string>
     <string name="oal_app_stay">Ở lại Wrappli</string>
     <string name="oal_change">Thay đổi</string>
     <string name="oal_forget">Quên %1$s</string>
     <string name="oal_mode_note">Lựa chọn cho từng ứng dụng được ưu tiên hơn lựa chọn chung.</string>
-    <string name="oal_note_50">Liên kết đến trang khác mà một ứng dụng trên điện thoại mở được (bản đồ, video…) có thể mở trong ứng dụng đó; bạn sẽ được hỏi trước. Để thay đổi: Wrappli → Liên kết trong ứng dụng khác.</string>
+    <string name="oal_note_50">Liên kết đến trang khác mà một ứng dụng trên điện thoại mở được (bản đồ, video…) có thể mở trong ứng dụng đó; bạn sẽ được hỏi trước. Để thay đổi: Wrappli → Liên kết ngoài.</string>
+    <string name="oal_sites">Trang web đã chọn</string>
+    <string name="oal_sites_help">Liên kết đến các trang này mở trong ứng dụng hoặc trình duyệt bạn chọn, từ mọi ứng dụng của bạn.</string>
+    <string name="oal_site_add">Thêm trang web</string>
+    <string name="oal_site_app">Mở bằng</string>
+    <string name="oal_note_59">Liên kết đến các trang bạn chọn có thể mở trong trình duyệt hoặc ứng dụng, luôn luôn hoặc sau khi hỏi. Cài đặt: Wrappli → Cài đặt → Liên kết ngoài.</string>
+    <string name="oal_installed">Mở trong ứng dụng đã cài đặt</string>
 </resources>

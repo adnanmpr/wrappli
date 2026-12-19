@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">کپی نوشتار پیوند</string>
+    <string name="download_link">بارگیری پیوند</string>
+    <string name="copy_image">کپی تصویر</string>
+    <string name="share_image">هم‌رسانی تصویر</string>
+    <string name="download_image">بارگیری تصویر</string>
+    <string name="download_video">بارگیری ویدیو</string>
+    <string name="copy_video_address">کپی نشانی ویدیو</string>
+    <string name="image">تصویر</string>
+    <string name="download">بارگیری</string>
+    <string name="print">چاپ</string>
+</resources>

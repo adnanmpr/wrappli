@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_playing_title">Continuar reproduzindo em segundo plano?</string>
+    <string name="keep_video_title">Continuar assistindo em uma janela pequena?</string>
+    <string name="keep_playing_text">A reprodução parou quando você saiu do app. Você pode ativar isso nas configurações do app.</string>
+    <string name="keep_playing_no">Não, obrigado</string>
+</resources>

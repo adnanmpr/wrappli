@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">다른 앱의 링크…</string>
-    <string name="oal_title">다른 앱의 링크</string>
-    <string name="oal_intro">내 앱에서 다른 사이트로 가는 링크를 탭했을 때, 휴대전화에 그 사이트를 여는 앱(지도, 동영상 또는 다른 Wrappli 앱 등 브라우저가 아닌 앱)이 있으면:</string>
+    <string name="oal_title">외부 링크</string>
+    <string name="oal_intro">YouTube나 지도 앱처럼 링크에 맞는 앱이 휴대전화에 있을 때.</string>
     <string name="oal_mode_ask">매번 묻기</string>
-    <string name="oal_mode_open">항상 다른 앱에서 열기</string>
-    <string name="oal_mode_stay">항상 Wrappli에 머물기</string>
-    <string name="oal_apps">결정한 앱</string>
+    <string name="oal_mode_open">항상</string>
+    <string name="oal_mode_stay">안 함</string>
+    <string name="oal_apps">저장된 선택</string>
     <string name="oal_apps_none">아직 없습니다. 앱이 물어볼 때 \"항상 이렇게 하기\"를 선택하면 여기에 추가됩니다.</string>
     <string name="oal_app_open">그 앱에서 열기</string>
     <string name="oal_app_stay">Wrappli에 머물기</string>
     <string name="oal_change">변경</string>
     <string name="oal_forget">%1$s 삭제</string>
     <string name="oal_mode_note">특정 앱에 대한 선택이 전체 선택보다 우선합니다.</string>
-    <string name="oal_note_50">휴대전화의 앱(지도, 동영상 등)이 여는 다른 사이트 링크를 그 앱에서 열 수 있습니다. 먼저 물어봅니다. 변경: Wrappli → 다른 앱의 링크.</string>
+    <string name="oal_note_50">휴대전화의 앱(지도, 동영상 등)이 여는 다른 사이트 링크를 그 앱에서 열 수 있습니다. 먼저 물어봅니다. 변경: Wrappli → 외부 링크.</string>
+    <string name="oal_sites">선택한 사이트</string>
+    <string name="oal_sites_help">이 사이트의 링크는 모든 앱에서 선택한 앱이나 브라우저로 열립니다.</string>
+    <string name="oal_site_add">사이트 추가</string>
+    <string name="oal_site_app">연결 프로그램</string>
+    <string name="oal_note_59">선택한 사이트의 링크를 원하는 브라우저나 앱에서 항상 또는 확인 후 열 수 있습니다. 설정: Wrappli → 설정 → 외부 링크.</string>
+    <string name="oal_installed">설치된 앱에서 열기</string>
 </resources>

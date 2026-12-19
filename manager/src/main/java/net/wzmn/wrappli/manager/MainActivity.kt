@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
         const val ACTION_NOTIFICATIONS = "net.wzmn.wrappli.action.NOTIFICATIONS"
         /** The notification about a new Wrappli: open its screen. */
         const val ACTION_UPDATES = "net.wzmn.wrappli.action.UPDATES"
+        private const val KEY_SETTINGS = "showSettings"
     }
 
     private lateinit var controller: ManagerController
@@ -148,29 +149,38 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ThemeSetting.load(applicationContext)
-        controller = ManagerController(applicationContext, lifecycleScope)
+        controller = ManagerController.forMainScreen(applicationContext)
         runCatching { AdBlock.clearIdleSwitches(applicationContext) }
         runCatching { SelfUpdate.schedule(applicationContext); SelfUpdate.load(applicationContext) }
+        // Made again (a new language, chosen in these very settings): stay in them.
+        controller.showSettings = savedInstanceState?.getBoolean(KEY_SETTINGS) == true
         handleShare(intent)
         setContent {
             val context = LocalContext.current
             val dark = ThemeSetting.isDark()
             WrappliTheme(colorScheme = appColors(context, dark)) {
                 Surface(Modifier.fillMaxSize()) {
-                    LaunchedEffect(Unit) { Installer.events.collect(controller::onInstallEvent) }
                     val draft = controller.draft
                     val edit = controller.edit
                     if (controller.showNotifications) {
                         NotificationsScreen(controller) { controller.showNotifications = false }
                     } else if (controller.showUpdates) {
                         SelfUpdateScreen { controller.showUpdates = false }
+                    } else if (controller.showExtensions) {
+                        ExtensionsPage(controller.extensions, null, controller.apps.map { it.record }, { controller.takesLive(it, "extensions") }, null) { controller.showExtensions = false; controller.extensions.home() }
                     } else if (controller.showOtherApps) {
                         OtherAppLinksScreen { controller.showOtherApps = false }
                     } else if (controller.showAdBlock || AdBlockNav.open) {
                         AdBlockScreen { controller.showAdBlock = false; AdBlockNav.open = false }
+                    } else if (controller.showSettings && draft == null && edit == null) {
+                        WrappliSettingsScreen(controller) { controller.showSettings = false }
+                    } else if (controller.creating != null) {
+                        CreatingScreen(controller, controller.creating!!)
                     } else if (draft != null) {
                         BackHandler { controller.cancelDraft() }
                         DraftScreen(controller, draft)
+                    } else if (controller.showAdd) {
+                        AddAppScreen(controller) { controller.showAdd = false }
                     } else if (edit != null) {
                         val leave = {
                             val fromApp = controller.returnTo != null
@@ -184,6 +194,8 @@ class MainActivity : ComponentActivity() {
                         HomeScreen(controller)
                     }
                     controller.sharedLink?.let { SharedLinkDialog(controller, it) }
+                    // An extension added in Wrappli's settings, or shared with Wrappli: its page opens next.
+                    controller.extensions.offer?.takeIf { it.forPackage == null }?.let { ExtensionOfferDialog(controller.extensions, it, null) }
                     // A script shared or opened with Wrappli: which app it goes into.
                     controller.userScripts.offer?.takeIf { it.forPackage == null }?.let { offer ->
                         val rows = controller.apps
@@ -192,6 +204,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_SETTINGS, controller.showSettings)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -222,6 +239,7 @@ class MainActivity : ComponentActivity() {
         }
         val url = UrlInput.extractFromShare(intent.getStringExtra(Intent.EXTRA_TEXT)) ?: return
         if (ShareLink.isOne(url)) { controller.startFromLink(url); return }
+        if (ExtensionsModel.isStoreLink(url)) { controller.showExtensions = true; controller.extensions.offerUrl(url, null); return }
         // A user script's address, or its page on Greasy Fork: added to an app, not made into one.
         if (UserScriptsModel.isScriptLink(url)) { controller.userScripts.offerUrl(url, null); return }
         // What the sharing app says about the page: a title, and sometimes a preview picture
@@ -258,24 +276,19 @@ class MainActivity : ComponentActivity() {
         unregisterReceiver(packageReceiver)
         super.onStop()
     }
+
+    override fun onDestroy() {
+        controller.leave()
+        super.onDestroy()
+    }
 }
 
 @Composable
 private fun HomeScreen(c: ManagerController) {
-    var url by remember { mutableStateOf("") }
-    var adding by remember { mutableStateOf(false) }
-    // With no apps yet, the address field is the whole point of the screen.
-    val showInput = adding || c.apps.isEmpty()
-    if (adding && c.apps.isNotEmpty()) BackHandler { adding = false }
-    // "Add app" from anywhere in a long list: the field is at the top, so go there and type.
+    // With no apps yet, the way to add one is the whole point of the screen.
+    val showInput = c.apps.isEmpty()
+    val adding = false
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
-    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
-    androidx.compose.runtime.LaunchedEffect(adding) {
-        if (adding) {
-            list.animateScrollToItem(0)
-            runCatching { focus.requestFocus() }
-        }
-    }
 
     // On a TV the remote starts on the first app: opening one is what most visits are for, and it was
     // several presses away, past the update cards and the rows/grid buttons.
@@ -292,46 +305,13 @@ private fun HomeScreen(c: ManagerController) {
         }
     }
 
-    // Backup: a password first, then where to save (picking a place creates the file, so a
-    // cancelled password must not come after it: it left an empty file). Restore: pick the file,
-    // then its password.
-    var askBackupPassword by remember { mutableStateOf(false) }
-    var backupPassword by remember { mutableStateOf<CharArray?>(null) }
-    var restoreFrom by remember { mutableStateOf<android.net.Uri?>(null) }
-    val saveTo = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        val pw = backupPassword
-        backupPassword = null
-        if (uri != null && pw != null) c.backup(uri, pw) else pw?.fill(' ')
-    }
-    val openFrom = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) restoreFrom = uri
-    }
-    val startBackup = { askBackupPassword = true }
-    if (askBackupPassword) {
-        PasswordDialog(
-            true,
-            onDismiss = { askBackupPassword = false },
-            onDone = { pw ->
-                askBackupPassword = false
-                backupPassword = pw
-                saveTo.launch("wrappli-backup-${java.time.LocalDate.now()}.wrappli")
-            },
-        )
-    }
-    restoreFrom?.let { uri ->
-        PasswordDialog(
-            false,
-            onDismiss = { restoreFrom = null },
-            onDone = { pw -> restoreFrom = null; c.restore(uri, pw) },
-        )
-    }
-
     val drag = remember { AppDrag() }
-    // Home as rows (the default) or a grid of icons, from ⋮; kept in Wrappli's settings.
+    // Home as rows (the default) or a grid of icons; kept in Wrappli's settings.
     val homeCtx = LocalContext.current
     var grid by remember { mutableStateOf(homeCtx.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE).getBoolean("homeGrid", false)) }
-    // "Reorder apps" (⋮): every app card can be dragged until Done (or Back).
+    // "Reorder apps" (settings): every app card can be dragged until Done (or Back).
     var arranging by rememberSaveable { mutableStateOf(false) }
+    if (c.arrangeApps) androidx.compose.runtime.LaunchedEffect(Unit) { arranging = true; c.arrangeApps = false }
     if (arranging) BackHandler { arranging = false }
     val haptics = LocalHapticFeedback.current
     Box(Modifier.fillMaxSize()) {
@@ -346,49 +326,28 @@ private fun HomeScreen(c: ManagerController) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.main_app_name), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                        var menu by remember { mutableStateOf(false) }
-                        var themeDialog by remember { mutableStateOf(false) }
-                        if (themeDialog) ThemeDialog { themeDialog = false }
-                        var languageDialog by remember { mutableStateOf(false) }
-                        if (languageDialog) LanguageDialog(hasApps = c.apps.isNotEmpty(), forAll = c::setLanguageForAll) { languageDialog = false }
-                        Box {
-                            IconButton(onClick = { menu = true }) { Icon(UiIcons.More, contentDescription = stringResource(R.string.main_more_options)) }
-                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.main_menu_backup)) }, leadingIcon = { Icon(UiIcons.Save, null) },
-                                    enabled = !c.busy, onClick = { menu = false; startBackup() })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.main_menu_restore)) }, leadingIcon = { Icon(UiIcons.Restore, null) },
-                                    enabled = !c.busy, onClick = { menu = false; openFrom.launch(arrayOf("*/*")) })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.main_menu_notifications)) }, leadingIcon = { Icon(UiIcons.Bell, null) },
-                                    onClick = { menu = false; c.showNotifications = true })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.main_menu_ad_blocking)) }, leadingIcon = { Icon(UiIcons.Shield, null) },
-                                    onClick = { menu = false; c.showAdBlock = true })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.oal_menu)) }, leadingIcon = { Icon(UiIcons.Link, null) },
-                                    onClick = { menu = false; c.showOtherApps = true })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.main_menu_theme)) }, leadingIcon = { Icon(UiIcons.Theme, null) },
-                                    onClick = { menu = false; themeDialog = true })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.lang_menu)) }, leadingIcon = { Icon(UiIcons.Language, null) },
-                                    onClick = { menu = false; languageDialog = true })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.upd_menu)) }, leadingIcon = { Icon(UiIcons.Download, null) },
-                                    onClick = { menu = false; c.showUpdates = true })
-                                if (c.apps.size > 1) DropdownMenuItem(text = { Text(stringResource(R.string.main_reorder_apps)) }, leadingIcon = { Icon(UiIcons.DragHandle, null) },
-                                    onClick = { menu = false; arranging = true })
-                            }
-                        }
+                        IconButton(onClick = { c.showSettings = true }) { Icon(UiIcons.Settings, contentDescription = stringResource(R.string.main_settings)) }
                     }
                     if (showInput) {
                         Text(stringResource(R.string.main_home_intro), style = MaterialTheme.typography.bodyMedium)
-                        OutlinedTextField(
-                            value = url, onValueChange = { url = it }, label = { Text(stringResource(R.string.main_website_address)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().then(if (adding) Modifier.focusRequester(focus) else Modifier).remoteLeavesField(),
-                            keyboardOptions = remoteKeyboard(KeyboardOptions(keyboardType = KeyboardType.Uri), tvAction = ImeAction.Go),
-                            keyboardActions = KeyboardActions(onGo = { if (!c.busy && url.isNotBlank()) { c.startDraft(url); url = ""; adding = false } }),
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(enabled = !c.busy && url.isNotBlank(), onClick = { c.startDraft(url); url = ""; adding = false }) {
-                                Text(stringResource(R.string.main_continue))
+                        // Looks like the search field it opens.
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                                .clickable { c.showAdd = true }.padding(horizontal = 16.dp, vertical = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Icon(UiIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.add_field), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    // Just made: its name and Open, until opened or another screen is visited.
+                    c.newApp?.let { pkg -> c.apps.firstOrNull { it.record.packageName == pkg } }?.let { row ->
+                        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                            Row(Modifier.padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                AppIcon(row.icon, 40)
+                                Text(stringResource(R.string.add_ready, row.record.label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                TextButton(onClick = { c.newApp = null; c.open(row.record.packageName) }) { Text(stringResource(R.string.add_open)) }
                             }
-                            if (c.apps.isNotEmpty()) TextButton(onClick = { adding = false; url = "" }) { Text(stringResource(R.string.main_cancel)) }
                         }
                     }
                     StatusLine(c)
@@ -503,9 +462,9 @@ private fun HomeScreen(c: ManagerController) {
         }
         if (!showInput && !arranging) {
             ExtendedFloatingActionButton(
-                onClick = { adding = true },
+                onClick = { c.showAdd = true },
                 modifier = Modifier.align(Alignment.BottomEnd).safeDrawingPadding().padding(16.dp),
-            ) { Text(stringResource(R.string.main_add_app)) }
+            ) { Icon(UiIcons.Add, contentDescription = null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.main_add_app)) }
         }
     }
 }
@@ -580,7 +539,7 @@ private fun ActionCard(
 
 /** Password for a new backup (typed twice) or for restoring one. */
 @Composable
-private fun PasswordDialog(isBackup: Boolean, onDismiss: () -> Unit, onDone: (CharArray) -> Unit) {
+internal fun PasswordDialog(isBackup: Boolean, onDismiss: () -> Unit, onDone: (CharArray) -> Unit) {
     var pw by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     val ok = if (isBackup) pw.length >= 8 && pw == again else pw.isNotEmpty()
@@ -624,7 +583,7 @@ private fun PasswordField(label: String, value: String, onChange: (String) -> Un
 }
 
 @Composable
-private fun StatusLine(c: ManagerController) {
+internal fun StatusLine(c: ManagerController) {
     if (c.message.isNotEmpty()) Text(c.message, style = MaterialTheme.typography.bodyMedium)
     if (c.awaitingConfirmation) {
         OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.showConfirmation() }) { Text(stringResource(R.string.main_confirm_install)) }
@@ -674,7 +633,16 @@ private fun SharedLinkDialog(c: ManagerController, s: SharedLink) {
 @Composable
 internal fun AppIcon(bitmap: android.graphics.Bitmap?, size: Int = 48) {
     if (bitmap != null) {
-        Image(bitmap.asImageBitmap(), contentDescription = null, modifier = Modifier.size(size.dp))
+        // A white icon on a light screen has no edge: a thin grey line around it, of its own shape (a grey copy
+        // slightly larger behind it).
+        val pale = !ThemeSetting.isDark() && remember(bitmap) { Icons.paleEdge(bitmap) }
+        Box(Modifier.size(size.dp), contentAlignment = Alignment.Center) {
+            if (pale) Image(
+                bitmap.asImageBitmap(), contentDescription = null, modifier = Modifier.size(size.dp),
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.outlineVariant),
+            )
+            Image(bitmap.asImageBitmap(), contentDescription = null, modifier = Modifier.size(if (pale) size.dp - 2.dp else size.dp))
+        }
     } else {
         Box(Modifier.size(size.dp).clip(CircleShape).background(Color(0xFF37474F)))
     }
@@ -690,11 +658,14 @@ private fun AppCard(c: ManagerController, row: AppRow, arranging: Boolean, modif
     val tv = Tv.isTv(LocalContext.current)
     val card = remember { androidx.compose.ui.focus.FocusRequester() }
     val more = remember { androidx.compose.ui.focus.FocusRequester() }
+    val view = androidx.compose.ui.platform.LocalView.current
+    val from = remember { arrayOfNulls<androidx.compose.ui.geometry.Rect>(1) }
     Card(
         modifier.fillMaxWidth().clip(CardDefaults.shape)
             .then(if (tv && !arranging) Modifier.focusRequester(card).focusProperties { end = more } else Modifier)
+            .onGloballyPositioned { from[0] = it.boundsInRoot() }
             .holdOk { menu = true }
-            .clickable(enabled = !arranging && (row.installed || !c.busy)) { if (row.installed) c.open(r.packageName) else c.reinstall(r) }
+            .clickable(enabled = !arranging && (row.installed || !c.locked(r.packageName))) { if (row.installed) c.open(r.packageName, view, from[0]) else c.reinstall(r) }
             .gesture { menu = it },
     ) {
         Row(
@@ -702,12 +673,15 @@ private fun AppCard(c: ManagerController, row: AppRow, arranging: Boolean, modif
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            AppIcon(row.icon)
+            Box {
+                AppIcon(row.icon)
+                if (c.isUnopened(r.packageName)) NewDot(Modifier.align(Alignment.TopEnd))
+            }
             Column(Modifier.weight(1f)) {
                 Text(r.label, style = MaterialTheme.typography.titleMedium)
                 if (row.installed) {
                     Text(android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                } else if (c.installing == r.packageName) {
+                } else if (c.isInstalling(r.packageName)) {
                     Text(stringResource(R.string.main_installing), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Text(stringResource(R.string.main_not_installed_tap), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -728,6 +702,12 @@ private fun AppCard(c: ManagerController, row: AppRow, arranging: Boolean, modif
     }
 }
 
+/** Made here and never opened: the color of "new", as the launcher marks a new app. */
+@Composable
+private fun NewDot(modifier: Modifier) {
+    Box(modifier.size(12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface).padding(2.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+}
+
 /** An app's actions: from ⋮ on its card, or a long press on its icon in the grid. */
 @Composable
 private fun AppMenu(c: ManagerController, row: AppRow, outdated: Boolean, expanded: Boolean, close: () -> Unit) {
@@ -738,13 +718,13 @@ private fun AppMenu(c: ManagerController, row: AppRow, outdated: Boolean, expand
     DropdownMenu(expanded = expanded, onDismissRequest = close) {
                     if (outdated) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_update_the_app)) }, leadingIcon = { Icon(UiIcons.Download, null) },
-                            enabled = !c.busy, onClick = { close(); c.reinstall(r) })
+                            enabled = !c.locked(r.packageName), onClick = { close(); c.reinstall(r) })
                     }
                     if (row.installed) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_settings)) }, leadingIcon = { Icon(UiIcons.Edit, null) },
-                            enabled = !c.busy, onClick = { close(); c.startEdit(r) })
+                            enabled = !c.locked(r.packageName), onClick = { close(); c.startEdit(r) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_make_copy)) }, leadingIcon = { Icon(UiIcons.Copy, null) },
-                            enabled = !c.busy, onClick = { close(); c.startCopy(r) })
+                            enabled = !c.locked(r.packageName), onClick = { close(); c.startCopy(r) })
                         // A TV has nothing to send it with.
                         if (!tv) DropdownMenuItem(text = { Text(stringResource(R.string.share_menu)) }, leadingIcon = { Icon(UiIcons.Share, null) },
                             onClick = { close(); sharing = true })
@@ -753,10 +733,10 @@ private fun AppMenu(c: ManagerController, row: AppRow, outdated: Boolean, expand
                                 onClick = { close(); c.addToHomeScreen(r) })
                         }
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_remove)) }, leadingIcon = { Icon(UiIcons.Delete, null) },
-                            enabled = !c.busy, onClick = { close(); c.remove(r.packageName) })
+                            enabled = !c.locked(r.packageName), onClick = { close(); c.remove(r.packageName) })
                     } else {
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_install)) }, leadingIcon = { Icon(UiIcons.Download, null) },
-                            enabled = !c.busy, onClick = { close(); c.reinstall(r) })
+                            enabled = !c.locked(r.packageName), onClick = { close(); c.reinstall(r) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_forget)) }, leadingIcon = { Icon(UiIcons.Delete, null) },
                             onClick = { close(); c.forget(r.packageName) })
                     }
@@ -775,10 +755,13 @@ private fun AppTile(c: ManagerController, row: AppRow, modifier: Modifier = Modi
         if (tv) IconButton(onClick = { menu = true }, modifier = Modifier.align(Alignment.BottomCenter)) {
             Icon(UiIcons.More, contentDescription = stringResource(R.string.main_more_options), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        val view = androidx.compose.ui.platform.LocalView.current
+        val from = remember { arrayOfNulls<androidx.compose.ui.geometry.Rect>(1) }
         Column(
             Modifier.padding(bottom = if (tv) 48.dp else 0.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                .onGloballyPositioned { from[0] = it.boundsInRoot() }
                 .holdOk { menu = true }
-                .clickable(enabled = row.installed || !c.busy) { if (row.installed) c.open(r.packageName) else c.reinstall(r) }
+                .clickable(enabled = row.installed || !c.locked(r.packageName)) { if (row.installed) c.open(r.packageName, view, from[0]) else c.reinstall(r) }
                 .gesture { menu = it }
                 .padding(vertical = 8.dp, horizontal = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -788,6 +771,7 @@ private fun AppTile(c: ManagerController, row: AppRow, modifier: Modifier = Modi
                 Box(Modifier.graphicsLayer { alpha = if (row.installed) 1f else 0.4f }) { AppIcon(row.icon, size = 56) }
                 // An update waits, as the dot on ⋮ in the rows.
                 if (outdated) Box(Modifier.align(Alignment.TopEnd).size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
+                else if (c.isUnopened(r.packageName)) NewDot(Modifier.align(Alignment.TopEnd))
             }
             Text(
                 r.label, style = MaterialTheme.typography.bodySmall, maxLines = 2,
@@ -817,7 +801,7 @@ private fun PendingCard(c: ManagerController, row: PendingRow) {
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(enabled = !c.busy, onClick = { c.applyPending(row) }) { Text(stringResource(R.string.main_update_app)) }
+                Button(enabled = !c.locked(row.record.packageName), onClick = { c.applyPending(row) }) { Text(stringResource(R.string.main_update_app)) }
                 TextButton(onClick = { c.dismissPending(row) }) { Text(stringResource(R.string.main_ignore)) }
             }
         }
@@ -836,6 +820,11 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
     }
     if (iconScreen && d.iconPng != null) {
         IconScreen(d.preview, onBack = { iconScreen = false }) {
+            // As in an app's icon screen: a small icon is blurred on large screens; the site may have a sharper one.
+            if (d.iconIsSmall || d.searchingIcon) OutlinedButton(onClick = { c.findLargerIcon(d) }, enabled = !d.searchingIcon, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(stringResource(if (d.searchingIcon) R.string.main_larger_icon_searching else R.string.main_larger_icon))
+            }
+            d.iconNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.CenterHorizontally)) }
             val siteColors = listOfNotNull(d.siteTheme, d.backgroundColor)
             val logo = remember(d.iconPng) { d.iconPng?.let(Icons::logoColors).orEmpty() }
             ColorField(stringResource(R.string.main_icon_background), d.iconBgHex.ifEmpty { CssColor.toHex(d.backgroundColor ?: Icons.DEFAULT_BACKGROUND) },
@@ -851,6 +840,8 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
         }
         return
     }
+    // The reading, then the site's icon turning up, before the form.
+    if (d.fetching || !d.revealed) { ReadingScreen(c, d); return }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         TopBar(stringResource(R.string.main_new_app), onBack = { c.cancelDraft() })
         Column(
@@ -940,7 +931,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
 private enum class SettingsPage(@StringRes val titleRes: Int) {
     MAIN(R.string.main_settings), DETAILS(R.string.main_page_details), BEHAVIOR(R.string.main_page_behavior), LOOK(R.string.main_appearance),
     MEDIA(R.string.main_page_media), NOTIFICATIONS(R.string.main_notifications), PRIVACY(R.string.main_page_privacy), ADVANCED(R.string.main_page_advanced), ICON(R.string.main_icon), OPEN_LINKS(R.string.main_page_link_handling),
-    USER_SCRIPTS(R.string.us_title),
+    USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title),
     ;
 
     val title: String @Composable get() = stringResource(titleRes)
@@ -1167,7 +1158,7 @@ private fun SettingsGroup(
             if (!s.readerAlways) Gated(g, "readerLinks", stringResource(R.string.reader_links)) {
                 SwitchRow(stringResource(R.string.reader_links), stringResource(R.string.reader_links_desc), s.readerLinks) { s.readerLinks = it; changed("readerLinks") }
             }
-            Gated(g, "autoRefresh", stringResource(R.string.refresh_auto)) { AutoRefreshRows(s, changed) }
+            Gated(g, "autoRefresh", stringResource(R.string.refresh_auto)) { AutoRefreshRows(s, g, changed) }
         }
         SettingsPage.LOOK -> {
             Gated(g, "headerShown", stringResource(R.string.main_screen)) { ScreenChoice(s, g, changed) }
@@ -1205,6 +1196,9 @@ private fun SettingsGroup(
                     s.blockedPermissions = if (on) s.blockedPermissions - "notifications" else s.blockedPermissions + "notifications"
                     changed("blockedPermissions")
                 }
+            }
+            if ("notifications" !in s.blockedPermissions) Gated(g, "clearOnOpen", stringResource(R.string.notif_clear)) {
+                SwitchRow(stringResource(R.string.notif_clear), stringResource(R.string.notif_clear_desc), s.clearOnOpen) { s.clearOnOpen = it; changed("clearOnOpen") }
             }
         }
         SettingsPage.PRIVACY -> {
@@ -1421,12 +1415,12 @@ private fun NotificationsStatus(r: AppRecord, gate: Gate) {
 private fun origin(url: String): String = android.net.Uri.parse(url).let { "${it.scheme}://${it.host?.lowercase()}:${it.port}" }
 
 @Composable
-internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) {
+internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, openOn: String? = null) {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) c.setCustomIcon(e, uri)
     }
     val pickIcon = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-    var page by rememberSaveable { mutableStateOf(SettingsPage.MAIN) }
+    var page by rememberSaveable { mutableStateOf(if (openOn == "media") SettingsPage.MEDIA else SettingsPage.MAIN) }
     val r = e.record
     // A copy is made only on "Create copy"; an app that exists takes each change at once.
     val live = !e.isNewCopy
@@ -1440,6 +1434,10 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                 OutlinedButton(onClick = pickIcon) { Text(stringResource(R.string.main_choose_image)) }
                 if (e.iconIsOwn) OutlinedButton(onClick = { c.resetIcon(e) }) { Text(stringResource(R.string.main_site_icon)) }
             }) {
+                // A small icon is blurred on large screens: the site may have a sharper one.
+                if (e.iconIsSmall || e.searchingIcon) OutlinedButton(onClick = { c.findLargerIcon(e) }, enabled = !e.searchingIcon, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text(stringResource(if (e.searchingIcon) R.string.main_larger_icon_searching else R.string.main_larger_icon))
+                }
                 val siteColors = listOfNotNull(e.site.themeColor, e.site.backgroundColor, e.siteBackground)
                 val logo = remember(e.iconPng) { e.iconPng?.let(Icons::logoColors).orEmpty() }
                 // Show the color actually drawn behind the icon, default included.
@@ -1486,7 +1484,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                 SettingsPage.OPEN_LINKS.title, onBack = { if (dirty) confirmLeave = true else page = SettingsPage.MAIN },
                 note = if (dirty) stringResource(R.string.main_saving_installs_again) else null,
                 bottom = if (live) ({
-                    Button(enabled = !c.busy && dirty, modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = { c.saveEdit() }) { Text(stringResource(R.string.main_save)) }
+                    Button(enabled = !c.locked(e.record.packageName) && dirty, modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = { c.saveEdit() }) { Text(stringResource(R.string.main_save)) }
                 }) else null,
             ) {
                 // The app's own record: addresses it found arrive while this page is open.
@@ -1515,13 +1513,16 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                     if (!differs) OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.openLinkSettings(r.packageName) }) { Text(stringResource(R.string.main_turn_on_off_android)) }
                     val unbuilt = !dirty && fresh.hostsUnbuilt
                     if (unbuilt || (states != null && e.extraHosts.any { LinkApproval.of(states, it) == LinkApproval.State.NOT_IN_APP })) {
-                        OutlinedButton(modifier = Modifier.fillMaxWidth(), enabled = !c.busy, onClick = { c.reinstall(fresh) }) { Text(stringResource(R.string.main_update_app_now)) }
+                        OutlinedButton(modifier = Modifier.fillMaxWidth(), enabled = !c.locked(e.record.packageName), onClick = { c.reinstall(fresh) }) { Text(stringResource(R.string.main_update_app_now)) }
                     }
                 }
             }
         }
         SettingsPage.USER_SCRIPTS -> UserScriptsPage(
             c.userScripts, r.packageName, r.label, gate.supported("userScripts", null), gate.onUpdate,
+        ) { page = SettingsPage.MAIN }
+        SettingsPage.EXTENSIONS -> ExtensionsPage(
+            c.extensions, r, listOf(r), { gate.supported("extensions", null) }, gate.onUpdate,
         ) { page = SettingsPage.MAIN }
         SettingsPage.DETAILS -> {
             // What Android reads from the app itself: changed together, with "Save", and the app
@@ -1545,7 +1546,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                     DropdownMenuItem(text = { Text(stringResource(R.string.main_read_site_again)) }, onClick = { close(); c.readSiteAgain(e) })
                 },
                 bottom = if (live) ({
-                    Button(enabled = !c.busy && dirty && e.label.isNotBlank(), modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = save) { Text(stringResource(R.string.main_save)) }
+                    Button(enabled = !c.locked(e.record.packageName) && dirty && e.label.isNotBlank(), modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = save) { Text(stringResource(R.string.main_save)) }
                 }) else null,
             ) {
                 if (c.message.isNotEmpty()) Text(c.message, style = MaterialTheme.typography.bodyMedium)
@@ -1605,14 +1606,18 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(stringResource(R.string.main_older_wrappli), style = MaterialTheme.typography.bodyMedium)
-                                Button(enabled = !c.busy, onClick = { c.reinstall(r) }) { Text(stringResource(R.string.main_update_the_app)) }
+                                Button(enabled = !c.locked(e.record.packageName), onClick = { c.reinstall(r) }) { Text(stringResource(R.string.main_update_the_app)) }
                             }
                         }
                     }
-                    for (p in listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)) {
+                    for (p in listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)) {
                         // A copy not made yet has no scripts of its own.
-                        if (p == SettingsPage.USER_SCRIPTS && !live) continue
-                        NavRow(p.title, if (p == SettingsPage.USER_SCRIPTS) userScriptsSummary(c.userScripts, r.packageName) else summary(p, e)) { page = p }
+                        if ((p == SettingsPage.USER_SCRIPTS || p == SettingsPage.EXTENSIONS) && !live) continue
+                        NavRow(p.title, when (p) {
+                            SettingsPage.USER_SCRIPTS -> userScriptsSummary(c.userScripts, r.packageName)
+                            SettingsPage.EXTENSIONS -> extensionsSummary(c.extensions, r.packageName)
+                            else -> summary(p, e)
+                        }) { c.extensions.home(); page = p }
                     }
                     // Android's "Open by default" page is reached from Link handling.
                     if (installed && c.homeScreenSupported) {
@@ -1622,7 +1627,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit) 
                 }
                 if (e.isNewCopy) {
                     Button(
-                        enabled = !c.busy && e.label.isNotBlank(),
+                        enabled = !c.locked(e.record.packageName) && e.label.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().padding(16.dp),
                         onClick = { c.saveEdit() },
                     ) { Text(stringResource(R.string.main_create_copy)) }
@@ -1885,6 +1890,21 @@ private fun CameraSpaceRow(s: AppSettingsState, changed: (String) -> Unit) {
     )
 }
 
+/**
+ * A switch at the end of a row that opens something itself: a line between them, as in Android's
+ * settings, so it is clear that the name leads on and only the switch turns on and off.
+ */
+@Composable
+internal fun SplitSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        // The name beside it opens more, as Android's settings show it: a chevron, a line, the switch.
+        Icon(UiIcons.Next, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 12.dp))
+        // The theme's faintest line all but vanished on a dark screen: the plain outline, as Android's settings show it.
+        androidx.compose.material3.VerticalDivider(Modifier.height(36.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))
+        Switch(checked = checked, onCheckedChange = onChange, modifier = Modifier.padding(start = 16.dp))
+    }
+}
+
 @Composable
 internal fun SwitchRow(label: String, supporting: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
@@ -1933,7 +1953,7 @@ private fun IconSizeSlider(value: Float, onChange: (Float) -> Unit, onPreview: (
 
 /** Wrappli's language: like the phone, or one it is translated into ([LanguageSetting]). */
 @Composable
-private fun LanguageDialog(hasApps: Boolean, forAll: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun LanguageDialog(hasApps: Boolean, forAll: (String) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     // Chosen, waiting for "only Wrappli or every app" (asked first: Wrappli's screen is made
     // again in the new language as soon as it is set).
@@ -1990,7 +2010,7 @@ private fun LanguageDialog(now: String, onChoose: (String) -> Unit, onDismiss: (
 
 /** Wrappli's look: like the phone, light or dark. */
 @Composable
-private fun ThemeDialog(onDismiss: () -> Unit) {
+internal fun ThemeDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -2210,7 +2230,7 @@ private fun AppThemeChoice(value: String, onChange: (String) -> Unit) {
 /** Auto refresh: on or off, how often, and whether also while the app is closed. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AutoRefreshRows(s: AppSettingsState, changed: (String) -> Unit) {
+private fun AutoRefreshRows(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
     val locale = LocalContext.current.resources.configuration.locales[0]
     val times = remember(locale) { android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT) }
     Column(Modifier.fillMaxWidth()) {
@@ -2228,8 +2248,27 @@ private fun AutoRefreshRows(s: AppSettingsState, changed: (String) -> Unit) {
                 }
             }
             SwitchRow(stringResource(R.string.refresh_background), stringResource(R.string.refresh_background_desc), s.autoRefreshBackground) { s.autoRefreshBackground = it; changed("autoRefreshBackground") }
+            if (s.autoRefreshBackground) Gated(g, "autoRefreshSaver", stringResource(R.string.saver_refresh)) { SaverRefreshRow(s, changed) }
         }
     }
+}
+
+/** Also with the battery saver on; that needs Wrappli itself to be exempt from battery optimization, which Android asks about. */
+@Composable
+private fun SaverRefreshRow(s: AppSettingsState, changed: (String) -> Unit) {
+    val ctx = LocalContext.current
+    var allowed by remember { mutableStateOf(PushListenerService.mayRunInBackground(ctx)) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) { allowed = PushListenerService.mayRunInBackground(ctx); onPauseOrDispose { } }
+    @Suppress("BatteryLife")
+    fun ask() = runCatching {
+        ctx.startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:${ctx.packageName}")))
+    }
+    SwitchRow(stringResource(R.string.saver_refresh), stringResource(R.string.saver_refresh_desc), s.autoRefreshSaver) {
+        s.autoRefreshSaver = it
+        changed("autoRefreshSaver")
+        if (it && !allowed) ask()
+    }
+    if (s.autoRefreshSaver && !allowed) TextButton(onClick = { ask() }) { Text(stringResource(R.string.saver_refresh_allow)) }
 }
 
 /**

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">打开时清除</string>
+    <string name="notif_clear_desc">从图标打开应用时，会从手机的通知列表中移除它的通知</string>
+    <string name="notif_note_55">从图标打开应用时可以清除它的通知（默认关闭：设置、通知）。网站也可以移除自己的通知。</string>
+    <string name="notif_note_56">开启省电模式时也能收到通知。</string>
+</resources>

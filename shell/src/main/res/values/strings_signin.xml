@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sign_in_title">Sign in through %1$s?</string>
+    <string name="sign_in_title_many">Sign in through one of your apps?</string>
+</resources>

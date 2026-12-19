@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">열 때 지우기</string>
+    <string name="notif_clear_desc">아이콘으로 앱을 열면 휴대전화 목록에서 앱의 알림이 사라집니다</string>
+    <string name="notif_note_55">아이콘으로 앱을 열 때 앱의 알림을 지울 수 있습니다(기본값은 꺼짐: 설정, 알림). 사이트가 자신의 알림을 직접 지울 수도 있습니다.</string>
+    <string name="notif_note_56">절전 모드가 켜져 있어도 알림이 도착합니다.</string>
+</resources>

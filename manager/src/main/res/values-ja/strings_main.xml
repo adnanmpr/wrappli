@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">アプリからの更新</string>
     <string name="main_reorder_hint">アプリをドラッグして好きな順に並べ替えます。</string>
     <string name="main_your_apps">マイアプリ</string>
-    <string name="main_add_app">"+  アプリを追加"</string>
+    <string name="main_add_app">"アプリを追加"</string>
     <string name="main_confirm_install">インストールの確認</string>
     <string name="main_open_app">アプリを開く</string>
     <string name="main_open_this_link">このリンクを開く</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">バックグラウンドで再生を続ける</string>
     <string name="main_bg_play_desc">アプリを離れても音声と動画が続きます</string>
     <string name="main_floating_video">フローティング動画ウィンドウ</string>
-    <string name="main_floating_video_desc">全画面の動画は、アプリを離れると小さなウィンドウで続きます</string>
+    <string name="main_floating_video_desc">視聴中の動画は、アプリを離れると小さなウィンドウで続きます</string>
     <string name="main_notif_ask">通知を送信したいサイトは、先に確認します</string>
     <string name="main_notif_off_desc">オフ: このアプリのどのサイトも通知を要求できず、登録も終了します</string>
     <string name="main_site_permissions_help">事前に許可されるものはありません。サイトがこれらを必要とすると、アプリがそのサイトに限って確認します。種類をオフにすると、このアプリのどのサイトも要求できなくなります。</string>
@@ -273,4 +273,8 @@
     <plurals name="main_addresses">
         <item quantity="other">%1$d 件のアドレス</item>
     </plurals>
+    <string name="main_larger_icon">高解像度のアイコンを探す</string>
+    <string name="main_larger_icon_searching">検索中…</string>
+    <string name="main_larger_icon_none">サイトにより大きなアイコンはありません。</string>
+    <string name="main_larger_icon_found">%1$d ピクセルのアイコンが見つかりました。保存すると使われます。</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_note_63">Menu tekan lama kini juga dapat menyalin, membagikan, dan mendownload gambar, serta mendownload tautan dan video.</string>
+    <string name="press_note_64">Jika halaman yang terbuka berupa gambar atau video, menu aplikasi menyediakan opsi untuk mendownloadnya.</string>
+    <string name="press_note_65">Membuka di browser tidak lagi membuka halaman di aplikasi ini sendiri.</string>
+    <string name="press_note_66">Setelah pembaruan dari dalam aplikasi, aplikasi kembali ke halaman yang sama beserta riwayatnya, sehingga tombol Kembali tetap berfungsi.</string>
+    <string name="press_note_67">Menu tekan lama menampilkan ikon di samping setiap tindakan.</string>
+    <string name="press_note_68">Halaman dapat dicetak atau disimpan sebagai PDF dari tombol di menu.</string>
+</resources>

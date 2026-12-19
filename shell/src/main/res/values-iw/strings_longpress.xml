@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_link_text">העתקת טקסט הקישור</string>
+    <string name="download_link">הורדת הקישור</string>
+    <string name="copy_image">העתקת התמונה</string>
+    <string name="share_image">שיתוף התמונה</string>
+    <string name="download_image">הורדת התמונה</string>
+    <string name="download_video">הורדת הסרטון</string>
+    <string name="copy_video_address">העתקת כתובת הסרטון</string>
+    <string name="image">התמונה</string>
+    <string name="download">הורדה</string>
+    <string name="print">הדפסה</string>
+</resources>

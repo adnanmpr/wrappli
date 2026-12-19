@@ -5,4 +5,4 @@ package net.wzmn.wrappli.shell
  * same app screen, stacked over the one that opened it. Its address comes in [MainActivity.EXTRA_WINDOW_URL].
  * Back past its first page closes it (with Android's back animation between screens).
  */
-class WindowActivity : MainActivity()
+open class WindowActivity : MainActivity()

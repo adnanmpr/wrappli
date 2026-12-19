@@ -22,6 +22,7 @@ class Fullscreen(
     private val appFullScreen: () -> Boolean = { false },
     /** In the app's full screen, the navigation bar stays (only the status bar is hidden). */
     private val appKeepsNavigation: () -> Boolean = { false },
+    private val keepVisible: () -> Boolean = { false },
     private val onChange: () -> Unit,
 ) {
     private var view: View? = null
@@ -30,37 +31,24 @@ class Fullscreen(
 
     val isOn: Boolean get() = view != null
 
-    /** The video view's size at full screen, kept while the floating window is open. */
-    private var fullWidth = 0
-    private var fullHeight = 0
-    private var inPip = false
-    private val keepSize = View.OnLayoutChangeListener { v, l, t, r, b, _, _, _, _ ->
-        if (!inPip && r - l > 0 && b - t > 0) { fullWidth = r - l; fullHeight = b - t }
-    }
+    /** The view on screen now (null: none), for the floating window. */
+    val shown: View? get() = view
 
     /**
-     * The floating window: the video view keeps its full-screen size and is only drawn smaller
-     * (scaled about its centre, cropping the black bars around the video). Letting it shrink tells
-     * the page its screen is now tiny (Facebook: 175×133), and sites rebuild for that size: Facebook
-     * removed the video and left full screen, so the window showed its buttons.
+     * Holds the video's view. With "keep playing in the background" it never hears that its window was
+     * hidden, as [ShellWebView] does for the page: the engine pauses a hidden video, so one in full
+     * screen (or floating) stopped when the screen was turned off.
      */
-    fun pip(on: Boolean, windowWidth: Int, windowHeight: Int) {
-        val v = view ?: return
-        inPip = on
-        if (on && fullWidth > 0 && fullHeight > 0 && windowWidth > 0 && windowHeight > 0) {
-            v.layoutParams = FrameLayout.LayoutParams(fullWidth, fullHeight, android.view.Gravity.CENTER)
-            val scale = maxOf(windowWidth.toFloat() / fullWidth, windowHeight.toFloat() / fullHeight)
-            v.pivotX = fullWidth / 2f; v.pivotY = fullHeight / 2f
-            v.scaleX = scale; v.scaleY = scale
-        } else {
-            v.layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            v.scaleX = 1f; v.scaleY = 1f
-        }
+    private inner class Holder : FrameLayout(activity) {
+        override fun dispatchWindowVisibilityChanged(visibility: Int) =
+            super.dispatchWindowVisibilityChanged(if (keepVisible()) View.VISIBLE else visibility)
     }
 
     fun show(v: View, cb: WebChromeClient.CustomViewCallback) {
         if (view != null) { cb.onCustomViewHidden(); return }
-        view = v; callback = cb
+        val holder = Holder()
+        holder.addView(v, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        view = holder; callback = cb
         orientationBefore = activity.requestedOrientation
         // Turn first, then show: the video's view is laid out once, at its final size.
         // Landscape either way round; the phone's rotation lock still decides which.
@@ -72,12 +60,11 @@ class Fullscreen(
             }
         }
         val decor = activity.window.decorView as FrameLayout
-        v.setBackgroundColor(0xff000000.toInt())
-        decor.addView(v, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        v.addOnLayoutChangeListener(keepSize)
+        holder.setBackgroundColor(0xff000000.toInt())
+        decor.addView(holder, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         setBars(visible = false)
         // Again once it is on screen: hiding before the view is attached does not always hold.
-        v.post { if (view === v) setBars(visible = false) }
+        holder.post { if (view === holder) setBars(visible = false) }
         onChange()
     }
 
@@ -85,10 +72,8 @@ class Fullscreen(
     fun hide() {
         val v = view ?: return
         view = null
-        v.removeOnLayoutChangeListener(keepSize)
-        v.scaleX = 1f; v.scaleY = 1f
-        inPip = false
         (activity.window.decorView as FrameLayout).removeView(v)
+        (v as ViewGroup).removeAllViews()
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setBars(visible = !appFullScreen(), keepNavigation = appKeepsNavigation())
         activity.requestedOrientation = orientationBefore

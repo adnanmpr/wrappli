@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Cancella all\'apertura</string>
+    <string name="notif_clear_desc">Aprendo l\'app dalla sua icona, le sue notifiche vengono tolte dall\'elenco del telefono</string>
+    <string name="notif_note_55">Aprire un\'app dalla sua icona può cancellarne le notifiche (disattivato finché non lo attivi: Impostazioni, Notifiche). Anche un sito può rimuovere le proprie notifiche.</string>
+    <string name="notif_note_56">Le notifiche arrivano anche con il risparmio energetico attivo.</string>
+</resources>

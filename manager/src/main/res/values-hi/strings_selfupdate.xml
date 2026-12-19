@@ -16,4 +16,6 @@
     <string name="upd_notif_text">नया क्या है यह देखने और अपडेट करने के लिए टैप करें</string>
     <string name="upd_blocked">Android में नए वर्शन की सूचनाएँ बंद हैं</string>
     <string name="upd_allow">अनुमति दें</string>
+    <string name="upd_pre">प्री-रिलीज़ भी शामिल करें</string>
+    <string name="upd_pre_desc">सबसे पहले परीक्षण संस्करण, सबके पास पहुँचने से पहले। इनमें गड़बड़ियाँ हो सकती हैं।</string>
 </resources>

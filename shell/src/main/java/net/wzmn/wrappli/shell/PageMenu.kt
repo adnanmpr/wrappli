@@ -26,8 +26,13 @@ object PageMenu {
     /** Share, with a quick button for the app last shared to (as Chromium browsers do). */
     val SHARE = Item(R.string.share_page, R.drawable.ic_share, R.string.menu_share)
 
+    /** While one with a window of its own is on: its window, or which one ([Extensions.openFrom]). */
+    val EXTENSIONS = Item(R.string.extensions, R.drawable.ic_extension)
+
     /** The list under the row; null is a divider. */
-    val ITEMS: List<Item?> = listOf(
+    val ITEMS: List<Item?> get() = listOfNotNull(
+        EXTENSIONS.takeIf { Extensions.hasWindows },
+    ) + listOf(
         SHARE,
         Item(R.string.find_in_page, R.drawable.ic_search),
         Item(R.string.reader_view, R.drawable.ic_reader),
@@ -40,13 +45,9 @@ object PageMenu {
     /** First in the menu while the manager offers an update. */
     val UPDATE = Item(R.string.update_app, R.drawable.ic_upgrade)
 
-    /** The pop-up window's menu (a page of another site over the app), under the same row. */
-    val POPUP_ITEMS: List<Item?> = listOf(
-        SHARE,
-        Item(R.string.find_in_page, R.drawable.ic_search),
-        Item(R.string.reader_view, R.drawable.ic_reader),
-        Item(R.string.text_and_zoom, R.drawable.ic_text_size, R.string.menu_text_and_zoom),
-    )
+    /** The last round buttons; [DOWNLOAD] only when the page itself is a file (a picture, a video…). */
+    val PRINT = Item(R.string.print, R.drawable.ic_print)
+    val DOWNLOAD = Item(R.string.download, R.drawable.ic_download)
 
     /** On/off items, after a divider. */
     /** Only while the manager's ad blocking is on. */

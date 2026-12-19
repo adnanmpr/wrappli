@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Aktualizacje Twoich aplikacji</string>
     <string name="main_reorder_hint">Przeciągnij aplikacje w żądanej kolejności.</string>
     <string name="main_your_apps">Twoje aplikacje</string>
-    <string name="main_add_app">"+  Dodaj aplikację"</string>
+    <string name="main_add_app">"Dodaj aplikację"</string>
     <string name="main_confirm_install">Potwierdź instalację</string>
     <string name="main_open_app">Otwórz aplikację</string>
     <string name="main_open_this_link">Otwórz ten link</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Odtwarzaj dalej w tle</string>
     <string name="main_bg_play_desc">Dźwięk i wideo trwają po opuszczeniu aplikacji</string>
     <string name="main_floating_video">Pływające okno wideo</string>
-    <string name="main_floating_video_desc">Wideo na pełnym ekranie trwa w małym oknie po opuszczeniu aplikacji</string>
+    <string name="main_floating_video_desc">Oglądane wideo trwa w małym oknie po opuszczeniu aplikacji</string>
     <string name="main_notif_ask">Witryna, która chce wysyłać powiadomienia, najpierw pyta Ciebie</string>
     <string name="main_notif_off_desc">Wyłączone: żadna witryna w tej aplikacji nie może prosić, a subskrypcje wygasają</string>
     <string name="main_site_permissions_help">Nic nie jest dozwolone z góry: gdy witryna potrzebuje jednego z tych uprawnień, aplikacja pyta Ciebie, tylko dla tej witryny. Wyłącz dany rodzaj, a żadna witryna w tej aplikacji nie będzie mogła o nie nawet poprosić.</string>
@@ -285,4 +285,8 @@
         <item quantity="many">%1$d adresów</item>
         <item quantity="other">%1$d adresu</item>
     </plurals>
+    <string name="main_larger_icon">Znajdź ikonę w wysokiej rozdzielczości</string>
+    <string name="main_larger_icon_searching">Szukanie…</string>
+    <string name="main_larger_icon_none">Brak większej ikony na stronie.</string>
+    <string name="main_larger_icon_found">Znaleziono ikonę %1$d px. Zapisz, aby ją zachować.</string>
 </resources>

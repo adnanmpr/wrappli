@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">Linki w innych aplikacjach…</string>
-    <string name="oal_title">Linki w innych aplikacjach</string>
-    <string name="oal_intro">Gdy w jednej ze swoich aplikacji dotkniesz linku do innej strony, a jakaś aplikacja na telefonie otwiera tę stronę (mapy, wideo lub inna aplikacja Wrappli), nie tylko przeglądarka:</string>
+    <string name="oal_title">Linki zewnętrzne</string>
+    <string name="oal_intro">Gdy w telefonie jest aplikacja do danego linku, np. YouTube lub mapy.</string>
     <string name="oal_mode_ask">Pytaj za każdym razem</string>
-    <string name="oal_mode_open">Zawsze otwieraj w innej aplikacji</string>
-    <string name="oal_mode_stay">Zawsze zostawaj w Wrappli</string>
-    <string name="oal_apps">Aplikacje, o których zdecydowałeś</string>
+    <string name="oal_mode_open">Zawsze</string>
+    <string name="oal_mode_stay">Nigdy</string>
+    <string name="oal_apps">Zapisane wybory</string>
     <string name="oal_apps_none">Jeszcze żadnych. Gdy aplikacja zapyta, zaznacz \"Zawsze tak rób\", a aplikacja pojawi się tutaj.</string>
     <string name="oal_app_open">Otwiera się w tej aplikacji</string>
     <string name="oal_app_stay">Zostaje w Wrappli</string>
     <string name="oal_change">Zmień</string>
     <string name="oal_forget">Zapomnij %1$s</string>
     <string name="oal_mode_note">Wybór dla konkretnej aplikacji ma pierwszeństwo przed wyborem ogólnym.</string>
-    <string name="oal_note_50">Link do innej strony, którą otwiera aplikacja na telefonie (mapy, wideo…), może otworzyć się w tej aplikacji; najpierw zostaniesz zapytany. Zmiana: Wrappli → Linki w innych aplikacjach.</string>
+    <string name="oal_note_50">Link do innej strony, którą otwiera aplikacja na telefonie (mapy, wideo…), może otworzyć się w tej aplikacji; najpierw zostaniesz zapytany. Zmiana: Wrappli → Linki zewnętrzne.</string>
+    <string name="oal_sites">Wybrane strony</string>
+    <string name="oal_sites_help">Linki do tych stron otwierają się w wybranej aplikacji lub przeglądarce, ze wszystkich twoich aplikacji.</string>
+    <string name="oal_site_add">Dodaj stronę</string>
+    <string name="oal_site_app">Otwórz za pomocą</string>
+    <string name="oal_note_59">Linki do wybranych stron mogą otwierać się w przeglądarce lub aplikacji, zawsze albo po pytaniu. Ustawienie: Wrappli → Ustawienia → Linki zewnętrzne.</string>
+    <string name="oal_installed">Otwieranie w zainstalowanych aplikacjach</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oal_sign_title">Iniciar sesión con otra aplicación</string>
+    <string name="oal_sign_intro">Cuando un sitio ofrece iniciar sesión con la cuenta de otro sitio y tienes una aplicación de Wrappli de ese otro sitio:</string>
+    <string name="oal_note_57">Cuando un sitio ofrece iniciar sesión con otro (\"Entrar con GitHub\"), se puede hacer en tu aplicación de ese sitio, donde ya tienes la sesión iniciada; antes se te pregunta. Hay que actualizar las dos aplicaciones.</string>
+</resources>

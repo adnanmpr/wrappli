@@ -30,7 +30,7 @@
     <string name="main_updates_from_apps">Mises à jour de vos applications</string>
     <string name="main_reorder_hint">Faites glisser les applications dans l\'ordre souhaité.</string>
     <string name="main_your_apps">Vos applications</string>
-    <string name="main_add_app">"+  Ajouter une application"</string>
+    <string name="main_add_app">"Ajouter une application"</string>
     <string name="main_confirm_install">Confirmer l\'installation</string>
     <string name="main_open_app">Ouvrir l\'application</string>
     <string name="main_open_this_link">Ouvrir ce lien</string>
@@ -138,7 +138,7 @@
     <string name="main_bg_play">Continuer la lecture en arrière-plan</string>
     <string name="main_bg_play_desc">Le son et la vidéo continuent quand vous quittez l\'application</string>
     <string name="main_floating_video">Fenêtre vidéo flottante</string>
-    <string name="main_floating_video_desc">Une vidéo en plein écran continue dans une petite fenêtre quand vous quittez l\'application</string>
+    <string name="main_floating_video_desc">La vidéo que vous regardez continue dans une petite fenêtre quand vous quittez l\'application</string>
     <string name="main_notif_ask">Un site qui veut envoyer des notifications vous demande d\'abord</string>
     <string name="main_notif_off_desc">Désactivées : aucun site de cette application ne peut demander, et les abonnements prennent fin</string>
     <string name="main_site_permissions_help">Rien n\'est autorisé à l\'avance : quand un site a besoin de l\'une de ces autorisations, l\'application vous le demande, pour ce site uniquement. Désactivez un type et aucun site de cette application ne pourra même le demander.</string>
@@ -281,4 +281,8 @@
         <item quantity="many">%1$d d\'adresses</item>
         <item quantity="other">%1$d adresses</item>
     </plurals>
+    <string name="main_larger_icon">Chercher une icône haute résolution</string>
+    <string name="main_larger_icon_searching">Recherche…</string>
+    <string name="main_larger_icon_none">Aucune icône plus grande sur le site.</string>
+    <string name="main_larger_icon_found">Icône de %1$d pixels trouvée. Enregistrez pour la garder.</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Hapus saat dibuka</string>
+    <string name="notif_clear_desc">Membuka aplikasi dari ikonnya menghapus notifikasinya dari daftar ponsel</string>
+    <string name="notif_note_55">Membuka aplikasi dari ikonnya dapat menghapus notifikasinya (nonaktif sampai dinyalakan: Setelan, Notifikasi). Situs juga dapat menghapus notifikasinya sendiri.</string>
+    <string name="notif_note_56">Notifikasi juga tiba saat penghemat baterai aktif.</string>
+</resources>

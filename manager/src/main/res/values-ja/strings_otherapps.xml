@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="oal_menu">他のアプリでのリンク…</string>
-    <string name="oal_title">他のアプリでのリンク</string>
-    <string name="oal_intro">アプリ内で別のサイトへのリンクをタップしたとき、そのサイトを開くアプリ（地図、動画、別の Wrappli アプリなど、ブラウザ以外）がスマートフォンにある場合:</string>
+    <string name="oal_title">外部リンク</string>
+    <string name="oal_intro">YouTube や地図アプリなど、リンクに対応するアプリが端末にある場合。</string>
     <string name="oal_mode_ask">毎回確認する</string>
-    <string name="oal_mode_open">常に他のアプリで開く</string>
-    <string name="oal_mode_stay">常に Wrappli にとどまる</string>
-    <string name="oal_apps">設定済みのアプリ</string>
+    <string name="oal_mode_open">常に開く</string>
+    <string name="oal_mode_stay">開かない</string>
+    <string name="oal_apps">保存した設定</string>
     <string name="oal_apps_none">まだありません。アプリで確認されたときに「常にこうする」にチェックすると、ここに追加されます。</string>
     <string name="oal_app_open">そのアプリで開く</string>
     <string name="oal_app_stay">Wrappli にとどまる</string>
     <string name="oal_change">変更</string>
     <string name="oal_forget">%1$s を削除</string>
     <string name="oal_mode_note">特定のアプリへの設定は全体の設定より優先されます。</string>
-    <string name="oal_note_50">スマートフォンのアプリ（地図、動画など）が開く別サイトへのリンクを、そのアプリで開けるようになりました。最初に確認します。変更: Wrappli → 他のアプリでのリンク。</string>
+    <string name="oal_note_50">スマートフォンのアプリ（地図、動画など）が開く別サイトへのリンクを、そのアプリで開けるようになりました。最初に確認します。変更: Wrappli → 外部リンク。</string>
+    <string name="oal_sites">選択したサイト</string>
+    <string name="oal_sites_help">これらのサイトへのリンクは、どのアプリからでも、選んだアプリまたはブラウザで開きます。</string>
+    <string name="oal_site_add">サイトを追加</string>
+    <string name="oal_site_app">使用するアプリ</string>
+    <string name="oal_note_59">選んだサイトへのリンクを、指定したブラウザやアプリで開けます（常に、または確認後）。設定: Wrappli → 設定 → 外部リンク。</string>
+    <string name="oal_installed">インストール済みアプリで開く</string>
 </resources>

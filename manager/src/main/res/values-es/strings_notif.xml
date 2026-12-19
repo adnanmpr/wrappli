@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Borrar al abrir</string>
+    <string name="notif_clear_desc">Al abrir la aplicación desde su icono, sus notificaciones se quitan de la lista del teléfono</string>
+    <string name="notif_note_55">Abrir una aplicación desde su icono puede borrar sus notificaciones (desactivado hasta que lo actives: Ajustes, Notificaciones). Un sitio también puede quitar sus propias notificaciones.</string>
+    <string name="notif_note_56">Las notificaciones llegan también con el ahorro de batería activado.</string>
+</resources>

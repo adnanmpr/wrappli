@@ -21,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -94,7 +93,7 @@ internal fun UserScriptsPage(
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2,
                     )
                 }
-                Switch(checked = s.enabled, onCheckedChange = { m.setEnabled(pkg, s.id, it) })
+                SplitSwitch(s.enabled) { m.setEnabled(pkg, s.id, it) }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

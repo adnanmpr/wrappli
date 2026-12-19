@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_note_60">La tarjeta de reproducción muestra la carátula y una barra de progreso que se puede arrastrar.</string>
+    <string name="media_note_62">Al salir de la app mientras ves un vídeo, este continúa en una ventana pequeña, incluso sin pantalla completa, y en ella solo se ve el vídeo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_clear">Açılınca temizle</string>
+    <string name="notif_clear_desc">Uygulama simgesinden açıldığında bildirimleri telefonun listesinden kaldırılır</string>
+    <string name="notif_note_55">Bir uygulamayı simgesinden açmak bildirimlerini temizleyebilir (varsayılan olarak kapalı: Ayarlar, Bildirimler). Site de kendi bildirimlerini kaldırabilir.</string>
+    <string name="notif_note_56">Bildirimler pil tasarrufu açıkken de gelir.</string>
+</resources>
