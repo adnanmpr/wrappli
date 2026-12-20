@@ -51,6 +51,9 @@
     <string name="main_create_app">Crear app</string>
     <string name="main_needs_update">Hay que actualizar la app</string>
     <string name="main_website_address">Dirección del sitio web</string>
+    <string name="main_site_icons">Iconos del sitio</string>
+    <string name="main_site_icons_looking">Buscando los iconos del sitio…</string>
+    <string name="main_no_apps">¡Crea tu primera app!</string>
     <string name="main_home_intro">Convierte un sitio web en su propia app. También puedes compartir un enlace con Wrappli.</string>
     <string name="main_theme">Tema</string>
     <string name="main_notifications">Notificaciones</string>

@@ -94,6 +94,8 @@ object AppFactory {
         "readerLinks" to record.readerLinks,
         "tvLinks" to record.tvLinks,
         "clearOnOpen" to record.clearOnOpen,
+        "offlineCopy" to record.offlineCopy,
+        "offlineOnly" to record.offlineOnly,
         "cameraSpace" to record.cameraSpace,
         "cameraSpaceTall" to record.cameraSpaceTall,
         "appLock" to record.appLock,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">इंस्टॉल रद्द किया गया।</string>
+    <string name="inst_blocked">Android ने इंस्टॉल रोक दिया (Play Protect या डिवाइस नीति)।</string>
+    <string name="inst_storage">फ़ोन में पर्याप्त जगह नहीं है।</string>
+    <string name="inst_conflict">इंस्टॉल किए गए संस्करण से टकराव (दूसरी कुंजी से साइन)।</string>
+    <string name="inst_incompatible">यह फ़ोन इसे नहीं चला सकता।</string>
+    <string name="inst_invalid">फ़ाइल खराब थी।</string>
+    <string name="inst_try_again">फिर से कोशिश करें</string>
+</resources>

@@ -18,4 +18,5 @@
     <string name="upd_allow">Autoriser</string>
     <string name="upd_pre">Inclure les préversions</string>
     <string name="upd_pre_desc">Des versions de test, avant tout le monde. Elles peuvent contenir des bugs.</string>
+    <string name="upd_waiting">Installation… Android peut demander une confirmation.</string>
 </resources>

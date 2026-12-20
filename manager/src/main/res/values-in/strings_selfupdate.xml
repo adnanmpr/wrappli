@@ -18,4 +18,5 @@
     <string name="upd_allow">Izinkan</string>
     <string name="upd_pre">Sertakan pra-rilis</string>
     <string name="upd_pre_desc">Versi uji, sebelum semua orang mendapatkannya. Mungkin ada bug.</string>
+    <string name="upd_waiting">Memasang… Android mungkin meminta konfirmasi.</string>
 </resources>

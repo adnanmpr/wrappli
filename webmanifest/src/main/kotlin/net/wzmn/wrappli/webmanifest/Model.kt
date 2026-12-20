@@ -6,7 +6,8 @@ import java.net.URI
 data class RawLink(val href: String, val rel: String, val sizes: String = "", val type: String = "")
 
 /** Where an icon came from. Earlier means more trusted for a launcher icon. */
-enum class IconSource { MANIFEST, APPLE_TOUCH, LINK, FAVICON }
+/** Where a site's picture was named. [SHARE_IMAGE]: the page's `og:image` (a link preview), sometimes a square logo. */
+enum class IconSource { MANIFEST, APPLE_TOUCH, LINK, FAVICON, SHARE_IMAGE }
 
 data class IconRef(
     val url: String,
@@ -137,10 +138,12 @@ data class SiteMetadata(
         "label" to label, "startUrl" to startUrl, "scope" to scope, "display" to display,
         "themeColor" to themeColor?.let(CssColor::toHex), "backgroundColor" to backgroundColor?.let(CssColor::toHex),
         "hasManifest" to hasManifest, "scopeHosts" to scopeHosts,
+        // Every picture the site names (addresses only), for "Icons from the site".
+        "icons" to icons.take(24).map { mapOf("url" to it.url, "size" to it.size, "maskable" to it.maskable, "source" to it.source.name) },
     )
 
     companion object {
-        /** Reads what [toJson] wrote. Icons are not carried; they travel as image bytes. */
+        /** Reads what [toJson] wrote. The chosen icon travels as image bytes; [icons] are the addresses of all of them. */
         fun fromJson(m: Map<String, Any?>): SiteMetadata = SiteMetadata(
             label = m["label"] as? String ?: throw JsonException("label missing"),
             startUrl = m["startUrl"] as? String ?: throw JsonException("startUrl missing"),
@@ -148,7 +151,12 @@ data class SiteMetadata(
             display = m["display"] as? String ?: "standalone",
             themeColor = CssColor.parse(m["themeColor"] as? String),
             backgroundColor = CssColor.parse(m["backgroundColor"] as? String),
-            icons = emptyList(),
+            icons = (m["icons"] as? List<*>).orEmpty().take(24).mapNotNull { i ->
+                val o = i as? Map<*, *> ?: return@mapNotNull null
+                val url = (o["url"] as? String)?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
+                IconRef(url, (o["size"] as? Number)?.toInt() ?: 0, null, o["maskable"] == true,
+                    runCatching { IconSource.valueOf(o["source"] as? String ?: "") }.getOrDefault(IconSource.LINK))
+            },
             hasManifest = m["hasManifest"] == true,
             scopeHosts = (m["scopeHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(HostPatterns::normalize).distinct().take(HostPatterns.MAX),
         )

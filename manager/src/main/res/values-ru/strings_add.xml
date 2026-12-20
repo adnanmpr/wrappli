@@ -4,6 +4,7 @@
     <string name="add_field">Название или адрес сайта</string>
     <string name="add_hint">Например: Wikipedia или wikipedia.org</string>
     <string name="add_open_address">Открыть этот адрес</string>
+    <string name="add_press_search">Нажмите «Поиск» на клавиатуре, чтобы найти это.</string>
     <string name="add_none">Сайт с таким названием не найден. Введите его адрес, например example.com</string>
     <string name="add_failed">Сейчас поиск недоступен. Введите адрес сайта, например example.com</string>
     <string name="add_source">Названия и адреса из Викиданных</string>

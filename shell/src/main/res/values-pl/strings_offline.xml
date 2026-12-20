@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">Zapisywanie kopii do użytku offline…</string>
+    <string name="offline_saved">Zapisano do użytku offline</string>
+    <string name="err_not_saved_title">Ta strona nie została zapisana</string>
+    <string name="err_not_saved_text">Aplikacja działa tylko offline, a tej strony %1$s nie ma jeszcze w zapisanej kopii.</string>
+    <string name="err_load_online">Wczytaj wersję na żywo</string>
+</resources>

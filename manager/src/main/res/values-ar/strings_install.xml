@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">أُلغي التثبيت.</string>
+    <string name="inst_blocked">حظر أندرويد التثبيت (Play Protect أو سياسة الجهاز).</string>
+    <string name="inst_storage">لا توجد مساحة كافية على الهاتف.</string>
+    <string name="inst_conflict">يتعارض مع الإصدار المثبّت (موقّع بمفتاح آخر).</string>
+    <string name="inst_incompatible">لا يمكن لهذا الهاتف تشغيله.</string>
+    <string name="inst_invalid">الملف تالف.</string>
+    <string name="inst_try_again">إعادة المحاولة</string>
+</resources>

@@ -20,5 +20,4 @@
     <string name="err_5xx_text">حدث خطأ من جهة %1$s. حاول مرة أخرى بعد قليل.</string>
     <string name="err_retry">إعادة المحاولة</string>
     <string name="err_start">إلى صفحة البداية</string>
-    <string name="err_details">التفاصيل: %1$s</string>
 </resources>

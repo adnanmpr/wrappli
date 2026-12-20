@@ -51,6 +51,9 @@
     <string name="main_create_app">App maken</string>
     <string name="main_needs_update">App moet worden bijgewerkt</string>
     <string name="main_website_address">Websiteadres</string>
+    <string name="main_site_icons">Pictogrammen van de site</string>
+    <string name="main_site_icons_looking">Pictogrammen van de site zoeken…</string>
+    <string name="main_no_apps">Maak je eerste app!</string>
     <string name="main_home_intro">Maak van een website een eigen app. Je kunt ook een link met Wrappli delen.</string>
     <string name="main_theme">Thema</string>
     <string name="main_notifications">Meldingen</string>

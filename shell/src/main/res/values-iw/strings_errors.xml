@@ -20,5 +20,4 @@
     <string name="err_5xx_text">ב-%1$s הייתה שגיאה בצד שלו. כדאי לנסות שוב בעוד זמן מה.</string>
     <string name="err_retry">לנסות שוב</string>
     <string name="err_start">לעמוד הפתיחה</string>
-    <string name="err_details">פרטים: %1$s</string>
 </resources>

@@ -18,4 +18,5 @@
     <string name="upd_allow">İzin ver</string>
     <string name="upd_pre">Ön sürümleri de dahil et</string>
     <string name="upd_pre_desc">Herkese ulaşmadan önce test sürümleri. Hata içerebilirler.</string>
+    <string name="upd_waiting">Yükleniyor… Android onay isteyebilir.</string>
 </resources>

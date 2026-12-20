@@ -4,6 +4,7 @@
     <string name="add_field">사이트 이름 또는 주소</string>
     <string name="add_hint">예: Wikipedia 또는 wikipedia.org</string>
     <string name="add_open_address">이 주소 열기</string>
+    <string name="add_press_search">키보드의 ‘검색’을 눌러 찾아보세요.</string>
     <string name="add_none">이 이름의 사이트가 없습니다. 주소를 입력하세요(예: example.com)</string>
     <string name="add_failed">지금은 검색할 수 없습니다. 사이트 주소를 입력하세요(예: example.com)</string>
     <string name="add_source">이름과 주소 출처: Wikidata</string>

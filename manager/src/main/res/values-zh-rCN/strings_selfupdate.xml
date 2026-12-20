@@ -18,4 +18,5 @@
     <string name="upd_allow">允许</string>
     <string name="upd_pre">包括预发布版本</string>
     <string name="upd_pre_desc">在正式推送给所有人之前的测试版本，可能有问题。</string>
+    <string name="upd_waiting">正在安装… Android 可能会要求确认。</string>
 </resources>

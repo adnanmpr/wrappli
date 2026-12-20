@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Ohne Verbindung aus dem Cache laden</string>
+    <string name="offline_copy_desc">Ohne Internet zeigt die App, was sie zuletzt geladen hat, auch wenn es veraltet ist. Mit Internet lädt sie die Website immer live.</string>
+    <string name="offline_only">Immer aus dem Cache laden</string>
+    <string name="offline_only_desc">Die App geht nicht online: Sie zeigt nur, was sie gespeichert hat. „Live-Version laden“ im Menü der App aktualisiert eine Seite. Die Kopie ist in der Größe begrenzt, und Android kann sie löschen, wenn der Speicher knapp wird.</string>
+    <string name="offline_note_73">Offline (experimentell): Eine App kann ohne Verbindung öffnen, was sie vorher geladen hat, oder nie online gehen (Einstellungen → Erweitert).</string>
+    <string name="offline_note_74">Immer aus dem Cache laden: Beim ersten Mal öffnet die App die Website online und speichert eine Kopie, bevor sie offline geht. Eine nicht gespeicherte Seite zeigt einen Bildschirm mit einer Schaltfläche, um sie aus dem Internet zu laden.</string>
+    <string name="offline_info_title">Offline-Kopie</string>
+    <string name="offline_info_size">Größe</string>
+    <string name="offline_info_since">Gespeichert seit</string>
+    <string name="offline_info_updated">Zuletzt aus dem Internet aktualisiert</string>
+    <string name="offline_info_never">Noch nicht</string>
+    <string name="offline_info_note">Die Kopie ist das, was die App online geladen hat. Der eigene Offline-Speicher der Website zählt nicht mit.</string>
+    <string name="offline_info_no_answer">Die App hat nicht geantwortet. Vielleicht braucht sie ein Update.</string>
+    <string name="offline_info_checking">App wird gefragt…</string>
+    <string name="offline_info_delete">Kopie löschen</string>
+    <string name="offline_info_delete_q">Offline-Kopie löschen?</string>
+    <string name="offline_info_delete_text">Die App lädt die Seiten beim nächsten Mal online neu. Anmeldungen bleiben erhalten.</string>
+    <string name="offline_note_75">Neue Fehlerseiten, jede mit eigenem Bild und dem Fehlercode unten. Ein Tipp auf „Ohne Verbindung aus dem Cache laden“ zeigt Größe und Daten der Kopie und kann sie löschen.</string>
+    <string name="offline_info_unknown">Unbekannt (vor dieser Version gespeichert)</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">Встановлення скасовано.</string>
+    <string name="inst_blocked">Android заблокував встановлення (Play Захист або політика пристрою).</string>
+    <string name="inst_storage">Недостатньо місця на телефоні.</string>
+    <string name="inst_conflict">Конфлікт із встановленою версією (підписана іншим ключем).</string>
+    <string name="inst_incompatible">Цей телефон не може її запустити.</string>
+    <string name="inst_invalid">Файл пошкоджено.</string>
+    <string name="inst_try_again">Повторити</string>
+</resources>

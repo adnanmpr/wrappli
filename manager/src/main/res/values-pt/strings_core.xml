@@ -42,6 +42,10 @@
     <string name="core_wrong_password">Senha incorreta ou arquivo danificado.</string>
     <string name="core_not_a_backup">Este não é um backup do Wrappli.</string>
     <string name="core_restore_failed">Falha na restauração: %1$s</string>
+    <string name="core_install_ask_title">Permitir que o Wrappli instale apps</string>
+    <string name="core_install_ask_body">Cada app que o Wrappli cria é instalado no telefone como qualquer outro, por isso o Android pede sua permissão uma vez.\n\nNa próxima tela, ative “Permitir desta fonte” e volte: o Wrappli continua sozinho.</string>
+    <string name="core_install_ask_waiting">O Wrappli ainda não pode instalar apps. Na tela do Android, ative “Permitir desta fonte” e volte.</string>
+    <string name="core_install_ask_open">Abrir configurações</string>
     <string name="core_allow_install">Permita que o Wrappli instale apps e tente novamente.</string>
     <string name="core_change_name">nome: %1$s</string>
     <string name="core_change_icon">novo ícone</string>

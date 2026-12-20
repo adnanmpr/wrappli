@@ -51,6 +51,9 @@
     <string name="main_create_app">アプリを作成</string>
     <string name="main_needs_update">アプリの更新が必要です</string>
     <string name="main_website_address">ウェブサイトのアドレス</string>
+    <string name="main_site_icons">サイトのアイコン</string>
+    <string name="main_site_icons_looking">サイトのアイコンを探しています…</string>
+    <string name="main_no_apps">最初のアプリを作りましょう！</string>
     <string name="main_home_intro">ウェブサイトを専用のアプリにします。リンクを Wrappli に共有することもできます。</string>
     <string name="main_theme">テーマ</string>
     <string name="main_notifications">通知</string>

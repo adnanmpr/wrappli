@@ -20,5 +20,4 @@
     <string name="err_5xx_text">Bij %1$s ging aan hun kant iets mis. Probeer het over een tijdje opnieuw.</string>
     <string name="err_retry">Opnieuw proberen</string>
     <string name="err_start">Naar de startpagina</string>
-    <string name="err_details">Details: %1$s</string>
 </resources>

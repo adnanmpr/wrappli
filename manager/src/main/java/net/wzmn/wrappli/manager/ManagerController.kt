@@ -2,6 +2,7 @@ package net.wzmn.wrappli.manager
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -64,6 +65,8 @@ interface AppSettingsState {
     var readerLinks: Boolean
     var tvLinks: Boolean
     var clearOnOpen: Boolean
+    var offlineCopy: Boolean
+    var offlineOnly: Boolean
     var cameraSpace: String
     var cameraSpaceTall: Boolean
     var appLock: Boolean
@@ -85,7 +88,18 @@ interface AppSettingsState {
     var siteHosts: List<String>
 }
 
+/** "Icons from the site": the pictures found, while they are looked for. */
+class SiteIconChoices {
+    var list by mutableStateOf<List<IconRules.Choice>>(emptyList())
+    var looking by mutableStateOf(false)
+    var asked = false
+}
+
 class Draft(val inputUrl: String) : AppSettingsState {
+    val siteIcons = SiteIconChoices()
+    /** The icon Wrappli took from the site, kept apart from one the user picked in its place ([siteIcons]). */
+    var siteIconPng: ByteArray? = null
+    var siteIconUrl: String? = null
     /** Filled in the background after the site was read. */
     override var extraHosts by mutableStateOf<List<String>>(emptyList())
     override var userHosts by mutableStateOf<List<String>>(emptyList())
@@ -152,6 +166,8 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var readerLinks by mutableStateOf(true)
     override var tvLinks by mutableStateOf(true)
     override var clearOnOpen by mutableStateOf(false)
+    override var offlineCopy by mutableStateOf(false)
+    override var offlineOnly by mutableStateOf(false)
     override var cameraSpace by mutableStateOf(CameraSpace.OFF)
     override var cameraSpaceTall by mutableStateOf(false)
     override var appLock by mutableStateOf(false)
@@ -169,6 +185,7 @@ class Draft(val inputUrl: String) : AppSettingsState {
 
 /** The edit form of an existing app. */
 class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = null) : AppSettingsState {
+    val siteIcons = SiteIconChoices()
     /** The app as saved; settings applied at once ([ManagerController.applyLive]) move it on. */
     var record by mutableStateOf(record0)
     val isNewCopy: Boolean get() = copiedFrom != null
@@ -205,6 +222,8 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var readerLinks by mutableStateOf(record.readerLinks)
     override var tvLinks by mutableStateOf(record.tvLinks)
     override var clearOnOpen by mutableStateOf(record.clearOnOpen)
+    override var offlineCopy by mutableStateOf(record.offlineCopy)
+    override var offlineOnly by mutableStateOf(record.offlineOnly)
     override var cameraSpace by mutableStateOf(record.cameraSpace)
     override var cameraSpaceTall by mutableStateOf(record.cameraSpaceTall)
     override var appLock by mutableStateOf(record.appLock)
@@ -272,6 +291,17 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     var apps by mutableStateOf<List<AppRow>>(emptyList())
         private set
+    /** The list has been read once: until then the home screen draws nothing (it had flashed the empty screen). */
+    var loaded by mutableStateOf(false)
+        private set
+
+    /** A short note at the bottom of the home screen, with "Open" for an app ([openPkg]). */
+    class Snack(val text: String, val openPkg: String? = null, val at: Long = android.os.SystemClock.uptimeMillis())
+    var snack by mutableStateOf<Snack?>(null)
+    /** The home screen's list has come in once (its entrance plays once per window, not on every return to it). */
+    var entered = false
+    /** An app the home screen should bring into view (just installed or made). */
+    var scrollTo by mutableStateOf<String?>(null)
     /** Installed apps built from an older template. */
     var outdated by mutableStateOf<List<AppRecord>>(emptyList())
         private set
@@ -283,9 +313,31 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     private var updating by mutableStateOf(emptySet<String>())
     /** Android asked about an update in this round: the rest one by one, so its questions do not pile up. */
     private var asksEveryTime = false
+
+    /** An app of this round went in without Android asking: the rest may go several at once. */
+    private var passedQuietly = false
     /** More of Android's questions, for after the one on the screen. */
     private val confirmations = ArrayDeque<Pair<String?, Intent>>()
-    private var confirmingPackage: String? = null
+    private var confirmingPackage by mutableStateOf<String?>(null)
+
+    /** What the app's icon shows on the home screen ([iconState]). */
+    enum class IconState { NONE, QUEUED, WORKING, CONFIRM, FAILED }
+
+    /** Installs Android refused, by package: the reason, shown when its icon (red mark) is tapped. */
+    val failures = androidx.compose.runtime.mutableStateMapOf<String, String>()
+
+    fun iconState(pkg: String): IconState = when {
+        pkg in failures -> IconState.FAILED
+        confirmingPackage == pkg && confirmation != null -> IconState.CONFIRM
+        installing == pkg || pkg in updating -> IconState.WORKING
+        busy && updateTotal > 0 && updateQueue.any { it.packageName == pkg } -> IconState.QUEUED
+        else -> IconState.NONE
+    }
+
+    fun clearFailure(pkg: String) { failures -= pkg }
+
+    /** The home screen leaves out [message] while it only repeats what an icon shows. */
+    var messageOnIcon by mutableStateOf(false)
 
     fun isInstalling(pkg: String) = installing == pkg || pkg in updating
     /**
@@ -328,9 +380,10 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         private set
     var busy by mutableStateOf(false)
         private set
-    var message by mutableStateOf("")
-    /** Package to offer "Open" for, after an install. */
-    var justInstalled by mutableStateOf<String?>(null)
+    private var shownMessage by mutableStateOf("")
+    var message: String
+        get() = shownMessage
+        set(v) { shownMessage = v; messageOnIcon = false }
     /** Last failure, for windows that show only the outcome (UpdateActivity). */
     var lastError by mutableStateOf<String?>(null)
         private set
@@ -383,6 +436,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             }
             apps = a
             pending = p
+            loaded = true
             // Notifications: apps no longer on the phone are dropped; the rest are counted.
             withContext(Dispatchers.IO) {
                 MozillaPush.registrations(ctx).map { it.app }.distinct().filter { !PushListenerService.isInstalled(ctx, it) }.forEach { MozillaPush.forgetApp(ctx, it) }
@@ -510,6 +564,9 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 d.themeHex = m.themeColor?.let(CssColor::toHex).orEmpty()
                 d.backgroundColor = m.backgroundColor
                 d.iconPng = site.iconPng
+                d.siteIconPng = site.iconPng
+                d.siteIconUrl = site.iconUrl
+                d.siteIcons.list = site.choices.sortedByDescending { it.score }
                 d.iconUrl = site.iconUrl
                 d.iconMaskable = site.iconMaskable
                 d.redirectedAway = site.redirectedAway
@@ -594,14 +651,21 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     fun createFromDraft() {
         val d = draft ?: return
         val start = UrlInput.normalize(d.startUrl, d.plainHttp) ?: run { message = ctx.getString(R.string.core_enter_address); return }
-        if (!ensureInstallPermission()) return
+        if (!ensureInstallPermission { createFromDraft() }) return
         // Another app of a site that already has one installed is a new copy (`.c2`, `.c3`…), not
         // a replacement: a second page of the same site used to overwrite the first app. A record
         // whose app is gone is made again under its own name (same data).
         val base = PackageNames.forHost(start.host!!)
         val taken = AppStore.all(ctx).map { it.packageName }.toSet()
+        // A name is also taken by an app another Wrappli made (another phone's key restored, a test copy of Wrappli):
+        // Android refuses an app signed with another key over it.
+        val mine = runCatching { KeyRepository.existing(ctx)?.certificate?.encoded }.getOrNull()
+            ?.let { java.security.MessageDigest.getInstance("SHA-256").digest(it) }
+        fun othersApp(p: String) = isInstalled(p) && mine != null &&
+            runCatching { !ctx.packageManager.hasSigningCertificate(p, mine, android.content.pm.PackageManager.CERT_INPUT_SHA256) }.getOrDefault(false)
         val pkg = (1..99).map { if (it == 1) base else "$base.c$it" }
-            .firstOrNull { it !in taken || !isInstalled(it) } ?: base
+            .firstOrNull { (it !in taken || !isInstalled(it)) && !othersApp(it) } ?: base
+        android.util.Log.i("Wrappli", "new app $pkg (base $base: in list ${base in taken}, installed ${isInstalled(base)}, another key's ${othersApp(base)}, own key ${mine != null})")
         val existing = AppStore.get(ctx, pkg)
         val now = System.currentTimeMillis()
         val theme = CssColor.parse(d.themeHex)
@@ -612,12 +676,17 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val label0 = d.label.trim().ifEmpty { start.host!!.removePrefix("www.") }
         // Two apps with one name on the home screen cannot be told apart: a copy gets its number.
         val copyNumber = Regex("""\.c(\d+)$""").find(pkg)?.groupValues?.get(1)
-        val label = if (copyNumber != null && AppStore.all(ctx).any { it.label == label0 }) "$label0 $copyNumber" else label0
+        // Only apps on the phone count (an install that failed leaves its record).
+        val label = if (copyNumber != null && AppStore.all(ctx).any { it.label == label0 && isInstalled(it.packageName) && !othersApp(it.packageName) }) "$label0 $copyNumber" else label0
         val overrides = buildSet {
             if (label != (d.siteLabel ?: start.host!!.removePrefix("www."))) add(Field.LABEL)
             if (d.siteStart != null && start.toString() != d.siteStart) add(Field.START)
             if (d.fetchError == null && theme != d.siteTheme) add(Field.COLOR)
+            // Another of the site's pictures, picked by the user: theirs. The site's own (seen and turned down) is
+            // then never offered as a "new icon".
+            if (d.siteIconPng != null && d.iconPng != null && !d.iconPng.contentEquals(d.siteIconPng)) add(Field.ICON)
         }
+        val siteIconUrl = if (Field.ICON in overrides) d.siteIconUrl else d.iconUrl
         val record = AppRecord(
             packageName = pkg,
             label = label,
@@ -655,6 +724,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerLinks = d.readerLinks,
             tvLinks = d.tvLinks,
             clearOnOpen = d.clearOnOpen,
+            offlineCopy = d.offlineCopy,
+            offlineOnly = d.offlineOnly,
             cameraSpace = d.cameraSpace,
             cameraSpaceTall = d.cameraSpaceTall,
             appLock = d.appLock,
@@ -674,8 +745,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             // Not sure the page read was the site itself: its details are not taken as the site's. But
             // the icon used is remembered with its address, so a later report of the same icon is not
             // "new" and a different one is.
-            site = SiteSnapshot(d.siteLabel, d.iconUrl, theme, d.backgroundColor).takeIf { d.fetchError == null && !d.redirectedAway }
-                ?: SiteSnapshot(null, d.iconUrl?.takeIf { d.iconPng != null }, null, null),
+            site = SiteSnapshot(d.siteLabel, siteIconUrl, theme, d.backgroundColor).takeIf { d.fetchError == null && !d.redirectedAway }
+                ?: SiteSnapshot(null, siteIconUrl?.takeIf { d.iconPng != null }, null, null),
             overrides = overrides,
             createdAt = existing?.createdAt ?: now,
             updatedAt = now,
@@ -684,13 +755,13 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         creating = Creating(pkg, label, d.preview)
         unopened(pkg, true)
         if (d.addScripts) d.scripts.forEach { userScripts.add(pkg, it) }
-        buildAndInstall(record, d.iconPng, siteIconPng = d.iconPng)
+        buildAndInstall(record, d.iconPng, siteIconPng = if (Field.ICON in overrides) d.siteIconPng else d.iconPng)
     }
 
     // ---- updates reported by apps ----
 
     fun applyPending(row: PendingRow) {
-        if (!ensureInstallPermission()) return
+        if (!ensureInstallPermission { applyPending(row) }) return
         val u = row.update
         val r = row.record
         val o = r.overrides
@@ -822,6 +893,39 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             message = ctx.getString(R.string.main_larger_icon_found, SiteFetcher.iconSide(found.png))
             updateEditPreview(e)
         }
+    }
+
+    /**
+     * "Icons from the site", for the icon screen: what Wrappli finds on the site as a phone and as a computer, and the
+     * pictures the app itself last saw there (signed in). Asked once per screen.
+     */
+    fun loadSiteIcons(into: SiteIconChoices, url: String, pkg: String?) {
+        if (into.asked) return
+        into.asked = true
+        into.looking = true
+        scope.launch {
+            val found = runCatching {
+                SiteFetcher.iconChoices(ctx, url, pkg?.let { withContext(Dispatchers.IO) { AppStore.iconRefs(ctx, it) } }.orEmpty())
+            }.onFailure { android.util.Log.w("Wrappli", "site icons: $it") }.getOrDefault(emptyList())
+            into.list = (into.list + found).distinctBy { java.util.Arrays.hashCode(it.png) }.sortedByDescending { it.score }
+            into.looking = false
+        }
+    }
+
+    /** One of the site's pictures, picked by the user: their own choice, so the site's later icons are not offered instead. */
+    fun pickSiteIcon(e: EditState, c: IconRules.Choice) {
+        e.iconPng = c.png
+        e.iconMaskable = c.maskable
+        e.iconChanged = true
+        e.reset = e.reset - Field.ICON
+        updateEditPreview(e)
+    }
+
+    fun pickSiteIcon(d: Draft, c: IconRules.Choice) {
+        d.iconPng = c.png
+        d.iconUrl = c.url
+        d.iconMaskable = c.maskable
+        updateDraftPreview(d)
     }
 
     /** The same search for a new app: Wrappli's own only, since there is no app yet to ask. */
@@ -1038,6 +1142,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
+            offlineCopy = e.offlineCopy,
+            offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,
             cameraSpaceTall = e.cameraSpaceTall,
             appLock = e.appLock,
@@ -1061,7 +1167,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             updatedAt = System.currentTimeMillis(),
         )
         val rebuild = needsNewApk(e, record)
-        if (rebuild && !ensureInstallPermission()) return
+        if (rebuild && !ensureInstallPermission { saveEdit() }) return
         // The settings screen stays open (with the install's progress); a new copy is done with it.
         if (e.isNewCopy) edit = null
         // A copy keeps the original's site icon too, for "Reset to site".
@@ -1138,6 +1244,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
+            offlineCopy = e.offlineCopy,
+            offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,
             cameraSpaceTall = e.cameraSpaceTall,
             appLock = e.appLock,
@@ -1220,7 +1328,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     fun leaveCreating() {
         val c = creating ?: return
         creating = null
-        if (c.phase == Creating.Phase.READY) newApp = c.packageName
+        if (c.phase == Creating.Phase.READY) {
+            newApp = c.packageName
+            scrollTo = c.packageName
+            snack = Snack(ctx.getString(R.string.add_ready, c.label), c.packageName)
+        }
         message = ""
     }
 
@@ -1256,7 +1368,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     }
 
     fun reinstall(r: AppRecord) {
-        if (!ensureInstallPermission()) return
+        if (!ensureInstallPermission { reinstall(r) }) return
         buildAndInstall(r.copy(versionCode = r.versionCode + 1, updatedAt = System.currentTimeMillis()), AppStore.icon(ctx, r.packageName))
     }
 
@@ -1286,12 +1398,13 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     /** [installed]: one removed from the phone before its turn is left alone. */
     private fun rebuildAll(list: List<AppRecord>, installed: Boolean) {
-        if (busy || list.isEmpty() || !ensureInstallPermission()) return
+        if (busy || list.isEmpty() || !ensureInstallPermission { rebuildAll(list, installed) }) return
         updateQueue.clear()
         updateQueue.addAll(list)
         updateTotal = updateQueue.size
         updating = emptySet()
         asksEveryTime = false
+        passedQuietly = false
         confirmations.clear()
         onlyInstalled = installed
         continueUpdates()
@@ -1302,7 +1415,9 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
      * at once when asked to. Where Android asks the user about every update (before 12), one at a time.
      */
     private fun updateNext() {
-        val most = if (asksEveryTime || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) 1 else UPDATES_AT_ONCE
+        // The first app alone: where Android asks about each update (a Samsung Fold froze with two at once), the
+        // questions come one by one. Several at once only after one went in without a question.
+        val most = if (asksEveryTime || !passedQuietly || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) 1 else UPDATES_AT_ONCE
         while (updating.size < most) {
             // As it is now: its settings may have changed while it waited.
             val r = AppStore.get(ctx, (updateQueue.removeFirstOrNull() ?: break).packageName) ?: continue
@@ -1336,7 +1451,10 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             confirmingPackage = null
         }
         // Wrappli itself ([SelfUpdate]): its own screen tells; when it worked, Android restarts Wrappli.
-        if (e is InstallEvent.Failure && e.packageName == ctx.packageName) { SelfUpdate.failed(ctx.getString(R.string.core_failed, e.message)); askNext(); return }
+        if (e is InstallEvent.Failure && e.packageName == ctx.packageName) {
+            SelfUpdate.failed(if (e.status == PackageInstaller.STATUS_FAILURE_ABORTED) null else failureReason(e))
+            askNext(); return
+        }
         when (e) {
             is InstallEvent.NeedsConfirmation -> {
                 asksEveryTime = true
@@ -1344,6 +1462,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 askNext()
             }
             is InstallEvent.Success -> {
+                if (updateTotal > 0 && !asksEveryTime) passedQuietly = true
                 ended(e.packageName)
                 val pkg = e.packageName
                 outdated = outdated.filter { it.packageName != pkg }
@@ -1365,8 +1484,12 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                     creating?.phase = Creating.Phase.READY
                     message = ""
                 } else {
-                    message = ctx.getString(R.string.core_installed)
-                    justInstalled = e.packageName
+                    // On the home screen: a short note with Open, and the list goes to it. A settings screen shows the line.
+                    if (edit == null && e.packageName != null) {
+                        message = ""
+                        scrollTo = e.packageName
+                        snack = Snack(ctx.getString(R.string.add_ready, AppStore.get(ctx, e.packageName)?.label ?: e.packageName), e.packageName)
+                    } else message = ctx.getString(R.string.core_installed)
                     // The settings screen of that app goes on with what was just installed.
                     edit?.takeIf { it.record.packageName == e.packageName }?.let { ed -> AppStore.get(ctx, ed.record.packageName)?.let { settled(ed, it) } }
                     returnTo?.takeIf { it.first == e.packageName }?.let { (pkg, url) ->
@@ -1378,11 +1501,32 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 continueUpdates()
             }
             is InstallEvent.Failure -> {
-                ended(e.packageName); message = ctx.getString(R.string.core_failed, e.message); lastError = message
-                creating?.takeIf { it.packageName == e.packageName }?.let { it.phase = Creating.Phase.FAILED; it.error = message }
+                ended(e.packageName)
+                val cancelled = e.status == PackageInstaller.STATUS_FAILURE_ABORTED
+                val reason = if (cancelled) ctx.getString(R.string.inst_cancelled) else failureReason(e)
+                val made = creating?.takeIf { it.packageName == e.packageName }
+                if (made != null) {
+                    made.phase = Creating.Phase.FAILED; made.error = reason
+                } else if (cancelled) {
+                    message = ""
+                    android.widget.Toast.makeText(ctx, reason, android.widget.Toast.LENGTH_SHORT).show()
+                } else {
+                    e.packageName?.let { failures[it] = reason }
+                    message = reason; messageOnIcon = e.packageName != null; lastError = reason
+                }
                 refresh(); continueUpdates()
             }
         }
+    }
+
+    /** Android's reason in plain words, where it gives one. */
+    private fun failureReason(e: InstallEvent.Failure): String = when (e.status) {
+        PackageInstaller.STATUS_FAILURE_BLOCKED -> ctx.getString(R.string.inst_blocked)
+        PackageInstaller.STATUS_FAILURE_STORAGE -> ctx.getString(R.string.inst_storage)
+        PackageInstaller.STATUS_FAILURE_CONFLICT -> ctx.getString(R.string.inst_conflict)
+        PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> ctx.getString(R.string.inst_incompatible)
+        PackageInstaller.STATUS_FAILURE_INVALID -> ctx.getString(R.string.inst_invalid)
+        else -> ctx.getString(R.string.core_failed, e.message)
     }
 
     private fun continueUpdates() {
@@ -1427,8 +1571,9 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         lastError = null
         busy = true
         installing = record.packageName
-        justInstalled = null
         message = ctx.getString(R.string.core_building, record.label, progress).trim()
+        messageOnIcon = true
+        failures -= record.packageName
         scope.launch {
             try {
                 // The same app may be asked for twice (its own "Update app" during "Update all"): its files are one set.
@@ -1438,6 +1583,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                         AppFactory.build(ctx, record, iconPng)
                     }
                     message = ctx.getString(R.string.core_installing, record.label, progress).trim()
+                    messageOnIcon = true
                     creating?.takeIf { it.packageName == record.packageName }?.phase = Creating.Phase.INSTALLING
                     withContext(Dispatchers.IO) { Installer.install(ctx, apk, record.packageName) }
                 }
@@ -1517,8 +1663,34 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         }
     }
 
-    private fun ensureInstallPermission(): Boolean {
+    /**
+     * Android's "install unknown apps" permission is being asked for: [then] is what the user was doing, done when they
+     * come back with it given. [sent]: they went to Android's settings screen (back without it: the window says so).
+     */
+    class InstallAsk(val then: () -> Unit) { var sent by mutableStateOf(false) }
+    var installAsk by mutableStateOf<InstallAsk?>(null)
+
+    /** "Continue" in the window that explains, before Android's own screen (which says nothing of why). */
+    fun openInstallSettings() {
+        installAsk?.sent = true
+        ctx.startActivity(
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
+
+    /** Back on screen: with the permission given, what was asked goes on by itself. */
+    fun installPermissionBack() {
+        val a = installAsk ?: return
+        if (a.sent && ctx.packageManager.canRequestPackageInstalls()) { installAsk = null; a.then() }
+    }
+
+    fun cancelInstallAsk() { installAsk = null }
+
+    /** [then]: explain first, and go on once given (see [InstallAsk]); null: straight to Android's screen. */
+    private fun ensureInstallPermission(then: (() -> Unit)? = null): Boolean {
         if (ctx.packageManager.canRequestPackageInstalls()) return true
+        if (then != null) { installAsk = InstallAsk(then); return false }
         message = ctx.getString(R.string.core_allow_install)
         lastError = message
         ctx.startActivity(

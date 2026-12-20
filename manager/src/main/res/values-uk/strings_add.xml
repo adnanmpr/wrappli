@@ -4,6 +4,7 @@
     <string name="add_field">Назва або адреса сайту</string>
     <string name="add_hint">Наприклад: Wikipedia або wikipedia.org</string>
     <string name="add_open_address">Відкрити цю адресу</string>
+    <string name="add_press_search">Натисніть «Пошук» на клавіатурі, щоб знайти це.</string>
     <string name="add_none">Сайт із такою назвою не знайдено. Введіть його адресу, наприклад example.com</string>
     <string name="add_failed">Зараз пошук недоступний. Введіть адресу сайту, наприклад example.com</string>
     <string name="add_source">Назви й адреси з Вікіданих</string>

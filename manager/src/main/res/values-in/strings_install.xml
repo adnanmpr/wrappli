@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">Pemasangan dibatalkan.</string>
+    <string name="inst_blocked">Android memblokir pemasangan (Play Protect atau kebijakan perangkat).</string>
+    <string name="inst_storage">Ruang di ponsel tidak cukup.</string>
+    <string name="inst_conflict">Bertentangan dengan versi yang terpasang (ditandatangani dengan kunci lain).</string>
+    <string name="inst_incompatible">Ponsel ini tidak dapat menjalankannya.</string>
+    <string name="inst_invalid">Berkas rusak.</string>
+    <string name="inst_try_again">Coba lagi</string>
+</resources>

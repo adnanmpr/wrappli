@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">L\'installation a été annulée.</string>
+    <string name="inst_blocked">Android a bloqué l\'installation (Play Protect ou une règle de l\'appareil).</string>
+    <string name="inst_storage">Pas assez d\'espace sur le téléphone.</string>
+    <string name="inst_conflict">Conflit avec la version installée (signée avec une autre clé).</string>
+    <string name="inst_incompatible">Ce téléphone ne peut pas l\'exécuter.</string>
+    <string name="inst_invalid">Le fichier était endommagé.</string>
+    <string name="inst_try_again">Réessayer</string>
+</resources>

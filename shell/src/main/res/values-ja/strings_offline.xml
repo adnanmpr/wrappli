@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">オフライン用のコピーを保存しています…</string>
+    <string name="offline_saved">オフライン用に保存しました</string>
+    <string name="err_not_saved_title">このページは保存されていません</string>
+    <string name="err_not_saved_text">このアプリはオフライン専用で、%1$s のこのページはまだ保存済みのコピーにありません。</string>
+    <string name="err_load_online">最新版を読み込む</string>
+</resources>

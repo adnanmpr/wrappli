@@ -4,6 +4,7 @@
     <string name="add_field">Nama atau alamat situs</string>
     <string name="add_hint">Contoh: Wikipedia, atau wikipedia.org</string>
     <string name="add_open_address">Buka alamat ini</string>
+    <string name="add_press_search">Ketuk Telusuri di keyboard untuk mencarinya.</string>
     <string name="add_none">Tidak ada situs dengan nama ini. Ketik alamatnya, misalnya example.com</string>
     <string name="add_failed">Tidak bisa mencari saat ini. Ketik alamat situs, misalnya example.com</string>
     <string name="add_source">Nama dan alamat dari Wikidata</string>

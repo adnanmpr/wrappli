@@ -40,6 +40,10 @@
     <string name="core_wrong_password">Verkeerd wachtwoord, of het bestand is beschadigd.</string>
     <string name="core_not_a_backup">Dit is geen Wrappli-back-up.</string>
     <string name="core_restore_failed">Herstellen mislukt: %1$s</string>
+    <string name="core_install_ask_title">Wrappli apps laten installeren</string>
+    <string name="core_install_ask_body">Elke app die Wrappli maakt, wordt net als andere apps op de telefoon geïnstalleerd, dus Android vraagt één keer om toestemming.\n\nZet op het volgende scherm ‘Toestaan van deze bron’ aan en kom terug: Wrappli gaat dan zelf verder.</string>
+    <string name="core_install_ask_waiting">Wrappli mag nog geen apps installeren. Zet op het scherm van Android ‘Toestaan van deze bron’ aan en kom terug.</string>
+    <string name="core_install_ask_open">Instellingen openen</string>
     <string name="core_allow_install">Sta Wrappli toe apps te installeren en probeer het opnieuw.</string>
     <string name="core_change_name">naam: %1$s</string>
     <string name="core_change_icon">nieuw pictogram</string>

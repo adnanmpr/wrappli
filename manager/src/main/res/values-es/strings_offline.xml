@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Usar la caché sin conexión</string>
+    <string name="offline_copy_desc">Sin internet, la app muestra lo que cargó la última vez, aunque esté desactualizado. Con internet siempre carga el sitio en vivo.</string>
+    <string name="offline_only">Usar siempre la caché</string>
+    <string name="offline_only_desc">La app no se conecta: solo muestra lo que guardó. «Cargar versión en vivo» en el menú de la app actualiza una página. La copia tiene un tamaño limitado y Android puede borrarla si el teléfono se queda sin espacio.</string>
+    <string name="offline_note_73">Sin conexión (experimental): una app puede abrir lo que cargó antes cuando no hay conexión, o no conectarse nunca (Ajustes → Avanzado).</string>
+    <string name="offline_note_74">Usar siempre la caché: la primera vez, la app abre el sitio en línea y guarda una copia antes de pasar a sin conexión. Una página no guardada muestra una pantalla con un botón para cargarla desde internet.</string>
+    <string name="offline_info_title">Copia sin conexión</string>
+    <string name="offline_info_size">Tamaño</string>
+    <string name="offline_info_since">Guardada desde</string>
+    <string name="offline_info_updated">Última actualización desde internet</string>
+    <string name="offline_info_never">Todavía no</string>
+    <string name="offline_info_note">La copia es lo que la app cargó con conexión. No se cuenta el almacenamiento sin conexión propio del sitio.</string>
+    <string name="offline_info_no_answer">La app no respondió. Puede que necesite una actualización.</string>
+    <string name="offline_info_checking">Preguntando a la app…</string>
+    <string name="offline_info_delete">Eliminar la copia</string>
+    <string name="offline_info_delete_q">¿Eliminar la copia sin conexión?</string>
+    <string name="offline_info_delete_text">La app volverá a descargar las páginas la próxima vez que tenga conexión. Las sesiones se conservan.</string>
+    <string name="offline_note_75">Nuevas páginas de error, cada una con su imagen y el código de error abajo. Al tocar «Usar la caché sin conexión» se ven el tamaño y las fechas de la copia, y se puede eliminar.</string>
+    <string name="offline_info_unknown">Desconocido (guardado antes de esta versión)</string>
+</resources>

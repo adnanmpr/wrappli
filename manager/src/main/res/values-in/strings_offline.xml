@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Gunakan cache saat offline</string>
+    <string name="offline_copy_desc">Tanpa internet, aplikasi menampilkan yang terakhir dimuat, meski sudah usang. Dengan internet, aplikasi selalu memuat situs secara langsung.</string>
+    <string name="offline_only">Selalu gunakan cache</string>
+    <string name="offline_only_desc">Aplikasi tidak online: hanya menampilkan yang disimpan. “Muat versi langsung” di menu aplikasi memperbarui satu halaman. Ukuran salinan terbatas, dan Android bisa menghapusnya saat ruang ponsel hampir habis.</string>
+    <string name="offline_note_73">Offline (eksperimental): aplikasi dapat membuka yang dimuat sebelumnya saat tidak ada koneksi, atau tidak pernah online (Setelan → Lanjutan).</string>
+    <string name="offline_note_74">Selalu gunakan cache: pertama kali, aplikasi membuka situs secara online dan menyimpan salinan sebelum beralih ke offline. Halaman yang belum disimpan menampilkan layar dengan tombol untuk memuatnya dari internet.</string>
+    <string name="offline_info_title">Salinan offline</string>
+    <string name="offline_info_size">Ukuran</string>
+    <string name="offline_info_since">Disimpan sejak</string>
+    <string name="offline_info_updated">Terakhir diperbarui dari internet</string>
+    <string name="offline_info_never">Belum</string>
+    <string name="offline_info_note">Salinan adalah apa yang dimuat aplikasi saat online. Penyimpanan offline milik situs sendiri tidak dihitung.</string>
+    <string name="offline_info_no_answer">Aplikasi tidak menjawab. Mungkin perlu diperbarui.</string>
+    <string name="offline_info_checking">Menanyakan aplikasi…</string>
+    <string name="offline_info_delete">Hapus salinan</string>
+    <string name="offline_info_delete_q">Hapus salinan offline?</string>
+    <string name="offline_info_delete_text">Aplikasi akan mengunduh halaman lagi saat online berikutnya. Info masuk tetap disimpan.</string>
+    <string name="offline_note_75">Halaman galat baru, masing-masing dengan gambarnya dan kode galat di bawah. Mengetuk “Gunakan cache saat offline” menampilkan ukuran dan tanggal salinan, dan bisa menghapusnya.</string>
+    <string name="offline_info_unknown">Tidak diketahui (disimpan sebelum versi ini)</string>
+</resources>

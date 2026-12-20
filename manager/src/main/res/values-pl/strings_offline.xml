@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Offline pokazuj z pamięci podręcznej</string>
+    <string name="offline_copy_desc">Bez internetu aplikacja pokazuje to, co wczytała ostatnio, nawet jeśli jest nieaktualne. Z internetem zawsze wczytuje stronę na żywo.</string>
+    <string name="offline_only">Zawsze z pamięci podręcznej</string>
+    <string name="offline_only_desc">Aplikacja nie łączy się z internetem: pokazuje tylko to, co zapisała. „Wczytaj wersję na żywo” w menu aplikacji aktualizuje jedną stronę. Rozmiar kopii jest ograniczony, a Android może ją usunąć, gdy w telefonie brakuje miejsca.</string>
+    <string name="offline_note_73">Offline (eksperymentalnie): aplikacja może bez połączenia otworzyć to, co wczytała wcześniej, albo nigdy nie łączyć się z siecią (Ustawienia → Zaawansowane).</string>
+    <string name="offline_note_74">Zawsze z pamięci podręcznej: za pierwszym razem aplikacja otwiera stronę online i zapisuje kopię, zanim przejdzie w tryb offline. Niezapisana strona pokazuje ekran z przyciskiem wczytania jej z internetu.</string>
+    <string name="offline_info_title">Kopia offline</string>
+    <string name="offline_info_size">Rozmiar</string>
+    <string name="offline_info_since">Zapisywana od</string>
+    <string name="offline_info_updated">Ostatnia aktualizacja z internetu</string>
+    <string name="offline_info_never">Jeszcze nie</string>
+    <string name="offline_info_note">Kopia to to, co aplikacja wczytała online. Własny magazyn offline strony nie jest liczony.</string>
+    <string name="offline_info_no_answer">Aplikacja nie odpowiedziała. Może wymaga aktualizacji.</string>
+    <string name="offline_info_checking">Pytanie aplikacji…</string>
+    <string name="offline_info_delete">Usuń kopię</string>
+    <string name="offline_info_delete_q">Usunąć kopię offline?</string>
+    <string name="offline_info_delete_text">Aplikacja pobierze strony ponownie, gdy następnym razem będzie online. Logowania zostają.</string>
+    <string name="offline_note_75">Nowe strony błędów, każda z własnym obrazkiem i kodem błędu na dole. Dotknięcie „Offline pokazuj z pamięci podręcznej” pokazuje rozmiar i daty kopii oraz pozwala ją usunąć.</string>
+    <string name="offline_info_unknown">Nieznane (zapisano przed tą wersją)</string>
+</resources>

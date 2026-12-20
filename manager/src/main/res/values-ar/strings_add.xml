@@ -4,6 +4,7 @@
     <string name="add_field">اسم الموقع أو عنوانه</string>
     <string name="add_hint">مثال: Wikipedia أو wikipedia.org</string>
     <string name="add_open_address">فتح هذا العنوان</string>
+    <string name="add_press_search">اضغط «بحث» في لوحة المفاتيح للبحث عن هذا.</string>
     <string name="add_none">لم يُعثر على موقع بهذا الاسم. اكتب عنوانه، مثلًا example.com</string>
     <string name="add_failed">تعذّر البحث الآن. اكتب عنوان الموقع، مثلًا example.com</string>
     <string name="add_source">الأسماء والعناوين من Wikidata</string>

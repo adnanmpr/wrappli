@@ -18,4 +18,5 @@
     <string name="upd_allow">اجازه دادن</string>
     <string name="upd_pre">شامل نسخه‌های پیش‌انتشار</string>
     <string name="upd_pre_desc">نسخه‌های آزمایشی، پیش از آنکه به دست همه برسند. ممکن است خطا داشته باشند.</string>
+    <string name="upd_waiting">در حال نصب… ممکن است اندروید تأیید بخواهد.</string>
 </resources>

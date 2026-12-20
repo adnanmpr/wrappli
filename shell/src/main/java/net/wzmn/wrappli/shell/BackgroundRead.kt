@@ -112,6 +112,14 @@ class ReadSiteReceiver : BroadcastReceiver() {
             }
             return
         }
+        if (intent.action == ACTION_OFFLINE) {
+            val pending = goAsync()
+            val app = context.applicationContext
+            kotlin.concurrent.thread(name = "wrappli-offline") {
+                try { Offline.report(app) } catch (_: Exception) { } finally { pending.finish() }
+            }
+            return
+        }
         if (intent.action == ACTION_REFRESH) { AutoRefresh.refreshForSaver(context.applicationContext); return }
         if (intent.action != ACTION && intent.action != ACTION_FIND_ICON || running) return
         running = true
@@ -129,6 +137,8 @@ class ReadSiteReceiver : BroadcastReceiver() {
         /** Wrappli: look for a sharper icon than "than" pixels. */
         const val ACTION_FIND_ICON = "net.wzmn.wrappli.shell.action.FIND_ICON"
         const val ACTION_CONFIG = "net.wzmn.wrappli.shell.action.CONFIG"
+        /** Wrappli: report the offline copy (and delete it first, if Wrappli says so when asked). */
+        const val ACTION_OFFLINE = "net.wzmn.wrappli.shell.action.OFFLINE"
         @Volatile private var running = false
     }
 }

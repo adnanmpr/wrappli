@@ -48,6 +48,10 @@
     <string name="core_wrong_password">كلمة المرور خاطئة، أو الملف تالف.</string>
     <string name="core_not_a_backup">هذه ليست نسخة احتياطية من Wrappli.</string>
     <string name="core_restore_failed">فشلت الاستعادة: %1$s</string>
+    <string name="core_install_ask_title">السماح لـ Wrappli بتثبيت التطبيقات</string>
+    <string name="core_install_ask_body">يُثبَّت كل تطبيق يصنعه Wrappli على الهاتف مثل أي تطبيق آخر، لذا يطلب Android إذنك مرة واحدة.\n\nفي الشاشة التالية فعّل «السماح من هذا المصدر» ثم عد: سيتابع Wrappli من تلقاء نفسه.</string>
+    <string name="core_install_ask_waiting">لا يزال Wrappli غير مسموح له بتثبيت التطبيقات. في شاشة Android فعّل «السماح من هذا المصدر» ثم عد.</string>
+    <string name="core_install_ask_open">فتح الإعدادات</string>
     <string name="core_allow_install">اسمح لـ Wrappli بتثبيت التطبيقات ثم حاول مرة أخرى.</string>
 
     <string name="core_change_name">الاسم: %1$s</string>

@@ -40,6 +40,10 @@
     <string name="core_wrong_password">Parola yanlış veya dosya bozuk.</string>
     <string name="core_not_a_backup">Bu bir Wrappli yedeği değil.</string>
     <string name="core_restore_failed">Geri yükleme başarısız: %1$s</string>
+    <string name="core_install_ask_title">Wrappli’nin uygulama yüklemesine izin verin</string>
+    <string name="core_install_ask_body">Wrappli’nin yaptığı her uygulama telefona diğer uygulamalar gibi yüklenir, bu yüzden Android bir kez izninizi ister.\n\nSonraki ekranda “Bu kaynaktan izin ver”i açın ve geri dönün: Wrappli kendiliğinden devam eder.</string>
+    <string name="core_install_ask_waiting">Wrappli henüz uygulama yükleyemiyor. Android ekranında “Bu kaynaktan izin ver”i açın ve geri dönün.</string>
+    <string name="core_install_ask_open">Ayarları aç</string>
     <string name="core_allow_install">Wrappli\'nin uygulama yüklemesine izin verin, sonra tekrar deneyin.</string>
 
     <string name="core_change_name">ad: %1$s</string>

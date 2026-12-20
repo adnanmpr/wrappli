@@ -38,6 +38,10 @@
     <string name="core_wrong_password">Sai mật khẩu, hoặc tệp bị hỏng.</string>
     <string name="core_not_a_backup">Đây không phải là bản sao lưu của Wrappli.</string>
     <string name="core_restore_failed">Khôi phục thất bại: %1$s</string>
+    <string name="core_install_ask_title">Cho phép Wrappli cài đặt ứng dụng</string>
+    <string name="core_install_ask_body">Mỗi ứng dụng Wrappli tạo ra được cài trên điện thoại như mọi ứng dụng khác, nên Android hỏi bạn một lần.\n\nỞ màn hình tiếp theo, bật “Cho phép từ nguồn này” rồi quay lại: Wrappli sẽ tự tiếp tục.</string>
+    <string name="core_install_ask_waiting">Wrappli vẫn chưa được phép cài ứng dụng. Trên màn hình của Android, bật “Cho phép từ nguồn này” rồi quay lại.</string>
+    <string name="core_install_ask_open">Mở cài đặt</string>
     <string name="core_allow_install">Hãy cho phép Wrappli cài đặt ứng dụng, rồi thử lại.</string>
     <string name="core_change_name">tên: %1$s</string>
     <string name="core_change_icon">biểu tượng mới</string>

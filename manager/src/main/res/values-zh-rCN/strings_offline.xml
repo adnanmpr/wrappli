@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">离线时使用缓存</string>
+    <string name="offline_copy_desc">没有网络时，应用显示上次加载的内容，即使已过时。有网络时总是在线加载网站。</string>
+    <string name="offline_only">始终使用缓存</string>
+    <string name="offline_only_desc">应用不联网：只显示已保存的内容。应用菜单中的“加载最新版本”可更新一个页面。副本大小有限，手机空间不足时 Android 可能会清除它。</string>
+    <string name="offline_note_73">离线（实验性）：没有网络时，应用可打开之前加载过的内容，或完全不联网（设置 → 高级）。</string>
+    <string name="offline_note_74">始终使用缓存：首次使用时，应用会在线打开网站并保存副本，然后转为离线。未保存的页面会显示一个带有“从互联网加载”按钮的屏幕。</string>
+    <string name="offline_info_title">离线副本</string>
+    <string name="offline_info_size">大小</string>
+    <string name="offline_info_since">保存起始</string>
+    <string name="offline_info_updated">上次从互联网更新</string>
+    <string name="offline_info_never">尚无</string>
+    <string name="offline_info_note">副本是应用联网时加载的内容。网站自己的离线存储不计算在内。</string>
+    <string name="offline_info_no_answer">应用没有响应。可能需要更新。</string>
+    <string name="offline_info_checking">正在询问应用…</string>
+    <string name="offline_info_delete">删除副本</string>
+    <string name="offline_info_delete_q">删除离线副本？</string>
+    <string name="offline_info_delete_text">下次联网时，应用会重新下载页面。登录状态会保留。</string>
+    <string name="offline_note_75">新的错误页面，每个都有自己的图标，底部显示错误代码。点按“离线时使用缓存”可查看副本的大小和日期，并可删除它。</string>
+    <string name="offline_info_unknown">未知（在此版本之前保存）</string>
+</resources>

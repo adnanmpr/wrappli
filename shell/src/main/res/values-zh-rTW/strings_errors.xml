@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s 那邊發生了錯誤。請稍後再試。</string>
     <string name="err_retry">重試</string>
     <string name="err_start">前往起始頁</string>
-    <string name="err_details">詳細資訊：%1$s</string>
 </resources>

@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s tarafında bir hata oluştu. Biraz sonra yeniden deneyin.</string>
     <string name="err_retry">Yeniden dene</string>
     <string name="err_start">Başlangıç sayfasına git</string>
-    <string name="err_details">Ayrıntılar: %1$s</string>
 </resources>

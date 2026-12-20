@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s 쪽에서 오류가 발생했습니다. 잠시 후 다시 시도하세요.</string>
     <string name="err_retry">다시 시도</string>
     <string name="err_start">시작 페이지로</string>
-    <string name="err_details">세부정보: %1$s</string>
 </resources>

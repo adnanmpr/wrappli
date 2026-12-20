@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">ההתקנה בוטלה.</string>
+    <string name="inst_blocked">אנדרואיד חסם את ההתקנה (Play Protect או מדיניות של המכשיר).</string>
+    <string name="inst_storage">אין מספיק מקום בטלפון.</string>
+    <string name="inst_conflict">מתנגש עם הגרסה שכבר מותקנת (חתומה במפתח אחר).</string>
+    <string name="inst_incompatible">הטלפון הזה לא יכול להריץ אותה.</string>
+    <string name="inst_invalid">הקובץ פגום.</string>
+    <string name="inst_try_again">לנסות שוב</string>
+</resources>

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import android.webkit.WebSettings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import net.wzmn.wrappli.webmanifest.HtmlPageReader
 import net.wzmn.wrappli.webmanifest.LinkDomains
@@ -32,6 +33,8 @@ class FetchedSite(
     val realStart: String? = null,
     /** Addresses in the page, for [SiteFetcher.otherAddresses]. */
     val links: List<String> = emptyList(),
+    /** Every picture of the site that could be read, for "Icons from the site" ([IconRules]). */
+    val choices: List<IconRules.Choice> = emptyList(),
 )
 
 /** Reads a site's page, manifest and best icon from the manager itself (no cookies, no VPN of the app). */
@@ -62,7 +65,8 @@ object SiteFetcher {
         Log.i("Wrappli", "$url: site read in ${ms()} ms, icon ${side}px")
         if (site.redirectedAway || side >= SMALL_ICON) return site
         val larger = largerIcon(context, site.metadata.startUrl, side).also { Log.i("Wrappli", "$url: larger icon looked for, ${ms()} ms in all") } ?: return site
-        return FetchedSite(site.metadata, larger.png, larger.url, larger.maskable, site.redirectedAway, site.realStart, site.links)
+        val choices = site.choices + IconRules.Choice(larger.url, larger.png, larger.maskable, IconRules.Kind.LINK)
+        return FetchedSite(site.metadata, larger.png, larger.url, larger.maskable, site.redirectedAway, site.realStart, site.links, choices)
     }
 
     private suspend fun fetchAsPhone(context: Context, url: String, onStep: (Step) -> Unit, onStage: (Int) -> Unit = {}): FetchedSite {
@@ -102,6 +106,42 @@ object SiteFetcher {
         } finally {
             reader.close()
         }
+    }
+
+    fun kindOf(s: net.wzmn.wrappli.webmanifest.IconSource) = when (s) {
+        net.wzmn.wrappli.webmanifest.IconSource.MANIFEST -> IconRules.Kind.MANIFEST
+        net.wzmn.wrappli.webmanifest.IconSource.APPLE_TOUCH -> IconRules.Kind.APPLE
+        net.wzmn.wrappli.webmanifest.IconSource.SHARE_IMAGE -> IconRules.Kind.SHARE
+        else -> IconRules.Kind.LINK
+    }
+
+    /**
+     * The site's pictures as Wrappli sees them, as a phone and as a computer (for "Icons from the site"), plus [also]
+     * (addresses the app reported, seen signed in). Each read once; those that cannot be read are left out.
+     */
+    suspend fun iconChoices(context: Context, url: String, also: List<net.wzmn.wrappli.webmanifest.IconRef> = emptyList()): List<IconRules.Choice> {
+        val engine = WebSettings.getDefaultUserAgent(context)
+        val refs = LinkedHashMap<String, net.wzmn.wrappli.webmanifest.IconRef>()
+        also.forEach { refs[it.url] = it }
+        for (ua in listOf(net.wzmn.wrappli.webmanifest.UserAgents.chromeLike(engine), net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(engine))) {
+            val source = Source(
+                page = { withContext(Dispatchers.IO) { runCatching { get(context, url, ua, MAX_HTML, page = true) }.getOrNull() } },
+                file = { u, max, manifest -> withContext(Dispatchers.IO) { runCatching { get(context, u, ua, max, manifest = manifest)?.second }.getOrNull() } },
+            )
+            runCatching { readSite(context, url, source) }.getOrNull()?.takeIf { !it.away && !it.blocked }?.meta?.icons?.forEach { refs.putIfAbsent(it.url, it) }
+        }
+        val ua = net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(engine)
+        return kotlinx.coroutines.coroutineScope {
+            refs.values.filter { it.decodable }.take(16).map { icon ->
+                async(Dispatchers.IO) {
+                    runCatching { get(context, icon.url, ua, MAX_ICON)?.second }.getOrNull()?.let(Icons::normalize)
+                        ?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
+                }
+            }.mapNotNull { it.await() }
+        }
+            // The same picture at two addresses once; the best first.
+            .distinctBy { java.util.Arrays.hashCode(it.png) }
+            .sortedByDescending { it.score }
     }
 
     /** Narrower than this, an icon is blurred on Android's opening screen (about 750 pixels there) and in large launchers. */
@@ -163,7 +203,22 @@ object SiteFetcher {
     private suspend fun withIcon(context: Context, r: Read, source: Source): FetchedSite {
         val meta = r.meta
         val away = r.away || r.blocked
-        for (icon in meta.icons.take(4)) {
+        // All the site's readable pictures at once, then the best by [IconRules] (not simply the first of the list).
+        val refs = meta.icons.filter { it.decodable }.take(10)
+        val choices = kotlinx.coroutines.coroutineScope {
+            refs.map { icon ->
+                async {
+                    val png = source.file(icon.url, MAX_ICON, false)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
+                    Log.i("Wrappli", "icon ${icon.url}: ${if (png != null) "${iconSide(png)} px" else "failed"}")
+                    png?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
+                }
+            }.mapNotNull { it.await() }
+        }
+        withContext(Dispatchers.Default) { IconRules.best(choices) }?.let { b ->
+            Log.i("Wrappli", "icon chosen: ${b.url} (${b.side} px, ${b.kind}${if (b.maskable) ", maskable" else ""}) of ${choices.size}")
+            return FetchedSite(meta, b.png, b.url, b.maskable, away, r.real, r.links, choices)
+        }
+        for (icon in meta.icons.filter { !it.decodable }.take(2)) {
             // Android decodes PNG, JPEG, WebP, ICO; an SVG is drawn by a hidden WebView.
             val png = if (icon.decodable) {
                 source.file(icon.url, MAX_ICON, false)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
@@ -171,8 +226,10 @@ object SiteFetcher {
                 WebIconRasterizer.rasterize(context, icon.url)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
             }
             Log.i("Wrappli", "icon ${icon.url}: ${if (png != null) "ok" else "failed"}")
-            if (png != null) return FetchedSite(meta, png, icon.url, icon.maskable, away, r.real, r.links)
+            if (png != null) return FetchedSite(meta, png, icon.url, icon.maskable, away, r.real, r.links, choices)
         }
+        // Only pictures that are not square: the first of them.
+        choices.firstOrNull()?.let { return FetchedSite(meta, it.png, it.url, it.maskable, away, r.real, r.links, choices) }
         return FetchedSite(meta, null, null, false, away, r.real, r.links)
     }
 
@@ -277,10 +334,15 @@ object SiteFetcher {
         null
     }
 
-    /** The same host, or the same host with and without `www.`. */
+    /**
+     * The same host, or the same host with and without `www.`, or its mobile version (`m.`, `mobile.`): YouTube sends a
+     * phone from www.youtube.com to m.youtube.com, which had counted as another site (like a sign-in page), so no larger
+     * icon was looked for and the app got the 32 px favicon.
+     */
     fun sameSite(a: String?, b: String?): Boolean {
         if (a == null || b == null) return false
-        fun bare(h: String) = h.lowercase().removePrefix("www.")
+        fun cut(h: String, p: String) = if (h.startsWith(p) && '.' in h.substring(p.length)) h.substring(p.length) else h
+        fun bare(h: String) = listOf("www.", "m.", "mobile.").fold(h.lowercase()) { x, p -> cut(x, p) }
         return bare(a) == bare(b)
     }
 

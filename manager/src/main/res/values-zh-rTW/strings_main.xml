@@ -51,6 +51,9 @@
     <string name="main_create_app">建立應用程式</string>
     <string name="main_needs_update">需要更新應用程式</string>
     <string name="main_website_address">網站位址</string>
+    <string name="main_site_icons">網站的圖示</string>
+    <string name="main_site_icons_looking">正在尋找網站的圖示…</string>
+    <string name="main_no_apps">建立你的第一個應用程式！</string>
     <string name="main_home_intro">把網站變成獨立的應用程式。你也可以把連結分享給 Wrappli。</string>
     <string name="main_theme">主題</string>
     <string name="main_notifications">通知</string>

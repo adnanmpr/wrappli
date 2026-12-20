@@ -51,6 +51,9 @@
     <string name="main_create_app">Uygulama oluştur</string>
     <string name="main_needs_update">Uygulamanın güncellenmesi gerekiyor</string>
     <string name="main_website_address">Web sitesi adresi</string>
+    <string name="main_site_icons">Siteden simgeler</string>
+    <string name="main_site_icons_looking">Sitenin simgeleri aranıyor…</string>
+    <string name="main_no_apps">İlk uygulamanı oluştur!</string>
     <string name="main_home_intro">Bir web sitesini kendi uygulamasına dönüştürün. Wrappli\'ye bir bağlantı da paylaşabilirsiniz.</string>
     <string name="main_theme">Tema</string>
     <string name="main_notifications">Bildirimler</string>

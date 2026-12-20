@@ -42,6 +42,10 @@
     <string name="core_wrong_password">הסיסמה שגויה, או שהקובץ פגום.</string>
     <string name="core_not_a_backup">זה לא קובץ גיבוי של Wrappli.</string>
     <string name="core_restore_failed">השחזור נכשל: %1$s</string>
+    <string name="core_install_ask_title">לאפשר ל-Wrappli להתקין אפליקציות</string>
+    <string name="core_install_ask_body">כל אפליקציה ש-Wrappli יוצרת מותקנת בטלפון כמו כל אפליקציה אחרת, ולכן Android מבקש את רשותכם פעם אחת.\n\nבמסך הבא הפעילו את „התרת התקנה ממקור זה” וחזרו לכאן: Wrappli תמשיך מעצמה.</string>
+    <string name="core_install_ask_waiting">ל-Wrappli עדיין אין רשות להתקין אפליקציות. במסך של Android הפעילו את „התרת התקנה ממקור זה” וחזרו לכאן.</string>
+    <string name="core_install_ask_open">לפתיחת ההגדרות</string>
     <string name="core_allow_install">יש לאפשר ל-Wrappli להתקין אפליקציות ולנסות שוב.</string>
 
     <string name="core_change_name">שם: %1$s</string>

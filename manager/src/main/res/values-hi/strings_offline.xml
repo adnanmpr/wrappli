@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">ऑफ़लाइन होने पर कैश से दिखाएँ</string>
+    <string name="offline_copy_desc">इंटरनेट न होने पर ऐप पिछली बार लोड की गई चीज़ दिखाता है, भले वह पुरानी हो। इंटरनेट होने पर वह हमेशा साइट लाइव लोड करता है।</string>
+    <string name="offline_only">हमेशा कैश से दिखाएँ</string>
+    <string name="offline_only_desc">ऐप ऑनलाइन नहीं जाता: वह सिर्फ़ सहेजी गई चीज़ दिखाता है। ऐप के मेनू में “लाइव संस्करण लोड करें” एक पेज अपडेट करता है। कॉपी का आकार सीमित है, और फ़ोन में जगह कम होने पर Android उसे मिटा सकता है।</string>
+    <string name="offline_note_73">ऑफ़लाइन (प्रायोगिक): कनेक्शन न होने पर ऐप पहले लोड की गई चीज़ें खोल सकता है, या कभी ऑनलाइन न जाए (सेटिंग्स → उन्नत)।</string>
+    <string name="offline_note_74">हमेशा कैश से दिखाएँ: पहली बार ऐप साइट को ऑनलाइन खोलता है और ऑफ़लाइन होने से पहले एक कॉपी सहेजता है। जो पेज सहेजा नहीं गया, उस पर इंटरनेट से लोड करने के बटन वाली स्क्रीन दिखती है।</string>
+    <string name="offline_info_title">ऑफ़लाइन कॉपी</string>
+    <string name="offline_info_size">आकार</string>
+    <string name="offline_info_since">कब से सहेजी गई</string>
+    <string name="offline_info_updated">इंटरनेट से आख़िरी अपडेट</string>
+    <string name="offline_info_never">अभी नहीं</string>
+    <string name="offline_info_note">कॉपी वह है जो ऐप ने ऑनलाइन रहते लोड किया। साइट का अपना ऑफ़लाइन स्टोरेज नहीं गिना जाता।</string>
+    <string name="offline_info_no_answer">ऐप ने जवाब नहीं दिया। शायद उसे अपडेट चाहिए।</string>
+    <string name="offline_info_checking">ऐप से पूछा जा रहा है…</string>
+    <string name="offline_info_delete">कॉपी हटाएँ</string>
+    <string name="offline_info_delete_q">ऑफ़लाइन कॉपी हटाएँ?</string>
+    <string name="offline_info_delete_text">अगली बार ऑनलाइन होने पर ऐप पेज फिर से डाउनलोड करेगा। साइन-इन बने रहेंगे।</string>
+    <string name="offline_note_75">नए त्रुटि पेज, हर एक की अपनी तस्वीर और नीचे त्रुटि कोड। “ऑफ़लाइन होने पर कैश से दिखाएँ” पर टैप करने से कॉपी का आकार और तारीख़ें दिखती हैं, और उसे हटाया जा सकता है।</string>
+    <string name="offline_info_unknown">अज्ञात (इस संस्करण से पहले सहेजा गया)</string>
+</resources>

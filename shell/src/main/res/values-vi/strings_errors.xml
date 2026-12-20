@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s gặp lỗi ở phía họ. Hãy thử lại sau ít phút.</string>
     <string name="err_retry">Thử lại</string>
     <string name="err_start">Đến trang bắt đầu</string>
-    <string name="err_details">Chi tiết: %1$s</string>
 </resources>

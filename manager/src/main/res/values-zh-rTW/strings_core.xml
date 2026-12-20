@@ -38,6 +38,10 @@
     <string name="core_wrong_password">密碼錯誤,或檔案已損壞。</string>
     <string name="core_not_a_backup">這不是 Wrappli 備份。</string>
     <string name="core_restore_failed">還原失敗:%1$s</string>
+    <string name="core_install_ask_title">允許 Wrappli 安裝應用程式</string>
+    <string name="core_install_ask_body">Wrappli 製作的每個應用程式都會像其他應用程式一樣安裝到手機上，所以 Android 會請求一次你的許可。\n\n在下一個畫面中開啟「允許來自這個來源的應用程式」，然後返回：Wrappli 會自動繼續。</string>
+    <string name="core_install_ask_waiting">Wrappli 仍無權安裝應用程式。請在 Android 的畫面中開啟「允許來自這個來源的應用程式」，然後返回。</string>
+    <string name="core_install_ask_open">開啟設定</string>
     <string name="core_allow_install">請允許 Wrappli 安裝應用程式,然後重試。</string>
     <string name="core_change_name">名稱:%1$s</string>
     <string name="core_change_icon">新圖示</string>

@@ -71,6 +71,14 @@ object Icons {
      * small inside a wide margin of their own; a larger scale makes it bigger.
      */
     fun launcherIcon(iconPng: ByteArray, maskable: Boolean, backgroundColor: Int?, shape: String = IconShape.FULL, userBackground: Boolean = true, scale: Float = 1f, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL): LauncherIcon? {
+        // Nothing chosen by the user (background, size, shape, cutout, color): the picture is laid out by [IconRules].
+        // Not for a picture really made for Android (it fills the icon as it is).
+        if (!userBackground && scale == 1f && shape == IconShape.FULL && tint == null &&
+            IconCutout.effective(cutout, false) == IconCutout.NONE && !(maskable && IconRules.reallyMaskable(iconPng))
+        ) {
+            val one = IconRules.layer(iconPng, LAYER) ?: return null
+            return LauncherIcon(png(Bitmap.createBitmap(LAYER, LAYER, Bitmap.Config.ARGB_8888)), png(one))
+        }
         val decoded = BitmapFactory.decodeByteArray(iconPng, 0, iconPng.size) ?: return null
         // A background the user chose replaces the one drawn inside the image itself (a solid
         // frame around the logo, like a dark square), so the chosen color shows.

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">نمایش از حافظهٔ پنهان هنگام آفلاین</string>
+    <string name="offline_copy_desc">بدون اینترنت، برنامه آخرین چیزی را که بارگیری کرده نشان می‌دهد، حتی اگر قدیمی باشد. با اینترنت همیشه سایت را زنده بارگیری می‌کند.</string>
+    <string name="offline_only">همیشه از حافظهٔ پنهان</string>
+    <string name="offline_only_desc">برنامه به اینترنت نمی‌رود: فقط آنچه ذخیره کرده را نشان می‌دهد. «بارگیری نسخهٔ زنده» در منوی برنامه یک صفحه را به‌روز می‌کند. اندازهٔ نسخه محدود است و اندروید ممکن است هنگام کمبود فضای گوشی آن را پاک کند.</string>
+    <string name="offline_note_73">آفلاین (آزمایشی): برنامه می‌تواند بدون اتصال آنچه قبلاً بارگذاری کرده را باز کند، یا هرگز به اینترنت وصل نشود (تنظیمات ← پیشرفته).</string>
+    <string name="offline_note_74">همیشه از حافظهٔ پنهان: بار اول، برنامه سایت را آنلاین باز می‌کند و پیش از آفلاین شدن نسخه‌ای ذخیره می‌کند. صفحه‌ای که ذخیره نشده، صفحه‌ای با دکمهٔ بارگیری از اینترنت نشان می‌دهد.</string>
+    <string name="offline_info_title">نسخهٔ آفلاین</string>
+    <string name="offline_info_size">اندازه</string>
+    <string name="offline_info_since">ذخیره‌شده از</string>
+    <string name="offline_info_updated">آخرین به‌روزرسانی از اینترنت</string>
+    <string name="offline_info_never">هنوز نه</string>
+    <string name="offline_info_note">نسخه همان چیزی است که برنامه هنگام اتصال بارگیری کرده. فضای آفلاین خود سایت حساب نمی‌شود.</string>
+    <string name="offline_info_no_answer">برنامه پاسخ نداد. شاید به‌روزرسانی لازم داشته باشد.</string>
+    <string name="offline_info_checking">در حال پرسیدن از برنامه…</string>
+    <string name="offline_info_delete">حذف نسخه</string>
+    <string name="offline_info_delete_q">نسخهٔ آفلاین حذف شود؟</string>
+    <string name="offline_info_delete_text">برنامه دفعهٔ بعد که متصل شود صفحه‌ها را دوباره بارگیری می‌کند. ورودها حفظ می‌شوند.</string>
+    <string name="offline_note_75">صفحه‌های خطای جدید، هر کدام با تصویر خود و کد خطا در پایین. زدن روی «نمایش از حافظهٔ پنهان هنگام آفلاین» اندازه و تاریخ‌های نسخه را نشان می‌دهد و امکان حذف آن را می‌دهد.</string>
+    <string name="offline_info_unknown">نامشخص (پیش از این نسخه ذخیره شده)</string>
+</resources>

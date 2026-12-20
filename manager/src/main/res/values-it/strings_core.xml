@@ -42,6 +42,10 @@
     <string name="core_wrong_password">Password errata o file danneggiato.</string>
     <string name="core_not_a_backup">Questo non è un backup di Wrappli.</string>
     <string name="core_restore_failed">Ripristino non riuscito: %1$s</string>
+    <string name="core_install_ask_title">Consenti a Wrappli di installare app</string>
+    <string name="core_install_ask_body">Ogni app creata da Wrappli si installa sul telefono come qualsiasi altra app, quindi Android chiede il tuo permesso una volta.\n\nNella schermata successiva attiva «Consenti da questa fonte», poi torna qui: Wrappli proseguirà da solo.</string>
+    <string name="core_install_ask_waiting">Wrappli non può ancora installare app. Nella schermata di Android attiva «Consenti da questa fonte», poi torna qui.</string>
+    <string name="core_install_ask_open">Apri impostazioni</string>
     <string name="core_allow_install">Consenti a Wrappli di installare app, poi riprova.</string>
     <string name="core_change_name">nome: %1$s</string>
     <string name="core_change_icon">nuova icona</string>

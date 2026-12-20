@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">Yükleme iptal edildi.</string>
+    <string name="inst_blocked">Android yüklemeyi engelledi (Play Protect veya cihaz politikası).</string>
+    <string name="inst_storage">Telefonda yeterli alan yok.</string>
+    <string name="inst_conflict">Yüklü sürümle çakışıyor (başka bir anahtarla imzalanmış).</string>
+    <string name="inst_incompatible">Bu telefon onu çalıştıramaz.</string>
+    <string name="inst_invalid">Dosya bozuktu.</string>
+    <string name="inst_try_again">Tekrar dene</string>
+</resources>

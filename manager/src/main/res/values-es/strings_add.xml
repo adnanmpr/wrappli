@@ -4,6 +4,7 @@
     <string name="add_field">Nombre o dirección del sitio</string>
     <string name="add_hint">Por ejemplo: Wikipedia o wikipedia.org</string>
     <string name="add_open_address">Abrir esta dirección</string>
+    <string name="add_press_search">Toca «Buscar» en el teclado para buscarlo.</string>
     <string name="add_none">No se encontró ningún sitio con ese nombre. Escribe su dirección, por ejemplo example.com</string>
     <string name="add_failed">No se puede buscar ahora. Escribe la dirección del sitio, por ejemplo example.com</string>
     <string name="add_source">Nombres y direcciones de Wikidata</string>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">安裝已取消。</string>
+    <string name="inst_blocked">Android 封鎖了安裝（Play 安全防護或裝置政策）。</string>
+    <string name="inst_storage">手機空間不足。</string>
+    <string name="inst_conflict">與已安裝的版本衝突（以其他金鑰簽署）。</string>
+    <string name="inst_incompatible">這支手機無法執行。</string>
+    <string name="inst_invalid">檔案已損毀。</string>
+    <string name="inst_try_again">重試</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">インストールはキャンセルされました。</string>
+    <string name="inst_blocked">Android がインストールをブロックしました（Play プロテクトまたはデバイスのポリシー）。</string>
+    <string name="inst_storage">スマートフォンの空き容量が足りません。</string>
+    <string name="inst_conflict">インストール済みのバージョンと競合しています（別の鍵で署名）。</string>
+    <string name="inst_incompatible">このスマートフォンでは実行できません。</string>
+    <string name="inst_invalid">ファイルが破損していました。</string>
+    <string name="inst_try_again">再試行</string>
+</resources>

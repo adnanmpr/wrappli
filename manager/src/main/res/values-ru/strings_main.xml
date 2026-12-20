@@ -51,6 +51,9 @@
     <string name="main_create_app">Создать приложение</string>
     <string name="main_needs_update">Нужно обновить приложение</string>
     <string name="main_website_address">Адрес сайта</string>
+    <string name="main_site_icons">Значки сайта</string>
+    <string name="main_site_icons_looking">Ищем значки сайта…</string>
+    <string name="main_no_apps">Создайте своё первое приложение!</string>
     <string name="main_home_intro">Превратите сайт в отдельное приложение. Ссылкой также можно поделиться с Wrappli.</string>
     <string name="main_theme">Тема</string>
     <string name="main_notifications">Уведомления</string>

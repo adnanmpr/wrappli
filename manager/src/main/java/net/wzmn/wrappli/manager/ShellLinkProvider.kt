@@ -64,6 +64,8 @@ class ShellLinkProvider : ContentProvider() {
                 null
             }
             "refreshed" -> { SaverRefresh.finished(caller); null }
+            "offline" -> OfflineCopy.answer(caller)
+            "offlineInfo" -> { extras?.let { OfflineCopy.report(caller, it) }; null }
             // The list as it is now: an app may have been made or updated since this one was opened.
             "otherApps" -> Bundle().apply { OtherAppLinks.putInto(ctx, this) }
             "otherAppChoice" -> OtherAppLinks.fromApp(ctx, extras)
@@ -273,6 +275,8 @@ class ShellLinkProvider : ContentProvider() {
             record = record.copy(siteHosts = meta.scopeHosts)
             AppStore.save(ctx, record)
         }
+        // Every picture it saw, for "Icons from the site" (signed in, it may see others than Wrappli).
+        AppStore.saveIconRefs(ctx, caller, meta.icons)
         var icon = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)
         var iconUrl = extras.getString("iconUrl")?.takeIf { icon != null }
         SiteReports.publish(SiteReports.Report(caller, meta, icon, iconUrl, extras.getBoolean("iconMaskable")))

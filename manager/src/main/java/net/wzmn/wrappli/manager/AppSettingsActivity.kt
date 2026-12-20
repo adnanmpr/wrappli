@@ -37,6 +37,13 @@ class AppSettingsActivity : ComponentActivity() {
         const val EXTRA_AD_BLOCK = "net.wzmn.wrappli.extra.AD_BLOCK"
     }
 
+    private var controller: ManagerController? = null
+
+    override fun onResume() {
+        super.onResume()
+        controller?.installPermissionBack()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -48,6 +55,7 @@ class AppSettingsActivity : ComponentActivity() {
         val fromAdBlock = intent.getBooleanExtra(EXTRA_AD_BLOCK, false)
         AdBlockNav.open = fromAdBlock
         val controller = ManagerController(applicationContext, lifecycleScope)
+        this.controller = controller
         controller.refresh()
         controller.startEdit(record)
 
@@ -55,6 +63,7 @@ class AppSettingsActivity : ComponentActivity() {
             val ctx = LocalContext.current
             WrappliTheme(colorScheme = appColors(ctx, ThemeSetting.isDark())) {
                 Surface(Modifier.fillMaxSize()) {
+                    InstallPermissionDialog(controller)
                     LaunchedEffect(Unit) {
                         Installer.events.collect { e ->
                             controller.onInstallEvent(e)

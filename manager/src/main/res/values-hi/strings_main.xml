@@ -51,6 +51,9 @@
     <string name="main_create_app">ऐप बनाएँ</string>
     <string name="main_needs_update">ऐप को अपडेट करना ज़रूरी है</string>
     <string name="main_website_address">वेबसाइट का पता</string>
+    <string name="main_site_icons">साइट के आइकन</string>
+    <string name="main_site_icons_looking">साइट के आइकन खोजे जा रहे हैं…</string>
+    <string name="main_no_apps">अपना पहला ऐप बनाएँ!</string>
     <string name="main_home_intro">किसी वेबसाइट को उसका अपना ऐप बनाएँ। आप Wrappli को लिंक शेयर भी कर सकते हैं।</string>
     <string name="main_theme">थीम</string>
     <string name="main_notifications">सूचनाएँ</string>

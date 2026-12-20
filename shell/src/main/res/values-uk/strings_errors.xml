@@ -20,5 +20,4 @@
     <string name="err_5xx_text">На боці %1$s сталася помилка. Спробуйте ще раз трохи згодом.</string>
     <string name="err_retry">Спробувати ще раз</string>
     <string name="err_start">На початкову сторінку</string>
-    <string name="err_details">Подробиці: %1$s</string>
 </resources>

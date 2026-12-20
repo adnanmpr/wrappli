@@ -51,6 +51,9 @@
     <string name="main_create_app">יצירת האפליקציה</string>
     <string name="main_needs_update">נדרש עדכון של האפליקציה</string>
     <string name="main_website_address">כתובת האתר</string>
+    <string name="main_site_icons">אייקונים מהאתר</string>
+    <string name="main_site_icons_looking">מחפשים את האייקונים של האתר…</string>
+    <string name="main_no_apps">צרו את האפליקציה הראשונה שלכם!</string>
     <string name="main_home_intro">הפכו אתר לאפליקציה משלו. אפשר גם לשתף קישור אל Wrappli.</string>
     <string name="main_theme">ערכת נושא</string>
     <string name="main_notifications">התראות</string>

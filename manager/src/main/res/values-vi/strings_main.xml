@@ -51,6 +51,9 @@
     <string name="main_create_app">Tạo ứng dụng</string>
     <string name="main_needs_update">Ứng dụng cần được cập nhật</string>
     <string name="main_website_address">Địa chỉ trang web</string>
+    <string name="main_site_icons">Biểu tượng từ trang</string>
+    <string name="main_site_icons_looking">Đang tìm biểu tượng của trang…</string>
+    <string name="main_no_apps">Tạo ứng dụng đầu tiên của bạn!</string>
     <string name="main_home_intro">Biến một trang web thành ứng dụng riêng của nó. Bạn cũng có thể chia sẻ liên kết tới Wrappli.</string>
     <string name="main_theme">Giao diện</string>
     <string name="main_notifications">Thông báo</string>

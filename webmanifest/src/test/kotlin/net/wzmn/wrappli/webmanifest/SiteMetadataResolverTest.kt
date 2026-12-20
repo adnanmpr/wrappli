@@ -82,6 +82,7 @@ class SiteMetadataResolverTest {
 
     @Test fun metadataJsonRoundTrip() {
         val meta = SiteMetadataResolver.resolve(HtmlPageReader.read(html, pageUrl), null)
-        assertEquals(meta.copy(icons = emptyList()), SiteMetadata.fromJson(Json.parseObject(Json.write(meta.toJson()))))
+        // The icons' addresses travel too (for "Icons from the site"), without their declared type.
+        assertEquals(meta.copy(icons = meta.icons.map { it.copy(type = null) }), SiteMetadata.fromJson(Json.parseObject(Json.write(meta.toJson()))))
     }
 }

@@ -15,7 +15,8 @@ sealed interface InstallEvent {
     val packageName: String?
     data class NeedsConfirmation(override val packageName: String?, val confirm: Intent) : InstallEvent
     data class Success(override val packageName: String?, val uninstalled: Boolean = false) : InstallEvent
-    data class Failure(override val packageName: String?, val message: String) : InstallEvent
+    /** @param status Android's ([PackageInstaller.STATUS_FAILURE_ABORTED]: the user cancelled), 0 when not from Android. */
+    data class Failure(override val packageName: String?, val message: String, val status: Int = 0) : InstallEvent
 }
 
 /** Installs generated APKs through a PackageInstaller session. */
@@ -93,6 +94,7 @@ class InstallReceiver : BroadcastReceiver() {
             else -> InstallEvent.Failure(
                 pkg,
                 intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: context.getString(R.string.core_install_status, status),
+                status,
             )
         }
         Installer.emit(event)

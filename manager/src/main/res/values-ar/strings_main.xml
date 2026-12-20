@@ -51,6 +51,9 @@
     <string name="main_create_app">إنشاء التطبيق</string>
     <string name="main_needs_update">يحتاج إلى تحديث التطبيق</string>
     <string name="main_website_address">عنوان الموقع</string>
+    <string name="main_site_icons">أيقونات من الموقع</string>
+    <string name="main_site_icons_looking">جارٍ البحث عن أيقونات الموقع…</string>
+    <string name="main_no_apps">أنشئ تطبيقك الأول!</string>
     <string name="main_home_intro">حوّل أي موقع ويب إلى تطبيق مستقل. يمكنك أيضًا مشاركة رابط إلى Wrappli.</string>
     <string name="main_theme">السمة</string>
     <string name="main_notifications">الإشعارات</string>

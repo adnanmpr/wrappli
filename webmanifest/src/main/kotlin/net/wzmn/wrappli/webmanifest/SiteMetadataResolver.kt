@@ -33,6 +33,7 @@ object SiteMetadataResolver {
         for (l in page.links) {
             val rels = l.rel.lowercase().split(' ', '\t', '\n').toSet()
             val source = when {
+                HtmlPageReader.SHARE_IMAGE_REL in rels -> IconSource.SHARE_IMAGE
                 "apple-touch-icon" in rels || "apple-touch-icon-precomposed" in rels -> IconSource.APPLE_TOUCH
                 "icon" in rels -> IconSource.LINK
                 else -> continue
@@ -55,6 +56,7 @@ object SiteMetadataResolver {
         fun size(i: IconRef) = if (i.isSvg && i.size == 0) SVG_SIZE else i.size
         fun tier(i: IconRef) = when {
             i.maskable && size(i) >= GOOD_SIZE -> 0
+            i.source == IconSource.SHARE_IMAGE -> 3
             size(i) >= GOOD_SIZE -> 1
             else -> 2
         }

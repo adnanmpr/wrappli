@@ -41,6 +41,8 @@ class HeaderBar(
     showAddressSetting: Boolean? = null,
     /** "Show address" is in the menu (only while Wrappli's settings cannot be opened). */
     private val addressInMenu: Boolean = false,
+    /** The first rows of the menu (an update, "Load live version"), asked each time it opens. */
+    private val lead: () -> List<PageMenu.Item> = { emptyList() },
 ) {
     class Toggle(val item: PageMenu.Item, val isOn: () -> Boolean, val dimmed: () -> Boolean = { false }, val set: (Boolean) -> Unit)
 
@@ -140,10 +142,7 @@ class HeaderBar(
 
     private fun showMenu(anchor: View) {
         val toggles = toggles()
-        val rows: List<PageMenu.Item?> = listOfNotNull(PageMenu.UPDATE.takeIf { updateAvailable }) + PageMenu.ITEMS +
-            // A line between the actions and the on/off switches.
-            (if (addressInMenu || toggles.isNotEmpty()) listOf(null) else emptyList()) +
-            listOfNotNull(PageMenu.SHOW_ADDRESS.takeIf { addressInMenu }) + toggles.map { it.item }
+        val rows = PageMenu.rows(lead(), toggles.map { it.item }, PageMenu.SHOW_ADDRESS.takeIf { addressInMenu })
         PageMenuPopup(activity).show(
             anchor, rows,
             isOn = { item -> if (item === PageMenu.SHOW_ADDRESS) showAddress else toggles.firstOrNull { it.item === item }?.isOn?.invoke() == true },

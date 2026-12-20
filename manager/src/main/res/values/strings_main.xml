@@ -52,6 +52,9 @@
     <string name="main_create_app">Create app</string>
     <string name="main_needs_update">Needs an update of the app</string>
     <string name="main_website_address">Website address</string>
+    <string name="main_site_icons">Icons from the site</string>
+    <string name="main_site_icons_looking">Looking for the site’s icons…</string>
+    <string name="main_no_apps">Create your first app!</string>
     <string name="main_home_intro">Turn a website into its own app. You can also share a link to Wrappli.</string>
     <string name="main_theme">Theme</string>
     <string name="main_notifications">Notifications</string>

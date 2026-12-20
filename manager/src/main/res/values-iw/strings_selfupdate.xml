@@ -18,4 +18,5 @@
     <string name="upd_allow">אישור</string>
     <string name="upd_pre">גם גרסאות ניסיון (פרה-ריליס)</string>
     <string name="upd_pre_desc">גרסאות לבדיקה, לפני שהן יוצאות לכולם. ייתכנו בהן תקלות.</string>
+    <string name="upd_waiting">מתקין… ייתכן שאנדרואיד יבקש אישור.</string>
 </resources>

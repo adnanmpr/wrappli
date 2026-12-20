@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">Guardando una copia para usar sin conexión…</string>
+    <string name="offline_saved">Guardado para usar sin conexión</string>
+    <string name="err_not_saved_title">Esta página no se guardó</string>
+    <string name="err_not_saved_text">La app funciona solo sin conexión y esta página de %1$s aún no está en su copia guardada.</string>
+    <string name="err_load_online">Cargar versión en vivo</string>
+</resources>

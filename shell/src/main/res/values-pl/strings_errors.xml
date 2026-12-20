@@ -20,5 +20,4 @@
     <string name="err_5xx_text">Po stronie %1$s wystąpił błąd. Spróbuj ponownie za chwilę.</string>
     <string name="err_retry">Spróbuj ponownie</string>
     <string name="err_start">Przejdź do strony startowej</string>
-    <string name="err_details">Szczegóły: %1$s</string>
 </resources>

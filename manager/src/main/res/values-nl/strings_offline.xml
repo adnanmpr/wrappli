@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Offline uit de cache tonen</string>
+    <string name="offline_copy_desc">Zonder internet toont de app wat hij de laatste keer laadde, ook als het verouderd is. Met internet laadt hij de site altijd live.</string>
+    <string name="offline_only">Altijd uit de cache tonen</string>
+    <string name="offline_only_desc">De app gaat niet online: hij toont alleen wat hij heeft opgeslagen. ‘Live versie laden’ in het menu van de app werkt één pagina bij. De kopie is beperkt in grootte, en Android kan hem wissen als de telefoon weinig ruimte heeft.</string>
+    <string name="offline_note_73">Offline (experimenteel): een app kan zonder verbinding openen wat hij eerder laadde, of nooit online gaan (Instellingen → Geavanceerd).</string>
+    <string name="offline_note_74">Altijd uit de cache tonen: de eerste keer opent de app de site online en slaat een kopie op voordat hij offline gaat. Een niet-opgeslagen pagina toont een scherm met een knop om hem van internet te laden.</string>
+    <string name="offline_info_title">Offline kopie</string>
+    <string name="offline_info_size">Grootte</string>
+    <string name="offline_info_since">Opgeslagen sinds</string>
+    <string name="offline_info_updated">Laatst bijgewerkt via internet</string>
+    <string name="offline_info_never">Nog niet</string>
+    <string name="offline_info_note">De kopie is wat de app online heeft geladen. De eigen offline opslag van de site telt niet mee.</string>
+    <string name="offline_info_no_answer">De app antwoordde niet. Misschien heeft hij een update nodig.</string>
+    <string name="offline_info_checking">App wordt gevraagd…</string>
+    <string name="offline_info_delete">Kopie verwijderen</string>
+    <string name="offline_info_delete_q">Offline kopie verwijderen?</string>
+    <string name="offline_info_delete_text">De app downloadt de pagina\'s opnieuw zodra hij weer online is. Aanmeldingen blijven bewaard.</string>
+    <string name="offline_note_75">Nieuwe foutpagina\'s, elk met een eigen afbeelding en de foutcode onderaan. Tikken op ‘Offline uit de cache tonen’ toont de grootte en datums van de kopie en kan hem verwijderen.</string>
+    <string name="offline_info_unknown">Onbekend (opgeslagen vóór deze versie)</string>
+</resources>

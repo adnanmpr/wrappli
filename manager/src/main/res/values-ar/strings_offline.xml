@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">العرض من النسخة المحفوظة دون اتصال</string>
+    <string name="offline_copy_desc">دون إنترنت يعرض التطبيق ما حمّله آخر مرة حتى لو كان قديمًا. مع الإنترنت يحمّل الموقع مباشرة دائمًا.</string>
+    <string name="offline_only">العرض دائمًا من النسخة المحفوظة</string>
+    <string name="offline_only_desc">لا يتصل التطبيق بالإنترنت: يعرض ما حفظه فقط. «تحميل النسخة الحية» في قائمة التطبيق تحدّث صفحة واحدة. حجم النسخة محدود، وقد يمسحها أندرويد عندما تقل مساحة الهاتف.</string>
+    <string name="offline_note_73">دون اتصال (تجريبي): يمكن للتطبيق فتح ما حمّله من قبل عند انقطاع الاتصال، أو عدم الاتصال بالإنترنت أبدًا (الإعدادات ← متقدم).</string>
+    <string name="offline_note_74">العرض دائمًا من النسخة المحفوظة: في المرة الأولى يفتح التطبيق الموقع عبر الإنترنت ويحفظ نسخة قبل الانتقال إلى وضع عدم الاتصال. الصفحة غير المحفوظة تعرض شاشة بزر لتحميلها من الإنترنت.</string>
+    <string name="offline_info_title">النسخة دون اتصال</string>
+    <string name="offline_info_size">الحجم</string>
+    <string name="offline_info_since">محفوظة منذ</string>
+    <string name="offline_info_updated">آخر تحديث من الإنترنت</string>
+    <string name="offline_info_never">ليس بعد</string>
+    <string name="offline_info_note">النسخة هي ما حمّله التطبيق أثناء الاتصال. لا يُحتسب تخزين الموقع الخاص دون اتصال.</string>
+    <string name="offline_info_no_answer">لم يستجب التطبيق. قد يحتاج إلى تحديث.</string>
+    <string name="offline_info_checking">جارٍ سؤال التطبيق…</string>
+    <string name="offline_info_delete">حذف النسخة</string>
+    <string name="offline_info_delete_q">حذف النسخة دون اتصال؟</string>
+    <string name="offline_info_delete_text">سيعيد التطبيق تنزيل الصفحات في المرة القادمة التي يتصل فيها. تبقى تسجيلات الدخول.</string>
+    <string name="offline_note_75">صفحات أخطاء جديدة، لكل منها صورتها ورمز الخطأ في الأسفل. النقر على «العرض من النسخة المحفوظة دون اتصال» يعرض حجم النسخة وتواريخها ويتيح حذفها.</string>
+    <string name="offline_info_unknown">غير معروف (حُفظ قبل هذا الإصدار)</string>
+</resources>

@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -45,25 +46,85 @@ object SiteSearch {
         if (q.length < 2) return@withContext emptyList()
         val lang = language()
         synchronized(cache) { cache["$lang:$q"] }?.let { return@withContext it }
+        // Names starting so (best for a whole name), then a search of entries that have an official website at all: the
+        // first gives 12 of everything, and a short name ("kan") is often a language, a town and a word before the site.
         val found = json(ctx, "$API?action=wbsearchentities&format=json&type=item&limit=12&language=$lang&uselang=$lang&search=${enc(q)}")
-            .optJSONArray("search") ?: return@withContext emptyList()
-        val ids = (0 until found.length()).map { found.getJSONObject(it).getString("id") }
+            .optJSONArray("search")
+        val withSite = runCatching {
+            json(ctx, "$API?action=query&format=json&list=search&srlimit=10&srprop=&srsearch=${enc("$q haswbstatement:P856")}")
+                .optJSONObject("query")?.optJSONArray("search")
+        }.getOrNull()
+        val ids = LinkedHashSet<String>()
+        // Entries with a website first (ranked by the search among them), then the names starting so.
+        if (withSite != null) for (i in 0 until withSite.length()) ids += withSite.getJSONObject(i).getString("title")
+        if (found != null) for (i in 0 until found.length()) ids += found.getJSONObject(i).getString("id")
         if (ids.isEmpty()) return@withContext emptyList()
-        val entities = json(ctx, "$API?action=wbgetentities&format=json&props=claims&ids=${ids.joinToString("|")}").optJSONObject("entities") ?: JSONObject()
+        val list = ids.take(24)
+        // Names and descriptions only (small); the whole entries are megabytes (Kansas alone ~100 KB).
+        val entities = json(ctx, "$API?action=wbgetentities&format=json&props=labels|descriptions&languages=${linkedSetOf(lang, "en", "mul").joinToString("|")}&ids=${list.joinToString("|")}")
+            .optJSONObject("entities") ?: JSONObject()
+        fun text(e: JSONObject, kind: String): String? {
+            val o = e.optJSONObject(kind) ?: return null
+            return listOf(lang, "en", "mul").firstNotNullOfOrNull { o.optJSONObject(it)?.optString("value")?.takeIf { v -> v.isNotEmpty() } }
+        }
         val out = ArrayList<Result>()
-        for (i in 0 until found.length()) {
-            val s = found.getJSONObject(i)
-            val claims = entities.optJSONObject(s.getString("id"))?.optJSONObject("claims") ?: continue
+        // Six at a time, in order, until enough are found.
+        val sites = HashMap<String, JSONObject>()
+        for (chunk in list.chunked(6)) {
+            if (out.size >= 10) break
+            sites.putAll(sites(ctx, chunk))
+            for (id in chunk) {
+            val e = entities.optJSONObject(id) ?: continue
+            val claims = sites[id] ?: continue
             val url = officialSite(claims) ?: continue
             val host = android.net.Uri.parse(url).host?.lowercase() ?: continue
             if (out.any { it.host == host }) continue
             // The site's root: an official website is sometimes recorded with a page of it (telegram.org/blog).
-            out += Result(s.optString("label").ifEmpty { host }, s.optString("description").takeIf { it.isNotEmpty() }, "https://$host/", host, logo(claims))
-            if (out.size == 6) break
+            out += Result(text(e, "labels") ?: host, text(e, "descriptions"), "https://$host/", host, LOGO_OF + id)
+            if (out.size == 10) break
+            }
         }
         synchronized(cache) { cache["$lang:$q"] = out }
         out
     }
+
+    /**
+     * The official websites (P856) of [ids], in the shape of an entry's claims for [officialSite]: one small request each
+     * (Wikidata's REST API, that one property only), a few at a time. (The whole entries are megabytes, and the query
+     * service answered the phone "429 too many requests".)
+     */
+    private suspend fun sites(ctx: Context, ids: List<String>): Map<String, JSONObject> = kotlinx.coroutines.coroutineScope {
+        ids.map { id ->
+            async {
+                val claims = runCatching { json(ctx, "$REST/entities/items/$id/statements?property=P856") }.getOrNull() ?: return@async null
+                val list = claims.optJSONArray("P856") ?: return@async null
+                val out = org.json.JSONArray()
+                for (k in 0 until list.length()) {
+                    val st = list.getJSONObject(k)
+                    val c = JSONObject().put("rank", st.optString("rank"))
+                        .put("mainsnak", JSONObject().put("datavalue", JSONObject().put("value", st.optJSONObject("value")?.optString("content"))))
+                    val q = st.optJSONArray("qualifiers")
+                    if (q != null && (0 until q.length()).any { q.getJSONObject(it).optJSONObject("property")?.optString("id") == "P582" }) {
+                        c.put("qualifiers", JSONObject().put("P582", org.json.JSONArray()))
+                    }
+                    out.put(c)
+                }
+                id to JSONObject().put("P856", out)
+            }
+        }.mapNotNull { it.await() }.toMap()
+    }
+
+    /** A result's logo address on Commons ([LOGO_OF] + entry: asked for when it is shown). */
+    private fun logoFor(ctx: Context, ref: String): String? {
+        val id = ref.removePrefix(LOGO_OF)
+        val list = json(ctx, "$REST/entities/items/$id/statements?property=P154").optJSONArray("P154") ?: return null
+        val name = (0 until list.length()).asSequence().map { list.getJSONObject(it) }.filter { it.optString("rank") != "deprecated" }
+            .firstNotNullOfOrNull { it.optJSONObject("value")?.optString("content")?.takeIf { v -> v.isNotEmpty() } } ?: return null
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/${enc(name.replace(' ', '_'))}?width=96"
+    }
+
+    private const val REST = "https://www.wikidata.org/w/rest.php/wikibase/v1"
+    private const val LOGO_OF = "wikidata:"
 
     /** The entry's official website: a preferred one first, never a deprecated or ended one, and only https. */
     private fun officialSite(claims: JSONObject): String? {
@@ -73,22 +134,19 @@ object SiteSearch {
             .sortedBy { if (it.optString("rank") == "preferred") 0 else 1 }
         for (c in all) {
             val v = c.optJSONObject("mainsnak")?.optJSONObject("datavalue")?.optString("value") ?: continue
-            if (v.startsWith("https://", ignoreCase = true) && android.net.Uri.parse(v).host?.contains('.') == true) return v
+            // Recorded as http is common for older entries (Israel's public broadcaster: http://www.kan.org.il/); the app
+            // asks for https anyway, and a site without it fails there as typed by hand would.
+            if ((v.startsWith("https://", ignoreCase = true) || v.startsWith("http://", ignoreCase = true)) && android.net.Uri.parse(v).host?.contains('.') == true) return v
         }
         return null
     }
 
-    /** Its logo on Wikimedia Commons, as a small PNG Commons makes from it (logos are often SVG). */
-    private fun logo(claims: JSONObject): String? {
-        val list = claims.optJSONArray("P154") ?: return null
-        val name = (0 until list.length()).asSequence().map { list.getJSONObject(it) }.filter { it.optString("rank") != "deprecated" }
-            .firstNotNullOfOrNull { it.optJSONObject("mainsnak")?.optJSONObject("datavalue")?.optString("value")?.takeIf { v -> v.isNotEmpty() } } ?: return null
-        return "https://commons.wikimedia.org/wiki/Special:FilePath/${enc(name.replace(' ', '_'))}?width=96"
-    }
-
     /** A result's logo, small; null when there is none or it cannot be had. */
     suspend fun logoBitmap(ctx: Context, url: String): Bitmap? = withContext(Dispatchers.IO) {
-        runCatching { get(ctx, url)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull()
+        runCatching {
+            val u = if (url.startsWith(LOGO_OF)) logoFor(ctx, url) ?: return@runCatching null else url
+            get(ctx, u)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+        }.getOrNull()
     }
 
     private fun json(ctx: Context, url: String): JSONObject =

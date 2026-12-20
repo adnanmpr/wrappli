@@ -51,6 +51,9 @@
     <string name="main_create_app">앱 만들기</string>
     <string name="main_needs_update">앱 업데이트가 필요합니다</string>
     <string name="main_website_address">웹사이트 주소</string>
+    <string name="main_site_icons">사이트 아이콘</string>
+    <string name="main_site_icons_looking">사이트 아이콘을 찾는 중…</string>
+    <string name="main_no_apps">첫 번째 앱을 만들어 보세요!</string>
     <string name="main_home_intro">웹사이트를 나만의 앱으로 만들어 보세요. 링크를 Wrappli로 공유할 수도 있습니다.</string>
     <string name="main_theme">테마</string>
     <string name="main_notifications">알림</string>

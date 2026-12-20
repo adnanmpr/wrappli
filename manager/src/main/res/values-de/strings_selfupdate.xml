@@ -18,4 +18,5 @@
     <string name="upd_allow">Erlauben</string>
     <string name="upd_pre">Vorabversionen einbeziehen</string>
     <string name="upd_pre_desc">Testversionen, bevor alle sie bekommen. Sie können Fehler enthalten.</string>
+    <string name="upd_waiting">Wird installiert… Android fragt eventuell nach einer Bestätigung.</string>
 </resources>

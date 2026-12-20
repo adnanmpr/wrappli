@@ -38,6 +38,10 @@
     <string name="core_wrong_password">パスワードが違うか、ファイルが破損しています。</string>
     <string name="core_not_a_backup">Wrappli のバックアップではありません。</string>
     <string name="core_restore_failed">復元に失敗しました: %1$s</string>
+    <string name="core_install_ask_title">Wrappli にアプリのインストールを許可</string>
+    <string name="core_install_ask_body">Wrappli が作るアプリはほかのアプリと同じようにスマートフォンにインストールされるため、Android が一度だけ許可を求めます。\n\n次の画面で「この提供元のアプリを許可」をオンにして戻ってください。Wrappli が自動で続けます。</string>
+    <string name="core_install_ask_waiting">Wrappli はまだアプリをインストールできません。Android の画面で「この提供元のアプリを許可」をオンにして戻ってください。</string>
+    <string name="core_install_ask_open">設定を開く</string>
     <string name="core_allow_install">Wrappli にアプリのインストールを許可してから、もう一度お試しください。</string>
     <string name="core_change_name">名前: %1$s</string>
     <string name="core_change_icon">新しいアイコン</string>

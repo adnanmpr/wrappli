@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">설치가 취소되었습니다.</string>
+    <string name="inst_blocked">Android가 설치를 차단했습니다(Play 프로텍트 또는 기기 정책).</string>
+    <string name="inst_storage">휴대전화 저장 공간이 부족합니다.</string>
+    <string name="inst_conflict">설치된 버전과 충돌합니다(다른 키로 서명됨).</string>
+    <string name="inst_incompatible">이 휴대전화에서는 실행할 수 없습니다.</string>
+    <string name="inst_invalid">파일이 손상되었습니다.</string>
+    <string name="inst_try_again">다시 시도</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">שומר עותק לשימוש אופליין…</string>
+    <string name="offline_saved">נשמר לשימוש אופליין</string>
+    <string name="err_not_saved_title">העמוד הזה לא נשמר</string>
+    <string name="err_not_saved_text">האפליקציה עובדת באופליין בלבד, והעמוד הזה של %1$s עדיין לא נמצא בעותק השמור שלה.</string>
+    <string name="err_load_online">טעינת הגרסה העדכנית</string>
+</resources>

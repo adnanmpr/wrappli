@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">הצגה מהעותק השמור כשאין אינטרנט</string>
+    <string name="offline_copy_desc">כשאין אינטרנט, האפליקציה מציגה את מה שטענה בפעם האחרונה, גם אם הוא ישן. כשיש אינטרנט היא תמיד טוענת את האתר מהרשת.</string>
+    <string name="offline_only">תמיד מהעותק השמור</string>
+    <string name="offline_only_desc">האפליקציה לא יוצאת לאינטרנט: היא מציגה רק את מה ששמרה. „טעינת הגרסה העדכנית” בתפריט של האפליקציה מעדכנת עמוד אחד. גודל העותק מוגבל, ואנדרואיד עלול למחוק אותו כשנגמר המקום בטלפון.</string>
+    <string name="offline_note_73">אופליין (ניסיוני): אפליקציה יכולה לפתוח את מה שטענה קודם כשאין חיבור, או לא לצאת לאינטרנט בכלל (הגדרות ← מתקדם).</string>
+    <string name="offline_note_74">תמיד מהעותק השמור: בפעם הראשונה האפליקציה פותחת את האתר ברשת ושומרת עותק לפני שהיא עוברת לאופליין. עמוד שלא נשמר מציג מסך עם כפתור לטעינה מהאינטרנט.</string>
+    <string name="offline_info_title">עותק לאופליין</string>
+    <string name="offline_info_size">גודל</string>
+    <string name="offline_info_since">נשמר מאז</string>
+    <string name="offline_info_updated">עודכן לאחרונה מהאינטרנט</string>
+    <string name="offline_info_never">עדיין לא</string>
+    <string name="offline_info_note">העותק הוא מה שהאפליקציה טענה כשהייתה מחוברת. אחסון אופליין של האתר עצמו לא נספר כאן.</string>
+    <string name="offline_info_no_answer">האפליקציה לא ענתה. ייתכן שהיא צריכה עדכון.</string>
+    <string name="offline_info_checking">שואל את האפליקציה…</string>
+    <string name="offline_info_delete">מחיקת העותק</string>
+    <string name="offline_info_delete_q">למחוק את העותק לאופליין?</string>
+    <string name="offline_info_delete_text">האפליקציה תוריד את העמודים מחדש בפעם הבאה שתהיה מחוברת. ההתחברויות לאתרים נשמרות.</string>
+    <string name="offline_note_75">דפי שגיאה חדשים, כל אחד עם תמונה משלו וקוד השגיאה בתחתית. לחיצה על „הצגה מהעותק השמור כשאין אינטרנט” מציגה את גודל העותק ותאריכיו, ומאפשרת למחוק אותו.</string>
+    <string name="offline_info_unknown">לא ידוע (נשמר לפני הגרסה הזו)</string>
+</resources>

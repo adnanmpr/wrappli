@@ -40,6 +40,10 @@
     <string name="core_wrong_password">गलत पासवर्ड, या फ़ाइल खराब है।</string>
     <string name="core_not_a_backup">यह Wrappli का बैकअप नहीं है।</string>
     <string name="core_restore_failed">रिस्टोर विफल: %1$s</string>
+    <string name="core_install_ask_title">Wrappli को ऐप इंस्टॉल करने दें</string>
+    <string name="core_install_ask_body">Wrappli जो भी ऐप बनाता है, वह किसी भी दूसरे ऐप की तरह फ़ोन पर इंस्टॉल होता है, इसलिए Android एक बार आपकी अनुमति माँगता है।\n\nअगली स्क्रीन पर “इस स्रोत से अनुमति दें” चालू करें, फिर वापस आएँ: Wrappli अपने आप आगे बढ़ेगा।</string>
+    <string name="core_install_ask_waiting">Wrappli को अभी भी ऐप इंस्टॉल करने की अनुमति नहीं है। Android की स्क्रीन पर “इस स्रोत से अनुमति दें” चालू करें, फिर वापस आएँ।</string>
+    <string name="core_install_ask_open">सेटिंग खोलें</string>
     <string name="core_allow_install">Wrappli को ऐप इंस्टॉल करने की अनुमति दें, फिर दोबारा कोशिश करें।</string>
     <string name="core_change_name">नाम: %1$s</string>
     <string name="core_change_icon">नया आइकन</string>

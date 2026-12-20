@@ -40,6 +40,10 @@
     <string name="core_wrong_password">Falsches Passwort oder die Datei ist beschädigt.</string>
     <string name="core_not_a_backup">Das ist keine Wrappli-Sicherung.</string>
     <string name="core_restore_failed">Wiederherstellung fehlgeschlagen: %1$s</string>
+    <string name="core_install_ask_title">Wrappli erlauben, Apps zu installieren</string>
+    <string name="core_install_ask_body">Jede App, die Wrappli erstellt, wird wie jede andere App installiert, deshalb fragt Android einmal um Erlaubnis.\n\nSchalte auf dem nächsten Bildschirm „Dieser Quelle vertrauen“ ein und komm zurück: Wrappli macht dann von selbst weiter.</string>
+    <string name="core_install_ask_waiting">Wrappli darf noch keine Apps installieren. Schalte auf dem Android-Bildschirm „Dieser Quelle vertrauen“ ein und komm zurück.</string>
+    <string name="core_install_ask_open">Einstellungen öffnen</string>
     <string name="core_allow_install">Erlaube Wrappli, Apps zu installieren, und versuche es dann erneut.</string>
     <string name="core_change_name">Name: %1$s</string>
     <string name="core_change_icon">neues Symbol</string>

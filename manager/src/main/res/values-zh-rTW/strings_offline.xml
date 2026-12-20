@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">離線時使用快取</string>
+    <string name="offline_copy_desc">沒有網路時，應用程式會顯示上次載入的內容，即使已過時。有網路時一律在線載入網站。</string>
+    <string name="offline_only">一律使用快取</string>
+    <string name="offline_only_desc">應用程式不連網：只顯示已儲存的內容。應用程式選單中的「載入最新版本」可更新一個頁面。副本大小有限，手機空間不足時 Android 可能會清除它。</string>
+    <string name="offline_note_73">離線（實驗性）：沒有網路時，應用程式可開啟之前載入過的內容，或完全不連網（設定 → 進階）。</string>
+    <string name="offline_note_74">一律使用快取：首次使用時，應用程式會在線上開啟網站並儲存副本，然後轉為離線。未儲存的頁面會顯示一個帶有「從網際網路載入」按鈕的畫面。</string>
+    <string name="offline_info_title">離線副本</string>
+    <string name="offline_info_size">大小</string>
+    <string name="offline_info_since">儲存起始</string>
+    <string name="offline_info_updated">上次從網際網路更新</string>
+    <string name="offline_info_never">尚無</string>
+    <string name="offline_info_note">副本是應用程式連網時載入的內容。網站自己的離線儲存不計算在內。</string>
+    <string name="offline_info_no_answer">應用程式沒有回應。可能需要更新。</string>
+    <string name="offline_info_checking">正在詢問應用程式…</string>
+    <string name="offline_info_delete">刪除副本</string>
+    <string name="offline_info_delete_q">刪除離線副本？</string>
+    <string name="offline_info_delete_text">下次連網時，應用程式會重新下載頁面。登入狀態會保留。</string>
+    <string name="offline_note_75">新的錯誤頁面，每個都有自己的圖示，底部顯示錯誤代碼。輕觸「離線時使用快取」可查看副本的大小和日期，並可刪除它。</string>
+    <string name="offline_info_unknown">未知（在此版本之前儲存）</string>
+</resources>

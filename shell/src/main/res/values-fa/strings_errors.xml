@@ -20,5 +20,4 @@
     <string name="err_5xx_text">در سمت %1$s خطایی رخ داد. کمی بعد دوباره امتحان کنید.</string>
     <string name="err_retry">تلاش دوباره</string>
     <string name="err_start">رفتن به صفحهٔ آغاز</string>
-    <string name="err_details">جزئیات: %1$s</string>
 </resources>

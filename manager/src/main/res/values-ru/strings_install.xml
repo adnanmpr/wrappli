@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">Установка отменена.</string>
+    <string name="inst_blocked">Android заблокировал установку (Play Защита или политика устройства).</string>
+    <string name="inst_storage">Недостаточно места на телефоне.</string>
+    <string name="inst_conflict">Конфликт с установленной версией (подписана другим ключом).</string>
+    <string name="inst_incompatible">Этот телефон не может её запустить.</string>
+    <string name="inst_invalid">Файл повреждён.</string>
+    <string name="inst_try_again">Повторить</string>
+</resources>

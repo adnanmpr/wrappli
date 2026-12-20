@@ -84,6 +84,10 @@ data class ShellConfig(
     val tvLinks: Boolean = true,
     /** Opening the app from its icon takes its notifications away ([WebPush.clearShown]). */
     val clearOnOpen: Boolean = false,
+    /** [Offline]: without a connection, what was loaded before. */
+    val offlineCopy: Boolean = false,
+    /** [Offline]: never to the network. */
+    val offlineOnly: Boolean = false,
     /** [AutoRefresh]: every this many seconds; also while the app is closed. */
     val autoRefresh: Boolean = false,
     val autoRefreshEvery: Int = 60,
@@ -139,7 +143,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "extensions",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "extensions", "offlineCopy", "offlineOnly",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -235,6 +239,8 @@ data class ShellConfig(
                 readerLinks = json["readerLinks"] != false,
                 tvLinks = json["tvLinks"] != false,
                 clearOnOpen = json["clearOnOpen"] == true,
+                offlineCopy = json["offlineCopy"] == true || json["offlineOnly"] == true,
+                offlineOnly = json["offlineOnly"] == true,
                 autoRefresh = json["autoRefresh"] == true,
                 autoRefreshEvery = ((json["autoRefreshEvery"] as? Number)?.toInt() ?: 60).coerceAtLeast(10),
                 autoRefreshBackground = json["autoRefreshBackground"] == true,

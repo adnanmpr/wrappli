@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Serve from cache when offline</string>
+    <string name="offline_copy_desc">Without internet, the app shows what it loaded last time, even if it is out of date. With internet it always loads the site live.</string>
+    <string name="offline_only">Always serve from cache</string>
+    <string name="offline_only_desc">The app does not go online: it shows only what it saved. “Load live version” in the app\'s menu brings one page up to date. The copy is limited in size, and Android may clear it when the phone is low on space.</string>
+    <string name="offline_note_73">Offline (experimental): an app can open what it loaded before when there is no connection, or never go online at all (Settings → Advanced).</string>
+    <string name="offline_note_74">Always serve from cache: the first time, the app opens the site online and saves a copy before going offline. A page that wasn\'t saved shows a screen with a button to load it from the internet.</string>
+    <string name="offline_info_title">Offline copy</string>
+    <string name="offline_info_size">Size</string>
+    <string name="offline_info_since">Saved since</string>
+    <string name="offline_info_updated">Last updated from the internet</string>
+    <string name="offline_info_never">Not yet</string>
+    <string name="offline_info_note">The copy is what the app loaded while online. A site\'s own offline storage is not counted.</string>
+    <string name="offline_info_no_answer">The app did not answer. It may need an update.</string>
+    <string name="offline_info_checking">Asking the app…</string>
+    <string name="offline_info_delete">Delete the copy</string>
+    <string name="offline_info_delete_q">Delete the offline copy?</string>
+    <string name="offline_info_delete_text">The app will download pages again the next time it is online. Sign-ins are kept.</string>
+    <string name="offline_note_75">New error pages, each with its picture and the error code at the bottom. Tapping “Serve from cache when offline” shows the copy\'s size and dates, and can delete it.</string>
+    <string name="offline_info_unknown">Unknown (saved before this version)</string>
+</resources>

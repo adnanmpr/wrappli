@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The test copy (net.wzmn.wrappli.smoke) next to the real Wrappli: another name, to tell them apart. -->
+    <string name="app_name" translatable="false">XWrappli</string>
+</resources>

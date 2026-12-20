@@ -42,6 +42,18 @@ object PageMenu {
         Item(R.string.app_settings, R.drawable.ic_settings),
     )
 
+    /**
+     * The list of every page menu: the header bar's ⋮, the floating button and the pop-up (one place,
+     * so an item added here reaches all three). [lead]: first rows (an update, "Load live version");
+     * [address] ("Show address") only in the header bar, the only one with an address line; [toggles]
+     * after a divider, none in the pop-up (they change the main screen).
+     */
+    fun rows(lead: List<Item>, toggles: List<Item> = emptyList(), address: Item? = null): List<Item?> =
+        lead + ITEMS + (if (address != null || toggles.isNotEmpty()) listOf(null) else emptyList()) + listOfNotNull(address) + toggles
+
+    /** "Always serve from cache": this page once from the internet, saved into the copy. */
+    val LOAD_LIVE = Item(R.string.err_load_online, R.drawable.ic_cloud_download)
+
     /** First in the menu while the manager offers an update. */
     val UPDATE = Item(R.string.update_app, R.drawable.ic_upgrade)
 

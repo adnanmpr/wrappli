@@ -44,6 +44,10 @@
     <string name="core_wrong_password">Неверный пароль или файл повреждён.</string>
     <string name="core_not_a_backup">Это не резервная копия Wrappli.</string>
     <string name="core_restore_failed">Не удалось восстановить: %1$s</string>
+    <string name="core_install_ask_title">Разрешите Wrappli устанавливать приложения</string>
+    <string name="core_install_ask_body">Каждое приложение, созданное Wrappli, устанавливается на телефон как любое другое, поэтому Android один раз спрашивает разрешение.\n\nНа следующем экране включите «Разрешить установку из этого источника» и вернитесь: Wrappli продолжит сам.</string>
+    <string name="core_install_ask_waiting">Wrappli всё ещё не может устанавливать приложения. На экране Android включите «Разрешить установку из этого источника» и вернитесь.</string>
+    <string name="core_install_ask_open">Открыть настройки</string>
     <string name="core_allow_install">Разрешите Wrappli устанавливать приложения и повторите попытку.</string>
     <string name="core_change_name">название: %1$s</string>
     <string name="core_change_icon">новый значок</string>

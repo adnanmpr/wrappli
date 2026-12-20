@@ -20,5 +20,4 @@
     <string name="err_5xx_text">На стороне %1$s произошла ошибка. Попробуйте ещё раз чуть позже.</string>
     <string name="err_retry">Повторить</string>
     <string name="err_start">На начальную страницу</string>
-    <string name="err_details">Подробности: %1$s</string>
 </resources>

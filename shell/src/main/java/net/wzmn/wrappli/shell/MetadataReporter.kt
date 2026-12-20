@@ -377,6 +377,9 @@ class MetadataReporter(
               });
               var m=links.filter(function(l){return (' '+l.rel.toLowerCase()+' ').indexOf(' manifest ')>=0;})[0];
               var t=document.querySelector('meta[name="theme-color"][content]');
+              // The link preview's picture, as the manager's page reader adds it (HtmlPageReader.SHARE_IMAGE_REL).
+              var og=document.querySelector('meta[property="og:image"][content]');
+              if(og){try{links.push({href:new URL(og.getAttribute('content'),location.href).href, rel:'${net.wzmn.wrappli.webmanifest.HtmlPageReader.SHARE_IMAGE_REL}', sizes:'', type:''});}catch(e){}}
               function q(s){try{return document.querySelector(s);}catch(e){return null;}}
               var name=null;
               ${Json.write(PageMarks.SITE_NAME_SELECTORS)}.some(function(s){var e=q(s);if(e&&e.content&&e.content.trim()){name=e.content.trim();return true;}return false;});

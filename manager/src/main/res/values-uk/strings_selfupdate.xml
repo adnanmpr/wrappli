@@ -18,4 +18,5 @@
     <string name="upd_allow">Дозволити</string>
     <string name="upd_pre">Включно з попередніми версіями</string>
     <string name="upd_pre_desc">Тестові версії — раніше, ніж у всіх. У них можуть бути помилки.</string>
+    <string name="upd_waiting">Встановлення… Android може попросити підтвердження.</string>
 </resources>

@@ -4,6 +4,7 @@
     <string name="add_field">Site adı veya adresi</string>
     <string name="add_hint">Örneğin: Wikipedia ya da wikipedia.org</string>
     <string name="add_open_address">Bu adresi aç</string>
+    <string name="add_press_search">Bunu aramak için klavyede Ara’ya dokunun.</string>
     <string name="add_none">Bu adla bir site bulunamadı. Adresini yazın, örneğin example.com</string>
     <string name="add_failed">Şu anda arama yapılamıyor. Sitenin adresini yazın, örneğin example.com</string>
     <string name="add_source">Adlar ve adresler Wikidata\'dan</string>

@@ -40,6 +40,10 @@
     <string name="core_wrong_password">گذرواژه نادرست است یا فایل آسیب دیده است.</string>
     <string name="core_not_a_backup">این یک پشتیبان Wrappli نیست.</string>
     <string name="core_restore_failed">بازیابی ناموفق بود: %1$s</string>
+    <string name="core_install_ask_title">اجازه نصب برنامه به Wrappli</string>
+    <string name="core_install_ask_body">هر برنامه‌ای که Wrappli می‌سازد مانند هر برنامه دیگری روی گوشی نصب می‌شود، برای همین Android یک بار اجازه شما را می‌خواهد.\n\nدر صفحه بعد «مجاز از این منبع» را روشن کنید و برگردید: Wrappli خودش ادامه می‌دهد.</string>
+    <string name="core_install_ask_waiting">Wrappli هنوز اجازه نصب برنامه ندارد. در صفحه Android «مجاز از این منبع» را روشن کنید و برگردید.</string>
+    <string name="core_install_ask_open">باز کردن تنظیمات</string>
     <string name="core_allow_install">به Wrappli اجازهٔ نصب برنامه بدهید، سپس دوباره تلاش کنید.</string>
 
     <string name="core_change_name">نام: %1$s</string>

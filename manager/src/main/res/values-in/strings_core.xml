@@ -38,6 +38,10 @@
     <string name="core_wrong_password">Sandi salah, atau file rusak.</string>
     <string name="core_not_a_backup">Ini bukan cadangan Wrappli.</string>
     <string name="core_restore_failed">Pemulihan gagal: %1$s</string>
+    <string name="core_install_ask_title">Izinkan Wrappli memasang aplikasi</string>
+    <string name="core_install_ask_body">Setiap aplikasi yang dibuat Wrappli dipasang di ponsel seperti aplikasi lain, jadi Android meminta izin Anda sekali.\n\nDi layar berikutnya, aktifkan “Izinkan dari sumber ini”, lalu kembali: Wrappli akan lanjut sendiri.</string>
+    <string name="core_install_ask_waiting">Wrappli belum boleh memasang aplikasi. Di layar Android, aktifkan “Izinkan dari sumber ini”, lalu kembali.</string>
+    <string name="core_install_ask_open">Buka setelan</string>
     <string name="core_allow_install">Izinkan Wrappli memasang aplikasi, lalu coba lagi.</string>
     <string name="core_change_name">nama: %1$s</string>
     <string name="core_change_icon">ikon baru</string>

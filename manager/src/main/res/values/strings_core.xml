@@ -46,6 +46,10 @@
     <string name="core_wrong_password">Wrong password, or the file is damaged.</string>
     <string name="core_not_a_backup">This is not a Wrappli backup.</string>
     <string name="core_restore_failed">Restore failed: %1$s</string>
+    <string name="core_install_ask_title">Allow Wrappli to install apps</string>
+    <string name="core_install_ask_body">Each app Wrappli makes is installed on the phone like any other app, so Android asks for your permission once.\n\nOn the next screen, turn on “Allow from this source”, then come back: Wrappli goes on by itself.</string>
+    <string name="core_install_ask_waiting">Wrappli still may not install apps. On Android’s screen, turn on “Allow from this source”, then come back.</string>
+    <string name="core_install_ask_open">Open settings</string>
     <string name="core_allow_install">Allow Wrappli to install apps, then try again.</string>
 
     <!-- AppStore: short descriptions of what a site changed, listed on the update card -->

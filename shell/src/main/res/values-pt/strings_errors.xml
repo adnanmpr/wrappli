@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s teve um erro do lado dele. Tente de novo daqui a pouco.</string>
     <string name="err_retry">Tentar de novo</string>
     <string name="err_start">Ir para a página inicial</string>
-    <string name="err_details">Detalhes: %1$s</string>
 </resources>

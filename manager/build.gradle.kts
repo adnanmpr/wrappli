@@ -16,10 +16,10 @@ android {
         // 29 (Android 10). -Pwrappli.minSdk=28 only for a local test build on an Android 9 TV; never released.
         minSdk = (findProperty("wrappli.minSdk") as String?)?.toInt() ?: 29
         targetSdk = 36
-        versionCode = 41
+        versionCode = 44
         // Only for test builds: a newer number, so a launcher that keeps old icons draws them again.
         (findProperty("wrappli.versionCode") as String?)?.let { versionCode = it.toInt() }
-        versionName = "0.1.12-beta.2"
+        versionName = "0.1.13-beta.2"
         (findProperty("wrappli.versionName") as String?)?.let { versionName = it }
     }
 

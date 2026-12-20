@@ -4,6 +4,7 @@
     <string name="add_field">サイト名またはアドレス</string>
     <string name="add_hint">例: Wikipedia、wikipedia.org</string>
     <string name="add_open_address">このアドレスを開く</string>
+    <string name="add_press_search">キーボードの「検索」をタップして検索します。</string>
     <string name="add_none">この名前のサイトは見つかりません。アドレスを入力してください (例: example.com)</string>
     <string name="add_failed">今は検索できません。サイトのアドレスを入力してください (例: example.com)</string>
     <string name="add_source">名前とアドレスは Wikidata から</string>

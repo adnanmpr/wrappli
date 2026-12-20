@@ -20,5 +20,4 @@
     <string name="err_5xx_text">Terjadi kesalahan di sisi %1$s. Coba lagi sebentar lagi.</string>
     <string name="err_retry">Coba lagi</string>
     <string name="err_start">Ke halaman awal</string>
-    <string name="err_details">Detail: %1$s</string>
 </resources>

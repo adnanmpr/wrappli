@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">Çevrimdışı kullanım için kopya kaydediliyor…</string>
+    <string name="offline_saved">Çevrimdışı kullanım için kaydedildi</string>
+    <string name="err_not_saved_title">Bu sayfa kaydedilmedi</string>
+    <string name="err_not_saved_text">Uygulama yalnızca çevrimdışı çalışıyor ve %1$s sitesinin bu sayfası henüz kayıtlı kopyada yok.</string>
+    <string name="err_load_online">Canlı sürümü yükle</string>
+</resources>

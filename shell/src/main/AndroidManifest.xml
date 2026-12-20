@@ -102,6 +102,7 @@
                 <action android:name="net.wzmn.wrappli.shell.action.READ_SITE" />
                 <action android:name="net.wzmn.wrappli.shell.action.CONFIG" />
                 <action android:name="net.wzmn.wrappli.shell.action.REFRESH" />
+                <action android:name="net.wzmn.wrappli.shell.action.OFFLINE" />
                 <action android:name="net.wzmn.wrappli.shell.action.FIND_ICON" />
             </intent-filter>
         </receiver>

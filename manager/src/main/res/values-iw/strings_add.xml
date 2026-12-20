@@ -4,6 +4,7 @@
     <string name="add_field">שם האתר או כתובתו</string>
     <string name="add_hint">לדוגמה: Wikipedia, או wikipedia.org</string>
     <string name="add_open_address">פתיחת הכתובת הזו</string>
+    <string name="add_press_search">הקישו על „חיפוש” במקלדת כדי לחפש את זה.</string>
     <string name="add_none">לא נמצא אתר בשם הזה. אפשר להקליד את הכתובת שלו, לדוגמה example.com</string>
     <string name="add_failed">החיפוש לא זמין כרגע. אפשר להקליד את כתובת האתר, לדוגמה example.com</string>
     <string name="add_source">שמות וכתובות מ-Wikidata</string>

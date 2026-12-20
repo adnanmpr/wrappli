@@ -4,6 +4,7 @@
     <string name="add_field">Naam of adres van de site</string>
     <string name="add_hint">Bijvoorbeeld: Wikipedia of wikipedia.org</string>
     <string name="add_open_address">Dit adres openen</string>
+    <string name="add_press_search">Tik op Zoeken op het toetsenbord om dit te zoeken.</string>
     <string name="add_none">Geen site met deze naam gevonden. Typ het adres, bijvoorbeeld example.com</string>
     <string name="add_failed">Zoeken lukt nu niet. Typ het adres van de site, bijvoorbeeld example.com</string>
     <string name="add_source">Namen en adressen uit Wikidata</string>

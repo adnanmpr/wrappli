@@ -44,6 +44,10 @@
     <string name="core_wrong_password">Nieprawidłowe hasło lub uszkodzony plik.</string>
     <string name="core_not_a_backup">To nie jest kopia zapasowa Wrappli.</string>
     <string name="core_restore_failed">Przywracanie nie powiodło się: %1$s</string>
+    <string name="core_install_ask_title">Pozwól Wrappli instalować aplikacje</string>
+    <string name="core_install_ask_body">Każda aplikacja utworzona przez Wrappli instaluje się na telefonie jak każda inna, dlatego Android raz prosi o zgodę.\n\nNa następnym ekranie włącz „Zezwalaj z tego źródła” i wróć: Wrappli będzie kontynuować samo.</string>
+    <string name="core_install_ask_waiting">Wrappli nadal nie może instalować aplikacji. Na ekranie Androida włącz „Zezwalaj z tego źródła” i wróć.</string>
+    <string name="core_install_ask_open">Otwórz ustawienia</string>
     <string name="core_allow_install">Zezwól Wrappli na instalowanie aplikacji i spróbuj ponownie.</string>
     <string name="core_change_name">nazwa: %1$s</string>
     <string name="core_change_icon">nowa ikona</string>

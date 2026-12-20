@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">Đã hủy cài đặt.</string>
+    <string name="inst_blocked">Android đã chặn việc cài đặt (Play Protect hoặc chính sách thiết bị).</string>
+    <string name="inst_storage">Không đủ dung lượng trên điện thoại.</string>
+    <string name="inst_conflict">Xung đột với phiên bản đã cài (ký bằng khóa khác).</string>
+    <string name="inst_incompatible">Điện thoại này không chạy được.</string>
+    <string name="inst_invalid">Tệp bị hỏng.</string>
+    <string name="inst_try_again">Thử lại</string>
+</resources>

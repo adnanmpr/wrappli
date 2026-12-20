@@ -146,6 +146,10 @@ data class AppRecord(
     val tvLinks: Boolean = true,
     /** Opening the app from its icon takes its notifications away. */
     val clearOnOpen: Boolean = false,
+    /** Without a connection the app opens from what it loaded before (the engine's own cache). */
+    val offlineCopy: Boolean = false,
+    /** The app never goes online: only what it loaded before. */
+    val offlineOnly: Boolean = false,
     /** In full screen, a strip keeps the page clear of the camera cut-out, and its color ([CameraSpace]). */
     val cameraSpace: String = CameraSpace.OFF,
     /** The strip as tall as Android gives the cut-out (the status bar's height), not just past the camera. */
@@ -282,15 +286,40 @@ object AppStore {
         return icon(ctx, r.packageName)?.contentEquals(site) == false
     }
 
-    /** [png] (a normalized icon) is byte for byte the site icon the app already has. */
-    fun sameAsSiteIcon(ctx: Context, pkg: String, png: ByteArray?): Boolean =
-        png != null && siteIcon(ctx, pkg)?.contentEquals(png) == true
+    /**
+     * [png] (a normalized icon) is the site icon the app already has: byte for byte, or drawn as an icon it looks the
+     * same ([IconRules.looksSame]: the same picture saved again or moved to another address is no new icon).
+     */
+    fun sameAsSiteIcon(ctx: Context, pkg: String, png: ByteArray?): Boolean {
+        if (png == null) return false
+        val have = siteIcon(ctx, pkg) ?: return false
+        return have.contentEquals(png) || runCatching { IconRules.looksSame(have, png) }.getOrDefault(false)
+    }
+
+    /** The addresses of every picture the app last saw on its site (signed in), for "Icons from the site". */
+    fun saveIconRefs(ctx: Context, pkg: String, icons: List<net.wzmn.wrappli.webmanifest.IconRef>) {
+        if (icons.isEmpty()) return
+        val json = Json.write(icons.map { mapOf("url" to it.url, "size" to it.size, "maskable" to it.maskable, "source" to it.source.name) })
+        runCatching { writeAtomic(File(dir(ctx), "$pkg$ICON_REFS"), json.toByteArray()) }
+    }
+
+    fun iconRefs(ctx: Context, pkg: String): List<net.wzmn.wrappli.webmanifest.IconRef> = runCatching {
+        val f = File(dir(ctx), "$pkg$ICON_REFS").takeIf { it.exists() } ?: return emptyList()
+        (Json.parse(f.readText()) as? List<*>).orEmpty().mapNotNull { i ->
+            val o = i as? Map<*, *> ?: return@mapNotNull null
+            net.wzmn.wrappli.webmanifest.IconRef(o["url"] as? String ?: return@mapNotNull null, (o["size"] as? Number)?.toInt() ?: 0, null, o["maskable"] == true,
+                runCatching { net.wzmn.wrappli.webmanifest.IconSource.valueOf(o["source"] as? String ?: "") }.getOrDefault(net.wzmn.wrappli.webmanifest.IconSource.LINK))
+        }
+    }.getOrDefault(emptyList())
+
+    private const val ICON_REFS = ".icons.json"
 
     @Synchronized fun delete(ctx: Context, pkg: String) {
         File(dir(ctx), "$pkg.json").delete()
         File(dir(ctx), "$pkg.png").delete()
         File(dir(ctx), "$pkg.site.png").delete()
         File(dir(ctx), "$pkg$SCRIPTS").delete()
+        File(dir(ctx), "$pkg$ICON_REFS").delete()
         runCatching { ExtensionStore.forgetApp(ctx, pkg) }
         deletePending(ctx, pkg)
         runCatching { LegacyPushNames.update(ctx) }
@@ -400,7 +429,7 @@ object AppStore {
         "packageName" to r.packageName, "label" to r.label, "startUrl" to r.startUrl, "scope" to r.scope,
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
         "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode,
-        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
+        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
         "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
@@ -446,6 +475,8 @@ object AppStore {
         readerLinks = m["readerLinks"] != false,
         tvLinks = m["tvLinks"] != false,
         clearOnOpen = m["clearOnOpen"] == true,
+        offlineCopy = m["offlineCopy"] == true,
+        offlineOnly = m["offlineOnly"] == true,
         cameraSpace = (m["cameraSpace"] as? String)?.takeIf { it in CameraSpace.ALL } ?: CameraSpace.OFF,
         cameraSpaceTall = m["cameraSpaceTall"] == true,
         appLock = m["appLock"] == true,

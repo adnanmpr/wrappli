@@ -18,4 +18,5 @@
     <string name="upd_allow">अनुमति दें</string>
     <string name="upd_pre">प्री-रिलीज़ भी शामिल करें</string>
     <string name="upd_pre_desc">सबसे पहले परीक्षण संस्करण, सबके पास पहुँचने से पहले। इनमें गड़बड़ियाँ हो सकती हैं।</string>
+    <string name="upd_waiting">इंस्टॉल हो रहा है… Android पुष्टि माँग सकता है।</string>
 </resources>

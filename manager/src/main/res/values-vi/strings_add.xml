@@ -4,6 +4,7 @@
     <string name="add_field">Tên hoặc địa chỉ trang web</string>
     <string name="add_hint">Ví dụ: Wikipedia hoặc wikipedia.org</string>
     <string name="add_open_address">Mở địa chỉ này</string>
+    <string name="add_press_search">Nhấn Tìm kiếm trên bàn phím để tìm.</string>
     <string name="add_none">Không tìm thấy trang nào có tên này. Hãy nhập địa chỉ, ví dụ example.com</string>
     <string name="add_failed">Hiện không tìm được. Hãy nhập địa chỉ trang, ví dụ example.com</string>
     <string name="add_source">Tên và địa chỉ từ Wikidata</string>

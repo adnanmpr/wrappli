@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Çevrimdışıyken önbellekten göster</string>
+    <string name="offline_copy_desc">İnternet yokken uygulama, eski olsa bile son yüklediğini gösterir. İnternet varken siteyi her zaman canlı yükler.</string>
+    <string name="offline_only">Her zaman önbellekten göster</string>
+    <string name="offline_only_desc">Uygulama internete çıkmaz: yalnızca kaydettiğini gösterir. Uygulamanın menüsündeki “Canlı sürümü yükle” bir sayfayı günceller. Kopyanın boyutu sınırlıdır ve telefonda yer azaldığında Android onu silebilir.</string>
+    <string name="offline_note_73">Çevrimdışı (deneysel): bir uygulama bağlantı yokken daha önce yüklediklerini açabilir ya da hiç internete çıkmayabilir (Ayarlar → Gelişmiş).</string>
+    <string name="offline_note_74">Her zaman önbellekten göster: İlk seferde uygulama siteyi çevrimiçi açar ve çevrimdışına geçmeden önce bir kopya kaydeder. Kaydedilmemiş bir sayfa, internetten yükleme düğmesi olan bir ekran gösterir.</string>
+    <string name="offline_info_title">Çevrimdışı kopya</string>
+    <string name="offline_info_size">Boyut</string>
+    <string name="offline_info_since">Şu tarihten beri kayıtlı</string>
+    <string name="offline_info_updated">İnternetten son güncelleme</string>
+    <string name="offline_info_never">Henüz yok</string>
+    <string name="offline_info_note">Kopya, uygulamanın çevrimiçiyken yüklediklerinden oluşur. Sitenin kendi çevrimdışı depolaması sayılmaz.</string>
+    <string name="offline_info_no_answer">Uygulama yanıt vermedi. Güncelleme gerekebilir.</string>
+    <string name="offline_info_checking">Uygulamaya soruluyor…</string>
+    <string name="offline_info_delete">Kopyayı sil</string>
+    <string name="offline_info_delete_q">Çevrimdışı kopya silinsin mi?</string>
+    <string name="offline_info_delete_text">Uygulama bir sonraki çevrimiçi olduğunda sayfaları yeniden indirir. Oturumlar korunur.</string>
+    <string name="offline_note_75">Yeni hata sayfaları: her birinin kendi resmi ve altta hata kodu var. “Çevrimdışıyken önbellekten göster” seçeneğine dokunmak kopyanın boyutunu ve tarihlerini gösterir, silmeye de izin verir.</string>
+    <string name="offline_info_unknown">Bilinmiyor (bu sürümden önce kaydedildi)</string>
+</resources>

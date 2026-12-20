@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s की ओर से कोई गड़बड़ी हुई। थोड़ी देर बाद फिर कोशिश करें।</string>
     <string name="err_retry">फिर कोशिश करें</string>
     <string name="err_start">शुरुआती पेज पर जाएँ</string>
-    <string name="err_details">विवरण: %1$s</string>
 </resources>

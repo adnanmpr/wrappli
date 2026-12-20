@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">De installatie is geannuleerd.</string>
+    <string name="inst_blocked">Android heeft de installatie geblokkeerd (Play Protect of een apparaatbeleid).</string>
+    <string name="inst_storage">Niet genoeg ruimte op de telefoon.</string>
+    <string name="inst_conflict">Conflict met de geïnstalleerde versie (met een andere sleutel ondertekend).</string>
+    <string name="inst_incompatible">Deze telefoon kan het niet uitvoeren.</string>
+    <string name="inst_invalid">Het bestand was beschadigd.</string>
+    <string name="inst_try_again">Opnieuw proberen</string>
+</resources>

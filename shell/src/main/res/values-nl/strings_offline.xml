@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_saving">Kopie opslaan voor offline gebruik…</string>
+    <string name="offline_saved">Opgeslagen voor offline gebruik</string>
+    <string name="err_not_saved_title">Deze pagina is niet opgeslagen</string>
+    <string name="err_not_saved_text">De app werkt alleen offline en deze pagina van %1$s staat nog niet in de opgeslagen kopie.</string>
+    <string name="err_load_online">Live versie laden</string>
+</resources>

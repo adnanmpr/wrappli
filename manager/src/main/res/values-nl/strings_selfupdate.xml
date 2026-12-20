@@ -18,4 +18,5 @@
     <string name="upd_allow">Toestaan</string>
     <string name="upd_pre">Ook pre-releases</string>
     <string name="upd_pre_desc">Testversies, voordat iedereen ze krijgt. Ze kunnen fouten bevatten.</string>
+    <string name="upd_waiting">Installeren… Android kan om bevestiging vragen.</string>
 </resources>

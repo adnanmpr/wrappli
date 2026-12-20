@@ -51,6 +51,9 @@
     <string name="main_create_app">ساخت برنامه</string>
     <string name="main_needs_update">نیاز به به‌روزرسانی برنامه</string>
     <string name="main_website_address">نشانی وب‌سایت</string>
+    <string name="main_site_icons">آیکون‌های سایت</string>
+    <string name="main_site_icons_looking">در حال یافتن آیکون‌های سایت…</string>
+    <string name="main_no_apps">اولین برنامه‌تان را بسازید!</string>
     <string name="main_home_intro">یک وب‌سایت را به برنامهٔ مستقل تبدیل کنید. می‌توانید پیوندی را هم با Wrappli هم‌رسانی کنید.</string>
     <string name="main_theme">زمینه</string>
     <string name="main_notifications">اعلان‌ها</string>

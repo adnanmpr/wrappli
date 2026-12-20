@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Usar o cache quando offline</string>
+    <string name="offline_copy_desc">Sem internet, o app mostra o que carregou da última vez, mesmo desatualizado. Com internet, sempre carrega o site ao vivo.</string>
+    <string name="offline_only">Usar sempre o cache</string>
+    <string name="offline_only_desc">O app não fica online: mostra só o que salvou. “Carregar versão ao vivo” no menu do app atualiza uma página. A cópia tem tamanho limitado, e o Android pode apagá-la quando o celular ficar sem espaço.</string>
+    <string name="offline_note_73">Offline (experimental): um app pode abrir o que carregou antes quando não há conexão, ou nunca ficar online (Configurações → Avançado).</string>
+    <string name="offline_note_74">Usar sempre o cache: na primeira vez, o app abre o site online e salva uma cópia antes de ficar offline. Uma página não salva mostra uma tela com um botão para carregá-la da internet.</string>
+    <string name="offline_info_title">Cópia offline</string>
+    <string name="offline_info_size">Tamanho</string>
+    <string name="offline_info_since">Salva desde</string>
+    <string name="offline_info_updated">Última atualização pela internet</string>
+    <string name="offline_info_never">Ainda não</string>
+    <string name="offline_info_note">A cópia é o que o app carregou online. O armazenamento offline próprio do site não é contado.</string>
+    <string name="offline_info_no_answer">O app não respondeu. Talvez precise de atualização.</string>
+    <string name="offline_info_checking">Perguntando ao app…</string>
+    <string name="offline_info_delete">Excluir a cópia</string>
+    <string name="offline_info_delete_q">Excluir a cópia offline?</string>
+    <string name="offline_info_delete_text">O app baixará as páginas de novo na próxima vez que estiver online. Os logins são mantidos.</string>
+    <string name="offline_note_75">Novas páginas de erro, cada uma com sua imagem e o código de erro embaixo. Tocar em “Usar o cache quando offline” mostra o tamanho e as datas da cópia e permite excluí-la.</string>
+    <string name="offline_info_unknown">Desconhecido (salvo antes desta versão)</string>
+</resources>

@@ -4,6 +4,7 @@
     <string name="add_field">网站名称或地址</string>
     <string name="add_hint">例如：Wikipedia 或 wikipedia.org</string>
     <string name="add_open_address">打开此地址</string>
+    <string name="add_press_search">点按键盘上的“搜索”来查找。</string>
     <string name="add_none">未找到此名称的网站。请输入其地址，例如 example.com</string>
     <string name="add_failed">暂时无法搜索。请输入网站地址，例如 example.com</string>
     <string name="add_source">名称和地址来自 Wikidata</string>

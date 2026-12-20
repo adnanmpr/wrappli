@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inst_cancelled">نصب لغو شد.</string>
+    <string name="inst_blocked">اندروید نصب را مسدود کرد (Play Protect یا سیاست دستگاه).</string>
+    <string name="inst_storage">فضای کافی در گوشی نیست.</string>
+    <string name="inst_conflict">با نسخه نصب‌شده تداخل دارد (با کلید دیگری امضا شده).</string>
+    <string name="inst_incompatible">این گوشی نمی‌تواند آن را اجرا کند.</string>
+    <string name="inst_invalid">فایل خراب بود.</string>
+    <string name="inst_try_again">تلاش دوباره</string>
+</resources>

@@ -4,6 +4,7 @@
     <string name="add_field">نام یا نشانی سایت</string>
     <string name="add_hint">مثلاً: Wikipedia یا wikipedia.org</string>
     <string name="add_open_address">باز کردن این نشانی</string>
+    <string name="add_press_search">برای جستجوی این، «جستجو» را روی صفحه‌کلید بزنید.</string>
     <string name="add_none">سایتی با این نام پیدا نشد. نشانی آن را وارد کنید، مثلاً example.com</string>
     <string name="add_failed">الان جستجو ممکن نیست. نشانی سایت را وارد کنید، مثلاً example.com</string>
     <string name="add_source">نام‌ها و نشانی‌ها از Wikidata</string>

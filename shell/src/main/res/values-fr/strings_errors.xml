@@ -20,5 +20,4 @@
     <string name="err_5xx_text">%1$s a rencontré une erreur de son côté. Réessayez dans un moment.</string>
     <string name="err_retry">Réessayer</string>
     <string name="err_start">Aller à la page d\'accueil</string>
-    <string name="err_details">Détails : %1$s</string>
 </resources>

@@ -105,6 +105,7 @@ open class MainActivity : Activity(), PageFeatures {
     private var upgradedFrom: Uri? = null
     /** Our own screen in place of the engine's error pages. */
     private lateinit var errors: ErrorScreen
+    private val offline = Offline(this) { config }
     /** Host of the page loading or shown: certificate questions are asked only for it. */
     @Volatile private var pageHost: String? = null
     /** The host of the page being opened (a certificate error comes before it starts). */
@@ -209,7 +210,8 @@ open class MainActivity : Activity(), PageFeatures {
         val remoteToggle = HeaderBar.Toggle(PageMenu.TV_LINKS, { tv?.links == true }) { on -> tv?.links = on; keepInWrappli("tvLinks", on) }
         val toggles = { listOfNotNull(remoteToggle.takeIf { tv != null }, refreshToggle.takeIf { config.autoRefresh }, headerToggle.takeIf { !config.fullScreen }, fullToggle.takeIf { !localToggles }, pullToggle(), adsToggle.takeIf { AdBlocker.available || !localToggles }, desktopToggle.takeIf { !localToggles }) }
         // The site's main color, else its background color, so the bar matches the page.
-        val h = HeaderBar(this, config.name, barColor, ::onPageMenu, toggles, config.showAddress, addressInMenu = localToggles)
+        val h = HeaderBar(this, config.name, barColor, ::onPageMenu, toggles, config.showAddress, addressInMenu = localToggles,
+            lead = ::menuLead)
         h.topItems = ::topItems
         column.addView(h.view, LinearLayout.LayoutParams(MATCH_PARENT, (64 * resources.displayMetrics.density).toInt()))
         header = h
@@ -226,7 +228,10 @@ open class MainActivity : Activity(), PageFeatures {
         errors = ErrorScreen(this, pageBox, retry = { web.reload() },
             home = { web.loadUrl(config.startUrl.toString()) },
             isStart = { it.host.equals(config.startUrl.host, true) && it.path.orEmpty().trimEnd('/') == config.startUrl.path.orEmpty().trimEnd('/') },
-            titleChanged = { header?.setPageTitle(it) })
+            titleChanged = { header?.setPageTitle(it) },
+            loadOnline = { offline.loadOnline(web) },
+            offlineOnly = { config.offlineOnly })
+        offline.box = pageBox
         // Under the floating menu button: a page that does not come can still be left for another, or for the settings.
         // Only when the app opens: a screen made again (settings changed in Wrappli, the language) keeps its page, and
         // covered it in the site's color until the page drew again.
@@ -245,7 +250,7 @@ open class MainActivity : Activity(), PageFeatures {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener(::takeSplash)
         val t = MenuTab(this, barColor, prefs) { anchor ->
             val toggles = toggles()
-            val rows = listOfNotNull(PageMenu.UPDATE.takeIf { updates.current != null }) + PageMenu.ITEMS + (if (toggles.isEmpty()) emptyList() else listOf(null)) + toggles.map { it.item }
+            val rows = PageMenu.rows(menuLead(), toggles.map { it.item })
             PageMenuPopup(this).show(anchor, rows, isOn = { item -> toggles.firstOrNull { it.item === item }?.isOn?.invoke() == true },
                 dimmed = { item -> toggles.firstOrNull { it.item === item }?.dimmed?.invoke() == true },
                 alignEnd = tab?.edge == MenuTab.Edge.RIGHT, top = topItems(), enabled = ::menuEnabled, quick = ::quickShare) { item ->
@@ -308,7 +313,7 @@ open class MainActivity : Activity(), PageFeatures {
             otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel) },
             showMenu = { anchor ->
                 // The same menu as the main page, without the switches that change the main screen (header bar, address, pull…).
-                PageMenuPopup(this).show(anchor, listOfNotNull(PageMenu.UPDATE.takeIf { updates.current != null }) + PageMenu.ITEMS, isOn = { false }, alignEnd = true, top = topItems(), enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
+                PageMenuPopup(this).show(anchor, PageMenu.rows(menuLead()), isOn = { false }, alignEnd = true, top = topItems(), enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
             })
         // Requests made by the site's service worker do not pass through the WebViewClient: the
         // home-network filter, and the app's part of push notifications (WebPush).
@@ -711,6 +716,10 @@ open class MainActivity : Activity(), PageFeatures {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getColor(android.R.color.system_accent1_500) else 0xff6750a4.toInt()
 
     /** Forward only when the page (the pop-up's, when one is open) has somewhere to go. */
+    /** The first rows of every page menu ([PageMenu.rows]). */
+    private fun menuLead(): List<PageMenu.Item> =
+        listOfNotNull(PageMenu.UPDATE.takeIf { updates.current != null }, PageMenu.LOAD_LIVE.takeIf { config.offlineOnly })
+
     private fun menuEnabled(item: PageMenu.Item): Boolean = item.label != R.string.forward || (popups.webView ?: web).canGoForward()
 
     /** What each page is when it is not a site's page but a file shown alone: "image/png", "video/mp4"… */
@@ -737,6 +746,7 @@ open class MainActivity : Activity(), PageFeatures {
             R.string.share_page -> handlePageAction(ACTION_SHARE)
             R.string.open_in_browser -> handlePageAction(ACTION_BROWSER)
             R.string.reload -> if (popups.isOpen) popups.reload() else web.reload()
+            R.string.err_load_online -> popups.webView?.let { offline.loadOnline(it) } ?: errors.loadAgain { offline.loadOnline(web) }
             R.string.home -> { popups.close(); web.loadUrl(config.startUrl.toString()) }
             R.string.print -> (popups.webView ?: web).let { w ->
                 val name = w.title?.takeIf { it.isNotBlank() } ?: config.name
@@ -952,6 +962,7 @@ open class MainActivity : Activity(), PageFeatures {
         }
         Appearance.applyTo(w, config)
         TextAndZoom.applyTo(w)
+        offline.attach(w)
         WorkerMessages.install(w)
         DisplayMode.install(w, config)
         AdBlocker.install(w)
@@ -1012,7 +1023,7 @@ open class MainActivity : Activity(), PageFeatures {
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
             val from = upgradedFrom
             if (from == null) {
-                if (request.isForMainFrame) errors.onLoadError(request.url, error.description?.toString())
+                if (request.isForMainFrame && !offline.onLoadError(view, request.url, error.description?.toString())) errors.onLoadError(request.url, error.description?.toString())
                 return
             }
             if (request.isForMainFrame && request.url.host.equals(from.host, ignoreCase = true)) {
@@ -1102,6 +1113,7 @@ open class MainActivity : Activity(), PageFeatures {
         override fun onPageFinished(view: WebView, url: String?) {
             refresh.isRefreshing = false
             errors.onPageFinished(view, url)
+            offline.onPageFinished(view, url)
             if (view === web) cover?.onPageFinished()
             super.onPageFinished(view, url)
             // A new page starts at its top: the button shows until the user scrolls down.
@@ -1521,6 +1533,7 @@ open class MainActivity : Activity(), PageFeatures {
     override fun onDestroy() {
         AdBlocker.changed = null
         if (::errors.isInitialized) errors.hide()
+        offline.close()
         if (WebPush.openWindow == ::openFromServiceWorker) WebPush.openWindow = null
         if (MediaService.isOf(this)) MediaService.stop(this)
         if (isFinishing) KeptPage.closed(web)

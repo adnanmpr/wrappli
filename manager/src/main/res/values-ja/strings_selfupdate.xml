@@ -18,4 +18,5 @@
     <string name="upd_allow">許可</string>
     <string name="upd_pre">プレリリース版も含める</string>
     <string name="upd_pre_desc">全員に配布される前のテスト版です。不具合があるかもしれません。</string>
+    <string name="upd_waiting">インストール中… Android が確認を求めることがあります。</string>
 </resources>

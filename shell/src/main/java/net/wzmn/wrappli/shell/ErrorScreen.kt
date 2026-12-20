@@ -40,17 +40,27 @@ class ErrorScreen(
     private val isStart: (Uri) -> Boolean,
     /** The header's page title follows the screen (not the engine's error page title). */
     private val titleChanged: (String?) -> Unit = {},
+    /** Offline only: loads the missing page from the internet once. */
+    private val loadOnline: () -> Unit = {},
+    /** Whether the app is in Offline only now: a page missing from the copy is then no error of the site. */
+    private val offlineOnly: () -> Boolean = { false },
 ) {
-    enum class Kind(val title: Int, val text: Int) {
-        OFFLINE(R.string.err_offline_title, R.string.err_offline_text),
-        NOT_FOUND(R.string.err_dns_title, R.string.err_dns_text),
-        TIMEOUT(R.string.err_timeout_title, R.string.err_timeout_text),
-        REFUSED(R.string.err_refused_title, R.string.err_refused_text),
-        OTHER(R.string.err_other_title, R.string.err_other_text),
-        HTTP_404(R.string.err_404_title, R.string.err_404_text),
-        HTTP_DENIED(R.string.err_denied_title, R.string.err_denied_text),
-        HTTP_4XX(R.string.err_4xx_title, R.string.err_4xx_text),
-        HTTP_5XX(R.string.err_5xx_title, R.string.err_5xx_text),
+    /**
+     * [warn]: something passing or expected (a slow site, a page not in the offline copy), in yellow;
+     * the others are errors, in red. Kinds with no picture of their own use the general warning sign.
+     */
+    enum class Kind(val title: Int, val text: Int, val icon: Int, val warn: Boolean = false) {
+        OFFLINE(R.string.err_offline_title, R.string.err_offline_text, R.drawable.err_ic_offline),
+        NOT_FOUND(R.string.err_dns_title, R.string.err_dns_text, R.drawable.err_ic_not_found),
+        TIMEOUT(R.string.err_timeout_title, R.string.err_timeout_text, R.drawable.err_ic_timeout, warn = true),
+        REFUSED(R.string.err_refused_title, R.string.err_refused_text, R.drawable.err_ic_refused),
+        OTHER(R.string.err_other_title, R.string.err_other_text, R.drawable.err_ic_other),
+        HTTP_404(R.string.err_404_title, R.string.err_404_text, R.drawable.err_ic_missing),
+        HTTP_DENIED(R.string.err_denied_title, R.string.err_denied_text, R.drawable.err_ic_denied),
+        HTTP_4XX(R.string.err_4xx_title, R.string.err_4xx_text, R.drawable.err_ic_error),
+        HTTP_5XX(R.string.err_5xx_title, R.string.err_5xx_text, R.drawable.err_ic_server, warn = true),
+        /** Offline only, and the page is not in the copy. */
+        NOT_SAVED(R.string.err_not_saved_title, R.string.err_not_saved_text, R.drawable.err_ic_not_saved, warn = true),
     }
 
     private var view: View? = null
@@ -97,6 +107,7 @@ class ErrorScreen(
             return
         }
         val kind = when {
+            d.contains("ERR_CACHE_MISS") && offlineOnly() -> Kind.NOT_SAVED
             !online() || d.contains("INTERNET_DISCONNECTED") || d.contains("NETWORK_CHANGED") -> Kind.OFFLINE
             d.contains("NAME_NOT_RESOLVED") || d.contains("NAME_RESOLUTION") || d.contains("ADDRESS_UNREACHABLE") -> Kind.NOT_FOUND
             d.contains("TIMED_OUT") -> Kind.TIMEOUT
@@ -136,43 +147,72 @@ class ErrorScreen(
         val bg = if (dark) Color.rgb(18, 18, 18) else Color.WHITE
         val fg = if (dark) Color.rgb(230, 230, 230) else Color.rgb(32, 33, 36)
         val muted = if (dark) Color.rgb(160, 160, 160) else Color.rgb(95, 99, 104)
+        val chip = if (dark) Color.rgb(42, 42, 42) else Color.rgb(241, 243, 244)
+        val ink = when {
+            kind.warn -> if (dark) Color.rgb(253, 214, 99) else Color.rgb(249, 171, 0)
+            else -> if (dark) Color.rgb(242, 139, 130) else Color.rgb(217, 48, 37)
+        }
+        val halo = when {
+            kind.warn -> if (dark) Color.rgb(58, 46, 18) else Color.rgb(254, 247, 224)
+            else -> if (dark) Color.rgb(59, 31, 29) else Color.rgb(253, 236, 234)
+        }
+        val accent = if (dark) Color.rgb(138, 180, 248) else Color.rgb(26, 115, 232)
         fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt()
         val host = url.host ?: url.toString()
-        fun text(s: CharSequence, size: Float, color: Int, bold: Boolean = false, top: Int = 0) = TextView(activity).apply {
+        fun text(s: CharSequence, size: Float, color: Int, bold: Boolean = false) = TextView(activity).apply {
             text = s
             textSize = size
             setTextColor(color)
             if (bold) typeface = Typeface.DEFAULT_BOLD
-            setPadding(0, dp(top), 0, 0)
-            textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            gravity = Gravity.CENTER_HORIZONTAL
+            setLineSpacing(0f, 1.15f)
+        }
+        fun pill(s: CharSequence, size: Float, mono: Boolean) = text(s, size, muted).apply {
+            if (mono) typeface = Typeface.MONOSPACE
+            textDirection = View.TEXT_DIRECTION_LTR
+            setPadding(dp(12), dp(5), dp(12), dp(5))
+            background = GradientDrawable().apply { cornerRadius = dp(if (mono) 8 else 14).toFloat(); setColor(chip) }
         }
         fun button(label: Int, primary: Boolean, action: () -> Unit) = Button(activity).apply {
             text = activity.getString(label)
             isAllCaps = false
-            setTextColor(if (primary) Color.WHITE else fg)
+            textSize = 15f
+            stateListAnimator = null
+            setTextColor(if (primary) (if (dark) Color.rgb(18, 18, 18) else Color.WHITE) else fg)
             background = GradientDrawable().apply {
                 cornerRadius = dp(24).toFloat()
-                if (primary) setColor(Color.rgb(26, 115, 232)) else { setColor(Color.TRANSPARENT); setStroke(dp(1), muted) }
+                if (primary) setColor(accent) else { setColor(Color.TRANSPARENT); setStroke(dp(1), if (dark) Color.rgb(85, 85, 85) else Color.rgb(187, 187, 187)) }
             }
             setOnClickListener { action() }
         }
+        val wrap = { LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) }
+        val full = { LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)).apply { topMargin = dp(10) } }
         val column = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(28), dp(48), dp(28), dp(28))
-            addView(text(activity.getString(kind.title), 22f, fg, bold = true))
-            addView(text(activity.getString(kind.text, host), 16f, fg, top = 12))
-            addView(text(url.toString(), 13f, muted, top = 12).apply { maxLines = 3 })
-            val lp = { LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) } }
-            addView(button(R.string.err_retry, true) { again(retry) }, lp().apply { topMargin = dp(28) })
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(28), dp(56), dp(28), dp(24))
+            val icon = android.widget.ImageView(activity).apply {
+                setImageDrawable(activity.getDrawable(kind.icon)?.mutate()?.apply { setTint(ink) })
+                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(halo) }
+                setPadding(dp(25), dp(25), dp(25), dp(25))
+            }
+            addView(icon, LinearLayout.LayoutParams(dp(104), dp(104)).apply { bottomMargin = dp(24) })
+            addView(text(activity.getString(kind.title), 22f, fg, bold = true), wrap())
+            addView(text(activity.getString(kind.text, host), 15.5f, fg), wrap().apply { topMargin = dp(10) })
+            addView(pill(url.toString(), 12.5f, mono = false).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.MIDDLE }, wrap().apply { topMargin = dp(14); bottomMargin = dp(18) })
+            if (kind == Kind.NOT_SAVED) addView(button(R.string.err_load_online, true) { again(loadOnline) }, full())
+            else addView(button(R.string.err_retry, true) { again(retry) }, full())
             val onePage = kind == Kind.HTTP_404 || kind == Kind.HTTP_DENIED || kind == Kind.HTTP_4XX
-            if (onePage && !isStart(url)) addView(button(R.string.err_start, false) { again(home) }, lp())
-            addView(text(activity.getString(R.string.err_details, detail), 12f, muted, top = 24))
+            if ((onePage || kind == Kind.NOT_SAVED) && !isStart(url)) addView(button(R.string.err_start, false) { again(home) }, full())
+            // The engine's code, small and quiet at the bottom: for whoever reports the problem.
+            addView(View(activity), LinearLayout.LayoutParams(1, 0, 1f))
+            addView(pill(detail.removePrefix("net::"), 12f, mono = true).apply { setTextIsSelectable(true) }, wrap().apply { topMargin = dp(24) })
         }
         val v = ScrollView(activity).apply {
             setBackgroundColor(bg)
             isFillViewport = true
             isClickable = true
-            addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP))
+            addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         }
         box.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         view = v
@@ -197,6 +237,12 @@ class ErrorScreen(
      * loaded (onPageFinished), or comes back fresh if it fails again. Hiding it first showed the
      * engine's error page for a moment.
      */
+    /**
+     * A load asked for from elsewhere (the page menu's "Load live version") while the screen is up:
+     * the same as its own buttons, or the failed address would keep the screen after the page loaded.
+     */
+    fun loadAgain(load: () -> Unit) { if (isShown) again(load) else load() }
+
     private fun again(load: () -> Unit) {
         failedUrl = null
         (view as? ScrollView)?.getChildAt(0)?.let { col ->

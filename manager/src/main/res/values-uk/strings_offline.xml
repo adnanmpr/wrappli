@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_copy">Без мережі показувати з кешу</string>
+    <string name="offline_copy_desc">Без інтернету застосунок показує те, що завантажив востаннє, навіть якщо воно застаріло. З інтернетом він завжди завантажує сайт із мережі.</string>
+    <string name="offline_only">Завжди показувати з кешу</string>
+    <string name="offline_only_desc">Застосунок не виходить у мережу: показує лише збережене. «Завантажити актуальну версію» в меню застосунку оновлює одну сторінку. Розмір копії обмежений, і Android може видалити її, коли на телефоні мало місця.</string>
+    <string name="offline_note_73">Офлайн (експериментально): застосунок може без з\'єднання відкрити те, що завантажував раніше, або взагалі не виходити в інтернет (Налаштування → Додатково).</string>
+    <string name="offline_note_74">Завжди показувати з кешу: першого разу застосунок відкриває сайт онлайн і зберігає копію, перш ніж перейти в офлайн. Для незбереженої сторінки показується екран із кнопкою завантаження з інтернету.</string>
+    <string name="offline_info_title">Офлайн-копія</string>
+    <string name="offline_info_size">Розмір</string>
+    <string name="offline_info_since">Зберігається з</string>
+    <string name="offline_info_updated">Останнє оновлення з інтернету</string>
+    <string name="offline_info_never">Ще ні</string>
+    <string name="offline_info_note">Копія — це те, що застосунок завантажив онлайн. Власне офлайн-сховище сайту не враховується.</string>
+    <string name="offline_info_no_answer">Застосунок не відповів. Можливо, потрібне оновлення.</string>
+    <string name="offline_info_checking">Запит до застосунку…</string>
+    <string name="offline_info_delete">Видалити копію</string>
+    <string name="offline_info_delete_q">Видалити офлайн-копію?</string>
+    <string name="offline_info_delete_text">Застосунок знову завантажить сторінки, коли буде онлайн. Входи на сайти збережуться.</string>
+    <string name="offline_note_75">Нові сторінки помилок: у кожної своя картинка й код помилки внизу. Натискання на «Без мережі показувати з кешу» показує розмір і дати копії та дає змогу видалити її.</string>
+    <string name="offline_info_unknown">Невідомо (збережено до цієї версії)</string>
+</resources>

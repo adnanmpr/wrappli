@@ -51,6 +51,9 @@
     <string name="main_create_app">Buat aplikasi</string>
     <string name="main_needs_update">Aplikasi perlu diperbarui</string>
     <string name="main_website_address">Alamat situs web</string>
+    <string name="main_site_icons">Ikon dari situs</string>
+    <string name="main_site_icons_looking">Mencari ikon situs…</string>
+    <string name="main_no_apps">Buat aplikasi pertamamu!</string>
     <string name="main_home_intro">Ubah situs web menjadi aplikasinya sendiri. Anda juga bisa membagikan tautan ke Wrappli.</string>
     <string name="main_theme">Tema</string>
     <string name="main_notifications">Notifikasi</string>
