@@ -148,6 +148,18 @@ object SiteFetcher {
     const val SMALL_ICON = 128
 
     /** The width of a picture, 0 when it cannot be read. */
+    /**
+     * Shaped like an icon: about square. A larger icon is looked for among all the site's pictures, and its share
+     * picture (og:image, a wide banner) is larger than its favicon: rotter.net was offered its banner as "a new icon".
+     */
+    fun iconShaped(png: ByteArray?): Boolean {
+        if (png == null) return false
+        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size, o)
+        val small = minOf(o.outWidth, o.outHeight)
+        return small > 0 && maxOf(o.outWidth, o.outHeight) <= small * 6 / 5
+    }
+
     fun iconSide(png: ByteArray?): Int {
         if (png == null) return 0
         val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -184,10 +196,10 @@ object SiteFetcher {
         }
         Log.i("Wrappli", "larger icon, $url: ${read.meta.icons.size} icons on $host")
         for (icon in read.meta.icons.take(10)) {
-            if (!icon.decodable) continue
+            if (!icon.decodable || icon.source == net.wzmn.wrappli.webmanifest.IconSource.SHARE_IMAGE) continue
             val png = desktop.file(icon.url, MAX_ICON, false)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
             Log.i("Wrappli", "larger icon? ${icon.url}: ${iconSide(png)} px (more than $than wanted)")
-            if (png != null && iconSide(png) > than) return LargerIcon(icon.url, png, icon.maskable)
+            if (png != null && iconShaped(png) && iconSide(png) > than) return LargerIcon(icon.url, png, icon.maskable)
         }
         return null
     }

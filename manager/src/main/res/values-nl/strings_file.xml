@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">Maken van een HTML-bestand…</string>
+    <string name="file_title">HTML-bestand</string>
+    <string name="file_replace">Bestand vervangen</string>
+    <string name="file_previous">Terug naar het vorige bestand</string>
+    <string name="file_previous_title">Terug naar het vorige bestand?</string>
+    <string name="file_previous_text">De app gaat terug naar het eerder getoonde bestand: %1$s. Wat de pagina heeft opgeslagen blijft. Dezelfde knop brengt het nieuwere bestand terug.</string>
+    <string name="file_keeps_data">Een nieuwe versie van het bestand houdt wat de pagina heeft opgeslagen. Het vorige bestand wordt bewaard om naar terug te gaan.</string>
+    <string name="file_unreadable">Kan het bestand niet lezen.</string>
+    <string name="file_too_big">Het bestand is te groot (meer dan 20 MB).</string>
+    <string name="file_newer">Terug naar het nieuwere bestand</string>
+    <string name="file_newer_title">Terug naar het nieuwere bestand?</string>
+    <string name="file_newer_text">De app toont het nieuwere bestand weer: %1$s. Wat de pagina heeft opgeslagen blijft.</string>
+    <string name="file_showing_older">Het vorige bestand wordt getoond. Een nu geladen nieuw bestand houdt dit als het vorige.</string>
+</resources>

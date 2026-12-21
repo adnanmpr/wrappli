@@ -6,4 +6,7 @@
     <string name="refresh_background">Also while the app is closed</string>
     <string name="refresh_background_desc">Keeps you signed in to some sites. Android allows it once in 15 minutes at most.</string>
     <string name="refresh_note_54">The page can refresh by itself every few seconds or minutes, also while the app is closed (Settings, Behavior).</string>
+    <string name="refresh_hidden">Only while the app is not on the screen</string>
+    <string name="refresh_hidden_desc">The page never reloads while you look at it. It refreshes when you leave the app, so it is up to date when you come back.</string>
+    <string name="refresh_note_76">Auto refresh can work only while the app is not on the screen, so the page never reloads while you look at it (Settings, Behavior).</string>
 </resources>

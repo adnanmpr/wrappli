@@ -1,5 +1,9 @@
 package net.wzmn.wrappli.manager
 
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material3.OutlinedTextField
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -72,33 +76,69 @@ internal fun WrappliSettingsScreen(c: ManagerController, onBack: () -> Unit) {
     val updates by SelfUpdate.state.collectAsState()
     SettingsFrame(stringResource(R.string.main_settings), onBack) {
         StatusLine(c)
+        var search by rememberSaveable { mutableStateOf("") }
+        val theme = stringResource(when (ThemeSetting.value) {
+            ThemeSetting.LIGHT -> R.string.main_theme_light
+            ThemeSetting.DARK -> R.string.main_theme_dark
+            else -> R.string.main_theme_system
+        })
+        val tag = LanguageSetting.current(ctx)
+        fun more(vararg ids: Int) = ids.map { ctx.getString(it) }
+        // Groups apart by a line; each entry with words from its own screen, so the search finds what is inside.
+        val groups = listOf(
+            listOf(
+                Item(UiIcons.Theme, stringResource(R.string.main_theme), theme, more = more(R.string.main_theme_light, R.string.main_theme_dark, R.string.main_theme_system)) { themeDialog = true },
+                Item(UiIcons.Language, stringResource(R.string.lang_title), if (tag.isEmpty()) stringResource(R.string.lang_system) else LanguageSetting.name(tag)) { languageDialog = true },
+            ),
+            listOfNotNull(
+                Item(UiIcons.Bell, stringResource(R.string.main_notifications), more = more(R.string.scr_notif_listen, R.string.core_listen_title)) { c.showNotifications = true },
+                Item(UiIcons.Shield, plain(stringResource(R.string.main_menu_ad_blocking)), more = more(R.string.scr_adblock_lists, R.string.scr_adblock_choose_title, R.string.scr_adblock_update_now)) { c.showAdBlock = true },
+                Item(UiIcons.Extension, stringResource(R.string.ext_title), stringResource(R.string.ext_experimental), more = more(R.string.ext_find, R.string.ext_chrome_store, R.string.ext_firefox_store)) { c.extensions.home(); c.showExtensions = true },
+                Item(UiIcons.Link, stringResource(R.string.oal_title), more = more(R.string.oal_mode_ask)) { c.showOtherApps = true },
+                if (c.apps.size > 1) Item(UiIcons.DragHandle, stringResource(R.string.main_reorder_apps)) { c.arrangeApps = true; onBack() } else null,
+            ),
+            listOf(
+                Item(UiIcons.Save, plain(stringResource(R.string.main_menu_backup)), enabled = !c.busy) { askBackupPassword = true },
+                Item(UiIcons.Restore, plain(stringResource(R.string.main_menu_restore)), enabled = !c.busy) { openFrom.launch(arrayOf("*/*")) },
+            ),
+            listOf(
+                Item(UiIcons.Download, stringResource(R.string.upd_menu),
+                    updates.available?.let { stringResource(R.string.upd_available, it.version) }
+                        ?: stringResource(R.string.upd_installed, SelfUpdate.installedVersion(ctx)),
+                    more = more(R.string.upd_switch, R.string.upd_pre, R.string.upd_check)) { c.showUpdates = true },
+            ),
+        )
+        OutlinedTextField(
+            value = search, onValueChange = { search = it }, singleLine = true,
+            placeholder = { Text(stringResource(R.string.search_settings)) },
+            leadingIcon = { Icon(UiIcons.Search, contentDescription = null) },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).remoteLeavesField(),
+            keyboardOptions = remoteKeyboard(KeyboardOptions(imeAction = ImeAction.Search)),
+        )
         Column {
-            Entry(UiIcons.Theme, stringResource(R.string.main_theme), stringResource(
-                when (ThemeSetting.value) {
-                    ThemeSetting.LIGHT -> R.string.main_theme_light
-                    ThemeSetting.DARK -> R.string.main_theme_dark
-                    else -> R.string.main_theme_system
-                },
-            )) { themeDialog = true }
-            val tag = LanguageSetting.current(ctx)
-            Entry(UiIcons.Language, stringResource(R.string.lang_title),
-                if (tag.isEmpty()) stringResource(R.string.lang_system) else LanguageSetting.name(tag)) { languageDialog = true }
-            HorizontalDivider()
-            Entry(UiIcons.Bell, stringResource(R.string.main_notifications)) { c.showNotifications = true }
-            Entry(UiIcons.Shield, plain(stringResource(R.string.main_menu_ad_blocking))) { c.showAdBlock = true }
-            Entry(UiIcons.Extension, stringResource(R.string.ext_title), stringResource(R.string.ext_experimental)) { c.extensions.home(); c.showExtensions = true }
-            Entry(UiIcons.Link, stringResource(R.string.oal_title)) { c.showOtherApps = true }
-            if (c.apps.size > 1) Entry(UiIcons.DragHandle, stringResource(R.string.main_reorder_apps)) { c.arrangeApps = true; onBack() }
-            HorizontalDivider()
-            Entry(UiIcons.Save, plain(stringResource(R.string.main_menu_backup)), enabled = !c.busy) { askBackupPassword = true }
-            Entry(UiIcons.Restore, plain(stringResource(R.string.main_menu_restore)), enabled = !c.busy) { openFrom.launch(arrayOf("*/*")) }
-            HorizontalDivider()
-            Entry(UiIcons.Download, stringResource(R.string.upd_menu),
-                updates.available?.let { stringResource(R.string.upd_available, it.version) }
-                    ?: stringResource(R.string.upd_installed, SelfUpdate.installedVersion(ctx))) { c.showUpdates = true }
+            if (search.isBlank()) groups.forEachIndexed { i, g ->
+                if (i > 0) HorizontalDivider()
+                g.forEach { Entry(it.icon, it.title, it.summary, it.enabled, it.onClick) }
+            } else {
+                val words = search.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+                fun has(t: String) = t.lowercase().let { l -> words.all { it in l } }
+                val found = groups.flatten().mapNotNull { e ->
+                    when {
+                        has("${e.title} ${e.summary.orEmpty()}") -> e
+                        else -> e.more.firstOrNull(::has)?.let { e.copy(summary = it) }
+                            ?: e.takeIf { has("${e.title} ${e.more.joinToString(" ")}") }
+                    }
+                }
+                if (found.isEmpty()) Text(stringResource(R.string.search_settings_none), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 16.dp))
+                found.forEach { Entry(it.icon, it.title, it.summary, it.enabled, it.onClick) }
+            }
         }
     }
 }
+
+private data class Item(val icon: ImageVector, val title: String, val summary: String? = null, val enabled: Boolean = true,
+    val more: List<String> = emptyList(), val onClick: () -> Unit)
 
 /** A menu's name for something, without the "…" that fits a menu only. */
 private fun plain(menuText: String) = menuText.trimEnd('…', ' ', ' ')

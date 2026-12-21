@@ -6,4 +6,7 @@
     <string name="refresh_background">Cả khi ứng dụng đã đóng</string>
     <string name="refresh_background_desc">Giúp bạn vẫn đăng nhập ở một số trang. Android chỉ cho phép nhiều nhất 15 phút một lần.</string>
     <string name="refresh_note_54">Trang có thể tự làm mới sau mỗi vài giây hoặc vài phút, cả khi ứng dụng đã đóng (Cài đặt, Hành vi).</string>
+    <string name="refresh_hidden">Chỉ khi ứng dụng không hiển thị</string>
+    <string name="refresh_hidden_desc">Trang không bao giờ tải lại khi bạn đang xem. Trang được làm mới khi bạn rời ứng dụng, nên khi quay lại đã cập nhật.</string>
+    <string name="refresh_note_76">Tự động làm mới có thể chỉ chạy khi ứng dụng không hiển thị, nên trang không tải lại khi bạn đang xem (Cài đặt, Hành vi).</string>
 </resources>

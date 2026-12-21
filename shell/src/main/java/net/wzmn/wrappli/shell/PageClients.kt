@@ -51,4 +51,15 @@ open class PageClient(private val f: PageFeatures) : WebViewClient() {
     override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean = RendererGone.survive()
     override fun onPageCommitVisible(view: WebView, url: String?) = f.pageShown(view)
     override fun onPageFinished(view: WebView, url: String?) = f.pageShown(view)
+
+    /**
+     * Reloading a page that came from a form: WebView's default quietly cancels, so refreshing did nothing and
+     * the pull circle turned for ever. Cloudflare's "Just a moment..." check ends by sending a form, so every
+     * page reached through it was such a page (rotter.net, 2026-12-20). The form is never sent again (payments,
+     * orders): the same address is loaded afresh instead.
+     */
+    override fun onFormResubmission(view: WebView, dontResend: android.os.Message, resend: android.os.Message) {
+        dontResend.sendToTarget()
+        view.url?.takeIf { it.startsWith("https://") || it.startsWith("http://") }?.let { view.post { view.loadUrl(it) } }
+    }
 }

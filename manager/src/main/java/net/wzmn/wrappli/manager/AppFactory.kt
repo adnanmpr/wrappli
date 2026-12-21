@@ -55,6 +55,7 @@ object AppFactory {
             linkSchemes = record.linkSchemes,
             extraHosts = record.filterHosts,
             cleartext = record.plainHttp != PlainHttp.OFF,
+            assets = record.localFile?.let { AppStore.html(context, record.packageName) }?.let { mapOf("site/index.html" to it) }.orEmpty(),
             icon = iconPng?.let { Icons.launcherIcon(it, record.iconMaskable, record.effectiveIconBackground, record.iconShape, record.iconBackground != null, record.iconScale, record.iconCutout, record.iconTint, record.iconTintMode) },
         )
         val out = File(dir, "${record.packageName}.apk")
@@ -90,6 +91,8 @@ object AppFactory {
         "autoRefresh" to record.autoRefresh,
         "autoRefreshBackground" to record.autoRefreshBackground,
         "autoRefreshSaver" to record.autoRefreshSaver,
+        "autoRefreshHidden" to record.autoRefreshHidden,
+        "localFile" to (record.localFile != null),
         "autoRefreshEvery" to record.autoRefreshEvery,
         "readerLinks" to record.readerLinks,
         "tvLinks" to record.tvLinks,

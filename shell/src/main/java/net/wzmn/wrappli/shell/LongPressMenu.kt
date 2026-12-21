@@ -26,7 +26,7 @@ class LongPressMenu(
     private val share: (String) -> Unit,
 ) {
     /** What the page says is under the finger. */
-    class Under(val text: Boolean = false, val editable: Boolean = false, val selection: String = "", val link: String = "", val linkText: String = "", val src: String = "", val media: String = "", val page: String = "")
+    class Under(val text: Boolean = false, val editable: Boolean = false, val selection: String = "", val link: String = "", val linkText: String = "", val src: String = "", val media: String = "", val page: String = "", val x: Double = -1.0, val y: Double = -1.0)
 
     /** The menu being put together: the address over it, and its rows. */
     private class Rows { var header: String? = null; val list = mutableListOf<RowsDialog.Row?>() }
@@ -40,7 +40,7 @@ class LongPressMenu(
             val url = web(hit.extra) ?: return false
             // Now, or Android selects the link's text; the rest of what is under the finger comes a moment later.
             var under = Under(link = url, page = web.url.orEmpty())
-            ask(web) { u -> under = Under(link = url, linkText = u.linkText, selection = u.selection, page = under.page) }
+            ask(web) { u -> under = Under(link = url, linkText = u.linkText, selection = u.selection, page = under.page, x = u.x, y = u.y) }
             show(web, Rows().apply { linkItems(this, web, url) { under } }) { under }
             return true
         }
@@ -54,7 +54,7 @@ class LongPressMenu(
             // The engine's own answer for a picture also finds one under a transparent cover.
             val src = (if (image) hit.extra?.takeIf { web(it) != null } else null) ?: u.src.takeIf { image || u.media.isNotEmpty() }.orEmpty()
             val media = if (image) "image" else u.media
-            val at = Under(link = u.link, linkText = u.linkText, src = src, media = media, selection = u.selection, page = u.page)
+            val at = Under(link = u.link, linkText = u.linkText, src = src, media = media, selection = u.selection, page = u.page, x = u.x, y = u.y)
             val rows = Rows()
             // The link around it, also when the engine names only the picture.
             if (web(u.link) != null) linkItems(rows, web, u.link) { at }
@@ -129,7 +129,7 @@ class LongPressMenu(
             val at = id.hashCode()
             menu.removeItem(at)
             menu.add(Menu.NONE, at, 200, Extensions.nameOf(id) ?: continue).setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER).setOnMenuItemClickListener {
-                ask(web) { u -> choose(web, id, null, Under(selection = u.selection, page = u.page)); mode.finish() }
+                ask(web) { u -> choose(web, id, null, Under(selection = u.selection, page = u.page, x = u.x, y = u.y)); mode.finish() }
                 true
             }
         }
@@ -151,7 +151,8 @@ class LongPressMenu(
         web.evaluateJavascript(script(x, y)) { r ->
             val m = runCatching { Json.parseObject(Json.parse(r) as String) }.getOrNull() ?: return@evaluateJavascript
             fun s(k: String) = m[k] as? String ?: ""
-            then(Under(m["text"] == true, m["editable"] == true, s("selection"), s("link"), s("linkText"), s("src"), s("media"), s("page")))
+            fun n(k: String) = (m[k] as? Number)?.toDouble() ?: -1.0
+            then(Under(m["text"] == true, m["editable"] == true, s("selection"), s("link"), s("linkText"), s("src"), s("media"), s("page"), n("x"), n("y")))
         }
     }
 
@@ -179,7 +180,7 @@ class LongPressMenu(
               }
               function at(root){ var e = root.elementFromPoint(x, y); while (e && e.shadowRoot) { var i = e.shadowRoot.elementFromPoint(x, y); if (!i || i === e) break; e = i; } return e; }
               function up(e, sel){ while (e) { var f = e.closest && e.closest(sel); if (f) return f; var n = e.getRootNode && e.getRootNode(); e = n && n.host; } return null; }
-              var e = at(document), a = up(e, 'a[href]'), out = {text: text(), page: location.href};
+              var e = at(document), a = up(e, 'a[href]'), out = {text: text(), page: location.href, x: x, y: y};
               out.editable = !!(e && (e.isContentEditable || up(e, 'input,textarea,select')));
               out.selection = String(getSelection() || '').slice(0, 2000);
               if (a) { out.link = String(a.href && a.href.baseVal !== undefined ? a.href.baseVal : a.href); out.linkText = (a.innerText || '').trim().slice(0, 2000); }

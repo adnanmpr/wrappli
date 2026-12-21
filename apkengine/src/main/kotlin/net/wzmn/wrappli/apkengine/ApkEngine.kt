@@ -28,6 +28,8 @@ class ShellSpec(
     val extraHosts: List<String> = emptyList(),
     /** Allow plain http at the Android level (`usesCleartextTraffic`); the app limits it further. */
     val cleartext: Boolean = false,
+    /** More files for `assets/` (path inside it → bytes): an app made from an HTML file carries the file. */
+    val assets: Map<String, ByteArray> = emptyMap(),
 )
 
 /** The two layers of an adaptive icon, as PNG files of 432×432 pixels (108dp at xxxhdpi). */
@@ -78,6 +80,7 @@ object ApkEngine {
         ZipFile(template).use { zip ->
             val replacements = LinkedHashMap<String, ByteArray>()
             replacements[CONFIG_ENTRY] = spec.configJson
+            for ((path, data) in spec.assets) replacements["assets/$path"] = data
             val table by lazy { zip.getInputStream(zip.getEntry(TABLE_ENTRY)).use { TableBlock.load(it) } }
             spec.icon?.let { icon ->
                 for (path in drawablePaths(table, ICON_FOREGROUND)) replacements[path] = icon.foregroundPng

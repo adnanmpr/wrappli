@@ -77,9 +77,11 @@ apps again. Android's own backup works too, when it is end-to-end encrypted (See
 ## Install
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/arikw/wrappli"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
+<a href="https://orionstore.pages.dev/"><img src="https://img.shields.io/badge/Get_it_on-Orion_Store-7478F8?style=for-the-badge&labelColor=3F40C0" alt="Get it on Orion Store" height="54"></a>
 
 - **Obtainium**: tap the button on your phone, or add `https://github.com/arikw/wrappli` in
   Obtainium; it installs and updates Wrappli from the releases here.
+- **Orion Store**: an open-source app store that installs from GitHub releases; Wrappli is listed there.
 - **F-Droid**: planned.
 
 Android 10 or later, on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to

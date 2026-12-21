@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_settings">Tìm trong cài đặt</string>
+    <string name="search_settings_none">Không tìm thấy cài đặt</string>
+</resources>

@@ -1,5 +1,8 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package net.wzmn.wrappli.manager
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -108,7 +111,7 @@ internal fun ExtensionsPage(m: ExtensionsModel, app: AppRecord?, apps: List<AppR
         }
         Text(stringResource(R.string.ext_find), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
         for (st in Store.entries) androidx.compose.material3.Button(modifier = Modifier.fillMaxWidth(), onClick = { m.store = st }) { Text(stringResource(st.title)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { askLink = true }) { Text(stringResource(R.string.us_add_link)) }
             OutlinedButton(onClick = { pickFile.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.us_add_file)) }
         }

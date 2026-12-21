@@ -29,11 +29,14 @@ object PageMenu {
     /** While one with a window of its own is on: its window, or which one ([Extensions.openFrom]). */
     val EXTENSIONS = Item(R.string.extensions, R.drawable.ic_extension)
 
+    /** An app made from an HTML file ([LocalFile]): its private address means nothing to share or to open elsewhere. */
+    @Volatile var localFile = false
+
     /** The list under the row; null is a divider. */
     val ITEMS: List<Item?> get() = listOfNotNull(
         EXTENSIONS.takeIf { Extensions.hasWindows },
+        SHARE.takeIf { !localFile },
     ) + listOf(
-        SHARE,
         Item(R.string.find_in_page, R.drawable.ic_search),
         Item(R.string.reader_view, R.drawable.ic_reader),
         Item(R.string.text_and_zoom, R.drawable.ic_text_size, R.string.menu_text_and_zoom),

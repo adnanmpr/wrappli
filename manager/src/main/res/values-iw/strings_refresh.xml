@@ -6,4 +6,7 @@
     <string name="refresh_background">גם כשהאפליקציה סגורה</string>
     <string name="refresh_background_desc">עוזר להישאר מחוברים לאתרים מסוימים. אנדרואיד מרשה לכל היותר פעם ב-15 דקות.</string>
     <string name="refresh_note_54">הדף יכול להתרענן מעצמו כל כמה שניות או דקות, גם כשהאפליקציה סגורה (הגדרות, התנהגות).</string>
+    <string name="refresh_hidden">רק כשהאפליקציה לא מוצגת</string>
+    <string name="refresh_hidden_desc">הדף אף פעם לא נטען מחדש בזמן שמסתכלים עליו. הוא מתרענן כשיוצאים מהאפליקציה, כך שהוא עדכני כשחוזרים.</string>
+    <string name="refresh_note_76">הרענון האוטומטי יכול לפעול רק כשהאפליקציה לא מוצגת, כך שהדף לא נטען מחדש בזמן שמסתכלים עליו (הגדרות, התנהגות).</string>
 </resources>

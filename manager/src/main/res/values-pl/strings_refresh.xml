@@ -6,4 +6,7 @@
     <string name="refresh_background">Także gdy aplikacja jest zamknięta</string>
     <string name="refresh_background_desc">Pozwala pozostać zalogowanym w niektórych witrynach. Android pozwala na to najwyżej raz na 15 minut.</string>
     <string name="refresh_note_54">Strona może odświeżać się sama co kilka sekund lub minut, także gdy aplikacja jest zamknięta (Ustawienia, Zachowanie).</string>
+    <string name="refresh_hidden">Tylko gdy aplikacja nie jest na ekranie</string>
+    <string name="refresh_hidden_desc">Strona nigdy nie odświeża się, gdy na nią patrzysz. Odświeża się po wyjściu z aplikacji, więc po powrocie jest aktualna.</string>
+    <string name="refresh_note_76">Automatyczne odświeżanie może działać tylko wtedy, gdy aplikacja nie jest na ekranie, więc strona nie przeładuje się, gdy na nią patrzysz (Ustawienia, Zachowanie).</string>
 </resources>

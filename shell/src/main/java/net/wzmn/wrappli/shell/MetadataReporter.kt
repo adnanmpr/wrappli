@@ -12,6 +12,7 @@ import android.webkit.CookieManager
 import android.webkit.WebSettings
 import android.webkit.WebView
 import net.wzmn.wrappli.webmanifest.IconRasterScript
+import net.wzmn.wrappli.webmanifest.IconSource
 import net.wzmn.wrappli.webmanifest.Json
 import net.wzmn.wrappli.webmanifest.PageInfo
 import net.wzmn.wrappli.webmanifest.PageMarks
@@ -121,12 +122,14 @@ class MetadataReporter(
                         (fetch(url, userAgent, MAX_MANIFEST_BYTES, manifest = true) ?: fetchInPage(web, url, MAX_MANIFEST_BYTES))
                             ?.let { runCatching { WebManifestParser.parse(it.decodeToString(), url, page.url) }.getOrNull() }
                     }
-                    for (icon in SiteMetadataResolver.resolve(page, manifest).icons.take(10)) {
+                    // Not the share picture (og:image): larger than a favicon, but a wide banner, not an icon.
+                    for (icon in SiteMetadataResolver.resolve(page, manifest).icons.filter { it.source != IconSource.SHARE_IMAGE }.take(10)) {
                         val png = (if (icon.decodable) fetch(icon.url, userAgent, MAX_ICON_BYTES)?.let(::normalizeIcon) else null)
                             ?: rasterizeInPage(web, icon.url)?.let(::normalizeIcon) ?: continue
                         val side = BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { BitmapFactory.decodeByteArray(png, 0, png.size, it) }.let { minOf(it.outWidth, it.outHeight) }
                         Log.i(TAG, "larger icon? ${icon.url}: $side px (more than $than wanted)")
-                        if (side <= than) continue
+                        val (w, h) = BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { BitmapFactory.decodeByteArray(png, 0, png.size, it) }.let { it.outWidth to it.outHeight }
+                        if (side <= than || maxOf(w, h) > side * 6 / 5) continue
                         link.call("largerIcon", Bundle().apply { putByteArray("icon", png); putString("iconUrl", icon.url); putBoolean("iconMaskable", icon.maskable); putBoolean("auto", auto) })
                         found = true
                         break

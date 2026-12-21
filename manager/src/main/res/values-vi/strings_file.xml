@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">Tạo từ tệp HTML…</string>
+    <string name="file_title">Tệp HTML</string>
+    <string name="file_replace">Thay tệp</string>
+    <string name="file_previous">Quay lại tệp trước</string>
+    <string name="file_previous_title">Quay lại tệp trước?</string>
+    <string name="file_previous_text">Ứng dụng quay lại tệp đã hiển thị trước đó: %1$s. Dữ liệu trang đã lưu vẫn còn. Cùng nút này sẽ đưa tệp mới hơn trở lại.</string>
+    <string name="file_keeps_data">Phiên bản mới của tệp vẫn giữ dữ liệu trang đã lưu. Tệp trước được giữ lại để quay về.</string>
+    <string name="file_unreadable">Không đọc được tệp.</string>
+    <string name="file_too_big">Tệp quá lớn (trên 20 MB).</string>
+    <string name="file_newer">Quay lại tệp mới hơn</string>
+    <string name="file_newer_title">Quay lại tệp mới hơn?</string>
+    <string name="file_newer_text">Ứng dụng hiển thị lại tệp mới hơn: %1$s. Dữ liệu trang đã lưu vẫn còn.</string>
+    <string name="file_showing_older">Đang hiển thị tệp trước. Tệp mới được tải lên lúc này sẽ giữ tệp này làm tệp trước.</string>
+</resources>

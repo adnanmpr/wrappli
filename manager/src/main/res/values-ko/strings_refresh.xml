@@ -6,4 +6,7 @@
     <string name="refresh_background">앱이 닫혀 있을 때도</string>
     <string name="refresh_background_desc">일부 사이트에서 로그인 상태를 유지합니다. Android는 최대 15분에 한 번만 허용합니다.</string>
     <string name="refresh_note_54">페이지가 몇 초 또는 몇 분마다 저절로 새로고침될 수 있으며, 앱이 닫혀 있을 때도 가능합니다(설정, 동작).</string>
+    <string name="refresh_hidden">앱이 화면에 없을 때만</string>
+    <string name="refresh_hidden_desc">보고 있는 동안에는 페이지를 다시 불러오지 않습니다. 앱을 나가면 새로 고쳐지므로 돌아왔을 때 최신 상태입니다.</string>
+    <string name="refresh_note_76">자동 새로 고침을 앱이 화면에 없을 때만 하도록 할 수 있어, 보는 동안 페이지가 다시 로드되지 않습니다(설정, 동작).</string>
 </resources>

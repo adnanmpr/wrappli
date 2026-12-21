@@ -6,4 +6,7 @@
     <string name="refresh_background">Uygulama kapalıyken de</string>
     <string name="refresh_background_desc">Bazı sitelerde oturumunuzu açık tutar. Android buna en fazla 15 dakikada bir izin verir.</string>
     <string name="refresh_note_54">Sayfa birkaç saniyede veya dakikada bir kendiliğinden yenilenebilir, uygulama kapalıyken de (Ayarlar, Davranış).</string>
+    <string name="refresh_hidden">Yalnızca uygulama ekranda değilken</string>
+    <string name="refresh_hidden_desc">Sayfa siz bakarken asla yeniden yüklenmez. Uygulamadan çıktığınızda yenilenir, döndüğünüzde günceldir.</string>
+    <string name="refresh_note_76">Otomatik yenileme yalnızca uygulama ekranda değilken çalışabilir; sayfa siz bakarken yeniden yüklenmez (Ayarlar, Davranış).</string>
 </resources>

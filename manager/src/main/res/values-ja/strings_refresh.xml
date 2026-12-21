@@ -6,4 +6,7 @@
     <string name="refresh_background">アプリを閉じている間も</string>
     <string name="refresh_background_desc">一部のサイトでログイン状態を保てます。Android では最短でも15分に1回です。</string>
     <string name="refresh_note_54">ページを数秒または数分ごとに自動更新できます。アプリを閉じている間も可能です（設定、動作）。</string>
+    <string name="refresh_hidden">アプリが画面に表示されていないときのみ</string>
+    <string name="refresh_hidden_desc">見ている間はページを再読み込みしません。アプリを離れると更新されるので、戻ったときには最新です。</string>
+    <string name="refresh_note_76">自動更新をアプリが画面にないときだけにできます。見ている間はページが再読み込みされません（設定、動作）。</string>
 </resources>

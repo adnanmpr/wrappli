@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">Utwórz z pliku HTML…</string>
+    <string name="file_title">Plik HTML</string>
+    <string name="file_replace">Zastąp plik</string>
+    <string name="file_previous">Wróć do poprzedniego pliku</string>
+    <string name="file_previous_title">Wrócić do poprzedniego pliku?</string>
+    <string name="file_previous_text">Aplikacja wraca do pliku wyświetlanego wcześniej: %1$s. To, co strona zapisała, zostaje. Ten sam przycisk przywraca nowszy plik.</string>
+    <string name="file_keeps_data">Nowa wersja pliku zachowuje to, co strona zapisała. Poprzedni plik jest przechowywany, by można było do niego wrócić.</string>
+    <string name="file_unreadable">Nie można odczytać pliku.</string>
+    <string name="file_too_big">Plik jest za duży (ponad 20 MB).</string>
+    <string name="file_newer">Wróć do nowszego pliku</string>
+    <string name="file_newer_title">Wrócić do nowszego pliku?</string>
+    <string name="file_newer_text">Aplikacja znów pokazuje nowszy plik: %1$s. To, co strona zapisała, zostaje.</string>
+    <string name="file_showing_older">Wyświetlany jest poprzedni plik. Nowy plik wczytany teraz zachowa ten jako poprzedni.</string>
+</resources>

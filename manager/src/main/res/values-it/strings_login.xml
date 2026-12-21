@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_note_77">I gestori di password (Google, Samsung Pass, Bitwarden…) sanno quando hai finito di accedere e possono proporre di salvare la password.</string>
+</resources>

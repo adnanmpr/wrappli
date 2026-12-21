@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">HTML ファイルから作成…</string>
+    <string name="file_title">HTML ファイル</string>
+    <string name="file_replace">ファイルを置き換え</string>
+    <string name="file_previous">以前のファイルに戻す</string>
+    <string name="file_previous_title">以前のファイルに戻しますか？</string>
+    <string name="file_previous_text">アプリは前に表示していたファイルに戻ります：%1$s。ページが保存したデータは残ります。同じボタンで新しいファイルに戻せます。</string>
+    <string name="file_keeps_data">新しいバージョンのファイルでも、ページが保存したデータは残ります。以前のファイルは戻せるように保管されます。</string>
+    <string name="file_unreadable">ファイルを読み込めませんでした。</string>
+    <string name="file_too_big">ファイルが大きすぎます（20 MB 超）。</string>
+    <string name="file_newer">新しいファイルに戻す</string>
+    <string name="file_newer_title">新しいファイルに戻しますか？</string>
+    <string name="file_newer_text">アプリは新しいファイルを再び表示します：%1$s。ページが保存したデータは残ります。</string>
+    <string name="file_showing_older">以前のファイルを表示中です。今新しいファイルを読み込むと、このファイルが以前のファイルとして残ります。</string>
+</resources>

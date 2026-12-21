@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">Create from an HTML file…</string>
+    <string name="file_title">HTML file</string>
+    <string name="file_replace">Replace the file</string>
+    <string name="file_previous">Back to the previous file</string>
+    <string name="file_previous_title">Back to the previous file?</string>
+    <string name="file_previous_text">The app goes back to the file shown before: %1$s. What the page saved stays. The same button brings the newer file back.</string>
+    <string name="file_keeps_data">A new version of the file keeps what the page saved. The file before it is kept, to go back to.</string>
+    <string name="file_unreadable">Could not read the file.</string>
+    <string name="file_too_big">The file is too large (over 20 MB).</string>
+    <string name="file_newer">Return to the newer file</string>
+    <string name="file_newer_title">Return to the newer file?</string>
+    <string name="file_newer_text">The app shows the newer file again: %1$s. What the page saved stays.</string>
+    <string name="file_showing_older">Showing the previous file. A new file loaded now keeps this one as the previous.</string>
+</resources>

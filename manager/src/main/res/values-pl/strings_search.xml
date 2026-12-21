@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_settings">Szukaj w ustawieniach</string>
+    <string name="search_settings_none">Nie znaleziono ustawień</string>
+</resources>

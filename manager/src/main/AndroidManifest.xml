@@ -80,6 +80,21 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="wrappli" />
             </intent-filter>
+            <!-- An HTML file, opened or shared from the files app: an app made from it (no button on Wrappli's screens). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
             <!-- A user script file, opened or shared from the files app or a download. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

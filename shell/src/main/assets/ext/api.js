@@ -69,6 +69,7 @@
       // other end hears that it was cut, and connects again as it does in browsers.
       else if (o.op === 'msg') call('port.close', { pid: o.pid });
     }
+    else if (o.k === 'press') { if (g.__wxPress) g.__wxPress(o.x, o.y); }
     else if (o.k === 'event') {
       // Large values come as a note of where they are: read only when somebody listens.
       if (!o.large) fire(o.name, o.args || []);
@@ -476,6 +477,56 @@
   if (cfg.firefox && !wx.worker && !wx.page) {
     if (!g.cloneInto) g.cloneInto = function (o) { return o; };
     if (!g.exportFunction) g.exportFunction = function (f, to, o) { if (to && o && o.defineAs) to[o.defineAs] = f; return f; };
+  }
+  if (!wx.worker && !wx.page && g.Element && Element.prototype.attachShadow) {
+    // Chrome's style sheets from insertCSS reach into every shadow root; adopted by the document they
+    // do not. uBlock's element picker puts its frame in a closed root of its own and sizes it with such
+    // a sheet: without it the frame stayed small and hidden, and taps went to the page. So the roots
+    // made in this world are kept, and take the sheets (Extensions "scripting.css") as the document does.
+    var roots = g.__wxRoots = g.__wxRoots || [];
+    var attach = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function () {
+      var r = attach.apply(this, arguments);
+      roots.push(new WeakRef(r));
+      if (g.__wxCss) try { r.adoptedStyleSheets = r.adoptedStyleSheets.concat(Array.from(g.__wxCss.values())); } catch (e) {}
+      return r;
+    };
+  }
+  if (!wx.worker && !wx.page && g.document && !g.__wxRefused) {
+    // A frame of this extension refused by the site's Content-Security-Policy: the app lets it in from then on.
+    g.__wxRefused = true;
+    document.addEventListener('securitypolicyviolation', function (e) {
+      if (String(e.blockedURI || '').indexOf(cfg.origin || '\u0000') === 0 && /frame|child|default/.test(e.effectiveDirective || ''))
+        call('frames.refused', { page: location.href });
+    }, true);
+  }
+  if (!wx.worker && !wx.page && g.EventTarget && g.document && !g.__wxPress) {
+    // On a computer the menu comes with a right click, whose mousedown tells where it was; a long press on a
+    // phone makes none (the app takes it for its own menu). uBlock's "Block element" takes the place from that
+    // mousedown, and without it looked for the link by its address, found none and closed at once (rotter.net,
+    // 2026-12-20). So when an item of the long-press menu is chosen, the app tells where the finger was, and
+    // this world's mousedown listeners on the document and the window hear it as a right click. The page's own
+    // listeners hear nothing. Once a world: this file runs for each script of an extension.
+    var downs = [];
+    var addListener = EventTarget.prototype.addEventListener, removeListener = EventTarget.prototype.removeEventListener;
+    EventTarget.prototype.addEventListener = function (type, fn) {
+      if (type === 'mousedown' && fn && (this === document || this === g)) downs.push([this, fn]);
+      return addListener.apply(this, arguments);
+    };
+    EventTarget.prototype.removeEventListener = function (type, fn) {
+      if (type === 'mousedown') downs = downs.filter(function (d) { return d[0] !== this || d[1] !== fn; }, this);
+      return removeListener.apply(this, arguments);
+    };
+    g.__wxPress = function (x, y) {
+      var t = document.elementFromPoint(x, y) || document.documentElement;
+      var ev = { type: 'mousedown', isTrusted: true, clientX: x, clientY: y, pageX: x + scrollX, pageY: y + scrollY, screenX: x, screenY: y,
+        button: 2, buttons: 2, target: t, currentTarget: null, composedPath: function () { var p = [], n = t; while (n) { p.push(n); n = n.parentNode || n.host; } return p.concat(g); },
+        preventDefault: function () {}, stopPropagation: function () {}, stopImmediatePropagation: function () {} };
+      downs.slice().forEach(function (d) {
+        ev.currentTarget = d[0];
+        try { typeof d[1] === 'function' ? d[1].call(d[0], ev) : d[1].handleEvent(ev); } catch (e) { console.warn(e); }
+      });
+    };
   }
   if (!wx.worker && !wx.page && g.Node) {
     // The same exemption for HTML: a site that takes only Trusted Types would refuse every string an

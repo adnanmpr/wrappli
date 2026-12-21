@@ -239,6 +239,9 @@ object Extensions {
     fun menuItems(id: String, parent: String?, under: LongPressMenu.Under) = all()[id]?.menuItems(parent, under).orEmpty()
     fun menuClicked(w: WebView, id: String, item: String, under: LongPressMenu.Under) { all()[id]?.menuClicked(w, item, under) }
 
+    /** The addresses of the extensions on in this app that open pages of their own inside sites (a picker, a panel). */
+    fun frameOrigins(): List<String> = all().values.filter { it.manifest.has("web_accessible_resources") }.map { it.origin }
+
     /** The page changed its address, with or without loading another. */
     fun wentTo(w: WebView, url: String) {
         val tab = tabId(w)
@@ -756,6 +759,8 @@ object Extensions {
                 "radio" -> { menus.values.filter { it.optString("type") == "radio" && it.optString("parentId") == m.optString("parentId") }.forEach { it.put("checked", it === m) } }
             }
             if (m.optString("type") in listOf("checkbox", "radio")) { info.put("wasChecked", was).put("checked", m.optBoolean("checked")); saveMenus() }
+            // Where the finger was, for the extension's scripts in the page: on a computer the right click told them.
+            if (u.x >= 0) inTab(tabId(w), JSONObject().put("frameId", 0)).forEach { send(it.doc, JSONObject().put("k", "press").put("x", u.x).put("y", u.y)) }
             event("contextMenus.onClicked", JSONArray().put(info).put(tab(w)))
         }
 
@@ -992,6 +997,14 @@ object Extensions {
                     answer(JSONObject().put("id", -1).put("url", url.toString()), null)
                 }
                 "tabs.create" -> { Log.i(TAG, "extension $id: wants to open ${a.optString("url")}"); answer(JSONObject().put("id", -1).put("url", a.optString("url")), null) }
+                // The site's policy refused a frame of this extension (its page in the site, as uBlock's picker): from
+                // now on the app lets such frames into this site's pages ([ExtensionFrames]), starting with a reload.
+                "frames.refused" -> {
+                    val w = from.web?.get()
+                    val host = Uri.parse(a.optString("page")).host?.lowercase().orEmpty()
+                    if (w != null && ExtensionFrames.learn(app, host)) w.reload()
+                    answer(null, null)
+                }
                 "tabs.reload" -> { webs().filter { a.isNull("id") || tabId(it) == a.optInt("id") }.forEach { it.reload() }; answer(null, null) }
                 "scripting.register" -> { register(a.getJSONArray("scripts")); answer(null, null) }
                 "scripting.unregister" -> { unregister(a.optJSONArray("ids")?.strings()); answer(null, null) }
@@ -1002,8 +1015,8 @@ object Extensions {
                 "scripting.css" -> {
                     val css = a.optString("css") + a.optJSONArray("files").strings().joinToString("\n") { text(it) }
                     val q = JSONObject.quote(css)
-                    val js = if (a.getBoolean("on")) "(function(){ var m = globalThis.__wxCss = globalThis.__wxCss || new Map(); if (m.has($q)) return; var s = new CSSStyleSheet(); s.replaceSync($q); m.set($q, s); document.adoptedStyleSheets.push(s); })()"
-                        else "(function(){ var m = globalThis.__wxCss, s = m && m.get($q); if (!s) return; m.delete($q); document.adoptedStyleSheets = document.adoptedStyleSheets.filter(function(x){ return x !== s; }); })()"
+                    val js = if (a.getBoolean("on")) "(function(){ var m = globalThis.__wxCss = globalThis.__wxCss || new Map(); if (m.has($q)) return; var s = new CSSStyleSheet(); s.replaceSync($q); m.set($q, s); document.adoptedStyleSheets.push(s); (globalThis.__wxRoots || []).forEach(function(w){ var r = w.deref(); if (r) r.adoptedStyleSheets = r.adoptedStyleSheets.concat([s]); }); })()"
+                        else "(function(){ var m = globalThis.__wxCss, s = m && m.get($q); if (!s) return; m.delete($q); document.adoptedStyleSheets = document.adoptedStyleSheets.filter(function(x){ return x !== s; }); (globalThis.__wxRoots || []).forEach(function(w){ var r = w.deref(); if (r) r.adoptedStyleSheets = r.adoptedStyleSheets.filter(function(x){ return x !== s; }); }); })()"
                     targets(a.getJSONObject("target")).forEach { it.reply.executeJavaScript(js, quiet) }
                     answer(null, null)
                 }

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package net.wzmn.wrappli.manager
 
 import androidx.compose.animation.togetherWith
@@ -295,12 +297,25 @@ class MainActivity : ComponentActivity() {
         handleShare(intent)
     }
 
+    private fun isHtml(intent: Intent): Boolean {
+        if (intent.action != Intent.ACTION_VIEW && intent.action != Intent.ACTION_SEND) return false
+        val type = (intent.type ?: intent.data?.let(contentResolver::getType)).orEmpty()
+        return type.startsWith("text/html") || type.startsWith("application/xhtml")
+    }
+
     private fun handleShare(intent: Intent?) {
         if (intent?.action == ACTION_NOTIFICATIONS) { controller.showNotifications = true; return }
         if (intent?.action == ACTION_UPDATES) { controller.showUpdates = true; return }
         if (intent?.action == Intent.ACTION_VIEW && (intent.data?.scheme == ShareLink.SCHEME || intent.data?.scheme == "https")) { controller.startFromLink(intent.dataString.orEmpty()); return }
         if (intent?.action == ACTION_MANAGE) {
             intent.getStringExtra(EXTRA_PACKAGE)?.let { controller.startEditFromApp(it, intent.getStringExtra(EXTRA_URL)) }
+            return
+        }
+        // An HTML file opened or shared with Wrappli: an app made from it.
+        if (intent != null && isHtml(intent)) {
+            @Suppress("DEPRECATION") // the typed form is Android 13+
+            val file = if (intent.action == Intent.ACTION_SEND) intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM) else intent.data
+            file?.let(controller::startFromFile)
             return
         }
         // A user script file opened with Wrappli (from the files app or a download).
@@ -344,12 +359,20 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        controller.windowFocus(hasFocus)
+    }
+
     override fun onResume() {
         super.onResume()
         controller.refresh()
         controller.installPermissionBack()
         // An app removed or updated meanwhile may change whether the standard push names are needed.
         runCatching { LegacyPushNames.update(this) }
+        // The listener is on but its service is gone (Wrappli was stopped, or Android did not start it again after
+        // an update): the home card said "Not listening" and nothing came until the switch was turned again.
+        runCatching { PushListenerService.start(this) }
     }
 
     override fun onStop() {
@@ -846,7 +869,7 @@ private fun ActionCard(
         } else {
             Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
                 Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = onSecondary) { Text(secondary) }
                     Button(enabled = enabled, onClick = onClick) { Text(button) }
                 }
@@ -1006,7 +1029,7 @@ private fun AppCard(c: ManagerController, row: AppRow, arranging: Boolean, modif
             Column(Modifier.weight(1f)) {
                 Text(r.label, style = MaterialTheme.typography.titleMedium)
                 if (row.installed) {
-                    Text(android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(r.localFile ?: android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else if (c.isInstalling(r.packageName)) {
                     Text(stringResource(R.string.main_installing), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
@@ -1049,10 +1072,11 @@ private fun AppMenu(c: ManagerController, row: AppRow, outdated: Boolean, expand
                     if (row.installed) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.main_settings)) }, leadingIcon = { Icon(UiIcons.Edit, null) },
                             enabled = !c.locked(r.packageName), onClick = { close(); c.startEdit(r) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.main_make_copy)) }, leadingIcon = { Icon(UiIcons.Copy, null) },
+                        // A copy of an app made from a file would have no file: not offered.
+                        if (r.localFile == null) DropdownMenuItem(text = { Text(stringResource(R.string.main_make_copy)) }, leadingIcon = { Icon(UiIcons.Copy, null) },
                             enabled = !c.locked(r.packageName), onClick = { close(); c.startCopy(r) })
                         // A TV has nothing to send it with.
-                        if (!tv) DropdownMenuItem(text = { Text(stringResource(R.string.share_menu)) }, leadingIcon = { Icon(UiIcons.Share, null) },
+                        if (!tv && r.localFile == null) DropdownMenuItem(text = { Text(stringResource(R.string.share_menu)) }, leadingIcon = { Icon(UiIcons.Share, null) },
                             onClick = { close(); sharing = true })
                         if (c.homeScreenSupported) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.main_add_to_home_screen)) }, leadingIcon = { Icon(UiIcons.Home, null) },
@@ -1131,7 +1155,7 @@ private fun PendingCard(c: ManagerController, row: PendingRow) {
                     )
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(enabled = !c.locked(row.record.packageName), onClick = { c.applyPending(row) }) { Text(stringResource(R.string.main_update_app)) }
                 TextButton(onClick = { c.dismissPending(row) }) { Text(stringResource(R.string.main_ignore)) }
             }
@@ -1143,6 +1167,9 @@ private fun PendingCard(c: ManagerController, row: PendingRow) {
 private fun DraftScreen(c: ManagerController, d: Draft) {
     var iconScreen by rememberSaveable { mutableStateOf(false) }
     var draftPage by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    // Kept out here: a group's page replaces the form, and back on it "More settings" stays open (it closed, issue #9).
+    var more by rememberSaveable { mutableStateOf(false) }
+    val formScroll = rememberScrollState()
     draftPage?.let { p ->
         SettingsFrame(p.title, onBack = { draftPage = null }, note = stringResource(R.string.main_draft_note)) {
             SettingsGroup(p, d, Gate.ALL, forNewApp = true, host = android.net.Uri.parse(d.startUrl).host, changed = {})
@@ -1179,7 +1206,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         TopBar(stringResource(R.string.main_new_app), onBack = { c.cancelDraft() })
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            Modifier.weight(1f).verticalScroll(formScroll).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (d.fetching) {
@@ -1215,7 +1242,9 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
                 }
             }
             IconAndName(d.preview, d.label, { d.label = it }, onIconClick = if (d.iconPng != null) ({ iconScreen = true }) else null)
-            OutlinedTextField(
+            // An app made from a file has no address to edit: its file instead.
+            if (d.htmlBytes != null) NavRow(stringResource(R.string.file_title), d.htmlName.orEmpty()) {}
+            else OutlinedTextField(
                 value = d.startUrl, onValueChange = { d.startUrl = it }, label = { Text(stringResource(R.string.main_address)) },
                 singleLine = true, modifier = Modifier.fillMaxWidth().remoteLeavesField(),
                 keyboardOptions = remoteKeyboard(KeyboardOptions(keyboardType = KeyboardType.Uri)),
@@ -1228,7 +1257,6 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
             if (d.iconPng != null) IconRow(d.preview) { iconScreen = true }
             // Everything else, folded away so a new app is not a wall of settings: the same groups
             // as the app's settings, as starting values.
-            var more by rememberSaveable { mutableStateOf(false) }
             Row(
                 Modifier.fillMaxWidth().wideRow().clickable { more = !more }.padding(horizontal = ROW_INSET).padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1269,6 +1297,73 @@ private enum class SettingsPage(@StringRes val titleRes: Int) {
     ;
 
     val title: String @Composable get() = stringResource(titleRes)
+}
+
+/** A setting found by the search on an app's settings: its name, the line under it, and its page. */
+private class Findable(@StringRes val name: Int, @StringRes val more: Int?, val page: SettingsPage)
+
+/** Every setting the search finds, in the order of the pages. Add new settings here too. */
+private val FINDABLE = listOf(
+    Findable(R.string.main_address, null, SettingsPage.DETAILS),
+    Findable(R.string.main_icon, null, SettingsPage.DETAILS),
+    Findable(R.string.main_icon_background, null, SettingsPage.ICON),
+    Findable(R.string.main_icon_size, null, SettingsPage.ICON),
+    Findable(R.string.main_icon_shape, null, SettingsPage.ICON),
+    Findable(R.string.main_pull_gesture, R.string.main_what_pulling_does, SettingsPage.BEHAVIOR),
+    Findable(R.string.reader_always, R.string.reader_always_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.reader_links, R.string.reader_links_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.refresh_auto, R.string.refresh_auto_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.refresh_hidden, R.string.refresh_hidden_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.refresh_background, R.string.refresh_background_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.saver_refresh, R.string.saver_refresh_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.main_screen, null, SettingsPage.LOOK),
+    Findable(R.string.main_camera_space, null, SettingsPage.LOOK),
+    Findable(R.string.main_show_address, R.string.main_show_address_desc, SettingsPage.LOOK),
+    Findable(R.string.main_app_color, null, SettingsPage.LOOK),
+    Findable(R.string.main_theme, null, SettingsPage.LOOK),
+    Findable(R.string.lang_title, null, SettingsPage.LOOK),
+    Findable(R.string.main_darken_sites, R.string.main_darken_sites_desc, SettingsPage.LOOK),
+    Findable(R.string.main_text_size, null, SettingsPage.LOOK),
+    Findable(R.string.main_force_zoom, R.string.main_force_zoom_desc, SettingsPage.LOOK),
+    Findable(R.string.main_bg_play, R.string.main_bg_play_desc, SettingsPage.MEDIA),
+    Findable(R.string.main_floating_video, R.string.main_floating_video_desc, SettingsPage.MEDIA),
+    Findable(R.string.main_notifications, null, SettingsPage.NOTIFICATIONS),
+    Findable(R.string.notif_clear, R.string.notif_clear_desc, SettingsPage.NOTIFICATIONS),
+    Findable(R.string.main_site_permissions, R.string.main_site_permissions_help, SettingsPage.PRIVACY),
+    Findable(R.string.main_block_ads, null, SettingsPage.PRIVACY),
+    Findable(R.string.main_safe_browsing, R.string.main_safe_browsing_desc, SettingsPage.PRIVACY),
+    Findable(R.string.lock_switch, R.string.lock_switch_desc, SettingsPage.PRIVACY),
+    Findable(R.string.lock_after_title, null, SettingsPage.PRIVACY),
+    Findable(R.string.main_http_title, null, SettingsPage.PRIVACY),
+    Findable(R.string.main_trusted_certificates, null, SettingsPage.PRIVACY),
+    Findable(R.string.main_desktop_site, null, SettingsPage.ADVANCED),
+    Findable(R.string.main_user_agent, null, SettingsPage.ADVANCED),
+    Findable(R.string.offline_copy, R.string.offline_copy_desc, SettingsPage.ADVANCED),
+    Findable(R.string.offline_only, R.string.offline_only_desc, SettingsPage.ADVANCED),
+    Findable(R.string.main_app_id, null, SettingsPage.ADVANCED),
+)
+
+/**
+ * The search on an app's settings: every word typed must be in a setting's name, the line under
+ * it or its page's name. The pages themselves are found by their names too.
+ */
+@Composable
+private fun SettingsSearchResults(query: String, pages: List<SettingsPage>, open: (SettingsPage) -> Unit) {
+    val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    val ctx = LocalContext.current
+    fun text(@StringRes id: Int?) = id?.let { ctx.getString(it) }.orEmpty()
+    // The icon's own page is reached from App details.
+    fun pageName(p: SettingsPage) = text((if (p == SettingsPage.ICON) SettingsPage.DETAILS else p).titleRes)
+    val found = pages.filter { p -> pageName(p).lowercase().let { t -> words.all { it in t } } }.map { pageName(it) to it } +
+        FINDABLE.filter { f -> (f.page in pages || f.page == SettingsPage.ICON) &&
+            "${text(f.name)} ${text(f.more)} ${pageName(f.page)}".lowercase().let { t -> words.all { it in t } } }
+            .map { text(it.name) to it.page }
+    if (found.isEmpty()) {
+        Text(stringResource(R.string.search_settings_none), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 16.dp))
+        return
+    }
+    for ((name, p) in found.distinct()) NavRow(name, pageName(p)) { open(p) }
 }
 
 /**
@@ -1781,6 +1876,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
     }
     val pickIcon = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     var page by rememberSaveable { mutableStateOf(if (openOn == "media") SettingsPage.MEDIA else SettingsPage.MAIN) }
+    var search by rememberSaveable { mutableStateOf("") }
     val r = e.record
     // A copy is made only on "Create copy"; an app that exists takes each change at once.
     val live = !e.isNewCopy
@@ -1905,8 +2001,8 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 note = if (live) stringResource(R.string.main_android_reads_note) else null,
                 menu = { close ->
                     DropdownMenuItem(text = { Text(stringResource(R.string.main_choose_icon)) }, onClick = { close(); pickIcon() })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.main_reset_to_site)) }, onClick = { close(); c.useSiteDetails(e) })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.main_read_site_again)) }, onClick = { close(); c.readSiteAgain(e) })
+                    if (r.localFile == null) DropdownMenuItem(text = { Text(stringResource(R.string.main_reset_to_site)) }, onClick = { close(); c.useSiteDetails(e) })
+                    if (r.localFile == null) DropdownMenuItem(text = { Text(stringResource(R.string.main_read_site_again)) }, onClick = { close(); c.readSiteAgain(e) })
                 },
                 bottom = if (live) ({
                     Button(enabled = !c.locked(e.record.packageName) && dirty && e.label.isNotBlank(), modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = save) { Text(stringResource(R.string.main_save)) }
@@ -1918,7 +2014,8 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                     onLabelReset = if (e.labelIsOwn) ({ c.resetLabel(e) }) else null,
                     onIconReset = if (e.iconIsOwn) ({ c.resetIcon(e) }) else null,
                 )
-                OutlinedTextField(
+                if (r.localFile != null) LocalFileRows(c, r)
+                else OutlinedTextField(
                     value = e.startUrl, onValueChange = { e.startUrl = it }, label = { Text(stringResource(R.string.main_address)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth().remoteLeavesField(),
                     keyboardOptions = remoteKeyboard(KeyboardOptions(keyboardType = KeyboardType.Uri)),
@@ -1961,7 +2058,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         AppIcon(e.preview, 56)
                         Column(Modifier.weight(1f)) {
                             Text(if (e.isNewCopy) e.label else r.label, style = MaterialTheme.typography.titleLarge)
-                            Text(android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(r.localFile ?: android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     if (c.message.isNotEmpty()) Text(c.message, style = MaterialTheme.typography.bodyMedium)
@@ -1973,9 +2070,18 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                             }
                         }
                     }
-                    for (p in listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)) {
-                        // A copy not made yet has no scripts of its own.
-                        if ((p == SettingsPage.USER_SCRIPTS || p == SettingsPage.EXTENSIONS) && !live) continue
+                    // A copy not made yet has no scripts of its own.
+                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
+                        .filter { live || (it != SettingsPage.USER_SCRIPTS && it != SettingsPage.EXTENSIONS) }
+                    OutlinedTextField(
+                        value = search, onValueChange = { search = it }, singleLine = true,
+                        placeholder = { Text(stringResource(R.string.search_settings)) },
+                        leadingIcon = { Icon(UiIcons.Search, contentDescription = null) },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).remoteLeavesField(),
+                        keyboardOptions = remoteKeyboard(KeyboardOptions(imeAction = ImeAction.Search)),
+                    )
+                    if (search.isNotBlank()) SettingsSearchResults(search, pages) { c.extensions.home(); search = ""; page = it }
+                    else for (p in pages) {
                         NavRow(p.title, when (p) {
                             SettingsPage.USER_SCRIPTS -> userScriptsSummary(c.userScripts, r.packageName)
                             SettingsPage.EXTENSIONS -> extensionsSummary(c.extensions, r.packageName)
@@ -1983,7 +2089,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         }) { c.extensions.home(); page = p }
                     }
                     // Android's "Open by default" page is reached from Link handling.
-                    if (installed && c.homeScreenSupported) {
+                    if (installed && c.homeScreenSupported && search.isBlank()) {
                         SectionLabel(stringResource(R.string.main_on_this_phone))
                         OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.addToHomeScreen(r) }) { Text(stringResource(R.string.main_add_to_home_screen)) }
                     }
@@ -2079,6 +2185,43 @@ private fun ReadingProgress(d: Draft) {
 }
 
 /** Back arrow, title, and an optional ⋮ menu whose items get a function that closes it. */
+/** An app made from an HTML file: its file, a new version of it, and the one before (issue #2). */
+@Composable
+private fun LocalFileRows(c: ManagerController, r: AppRecord) {
+    val ctx = LocalContext.current
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) c.replaceFile(r, uri) }
+    val v = remember(r.updatedAt, r.localFile) { AppStore.htmlVersions(ctx, r.packageName) }
+    val hasOther = remember(r.updatedAt, r.localFile) { AppStore.previousHtml(ctx, r.packageName) != null }
+    // Going back is a swap: after it, the same button brings the newer file again.
+    val older = v?.onOlder == true
+    var ask by remember { mutableStateOf(false) }
+    fun day(t: Long?) = t?.takeIf { it > 0 }?.let {
+        android.text.format.DateUtils.formatDateTime(ctx, it, android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_ABBREV_MONTH)
+    }
+    val small = MaterialTheme.typography.bodySmall
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(stringResource(R.string.file_title), style = MaterialTheme.typography.bodyLarge)
+    Text(listOfNotNull(r.localFile, day(v?.currentAt)).joinToString(" · "), style = small, color = dim)
+    if (older) Text(stringResource(R.string.file_showing_older), style = small, color = MaterialTheme.colorScheme.tertiary)
+    Text(stringResource(R.string.file_keeps_data), style = small, color = dim)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(enabled = !c.busy, onClick = { pick.launch(arrayOf("text/html", "application/xhtml+xml")) }) { Text(stringResource(R.string.file_replace)) }
+        if (hasOther) OutlinedButton(enabled = !c.busy, onClick = { ask = true }) {
+            Text(stringResource(if (older) R.string.file_newer else R.string.file_previous))
+        }
+    }
+    if (ask) AlertDialog(
+        onDismissRequest = { ask = false },
+        title = { Text(stringResource(if (older) R.string.file_newer_title else R.string.file_previous_title)) },
+        text = {
+            Text(stringResource(if (older) R.string.file_newer_text else R.string.file_previous_text,
+                listOfNotNull(v?.previousName, day(v?.previousAt)).joinToString(" · ").ifEmpty { "—" }))
+        },
+        confirmButton = { TextButton(onClick = { ask = false; c.previousFile(r) }) { Text(stringResource(if (older) R.string.file_newer else R.string.file_previous)) } },
+        dismissButton = { TextButton(onClick = { ask = false }) { Text(stringResource(R.string.main_cancel)) } },
+    )
+}
+
 @Composable
 internal fun TopBar(title: String, onBack: () -> Unit, menu: (@Composable (close: () -> Unit) -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -2660,6 +2803,13 @@ private fun AutoRefreshRows(s: AppSettingsState, g: Gate, changed: (String) -> U
                         else -> android.icu.util.Measure(v / 3600, android.icu.util.MeasureUnit.HOUR)
                     }
                     FilterChip(selected = s.autoRefreshEvery == v, onClick = { s.autoRefreshEvery = v; changed("autoRefreshEvery") }, label = { Text(times.format(t)) })
+                }
+            }
+            Gated(g, "autoRefreshHidden", stringResource(R.string.refresh_hidden)) {
+                // Off the screen the refresh comes from Android's job too, so "also while closed" goes with it.
+                SwitchRow(stringResource(R.string.refresh_hidden), stringResource(R.string.refresh_hidden_desc), s.autoRefreshHidden) {
+                    s.autoRefreshHidden = it; changed("autoRefreshHidden")
+                    if (it && !s.autoRefreshBackground) { s.autoRefreshBackground = true; changed("autoRefreshBackground") }
                 }
             }
             SwitchRow(stringResource(R.string.refresh_background), stringResource(R.string.refresh_background_desc), s.autoRefreshBackground) { s.autoRefreshBackground = it; changed("autoRefreshBackground") }

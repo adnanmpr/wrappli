@@ -6,4 +6,7 @@
     <string name="refresh_background">Ook als de app gesloten is</string>
     <string name="refresh_background_desc">Houdt je bij sommige sites ingelogd. Android staat het hoogstens eens per 15 minuten toe.</string>
     <string name="refresh_note_54">De pagina kan zichzelf om de paar seconden of minuten vernieuwen, ook als de app gesloten is (Instellingen, Gedrag).</string>
+    <string name="refresh_hidden">Alleen als de app niet in beeld is</string>
+    <string name="refresh_hidden_desc">De pagina laadt nooit opnieuw terwijl je kijkt. Hij ververst als je de app verlaat, zodat hij actueel is als je terugkomt.</string>
+    <string name="refresh_note_76">Automatisch verversen kan alleen als de app niet in beeld is, zodat de pagina nooit opnieuw laadt terwijl je kijkt (Instellingen, Gedrag).</string>
 </resources>

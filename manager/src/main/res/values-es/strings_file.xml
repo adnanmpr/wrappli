@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">Crear desde un archivo HTML…</string>
+    <string name="file_title">Archivo HTML</string>
+    <string name="file_replace">Reemplazar el archivo</string>
+    <string name="file_previous">Volver al archivo anterior</string>
+    <string name="file_previous_title">¿Volver al archivo anterior?</string>
+    <string name="file_previous_text">La app vuelve al archivo mostrado antes: %1$s. Lo que guardó la página se mantiene. El mismo botón trae de vuelta el archivo más nuevo.</string>
+    <string name="file_keeps_data">Una nueva versión del archivo conserva lo que guardó la página. El archivo anterior se guarda para poder volver a él.</string>
+    <string name="file_unreadable">No se pudo leer el archivo.</string>
+    <string name="file_too_big">El archivo es demasiado grande (más de 20 MB).</string>
+    <string name="file_newer">Volver al archivo más nuevo</string>
+    <string name="file_newer_title">¿Volver al archivo más nuevo?</string>
+    <string name="file_newer_text">La app vuelve a mostrar el archivo más nuevo: %1$s. Lo que guardó la página se mantiene.</string>
+    <string name="file_showing_older">Se muestra el archivo anterior. Un archivo nuevo cargado ahora conserva este como el anterior.</string>
+</resources>

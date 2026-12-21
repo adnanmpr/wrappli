@@ -61,6 +61,7 @@ interface AppSettingsState {
     var autoRefresh: Boolean
     var autoRefreshBackground: Boolean
     var autoRefreshSaver: Boolean
+    var autoRefreshHidden: Boolean
     var autoRefreshEvery: Int
     var readerLinks: Boolean
     var tvLinks: Boolean
@@ -122,6 +123,9 @@ class Draft(val inputUrl: String) : AppSettingsState {
     var redirectedAway by mutableStateOf(false)
     /** Came as a link someone shared ([ShareLink]). */
     var fromLink = false
+    /** Made from an HTML file ([ManagerController.startDraftFromFile]): its content and name. */
+    var htmlBytes: ByteArray? = null
+    var htmlName: String? = null
     var scriptAddresses: List<String> = emptyList()
     var addScripts by mutableStateOf(false)
     var scriptsLoading by mutableStateOf(false)
@@ -162,6 +166,7 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var autoRefresh by mutableStateOf(false)
     override var autoRefreshBackground by mutableStateOf(false)
     override var autoRefreshSaver by mutableStateOf(false)
+    override var autoRefreshHidden by mutableStateOf(false)
     override var autoRefreshEvery by mutableStateOf(60)
     override var readerLinks by mutableStateOf(true)
     override var tvLinks by mutableStateOf(true)
@@ -218,6 +223,7 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var autoRefresh by mutableStateOf(record.autoRefresh)
     override var autoRefreshBackground by mutableStateOf(record.autoRefreshBackground)
     override var autoRefreshSaver by mutableStateOf(record.autoRefreshSaver)
+    override var autoRefreshHidden by mutableStateOf(record.autoRefreshHidden)
     override var autoRefreshEvery by mutableStateOf(record.autoRefreshEvery)
     override var readerLinks by mutableStateOf(record.readerLinks)
     override var tvLinks by mutableStateOf(record.tvLinks)
@@ -272,6 +278,12 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
 /** "Update all" builds and installs this many apps at the same time. */
 private const val UPDATES_AT_ONCE = 3
 
+/** An install of "Update all", begun while Wrappli was not in front, that took longer than this was held by something (Play Protect's window): one at a time then. */
+private const val QUIET_INSTALL_MS = 8_000L
+
+/** Quick installs in a row before several go at once (owner, 2026-12-20). */
+private const val QUIET_BEFORE_MANY = 2
+
 /** Holds the manager's screen state and runs its actions. One per activity; the main screen's outlives it while "Update all" runs ([leave]). */
 class ManagerController(private val ctx: Context, private val scope: CoroutineScope) {
     val context: Context get() = ctx
@@ -316,6 +328,29 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     /** An app of this round went in without Android asking: the rest may go several at once. */
     private var passedQuietly = false
+    private var quietInstalls = 0
+
+    /** When Android was asked to install each app of "Update all", to tell a quiet install from one that waited. */
+    private val updateStarted = HashMap<String, Long>()
+
+    /** Wrappli's window has the focus: no window of another app (Play Protect, Android's question) is over it. */
+    private var focused = false
+
+    /** Apps of the trial whose install began while Wrappli was not in front: for them only the time tells. */
+    private val unseen = HashSet<String>()
+
+    /** A window came over Wrappli while an app of the trial was being installed. */
+    private var lostFocus = false
+
+    /**
+     * Wrappli's window got or lost the focus. While the first apps of "Update all" install (the trial), a window of
+     * another app over Wrappli means Android or Play Protect is asking about each install: the rest go one by one
+     * (owner, 2026-12-20). Leaving Wrappli counts the same: from then on it cannot see such windows.
+     */
+    fun windowFocus(has: Boolean) {
+        focused = has
+        if (!has && updating.isNotEmpty() && updateTotal > 0 && !passedQuietly) lostFocus = true
+    }
     /** More of Android's questions, for after the one on the screen. */
     private val confirmations = ArrayDeque<Pair<String?, Intent>>()
     private var confirmingPackage by mutableStateOf<String?>(null)
@@ -511,6 +546,46 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     // ---- new app ----
 
+    /**
+     * The new-app form for an HTML file (opened or shared with Wrappli, or picked in the form's menu). The file goes
+     * into the app; its name, icon and color come from the file itself. Nothing is fetched: it may not be online at all.
+     */
+    fun startFromFile(uri: Uri) {
+        scope.launch {
+            val read = withContext(Dispatchers.IO) {
+                runCatching {
+                    val cr = ctx.contentResolver
+                    val name = cr.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                        if (c.moveToFirst()) c.getString(0) else null
+                    } ?: uri.lastPathSegment ?: "page.html"
+                    val bytes = cr.openInputStream(uri)!!.use { it.readNBytes(LocalFiles.MAX_BYTES + 1) }
+                    name to bytes
+                }.getOrNull()
+            }
+            val (name, bytes) = read ?: run { message = ctx.getString(R.string.file_unreadable); return@launch }
+            if (bytes.size > LocalFiles.MAX_BYTES) { message = ctx.getString(R.string.file_too_big); return@launch }
+            val page = withContext(Dispatchers.Default) { LocalFiles.read(bytes, name) }
+            val d = Draft(page.startUrl)
+            d.htmlBytes = bytes
+            d.htmlName = name
+            d.blockAds = false
+            d.label = page.title
+            d.siteLabel = page.title
+            d.startUrl = page.startUrl
+            d.scope = page.startUrl
+            d.themeHex = page.themeColor?.let(CssColor::toHex).orEmpty()
+            d.siteTheme = page.themeColor
+            d.iconPng = page.iconPng
+            d.siteIconPng = page.iconPng
+            d.fetching = false
+            d.stage = 3
+            d.revealed = true
+            message = ""
+            draft = d
+            updateDraftPreview(d)
+        }
+    }
+
     /** An app someone shared as a link ([ShareLink]): the new-app form, with their settings. */
     fun startFromLink(link: String) {
         val r = ShareLink.read(link)
@@ -655,7 +730,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         // Another app of a site that already has one installed is a new copy (`.c2`, `.c3`…), not
         // a replacement: a second page of the same site used to overwrite the first app. A record
         // whose app is gone is made again under its own name (same data).
-        val base = PackageNames.forHost(start.host!!)
+        // An app made from a file: its name from its own private address (`<name>-<code>.file.wrappli.invalid`).
+        val base = PackageNames.forHost(if (d.htmlBytes != null) start.host!!.removeSuffix(LocalFiles.HOST_SUFFIX) else start.host!!)
         val taken = AppStore.all(ctx).map { it.packageName }.toSet()
         // A name is also taken by an app another Wrappli made (another phone's key restored, a test copy of Wrappli):
         // Android refuses an app signed with another key over it.
@@ -720,6 +796,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefresh = d.autoRefresh,
             autoRefreshBackground = d.autoRefreshBackground,
             autoRefreshSaver = d.autoRefreshSaver,
+            autoRefreshHidden = d.autoRefreshHidden,
             autoRefreshEvery = d.autoRefreshEvery,
             readerLinks = d.readerLinks,
             tvLinks = d.tvLinks,
@@ -741,7 +818,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             blockAds = d.blockAds,
             versionCode = (existing?.versionCode ?: 0) + 1,
             // Ask the app to send what the manager could not see: a site behind a VPN or login.
-            needsMetadata = d.fetchError != null || d.iconPng == null || d.redirectedAway,
+            needsMetadata = d.htmlBytes == null && (d.fetchError != null || d.iconPng == null || d.redirectedAway),
+            localFile = d.htmlName.takeIf { d.htmlBytes != null },
             // Not sure the page read was the site itself: its details are not taken as the site's. But
             // the icon used is remembered with its address, so a later report of the same icon is not
             // "new" and a different one is.
@@ -755,6 +833,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         creating = Creating(pkg, label, d.preview)
         unopened(pkg, true)
         if (d.addScripts) d.scripts.forEach { userScripts.add(pkg, it) }
+        d.htmlBytes?.let { AppStore.saveHtml(ctx, pkg, it, keepPrevious = false, name = d.htmlName ?: "page.html") }
         buildAndInstall(record, d.iconPng, siteIconPng = if (Field.ICON in overrides) d.siteIconPng else d.iconPng)
     }
 
@@ -1138,6 +1217,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefresh = e.autoRefresh,
             autoRefreshBackground = e.autoRefreshBackground,
             autoRefreshSaver = e.autoRefreshSaver,
+            autoRefreshHidden = e.autoRefreshHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
@@ -1240,6 +1320,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefresh = e.autoRefresh,
             autoRefreshBackground = e.autoRefreshBackground,
             autoRefreshSaver = e.autoRefreshSaver,
+            autoRefreshHidden = e.autoRefreshHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
@@ -1367,6 +1448,33 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         }
     }
 
+    /** A new version of the file an app was made from: the app is built with it, its data kept; the old one kept to go back to. */
+    fun replaceFile(r: AppRecord, uri: Uri) {
+        scope.launch {
+            val read = withContext(Dispatchers.IO) {
+                runCatching {
+                    val name = ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                        ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: r.localFile
+                    name to ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytes(LocalFiles.MAX_BYTES + 1) }
+                }.getOrNull()
+            }
+            val (name, bytes) = read ?: run { message = ctx.getString(R.string.file_unreadable); return@launch }
+            if (bytes.size > LocalFiles.MAX_BYTES) { message = ctx.getString(R.string.file_too_big); return@launch }
+            AppStore.saveHtml(ctx, r.packageName, bytes, keepPrevious = true, name = name ?: r.localFile ?: "page.html")
+            val next = r.copy(localFile = name ?: r.localFile, updatedAt = System.currentTimeMillis())
+            AppStore.save(ctx, next)
+            reinstall(next)
+        }
+    }
+
+    /** Back to the file before the last replacement (and again, to undo that). */
+    fun previousFile(r: AppRecord) {
+        val v = AppStore.swapHtml(ctx, r.packageName, r.localFile) ?: return
+        val next = r.copy(localFile = v.currentName, updatedAt = System.currentTimeMillis())
+        AppStore.save(ctx, next)
+        reinstall(next)
+    }
+
     fun reinstall(r: AppRecord) {
         if (!ensureInstallPermission { reinstall(r) }) return
         buildAndInstall(r.copy(versionCode = r.versionCode + 1, updatedAt = System.currentTimeMillis()), AppStore.icon(ctx, r.packageName))
@@ -1405,6 +1513,9 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         updating = emptySet()
         asksEveryTime = false
         passedQuietly = false
+        quietInstalls = 0
+        lostFocus = false
+        unseen.clear()
         confirmations.clear()
         onlyInstalled = installed
         continueUpdates()
@@ -1415,8 +1526,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
      * at once when asked to. Where Android asks the user about every update (before 12), one at a time.
      */
     private fun updateNext() {
-        // The first app alone: where Android asks about each update (a Samsung Fold froze with two at once), the
-        // questions come one by one. Several at once only after one went in without a question.
+        // One at a time at first: where Android asks about each update (a Samsung Fold froze with two at once), the
+        // questions come one by one. Several at once only after two went in quickly without a question.
         val most = if (asksEveryTime || !passedQuietly || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) 1 else UPDATES_AT_ONCE
         while (updating.size < most) {
             // As it is now: its settings may have changed while it waited.
@@ -1462,7 +1573,18 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 askNext()
             }
             is InstallEvent.Success -> {
-                if (updateTotal > 0 && !asksEveryTime) passedQuietly = true
+                // Quiet means quick too: Play Protect's "App scan recommended" (Samsung) is no question of the installer,
+                // it only holds the install until answered; several at once, its windows hid each other and
+                // installs were rejected (2026-12-20). An install that took long keeps "Update all" one by one.
+                val took = e.packageName?.let { updateStarted.remove(it) }?.let { android.os.SystemClock.elapsedRealtime() - it }
+                // The trial (the first apps, one at a time): a window over Wrappli during it, or, for an app whose
+                // install began while Wrappli was not in front, a long install, keeps the rest one by one.
+                if (updateTotal > 0 && !asksEveryTime && !passedQuietly) {
+                    val slow = e.packageName in unseen && (took == null || took > QUIET_INSTALL_MS)
+                    if (lostFocus || slow) asksEveryTime = true
+                    else if (++quietInstalls >= QUIET_BEFORE_MANY) passedQuietly = true
+                }
+                e.packageName?.let { unseen.remove(it) }
                 ended(e.packageName)
                 val pkg = e.packageName
                 outdated = outdated.filter { it.packageName != pkg }
@@ -1502,7 +1624,10 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             }
             is InstallEvent.Failure -> {
                 ended(e.packageName)
-                val cancelled = e.status == PackageInstaller.STATUS_FAILURE_ABORTED
+                e.packageName?.let { updateStarted.remove(it); unseen.remove(it) }
+                // A refusal by the user (or by Play Protect's window, closed) comes on some phones as a plain failure
+                // whose text says so: "INSTALL_FAILED_ABORTED: User rejected installing unknown source package" (Samsung).
+                val cancelled = e.status == PackageInstaller.STATUS_FAILURE_ABORTED || e.message.contains("INSTALL_FAILED_ABORTED")
                 val reason = if (cancelled) ctx.getString(R.string.inst_cancelled) else failureReason(e)
                 val made = creating?.takeIf { it.packageName == e.packageName }
                 if (made != null) {
@@ -1586,6 +1711,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                     messageOnIcon = true
                     creating?.takeIf { it.packageName == record.packageName }?.phase = Creating.Phase.INSTALLING
                     withContext(Dispatchers.IO) { Installer.install(ctx, apk, record.packageName) }
+                    // Timed from the request to Android, not from building it (owner, 2026-12-20).
+                    if (record.packageName in updating) {
+                        updateStarted[record.packageName] = android.os.SystemClock.elapsedRealtime()
+                        if (!focused) unseen += record.packageName
+                    }
                 }
             } catch (e: Exception) {
                 ended(record.packageName)

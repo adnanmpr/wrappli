@@ -22,7 +22,7 @@ class AppRecordJsonTest {
         iconCutout = IconCutout.AUTO, iconTint = 0xffaabbcc.toInt(), iconTintMode = IconTintMode.MULTIPLY,
         menuStyle = MenuStyle.NONE, desktop = true, plainHttp = PlainHttp.LOCAL, userAgentMode = UserAgents.MODE_CUSTOM,
         userAgentCustom = "Agent/1", blockedPermissions = setOf("camera", "location"), theme = "dark", darkenSites = true,
-        backgroundPlay = true, pictureInPicture = true, fullScreen = true, safeBrowsing = true, keepNavigationBar = true, readerAlways = true, readerLinks = false, tvLinks = false, clearOnOpen = true, autoRefresh = true, autoRefreshEvery = 300, autoRefreshBackground = true, autoRefreshSaver = true, cameraSpace = CameraSpace.PAGE, cameraSpaceTall = true, appLock = true, appLockAfter = 60, language = "de", headerShown = false, showAddress = true,
+        backgroundPlay = true, pictureInPicture = true, fullScreen = true, safeBrowsing = true, keepNavigationBar = true, readerAlways = true, readerLinks = false, tvLinks = false, clearOnOpen = true, autoRefresh = true, autoRefreshEvery = 300, autoRefreshBackground = true, autoRefreshSaver = true, autoRefreshHidden = true, cameraSpace = CameraSpace.PAGE, cameraSpaceTall = true, appLock = true, appLockAfter = 60, language = "de", headerShown = false, showAddress = true,
         pullAction = PullAction.READER, pullOn = false, blockAds = false,
         linkHandlers = listOf(LinkHandler("tg", "https://example.com/?l=%s")), extraHosts = listOf("ex.am"),
         linkPatterns = listOf(LinkPattern("tg://resolve?domain={}", "https://ex.am/{}")),

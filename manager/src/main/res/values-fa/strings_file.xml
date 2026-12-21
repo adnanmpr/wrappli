@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">ساختن از فایل HTML…</string>
+    <string name="file_title">فایل HTML</string>
+    <string name="file_replace">جایگزینی فایل</string>
+    <string name="file_previous">بازگشت به فایل قبلی</string>
+    <string name="file_previous_title">بازگشت به فایل قبلی؟</string>
+    <string name="file_previous_text">برنامه به فایلی که پیش‌تر نشان داده می‌شد برمی‌گردد: %1$s. آنچه صفحه ذخیره کرده می‌ماند. همین دکمه فایل جدیدتر را برمی‌گرداند.</string>
+    <string name="file_keeps_data">نسخهٔ تازهٔ فایل آنچه صفحه ذخیره کرده را نگه می‌دارد. فایل قبلی برای بازگشت نگه داشته می‌شود.</string>
+    <string name="file_unreadable">فایل خوانده نشد.</string>
+    <string name="file_too_big">فایل خیلی بزرگ است (بیش از ۲۰ مگابایت).</string>
+    <string name="file_newer">بازگشت به فایل جدیدتر</string>
+    <string name="file_newer_title">بازگشت به فایل جدیدتر؟</string>
+    <string name="file_newer_text">برنامه دوباره فایل جدیدتر را نشان می‌دهد: %1$s. آنچه صفحه ذخیره کرده می‌ماند.</string>
+    <string name="file_showing_older">فایل قبلی نمایش داده می‌شود. فایل تازه‌ای که اکنون بارگذاری شود این را به‌عنوان قبلی نگه می‌دارد.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_create">إنشاء من ملف HTML…</string>
+    <string name="file_title">ملف HTML</string>
+    <string name="file_replace">استبدال الملف</string>
+    <string name="file_previous">العودة إلى الملف السابق</string>
+    <string name="file_previous_title">العودة إلى الملف السابق؟</string>
+    <string name="file_previous_text">يعود التطبيق إلى الملف المعروض سابقًا: %1$s. ما حفظته الصفحة يبقى. الزر نفسه يعيد الملف الأحدث.</string>
+    <string name="file_keeps_data">الإصدار الجديد من الملف يحتفظ بما حفظته الصفحة. يُحتفظ بالملف السابق للعودة إليه.</string>
+    <string name="file_unreadable">تعذرت قراءة الملف.</string>
+    <string name="file_too_big">الملف كبير جدًا (أكثر من 20 ميغابايت).</string>
+    <string name="file_newer">العودة إلى الملف الأحدث</string>
+    <string name="file_newer_title">العودة إلى الملف الأحدث؟</string>
+    <string name="file_newer_text">يعرض التطبيق الملف الأحدث مرة أخرى: %1$s. ما حفظته الصفحة يبقى.</string>
+    <string name="file_showing_older">يُعرض الملف السابق. ملف جديد يُحمَّل الآن يحتفظ بهذا الملف كسابق.</string>
+</resources>

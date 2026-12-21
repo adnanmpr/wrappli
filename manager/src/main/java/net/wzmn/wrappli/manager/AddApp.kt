@@ -94,9 +94,17 @@ internal fun AddAppScreen(c: ManagerController, onBack: () -> Unit) {
         searching = false
     }
     fun go(url: String) { c.startDraft(url); onBack() }
+    // Quietly in the menu: most people make apps of sites (the owner, 2026-12-20).
+    val pickHtml = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) { c.startFromFile(uri); onBack() }
+    }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-        TopBar(stringResource(R.string.add_title), onBack)
+        TopBar(stringResource(R.string.add_title), onBack) { close ->
+            androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.file_create)) }, onClick = {
+                close(); pickHtml.launch(arrayOf("text/html", "application/xhtml+xml"))
+            })
+        }
         OutlinedTextField(
             value = text, onValueChange = { v ->
                 val spaced = v.endsWith(' ') && !text.endsWith(' ') && v.length > text.length

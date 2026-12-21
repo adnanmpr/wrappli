@@ -14,7 +14,8 @@ import android.webkit.CookieManager
 import android.webkit.WebView
 
 /**
- * Loads the page again by itself every so often, while the app is on the screen: for pages that do
+ * Loads the page again by itself every so often, while the app is on the screen (unless set to
+ * refresh only while it is not, [ShellConfig.autoRefreshHidden]): for pages that do
  * not update themselves (a dashboard, a queue number). Set in Wrappli; started and stopped from the
  * app's menu. It waits while the page is in use: touched or scrolled in the last seconds, text being
  * typed, something playing, or [busy] (a window, search or full screen over the page).
@@ -40,32 +41,50 @@ class AutoRefresh(
         next()
     }
 
-    fun onResume() { resumed = true; visible = true; next() }
+    fun onResume() { resumed = true; visible = true; live = this; next() }
 
-    fun onPause() { resumed = false; visible = false; main.removeCallbacks(tick) }
+    fun onPause() { resumed = false; visible = false; next() }
+
+    fun closed() { main.removeCallbacks(tick); if (live === this) live = null }
 
     /** The page was touched, or a key pressed. */
     fun onUsed() { used = SystemClock.elapsedRealtime() }
 
     fun onPageStarted() { loaded = SystemClock.elapsedRealtime(); next() }
 
+    /** Set to refresh only while the app is not on the screen: never under the user's eyes. */
+    private val hidden get() = config().autoRefreshHidden
+
+    /** Whether a refresh may happen now: on the screen, or (with [hidden]) only off it. */
+    private val now get() = isOn && hidden != resumed
+
     private fun next() {
         main.removeCallbacks(tick)
-        if (!resumed || !isOn) return
-        val due = maxOf(loaded + config().autoRefreshEvery * 1000L, used + QUIET_MS)
+        if (!now) return
+        val every = loaded + config().autoRefreshEvery * 1000L
+        val due = if (hidden) every else maxOf(every, used + QUIET_MS)
         main.postDelayed(tick, (due - SystemClock.elapsedRealtime()).coerceAtLeast(500))
+    }
+
+    /** Android's job in the background ([RefreshJob]) found this screen alive: its own page is loaded again too. */
+    internal fun fromJob() = main.post { if (now && hidden) reload() }
+
+    private fun reload() {
+        web.evaluateJavascript(IN_USE) { r ->
+            if (!now) return@evaluateJavascript
+            if (r == "true") main.postDelayed(tick, RETRY_MS)
+            else { loaded = SystemClock.elapsedRealtime(); beforeReload(); web.reload(); next() }
+        }
     }
 
     private val tick = object : Runnable {
         override fun run() {
-            if (!resumed || !isOn) return
-            if (SystemClock.elapsedRealtime() < used + QUIET_MS) { next(); return }
-            if (busy()) { main.postDelayed(this, RETRY_MS); return }
-            web.evaluateJavascript(IN_USE) { r ->
-                if (!resumed || !isOn) return@evaluateJavascript
-                if (r == "true") main.postDelayed(this, RETRY_MS)
-                else { loaded = SystemClock.elapsedRealtime(); beforeReload(); web.reload(); next() }
+            if (!now) return
+            if (!hidden) {
+                if (SystemClock.elapsedRealtime() < used + QUIET_MS) { next(); return }
+                if (busy()) { main.postDelayed(this, RETRY_MS); return }
             }
+            reload()
         }
     }
 
@@ -79,6 +98,9 @@ class AutoRefresh(
 
         /** The app is on the screen: no need for a refresh in the background. */
         @Volatile internal var visible = false
+
+        /** The app's screen, while it exists (for [RefreshJob]). */
+        @Volatile internal var live: AutoRefresh? = null
 
         private fun prefs(c: Context) = c.getSharedPreferences("wrappli", Context.MODE_PRIVATE)
 
@@ -124,6 +146,7 @@ class AutoRefresh(
 class RefreshJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         if (AutoRefresh.visible || !AutoRefresh.isOn(this, ShellConfig.load(this))) return false
+        AutoRefresh.live?.fromJob()
         BackgroundRead(applicationContext) {
             CookieManager.getInstance().flush()
             jobFinished(params, false)

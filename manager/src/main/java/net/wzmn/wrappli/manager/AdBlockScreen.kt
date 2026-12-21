@@ -1,5 +1,8 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package net.wzmn.wrappli.manager
 
+import androidx.compose.foundation.layout.FlowRow
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
@@ -108,7 +111,7 @@ internal fun AdBlockScreen(onBack: () -> Unit) {
                     val names = s.chosen.ifEmpty { AdBlock.defaults(s.catalog) }.sorted()
                     if (names.isNotEmpty()) Text(names.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 4.dp))
                     if (s.stale && s.updatedAt > 0) Text(stringResource(R.string.scr_adblock_stale), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(enabled = s.busy == null, onClick = { choosing = true }) { Text(stringResource(R.string.scr_adblock_choose_lists)) }
                         Button(enabled = s.busy == null, onClick = { AdBlock.update(ctx) }) { Text(stringResource(R.string.scr_adblock_update_now)) }
                     }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_note_77">Los gestores de contraseñas (Google, Samsung Pass, Bitwarden…) saben cuándo terminas de iniciar sesión y pueden ofrecer guardar la contraseña.</string>
+</resources>

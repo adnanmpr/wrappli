@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_note_77">密碼管理工具（Google、Samsung Pass、Bitwarden 等）會在你登入完成時收到通知，因此可以提示儲存密碼。</string>
+</resources>
