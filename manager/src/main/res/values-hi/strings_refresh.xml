@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">अपने-आप रीफ़्रेश</string>
-    <string name="refresh_auto_desc">ऐप खुला रहने पर पेज अपने-आप दोबारा लोड होता है। इसे ऐप के मेन्यू से रोका और शुरू किया जा सकता है।</string>
-    <string name="refresh_every">कितनी बार</string>
-    <string name="refresh_background">ऐप बंद होने पर भी</string>
-    <string name="refresh_background_desc">कुछ साइटों में आपको साइन इन रखता है। Android इसे ज़्यादा से ज़्यादा हर 15 मिनट में एक बार करने देता है।</string>
     <string name="refresh_note_54">पेज हर कुछ सेकंड या मिनट में अपने-आप रीफ़्रेश हो सकता है, ऐप बंद होने पर भी (सेटिंग, व्यवहार)।</string>
-    <string name="refresh_hidden">केवल जब ऐप स्क्रीन पर न हो</string>
-    <string name="refresh_hidden_desc">आप देख रहे हों तब पेज कभी दोबारा लोड नहीं होता। ऐप छोड़ने पर यह रीफ़्रेश होता है, ताकि लौटने पर नया रहे।</string>
     <string name="refresh_note_76">ऑटो रीफ़्रेश केवल तब चल सकता है जब ऐप स्क्रीन पर न हो, ताकि देखते समय पेज दोबारा लोड न हो (सेटिंग, व्यवहार)।</string>
 </resources>

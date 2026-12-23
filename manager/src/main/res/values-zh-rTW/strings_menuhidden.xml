@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">隱藏</string>
+    <string name="menu_hidden_detail">沒有列也沒有按鈕</string>
+    <string name="menu_hidden_pull">在頁面頂端下拉顯示標題列</string>
+    <string name="menu_hidden_tap">雙指輕觸顯示標題列</string>
+    <string name="menu_hidden_none">都不選：可長按應用程式圖示開啟設定。</string>
+    <string name="menuhidden_note_82">標題列隱藏：可選擇顯示方式——在頁面頂端下拉、雙指輕觸、兩者或都不（設定 → 畫面和選單）。</string>
+</resources>

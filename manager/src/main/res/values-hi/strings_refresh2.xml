@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">पेज अपने आप फिर से लोड होता है। ऐप के मेन्यू से इसे रोका जा सकता है।</string>
+    <string name="refresh_when">कब</string>
+    <string name="refresh_open">जब ऐप खुला हो</string>
+    <string name="refresh_open_detail">सिर्फ़ जब आप उसे देख रहे हों।</string>
+    <string name="refresh_away">जब ऐप बैकग्राउंड में हो</string>
+    <string name="refresh_away_detail">आपके देखते समय कभी नहीं, ताकि लौटने पर पेज ताज़ा हो।</string>
+    <string name="refresh_always">हमेशा</string>
+    <string name="refresh_always_detail">खुला होने पर भी और बैकग्राउंड में भी।</string>
+    <string name="refresh_every_label">हर</string>
+    <string name="refresh_seconds">सेकंड</string>
+    <string name="refresh_minutes">मिनट</string>
+    <string name="refresh_hours">घंटे</string>
+    <string name="refresh_too_short">कम से कम 10 सेकंड</string>
+    <string name="refresh_android_min">बैकग्राउंड में Android अधिकतम हर 15 मिनट में एक बार रीफ़्रेश करता है।</string>
+    <string name="refresh_saver">बैटरी सेवर में भी</string>
+    <string name="refresh_saver_desc">ज़्यादा बैटरी खर्च होती है।</string>
+</resources>

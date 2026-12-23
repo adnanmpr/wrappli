@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Links para outros sites</string>
+    <string name="links_other_sites_browser">Abrir no navegador</string>
+    <string name="links_other_sites_browser_desc">Um link para outro site tocado abre no navegador em vez de no app, a menos que outro app do telefone o abra. O login por outro site continua no app.</string>
+    <string name="incognito_title">Modo anônimo</string>
+    <string name="incognito_desc">Nada do que o site guarda sobrevive à visita: logins, cookies, dados salvos e o cache são apagados quando o app é fechado.</string>
+    <string name="incognito_on_title">Ativar o modo anônimo?</string>
+    <string name="incognito_on_text">Os logins do app e tudo o que o site salvou nele serão apagados na próxima vez que o app for fechado ou aberto.</string>
+    <string name="incognito_turn_on">Ativar</string>
+    <string name="links_note_84">Links para outros sites podem abrir no navegador em vez de no app (Configurações → Tratamento de links).</string>
+    <string name="incognito_note_85">Modo anônimo: logins, cookies e tudo o que o site salvou são apagados quando o app é fechado (Configurações → Privacidade e permissões).</string>
+    <string name="header_note_86">Barra de cabeçalho exibida: um toque na página ou arrastar para cima a oculta; puxar para baixo de novo a mantém.</string>
+    <string name="pull_note_87">Puxar no topo da página (barra de título ou atualizar) só começa num toque novo com a página já no topo; rolar até ao topo já não o ativa.</string>
+</resources>

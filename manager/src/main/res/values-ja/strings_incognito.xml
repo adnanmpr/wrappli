@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">他のサイトへのリンク</string>
+    <string name="links_other_sites_browser">ブラウザで開く</string>
+    <string name="links_other_sites_browser_desc">タップした他のサイトへのリンクは、スマートフォンの別のアプリが開く場合を除き、アプリではなくブラウザで開きます。他のサイト経由のログインはアプリ内のままです。</string>
+    <string name="incognito_title">シークレット モード</string>
+    <string name="incognito_desc">サイトが保存したものは訪問後に残りません。アプリを閉じるとログイン、Cookie、保存データ、キャッシュが削除されます。</string>
+    <string name="incognito_on_title">シークレット モードをオンにしますか？</string>
+    <string name="incognito_on_text">アプリのログインとサイトがアプリ内に保存したものはすべて、次にアプリを閉じるか開いたときに削除されます。</string>
+    <string name="incognito_turn_on">オンにする</string>
+    <string name="links_note_84">他のサイトへのリンクをアプリではなくブラウザで開けるようになりました（設定 → リンクの処理）。</string>
+    <string name="incognito_note_85">シークレット モード: アプリを閉じるとログイン、Cookie、サイトが保存したものがすべて削除されます（設定 → プライバシーと権限）。</string>
+    <string name="header_note_86">表示したヘッダー バー: ページをタップするか上にドラッグすると隠れ、もう一度下に引くと表示されたままです。</string>
+    <string name="pull_note_87">ページ上端での引き下げ(ヘッダーバーや再読み込み)は、ページがすでに上端にある状態で始めた新しいタッチでのみ始まります。上端までのスクロールでは始まりません。</string>
+</resources>

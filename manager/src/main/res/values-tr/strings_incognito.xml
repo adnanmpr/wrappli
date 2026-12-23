@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Diğer sitelere bağlantılar</string>
+    <string name="links_other_sites_browser">Tarayıcıda aç</string>
+    <string name="links_other_sites_browser_desc">Dokunulan başka bir siteye bağlantı, telefondaki başka bir uygulama açmadıkça uygulama yerine tarayıcınızda açılır. Başka bir site üzerinden oturum açma uygulamada kalır.</string>
+    <string name="incognito_title">Gizli mod</string>
+    <string name="incognito_desc">Sitenin sakladığı hiçbir şey ziyaretten sonra kalmaz: uygulama kapatıldığında oturumlar, çerezler, kayıtlı veriler ve önbellek silinir.</string>
+    <string name="incognito_on_title">Gizli mod açılsın mı?</string>
+    <string name="incognito_on_text">Uygulamanın oturumları ve sitenin içine kaydettiği her şey, uygulama bir sonraki kapatılışında veya açılışında silinecek.</string>
+    <string name="incognito_turn_on">Aç</string>
+    <string name="links_note_84">Diğer sitelere bağlantılar uygulama yerine tarayıcınızda açılabilir (Ayarlar → Bağlantı işleme).</string>
+    <string name="incognito_note_85">Gizli mod: uygulama kapatıldığında oturumlar, çerezler ve sitenin kaydettiği her şey silinir (Ayarlar → Gizlilik ve izinler).</string>
+    <string name="header_note_86">Gösterilen başlık çubuğu: sayfaya dokunmak veya yukarı sürüklemek onu gizler, yeniden aşağı çekmek onu tutar.</string>
+    <string name="pull_note_87">Sayfanın üstünde çekme (başlık çubuğu veya yenileme) yalnızca sayfa zaten en üstteyken yeni bir dokunuşla başlar; en üste kaydırmak artık onu başlatmaz.</string>
+</resources>

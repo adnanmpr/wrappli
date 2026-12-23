@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">يحدّث الصفحة</string>
     <string name="main_screen_header">شريط العنوان</string>
     <string name="main_screen_button">زر القائمة</string>
-    <string name="main_screen_full_nav">ملء الشاشة مع شريط التنقل</string>
-    <string name="main_screen_full">ملء الشاشة</string>
     <string name="main_screen_header_detail">اسم التطبيق وقائمته فوق الصفحة</string>
     <string name="main_screen_button_detail">زر قائمة دائري على حافة الصفحة</string>
-    <string name="main_screen_full_nav_detail">شريط الحالة مخفي وشريط التنقل ظاهر، فلا تُظهر إيماءة الرجوع الأشرطة من جديد؛ مع زر القائمة الدائري</string>
-    <string name="main_screen_full_detail">أشرطة Android مخفية أيضًا (اسحب من الحافة لإظهارها)؛ مع زر القائمة الدائري</string>
-    <string name="main_screen">الشاشة</string>
     <string name="main_perm_camera">الكاميرا</string>
     <string name="main_perm_microphone">الميكروفون</string>
     <string name="main_perm_location">الموقع</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">ما يفعله السحب للأسفل</string>
     <string name="main_greyed_out">رمادي</string>
     <string name="main_show_address">إظهار العنوان</string>
-    <string name="main_show_address_desc">يعرض شريط العنوان عنوان الصفحة بدلًا من عنوانها النصي</string>
     <string name="main_darken_sites">تعتيم المواقع التي ليس لها تصميم داكن</string>
     <string name="main_darken_sites_desc">عندما يكون التطبيق داكنًا، تُعتَّم المواقع التي ليس لها مظهر داكن خاص بها</string>
     <string name="main_bg_play">مواصلة التشغيل في الخلفية</string>

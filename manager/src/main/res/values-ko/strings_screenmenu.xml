@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">화면 및 메뉴</string>
+    <string name="screen_menu">메뉴</string>
+    <string name="bars_title">시스템 바</string>
+    <string name="bars_shown">표시</string>
+    <string name="bars_shown_detail">상태 표시줄과 탐색 메뉴</string>
+    <string name="bars_status">상태 표시줄 숨김</string>
+    <string name="bars_status_detail">탐색 메뉴는 남아 있어 뒤로 제스처로 바가 다시 나타나지 않음</string>
+    <string name="bars_none">둘 다 숨김</string>
+    <string name="bars_none_detail">전체 화면: 가장자리에서 스와이프하면 표시</string>
+    <string name="address_under">헤더 바의 앱 이름 아래에 페이지 주소</string>
+    <string name="screen_note_79">메뉴와 시스템 바를 따로 선택할 수 있습니다: 전체 화면에서도 헤더 바나 두 손가락 탭 사용 가능(설정 → 화면 및 메뉴).</string>
+    <string name="linecolor_note_80">로딩 줄과 당겨서 새로고침 화살표가 앱 색상으로 표시됩니다. 아래 페이지와 색이 비슷하면 더 진하거나 밝게 바뀝니다.</string>
+</resources>

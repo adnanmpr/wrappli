@@ -70,7 +70,7 @@ open class MainActivity : Activity(), PageFeatures {
     private val loading by lazy {
         android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
-            progressTintList = android.content.res.ColorStateList.valueOf(midAccent())
+            progressTintList = android.content.res.ColorStateList.valueOf(appColor)
             progressBackgroundTintList = android.content.res.ColorStateList.valueOf(0)
             visibility = android.view.View.GONE
         }
@@ -93,8 +93,18 @@ open class MainActivity : Activity(), PageFeatures {
     /** On a TV: when Back was last pressed with nowhere left to go back to. */
     private var backToLeave = 0L
     private var headerShown = true
-    /** The header bar is on screen: chosen, and the app not set to full screen (which has the menu button). */
-    private val showHeader get() = headerShown && !config.fullScreen
+    /** The header bar is on screen (also with the system bars hidden: the menu and the bars are separate choices). */
+    private val showHeader get() = headerShown
+    /** No bar and no button: a quick two-finger tap brings the header bar over the page ([TwoFingerTap]). */
+    private val tapMode get() = (config.headerTap || config.headerPull || config.menuHidden) && !headerShown
+    /** The ways the hidden bar comes (two-finger tap, pull down), as when the screen was made. */
+    private var overlayWays = 0
+    private val ways get() = (if (config.headerTap) 1 else 0) or (if (config.headerPull) 2 else 0)
+    /** The header bar was placed over the page (tap mode) when the screen was made; a change of mode makes the screen again. */
+    private var overlayHeader = false
+    private var twoTap: TwoFingerTap? = null
+    /** The header bar is over the page now. */
+    private var headerOut = false
     /** What the page plays now (audible), for the "now playing" card and the floating window. */
     private var media: MediaWatch.State? = null
     private val mediaWatch = MediaWatch({ at, inPage -> if (floats && (inPage || fullscreen.isOn)) floating?.show(at) }) { s -> onMedia(s) }
@@ -163,7 +173,8 @@ open class MainActivity : Activity(), PageFeatures {
             setOnRefreshListener {
                 if (pullAction() == ShellConfig.PULL_READER) { isRefreshing = false; onPageMenu(R.string.reader_view) } else web.reload()
             }
-            setColorSchemeColors(midAccent())
+            // The arrow in the app's color, readable on the circle (light gray).
+            setColorSchemeColors(LineColor.readable(appColor, 0xfffafafa.toInt()))
             isEnabled = pullAction() != ShellConfig.PULL_NONE
         }
         // "Show address" moved to the settings screen; it stays in the menu only when Wrappli is
@@ -210,12 +221,13 @@ open class MainActivity : Activity(), PageFeatures {
         }
         val refreshToggle = HeaderBar.Toggle(PageMenu.AUTO_REFRESH, { autoRefresh.isOn }) { on -> autoRefresh.setOn(on) }
         val remoteToggle = HeaderBar.Toggle(PageMenu.TV_LINKS, { tv?.links == true }) { on -> tv?.links = on; keepInWrappli("tvLinks", on) }
-        val toggles = { listOfNotNull(remoteToggle.takeIf { tv != null }, refreshToggle.takeIf { config.autoRefresh }, headerToggle.takeIf { !config.fullScreen }, fullToggle.takeIf { !localToggles }, pullToggle(), adsToggle.takeIf { AdBlocker.available || !localToggles }, desktopToggle.takeIf { !localToggles && !config.localFile }) }
+        val toggles = { listOfNotNull(remoteToggle.takeIf { tv != null }, refreshToggle.takeIf { config.autoRefresh }, headerToggle, fullToggle.takeIf { !localToggles }, pullToggle(), adsToggle.takeIf { AdBlocker.available || !localToggles }, desktopToggle.takeIf { !localToggles && !config.localFile }) }
         // The site's main color, else its background color, so the bar matches the page.
         val h = HeaderBar(this, config.name, barColor, ::onPageMenu, toggles, config.showAddress, addressInMenu = localToggles,
             lead = ::menuLead)
         h.topItems = ::topItems
-        column.addView(h.view, LinearLayout.LayoutParams(MATCH_PARENT, (64 * resources.displayMetrics.density).toInt()))
+        overlayHeader = tapMode
+        if (!overlayHeader) column.addView(h.view, LinearLayout.LayoutParams(MATCH_PARENT, (64 * resources.displayMetrics.density).toInt()))
         header = h
         h.canGoForward = { (popups.webView ?: web).canGoForward() }
         h.quick = ::quickShare
@@ -223,7 +235,9 @@ open class MainActivity : Activity(), PageFeatures {
         val pageBox = FrameLayout(this)
         refresh.addView(web, android.view.ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         pageBox.addView(refresh, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        pageBox.addView(loading, FrameLayout.LayoutParams(MATCH_PARENT, (3 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+        pageBox.addView(loading, FrameLayout.LayoutParams(MATCH_PARENT, (4 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+        // Over everything else in the page's box (the opening cover, the header bar over the page): it was hidden under them.
+        loading.elevation = 12 * resources.displayMetrics.density
         autoRefresh = AutoRefresh(this, web, { config }, busy = { fullscreen.isOn || findOpen || popups.isOpen || errors.isShown }, beforeReload = { autoReader.onReload() })
         AutoRefresh.schedule(this, config)
         autoReader = AutoReader(this, pageBox, web, { config.readerAlways }, { config.readerLinks }, REQUEST_READER)
@@ -238,7 +252,7 @@ open class MainActivity : Activity(), PageFeatures {
         // Only when the app opens: a screen made again (settings changed in Wrappli, the language) keeps its page, and
         // covered it in the site's color until the page drew again.
         if (savedInstanceState == null) {
-            cover = LoadingCover(this, web, config, withIcon = !isWindow, midAccent()) { errors.isShown || popups.isOpen || findOpen }
+            cover = LoadingCover(this, web, config, withIcon = !isWindow, appColor) { errors.isShown || popups.isOpen || findOpen }
             pageBox.addView(cover, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         }
         // Opened from Wrappli's list: Android lets only the home screen choose how another app opens, but an app may choose
@@ -266,7 +280,30 @@ open class MainActivity : Activity(), PageFeatures {
         tab = t
         scrollWatch = ScrollWatch { up -> t.onScroll(up); cameraStrip.sampleSoon() }
         h.view.visibility = if (showHeader) android.view.View.VISIBLE else android.view.View.GONE
-        t.setActive(!showHeader)
+        t.setActive(!showHeader && !overlayHeader)
+        if (overlayHeader) {
+            // Over the page, not above it: it comes and goes without moving the page.
+            h.view.elevation = 8 * resources.displayMetrics.density
+            pageBox.addView(h.view, FrameLayout.LayoutParams(MATCH_PARENT, (64 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+            overlayWays = ways
+            if (config.headerTap) twoTap = TwoFingerTap(TwoFingerTap.slopOf(this), ::passTouch) { showOverlayHeader() }
+            if (config.headerPull) {
+                refresh.headerPull = HeaderPull()
+                // The refresh comes only after the bar is all out: its circle starts from under the bar, not behind it.
+                val d = resources.displayMetrics.density
+                refresh.setProgressViewOffset(false, ((64 - 40) * d).toInt(), ((64 + 64) * d).toInt())
+            }
+            // Once for each way: nothing on the screen says how to reach the menu.
+            val (told, hint) = when {
+                config.headerPull -> "toldHeaderPull" to R.string.header_pull_hint
+                config.headerTap -> "toldHeaderTap" to R.string.header_tap_hint
+                else -> "toldHeaderNone" to R.string.header_none_hint
+            }
+            if (!prefs.getBoolean(told, false)) {
+                prefs.edit().putBoolean(told, true).apply()
+                Toast.makeText(this, hint, Toast.LENGTH_LONG).show()
+            }
+        }
         column.addView(pageBox, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         root.addView(column, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.setOnApplyWindowInsetsListener { v, insets -> applyInsets(v, insets) }
@@ -312,7 +349,7 @@ open class MainActivity : Activity(), PageFeatures {
             sslError = { v, h, e, host -> problems.onSslError(v, h, e, host) },
             pullToRefresh = { pullAction() == ShellConfig.PULL_REFRESH },
             onNavigated = { v, url -> noteKind(v); if (findOpen) find.onNavigated(v, url) },
-            otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel) },
+            otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel, toBrowser = config.otherSitesBrowser) },
             showMenu = { anchor ->
                 // The same menu as the main page, without the switches that change the main screen (header bar, address, pull…).
                 PageMenuPopup(this).show(anchor, PageMenu.rows(menuLead()), isOn = { false }, alignEnd = true, top = topItems(), enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
@@ -327,6 +364,8 @@ open class MainActivity : Activity(), PageFeatures {
             popups.webView?.let(AdBlocker::install)
         }
 
+        // Incognito: a new run starts with nothing the sites kept.
+        if (savedInstanceState == null && !isWindow && config.incognito) Incognito.wipe(web)
         signInAsked = savedInstanceState?.getString(KEY_SIGN_IN)?.let(Uri::parse)
         if (this is SignInActivity) {
             // Open to other apps: only for one made by the same Wrappli, and only at this app's own site.
@@ -618,7 +657,9 @@ open class MainActivity : Activity(), PageFeatures {
 
             override fun onProgressChanged(view: WebView, newProgress: Int) {
                 loading.progress = newProgress
-                loading.visibility = if (newProgress in 1..99) android.view.View.VISIBLE else android.view.View.GONE
+                val show = newProgress in 1..99
+                if (show && loading.visibility != android.view.View.VISIBLE) tintLoading()
+                loading.visibility = if (show) android.view.View.VISIBLE else android.view.View.GONE
             }
 
             override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
@@ -716,8 +757,26 @@ open class MainActivity : Activity(), PageFeatures {
     /** What holds the page up, or null: nothing any more. False: nothing here to say it on. */
     fun sayLoading(text: String?): Boolean = cover?.say(text) == true
 
-    private fun midAccent(): Int =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getColor(android.R.color.system_accent1_500) else 0xff6750a4.toInt()
+    /**
+     * The loading line in the app's color, made darker or lighter when the top of the page under it is too
+     * close; read when the line shows and once more a moment later (the new page may have painted by then).
+     */
+    private fun tintLoading() {
+        val app = appColor
+        val read = {
+            LineColor.sampleTop(this, web, (4 * resources.displayMetrics.density).toInt()) { under ->
+                loading.progressTintList = android.content.res.ColorStateList.valueOf(LineColor.readable(app, under))
+            }
+        }
+        read()
+        web.removeCallbacks(tintAgain)
+        tintAgain = Runnable { if (loading.visibility == android.view.View.VISIBLE) read() }
+        web.postDelayed(tintAgain, 700)
+    }
+    private var tintAgain = Runnable {}
+
+    /** The color of the loading signs: the site's, else its icon's main color (the phone's accent color has nothing to do with the app). */
+    private val appColor by lazy { config.themeColor?.let { it or 0xff000000.toInt() } ?: LineColor.ofIcon(this) }
 
     /** Forward only when the page (the pop-up's, when one is open) has somewhere to go. */
     /** The first rows of every page menu ([PageMenu.rows]). */
@@ -891,6 +950,9 @@ open class MainActivity : Activity(), PageFeatures {
     private fun setHeaderShown(on: Boolean) {
         headerShown = on
         getSharedPreferences("wrappli", MODE_PRIVATE).edit().putBoolean(KEY_HEADER, on).apply()
+        // Into or out of tap mode: the bar moves between above the page and over it.
+        if (tapMode != overlayHeader || (overlayHeader && ways != overlayWays)) { recreate(); return }
+        headerOut = false
         header?.view?.visibility = if (showHeader) android.view.View.VISIBLE else android.view.View.GONE
         updateMenuTab()
     }
@@ -899,6 +961,8 @@ open class MainActivity : Activity(), PageFeatures {
     private fun applyScreen() {
         useCutout()
         if (!fullscreen.isOn) fullscreen.setBars(visible = !config.fullScreen, keepNavigation = config.keepNavigationBar)
+        if (tapMode != overlayHeader || (overlayHeader && ways != overlayWays)) { recreate(); return }
+        headerOut = false
         header?.view?.visibility = if (showHeader) android.view.View.VISIBLE else android.view.View.GONE
         updateMenuTab()
         window.decorView.requestApplyInsets()
@@ -1082,7 +1146,7 @@ open class MainActivity : Activity(), PageFeatures {
                     if (isOwnSignIn(url)) return signInElsewhere(url, request.hasGesture())
                     // A tapped link to another site that an app on the phone opens: ask (OtherApps).
                     if (!request.hasGesture() || staysHere(url)) return false
-                    return otherApps.handle(url, pageHost, stay = { view.loadUrl(url.toString()) })
+                    return otherApps.handle(url, pageHost, stay = { view.loadUrl(url.toString()) }, toBrowser = config.otherSitesBrowser)
                 }
                 // Cleartext is not allowed; try the same page over https.
                 // Plain http: as is where the app allows unencrypted connections; otherwise its
@@ -1091,7 +1155,7 @@ open class MainActivity : Activity(), PageFeatures {
                     if (problems.httpAllowed(url)) return false
                     // A listed site, or one an app opens, is asked about by its secure address.
                     val safe = url.buildUpon().scheme("https").build()
-                    if (request.hasGesture() && !staysHere(safe) && otherApps.handle(safe, pageHost, stay = { upgradedFrom = url; view.loadUrl(safe.toString()) })) return true
+                    if (request.hasGesture() && !staysHere(safe) && otherApps.handle(safe, pageHost, stay = { upgradedFrom = url; view.loadUrl(safe.toString()) }, toBrowser = config.otherSitesBrowser)) return true
                     upgradedFrom = url
                     // Not from inside this callback: WebView crashes (native CHECK) when a new
                     // load starts while it is still deciding about this one (an http link on a home dashboard).
@@ -1259,7 +1323,7 @@ open class MainActivity : Activity(), PageFeatures {
     private fun updateBackCallback() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val dispatcher = onBackInvokedDispatcher
-        if (fullscreen.isOn || findOpen || web.canGoBack() || popups.isOpen || TvRemote.isTv(this)) {
+        if (fullscreen.isOn || findOpen || headerOut || web.canGoBack() || popups.isOpen || TvRemote.isTv(this)) {
             if (backCallback == null) {
                 backCallback = OnBackInvokedCallback { goBack() }.also {
                     dispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, it)
@@ -1272,7 +1336,8 @@ open class MainActivity : Activity(), PageFeatures {
     }
 
     private fun goBack() {
-        if (fullscreen.isOn) fullscreen.hide()
+        if (headerOut) hideOverlayHeader()
+        else if (fullscreen.isOn) fullscreen.hide()
         else if (findOpen) find.close()
         else if (!popups.back()) { if (web.canGoBack()) web.goBack() else leaveOnSecondBack() }
         updateBackCallback()
@@ -1304,18 +1369,113 @@ open class MainActivity : Activity(), PageFeatures {
 
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
         autoRefresh.onUsed()
+        if (overlayHeader && !fullscreen.isOn) {
+            // A touch on the page while the bar is out still reaches the page. A tap, or a drag any way but down, hides
+            // the bar; a drag down (pulling again) keeps it (owner, 2026-12-22; before, any touch hid it).
+            if (headerOut) headerTouch(event)
+            if (!headerOut && twoTap?.onTouch(event) == true) return true
+        }
         return super.dispatchTouchEvent(event)
+    }
+
+    private fun passTouch(e: android.view.MotionEvent) = super.dispatchTouchEvent(e)
+
+    /** Where a touch on the page began while the bar was out; NaN when it is decided (or began on the bar). */
+    private var headerTouchX = Float.NaN
+    private var headerTouchY = Float.NaN
+
+    private fun headerTouch(e: android.view.MotionEvent) {
+        when (e.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> if (onHeader(e)) headerTouchX = Float.NaN else { headerTouchX = e.rawX; headerTouchY = e.rawY }
+            android.view.MotionEvent.ACTION_MOVE -> if (!headerTouchX.isNaN()) {
+                val dx = e.rawX - headerTouchX
+                val dy = e.rawY - headerTouchY
+                val slop = android.view.ViewConfiguration.get(this).scaledTouchSlop
+                if (dx * dx + dy * dy > slop * slop) {
+                    headerTouchX = Float.NaN
+                    if (!(dy > 0 && dy >= kotlin.math.abs(dx))) hideOverlayHeader()
+                }
+            }
+            android.view.MotionEvent.ACTION_UP -> if (!headerTouchX.isNaN()) { headerTouchX = Float.NaN; hideOverlayHeader() }
+            android.view.MotionEvent.ACTION_POINTER_DOWN, android.view.MotionEvent.ACTION_CANCEL -> headerTouchX = Float.NaN
+        }
+    }
+
+    private fun onHeader(e: android.view.MotionEvent): Boolean {
+        val r = android.graphics.Rect()
+        return header?.view?.getGlobalVisibleRect(r) == true && r.contains(e.rawX.toInt(), e.rawY.toInt())
+    }
+
+    /** Tap mode: the header bar slides down over the page. */
+    private fun showOverlayHeader() {
+        val v = header?.view ?: return
+        headerOut = true
+        v.animate().cancel()
+        // From where a pull left it peeking, else from above the screen.
+        if (v.visibility != android.view.View.VISIBLE) v.translationY = -(64 * resources.displayMetrics.density)
+        v.visibility = android.view.View.VISIBLE
+        v.animate().translationY(0f).setDuration(180).setInterpolator(android.view.animation.DecelerateInterpolator()).setUpdateListener { placeLoading() }.start()
+        // The strip beside the camera takes the color under it: now the bar's.
+        cameraStrip.sampleSoon()
+        updateBackCallback()
+    }
+
+    /** …and slides up again. */
+    private fun hideOverlayHeader() {
+        val v = header?.view ?: return
+        if (!headerOut) return
+        headerOut = false
+        v.animate().cancel()
+        v.animate().translationY(-v.height.toFloat()).setDuration(160).setInterpolator(android.view.animation.AccelerateInterpolator()).setUpdateListener { placeLoading() }
+            .withEndAction { if (!headerOut) v.visibility = android.view.View.GONE; placeLoading() }.start()
+        cameraStrip.sampleSoon()
+        updateBackCallback()
+    }
+
+    /** The loading line just under the header bar while that bar is over the page (it would cover the line). */
+    private fun placeLoading() {
+        val v = header?.view
+        loading.translationY = if (overlayHeader && v != null && v.visibility == android.view.View.VISIBLE) (v.translationY + v.height).coerceAtLeast(0f) else 0f
+    }
+
+    /** The header bar following a pull at the top of the page ([PageRefreshLayout.headerPull]). */
+    private inner class HeaderPull : PageRefreshLayout.HeaderPull {
+        override val isOut get() = headerOut
+        override val isSettled get() = headerOut && header?.view?.translationY == 0f
+        override fun peek(fraction: Float) {
+            val v = header?.view ?: return
+            if (headerOut) return
+            v.animate().cancel()
+            if (fraction <= 0f) {
+                // Let go before the bar came: it slides back up.
+                if (v.visibility == android.view.View.VISIBLE)
+                    v.animate().translationY(-v.height.toFloat()).setDuration(120).setUpdateListener { placeLoading() }.withEndAction { if (!headerOut) v.visibility = android.view.View.GONE; placeLoading() }.start()
+                return
+            }
+            val h = if (v.height > 0) v.height.toFloat() else 64 * resources.displayMetrics.density
+            v.visibility = android.view.View.VISIBLE
+            v.translationY = -h * (1f - fraction)
+            placeLoading()
+        }
+
+        override fun reveal(on: Boolean) {
+            if (on) showOverlayHeader() else if (headerOut) {
+                headerOut = false
+                cameraStrip.sampleSoon()
+                updateBackCallback()
+            }
+        }
     }
 
     /** The page menu, from the header bar's ⋮ or the round button (the remote's menu key). */
     private fun openMenu() {
-        if (showHeader) header?.openMenu() else tab?.view?.performClick()
+        if (overlayHeader) { showOverlayHeader(); header?.openMenu() } else if (showHeader) header?.openMenu() else tab?.view?.performClick()
     }
 
     @Deprecated("Used only below Android 13")
     override fun onBackPressed() {
         if (AppLock.isCovered(this)) { moveTaskToBack(true); return }
-        if (fullscreen.isOn || findOpen || popups.isOpen || web.canGoBack() || TvRemote.isTv(this)) goBack() else @Suppress("DEPRECATION") super.onBackPressed()
+        if (fullscreen.isOn || findOpen || headerOut || popups.isOpen || web.canGoBack() || TvRemote.isTv(this)) goBack() else @Suppress("DEPRECATION") super.onBackPressed()
     }
 
     // ---- long press on a link or an image: a menu, as in a browser ----
@@ -1369,6 +1529,7 @@ open class MainActivity : Activity(), PageFeatures {
 
     override fun onPause() {
         autoRefresh.onPause()
+        twoTap?.reset()
         // With background play the page keeps running (and playing) when the app is left; in the
         // floating window it goes on too.
         // About to float: Android may say so only after this. If it does not, onStop stops it.
@@ -1525,7 +1686,7 @@ open class MainActivity : Activity(), PageFeatures {
 
     /** The floating menu button: only without the header bar, and never over a full-screen video or in the small window. */
     private fun updateMenuTab() {
-        tab?.setActive(!showHeader && !fullscreen.isOn && !isInPictureInPictureMode)
+        tab?.setActive(!showHeader && !overlayHeader && !fullscreen.isOn && !isInPictureInPictureMode)
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: android.content.res.Configuration) {
@@ -1546,6 +1707,7 @@ open class MainActivity : Activity(), PageFeatures {
         if (WebPush.openWindow == ::openFromServiceWorker) WebPush.openWindow = null
         if (MediaService.isOf(this)) MediaService.stop(this)
         if (isFinishing) KeptPage.closed(web)
+        if (isFinishing && !isWindow && config.incognito) Incognito.wipe(web)
         popups.close()
         updates.close()
         AfterUpdate.closed(web)

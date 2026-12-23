@@ -46,6 +46,7 @@ object AppFactory {
         context.assets.open(TEMPLATE_ASSET).use { input -> template.outputStream().use { input.copyTo(it) } }
 
         val config = config(context, record)
+        val icon = iconPng?.let { Icons.launcherIcon(it, record.iconMaskable, record.effectiveIconBackground, record.iconShape, record.iconBackground != null, record.iconScale, record.iconCutout, record.iconTint, record.iconTintMode) }
         val spec = ShellSpec(
             packageName = record.packageName,
             label = record.label,
@@ -56,11 +57,30 @@ object AppFactory {
             extraHosts = record.filterHosts,
             cleartext = record.plainHttp != PlainHttp.OFF,
             assets = record.localFile?.let { AppStore.html(context, record.packageName) }?.let { mapOf("site/index.html" to it) }.orEmpty(),
-            icon = iconPng?.let { Icons.launcherIcon(it, record.iconMaskable, record.effectiveIconBackground, record.iconShape, record.iconBackground != null, record.iconScale, record.iconCutout, record.iconTint, record.iconTintMode) },
+            icon = icon,
+            splashIconBackground = icon?.let { solidColor(it.backgroundPng) },
         )
         val out = File(dir, "${record.packageName}.apk")
         try { ApkEngine.build(template, spec, KeyRepository.getOrCreate(context), out) } finally { template.delete() }
         return out
+    }
+
+    /**
+     * The icon background's color when it is one color, for Android's opening screen: told it, Android shows the whole icon
+     * there. Left to itself it drops a background near the screen's color (a dark red on the dark screen) and shows the bare logo.
+     * A picture as background (several colors) is drawn whole anyway; a see-through one is left as it is.
+     */
+    private fun solidColor(png: ByteArray): Int? {
+        val bmp = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size) ?: return null
+        val n = 24
+        val small = android.graphics.Bitmap.createScaledBitmap(bmp, n, n, true)
+        val px = IntArray(n * n).also { small.getPixels(it, 0, n, 0, 0, n, n) }
+        if (small !== bmp) small.recycle()
+        bmp.recycle()
+        val first = px[n * n / 2]
+        if (first ushr 24 < 250) return null
+        fun near(c: Int) = c ushr 24 >= 250 && listOf(16, 8, 0).all { sh -> kotlin.math.abs((c shr sh and 255) - (first shr sh and 255)) <= 12 }
+        return if (px.all(::near)) first or 0xff000000.toInt() else null
     }
 
     /** The app's settings, as written into its `assets/wrapp.json`. */
@@ -92,11 +112,16 @@ object AppFactory {
         "autoRefreshBackground" to record.autoRefreshBackground,
         "autoRefreshSaver" to record.autoRefreshSaver,
         "autoRefreshHidden" to record.autoRefreshHidden,
+        "headerTap" to record.headerTap,
+        "headerPull" to record.headerPull,
+        "menuHidden" to record.menuHidden,
         "localFile" to (record.localFile != null),
         "autoRefreshEvery" to record.autoRefreshEvery,
         "readerLinks" to record.readerLinks,
         "tvLinks" to record.tvLinks,
         "clearOnOpen" to record.clearOnOpen,
+        "otherSitesBrowser" to record.otherSitesBrowser,
+        "incognito" to record.incognito,
         "offlineCopy" to record.offlineCopy,
         "offlineOnly" to record.offlineOnly,
         "cameraSpace" to record.cameraSpace,

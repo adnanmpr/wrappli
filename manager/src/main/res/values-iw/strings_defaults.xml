@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">הגדרות ברירת מחדל לאפליקציות</string>
+    <string name="def_summary">לאפליקציות חדשות, ולהחלה על האפליקציות הקיימות</string>
+    <string name="def_note">אפליקציות חדשות מתחילות עם ההגדרות האלה. את מה שמשנים כאן אפשר אחר כך להחיל על האפליקציות הקיימות.</string>
+    <string name="def_changes">שינויים: %d</string>
+    <string name="def_review">סקירה והחלה</string>
+    <string name="def_ext_summary">פעילים באפליקציות חדשות: %d</string>
+    <string name="def_ext_note">תוספים שמופעלים כאן יהיו פעילים בכל אפליקציה חדשה.</string>
+    <string name="def_ext_none">עוד לא נוספו תוספים ל-Wrappli.</string>
+    <string name="def_on">פועל</string>
+    <string name="def_off">כבוי</string>
+    <string name="def_apply_title">החלה על האפליקציות</string>
+    <string name="def_apply">החלה</string>
+    <string name="def_applied">הוחל על %d אפליקציות</string>
+    <string name="def_apply_to">החלה על…</string>
+    <string name="def_to_all">כל האפליקציות (%d)</string>
+    <string name="def_to_some">בחירת אפליקציות…</string>
+    <string name="def_to_new">רק אפליקציות חדשות</string>
+    <string name="def_reset">איפוס האפליקציות לברירות המחדל</string>
+    <string name="def_choose_title">בחירת אפליקציות</string>
+    <string name="def_mode_all_warn">כל ההגדרות שבמסך הזה יוחלפו באפליקציות שנבחרו, גם מה שהוגדר לאפליקציה מסוימת.</string>
+    <string name="def_discard_title">לבטל את השינויים?</string>
+    <string name="def_discard_text">ברירות המחדל יחזרו למה שהיו לפני השינויים האלה. האפליקציות שלך לא ישתנו.</string>
+    <string name="def_discard">ביטול השינויים</string>
+    <string name="def_discard_back">חזרה</string>
+</resources>

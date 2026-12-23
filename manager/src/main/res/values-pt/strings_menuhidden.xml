@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Oculta</string>
+    <string name="menu_hidden_detail">Sem barra nem botão</string>
+    <string name="menu_hidden_pull">Puxar para baixo no topo da página mostra a barra</string>
+    <string name="menu_hidden_tap">Tocar com dois dedos mostra a barra</string>
+    <string name="menu_hidden_none">Nenhum: as configurações do app continuam acessíveis tocando e segurando o ícone.</string>
+    <string name="menuhidden_note_82">Barra superior oculta: escolha como ela aparece, puxando para baixo no topo da página, tocando com dois dedos, ambos ou nenhum (Configurações → Tela e menu).</string>
+</resources>

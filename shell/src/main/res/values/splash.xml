@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the icon on Android's opening screen (12+). Transparent = Android decides (it drops a one-color icon
+         background near the screen's color). Wrappli writes each app's icon background color here, so the whole icon shows. -->
+    <color name="splash_icon_background">#00000000</color>
+</resources>

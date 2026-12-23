@@ -56,7 +56,7 @@ object ShareLink {
         "iconBackground", "iconShape", "iconScale", "iconCutout", "iconTint", "iconTintMode",
         "desktop", "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
         "backgroundPlay", "pictureInPicture", "fullScreen", "safeBrowsing", "keepNavigationBar",
-        "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshHidden",
+        "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "otherSitesBrowser", "incognito", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "screen2",
         "cameraSpace", "cameraSpaceTall", "headerShown", "showAddress", "pullAction", "pullOn", "blockAds",
         "userHosts",
     )
@@ -81,6 +81,8 @@ object ShareLink {
             // The very picture this app has: read from outside, a site often gives another one or none.
             r.site.iconUrl?.takeIf(::isIconAddress)?.let { put("icon", it); if (r.iconMaskable && !ownPicture) put("iconMaskable", true) }
             if (scripts.isNotEmpty()) put("scripts", scripts)
+            // Full screen with the menu chosen apart from it: without this a receiver takes it as from before (round button).
+            if (r.fullScreen) put("screen2", true)
         }
         return PAGE + "#" + Base64.getUrlEncoder().withoutPadding().encodeToString(Json.write(mapOf("v" to 1) + m + more).toByteArray())
     }
@@ -164,7 +166,8 @@ object ShareLink {
         d.fullScreen = r.fullScreen; d.safeBrowsing = r.safeBrowsing; d.keepNavigationBar = r.keepNavigationBar
         d.readerAlways = r.readerAlways; d.readerLinks = r.readerLinks; d.tvLinks = r.tvLinks
         d.clearOnOpen = r.clearOnOpen
-        d.autoRefresh = r.autoRefresh; d.autoRefreshEvery = r.autoRefreshEvery; d.autoRefreshBackground = r.autoRefreshBackground; d.autoRefreshHidden = r.autoRefreshHidden
+        d.otherSitesBrowser = r.otherSitesBrowser; d.incognito = r.incognito
+        d.autoRefresh = r.autoRefresh; d.autoRefreshEvery = r.autoRefreshEvery; d.autoRefreshBackground = r.autoRefreshBackground; d.autoRefreshHidden = r.autoRefreshHidden; d.headerTap = r.headerTap; d.headerPull = r.headerPull; d.menuHidden = r.menuHidden
         d.cameraSpace = r.cameraSpace; d.cameraSpaceTall = r.cameraSpaceTall
         r.headerShown?.let { d.headerShown = it }
         r.showAddress?.let { d.showAddress = it }

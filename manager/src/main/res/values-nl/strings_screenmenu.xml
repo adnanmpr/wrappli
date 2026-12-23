@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Scherm en menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Systeembalken</string>
+    <string name="bars_shown">Zichtbaar</string>
+    <string name="bars_shown_detail">Statusbalk en navigatiebalk</string>
+    <string name="bars_status">Statusbalk verborgen</string>
+    <string name="bars_status_detail">De navigatiebalk blijft, zodat het teruggebaar de balken niet terugbrengt</string>
+    <string name="bars_none">Beide verborgen</string>
+    <string name="bars_none_detail">Volledig scherm: veeg vanaf de rand om ze te zien</string>
+    <string name="address_under">Het adres van de pagina onder de app-naam in de kopbalk</string>
+    <string name="screen_note_79">Menu en systeembalken zijn nu aparte keuzes: de kopbalk of tikken met twee vingers ook in volledig scherm (Instellingen → Scherm en menu).</string>
+    <string name="linecolor_note_80">De laadlijn en de pijl van omlaag trekken om te vernieuwen hebben de kleur van de app, donkerder of lichter als de pagina eronder te veel lijkt.</string>
+</resources>

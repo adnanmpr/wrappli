@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">صفحه و منو</string>
+    <string name="screen_menu">منو</string>
+    <string name="bars_title">نوارهای سیستم</string>
+    <string name="bars_shown">نمایش داده می‌شوند</string>
+    <string name="bars_shown_detail">نوار وضعیت و نوار پیمایش</string>
+    <string name="bars_status">نوار وضعیت پنهان</string>
+    <string name="bars_status_detail">نوار پیمایش می‌ماند تا اشارهٔ برگشت نوارها را برنگرداند</string>
+    <string name="bars_none">هر دو پنهان</string>
+    <string name="bars_none_detail">تمام‌صفحه: برای دیدنشان از لبه بکشید</string>
+    <string name="address_under">نشانی صفحه زیر نام برنامه در نوار بالا</string>
+    <string name="screen_note_79">منو و نوارهای سیستم اکنون دو انتخاب جدا هستند: نوار بالا یا ضربهٔ دو انگشتی در تمام‌صفحه هم (تنظیمات ← صفحه و منو).</string>
+    <string name="linecolor_note_80">خط بارگذاری و فلش کشیدن برای تازه‌سازی به رنگ برنامه‌اند؛ اگر صفحهٔ زیرشان هم‌رنگ باشد، تیره‌تر یا روشن‌تر.</string>
+</resources>

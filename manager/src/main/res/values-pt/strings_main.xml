@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Atualiza a página</string>
     <string name="main_screen_header">Barra de cabeçalho</string>
     <string name="main_screen_button">Botão de menu</string>
-    <string name="main_screen_full_nav">Tela cheia com barra de navegação</string>
-    <string name="main_screen_full">Tela cheia</string>
     <string name="main_screen_header_detail">O nome e o menu do app acima da página</string>
     <string name="main_screen_button_detail">Um botão de menu redondo na borda da página</string>
-    <string name="main_screen_full_nav_detail">Barra de status oculta e barra de navegação mantida, para que o gesto de voltar não traga as barras de volta; o botão de menu redondo</string>
-    <string name="main_screen_full_detail">As barras do Android também ficam ocultas (deslize a partir da borda para vê-las); o botão de menu redondo</string>
-    <string name="main_screen">Tela</string>
     <string name="main_perm_camera">Câmera</string>
     <string name="main_perm_microphone">Microfone</string>
     <string name="main_perm_location">Localização</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">O que arrastar para baixo faz</string>
     <string name="main_greyed_out">Esmaecido</string>
     <string name="main_show_address">Mostrar o endereço</string>
-    <string name="main_show_address_desc">A barra de cabeçalho mostra o endereço da página em vez do título</string>
     <string name="main_darken_sites">Escurecer sites sem design escuro</string>
     <string name="main_darken_sites_desc">Quando o app está escuro, os sites sem aparência escura própria são escurecidos</string>
     <string name="main_bg_play">Continuar reproduzindo em segundo plano</string>

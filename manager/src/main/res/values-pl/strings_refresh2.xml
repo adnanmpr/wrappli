@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Strona sama się przeładowuje. Można to wstrzymać w menu aplikacji.</string>
+    <string name="refresh_when">Kiedy</string>
+    <string name="refresh_open">Gdy aplikacja jest otwarta</string>
+    <string name="refresh_open_detail">Tylko gdy na nią patrzysz.</string>
+    <string name="refresh_away">Gdy aplikacja działa w tle</string>
+    <string name="refresh_away_detail">Nigdy gdy patrzysz, więc po powrocie strona jest aktualna.</string>
+    <string name="refresh_always">Zawsze</string>
+    <string name="refresh_always_detail">Gdy otwarta i w tle.</string>
+    <string name="refresh_every_label">Co</string>
+    <string name="refresh_seconds">sekundy</string>
+    <string name="refresh_minutes">minuty</string>
+    <string name="refresh_hours">godziny</string>
+    <string name="refresh_too_short">Co najmniej 10 sekund</string>
+    <string name="refresh_android_min">W tle Android odświeża najwyżej raz na 15 minut.</string>
+    <string name="refresh_saver">Także w oszczędzaniu baterii</string>
+    <string name="refresh_saver_desc">Zużywa więcej baterii.</string>
+</resources>

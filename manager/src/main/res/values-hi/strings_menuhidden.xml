@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">छिपा</string>
+    <string name="menu_hidden_detail">न बार, न बटन</string>
+    <string name="menu_hidden_pull">पेज के ऊपर नीचे खींचने से बार दिखता है</string>
+    <string name="menu_hidden_tap">दो उंगलियों से टैप करने पर बार दिखता है</string>
+    <string name="menu_hidden_none">कोई नहीं: ऐप की सेटिंग्स उसके आइकन को देर तक दबाकर मिलेंगी।</string>
+    <string name="menuhidden_note_82">हेडर बार छिपा: चुनें कि वह कैसे आए — पेज के ऊपर नीचे खींचकर, दो उंगलियों से टैप करके, दोनों या कोई नहीं (सेटिंग्स → स्क्रीन और मेन्यू)।</string>
+</resources>

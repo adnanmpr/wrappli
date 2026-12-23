@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Links naar andere sites</string>
+    <string name="links_other_sites_browser">Openen in de browser</string>
+    <string name="links_other_sites_browser_desc">Een aangetikte link naar een andere site opent in je browser in plaats van in de app, tenzij een andere app op de telefoon hem opent. Inloggen via een andere site blijft in de app.</string>
+    <string name="incognito_title">Incognito</string>
+    <string name="incognito_desc">Niets van wat de site bewaart blijft na het bezoek: aanmeldingen, cookies, opgeslagen gegevens en de cache worden gewist als de app sluit.</string>
+    <string name="incognito_on_title">Incognito aanzetten?</string>
+    <string name="incognito_on_text">De aanmeldingen van de app en alles wat de site erin heeft opgeslagen worden gewist zodra de app de volgende keer sluit of opent.</string>
+    <string name="incognito_turn_on">Aanzetten</string>
+    <string name="links_note_84">Links naar andere sites kunnen in je browser openen in plaats van in de app (Instellingen → Linkafhandeling).</string>
+    <string name="incognito_note_85">Incognito: aanmeldingen, cookies en alles wat de site heeft opgeslagen worden gewist als de app sluit (Instellingen → Privacy en machtigingen).</string>
+    <string name="header_note_86">Getoonde kopbalk: tikken op de pagina of omhoog slepen verbergt hem, nogmaals omlaag trekken houdt hem.</string>
+    <string name="pull_note_87">Trekken bovenaan de pagina (kopbalk of vernieuwen) begint alleen met een nieuwe aanraking als de pagina al bovenaan is; omhoog scrollen tot bovenaan start het niet meer.</string>
+</resources>

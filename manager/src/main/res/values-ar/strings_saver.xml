@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">السماح بالتحديث في وضع توفير البطارية</string>
-    <string name="saver_refresh_desc">يستهلك المزيد من البطارية. يجب السماح لـ Wrappli بالعمل في الخلفية.</string>
     <string name="saver_refresh_allow">السماح لـ Wrappli بالعمل في الخلفية</string>
     <string name="saver_note_58">يمكن أن يعمل التحديث التلقائي والتطبيق مغلق حتى عند تشغيل توفير شحن البطارية (متوقف حتى تشغّله: الإعدادات، السلوك).</string>
 </resources>

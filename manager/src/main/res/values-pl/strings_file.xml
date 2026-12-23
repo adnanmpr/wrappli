@@ -8,7 +8,7 @@
     <string name="file_previous_text">Aplikacja wraca do pliku wyświetlanego wcześniej: %1$s. To, co strona zapisała, zostaje. Ten sam przycisk przywraca nowszy plik.</string>
     <string name="file_keeps_data">Nowa wersja pliku zachowuje to, co strona zapisała. Poprzedni plik jest przechowywany, by można było do niego wrócić.</string>
     <string name="file_unreadable">Nie można odczytać pliku.</string>
-    <string name="file_too_big">Plik jest za duży (ponad 20 MB).</string>
+    <string name="file_too_big">Plik jest za duży (ponad 50 MB).</string>
     <string name="file_newer">Wróć do nowszego pliku</string>
     <string name="file_newer_title">Wrócić do nowszego pliku?</string>
     <string name="file_newer_text">Aplikacja znów pokazuje nowszy plik: %1$s. To, co strona zapisała, zostaje.</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Màn hình và menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Thanh hệ thống</string>
+    <string name="bars_shown">Hiện</string>
+    <string name="bars_shown_detail">Thanh trạng thái và thanh điều hướng</string>
+    <string name="bars_status">Ẩn thanh trạng thái</string>
+    <string name="bars_status_detail">Thanh điều hướng vẫn còn, nên cử chỉ quay lại không làm hiện lại các thanh</string>
+    <string name="bars_none">Ẩn cả hai</string>
+    <string name="bars_none_detail">Toàn màn hình: vuốt từ cạnh để xem</string>
+    <string name="address_under">Địa chỉ trang dưới tên ứng dụng trên thanh tiêu đề</string>
+    <string name="screen_note_79">Menu và thanh hệ thống giờ là hai lựa chọn riêng: thanh tiêu đề hoặc chạm hai ngón cả khi toàn màn hình (Cài đặt → Màn hình và menu).</string>
+    <string name="linecolor_note_80">Vạch tải và mũi tên kéo để làm mới có màu của ứng dụng, đậm hoặc nhạt hơn khi trang bên dưới có màu quá gần.</string>
+</resources>

@@ -30,6 +30,11 @@ class ShellSpec(
     val cleartext: Boolean = false,
     /** More files for `assets/` (path inside it → bytes): an app made from an HTML file carries the file. */
     val assets: Map<String, ByteArray> = emptyMap(),
+    /**
+     * Color behind the icon on Android's opening screen (12+), ARGB; null leaves the template's (transparent: Android
+     * then drops a one-color icon background that is near the screen's color, showing only the logo).
+     */
+    val splashIconBackground: Int? = null,
 )
 
 /** The two layers of an adaptive icon, as PNG files of 432×432 pixels (108dp at xxxhdpi). */
@@ -60,6 +65,7 @@ object ApkEngine {
     const val ICON_FOREGROUND = "ic_launcher_foreground"
     const val ICON_BACKGROUND = "ic_launcher_background"
     const val MIN_SDK = 29
+    const val SPLASH_ICON_BACKGROUND = "splash_icon_background"
 
     fun build(template: File, spec: ShellSpec, key: SigningKey, out: File) {
         val unsigned = File(out.parentFile, out.name + ".unsigned")
@@ -92,6 +98,11 @@ object ApkEngine {
                 val open = resourcePaths(table, "xml", SECURITY_CLEARTEXT).single()
                 val bytes = zip.getInputStream(zip.getEntry(open)).readBytes()
                 for (path in resourcePaths(table, "xml", SECURITY_CONFIG)) replacements[path] = bytes
+            }
+            spec.splashIconBackground?.let { color ->
+                val entry = table.getLocalResource("color", SPLASH_ICON_BACKGROUND) ?: error("template has no color/$SPLASH_ICON_BACKGROUND")
+                for (e in entry.iterator().asSequence().toList()) e.setValueAsRaw(ValueType.COLOR_ARGB8, color)
+                replacements[TABLE_ENTRY] = table.bytes
             }
             out.outputStream().buffered().use { os ->
                 AlignedZipWriter(os).use { writer ->

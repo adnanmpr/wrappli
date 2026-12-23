@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Hidden</string>
+    <string name="menu_hidden_detail">No bar or button</string>
+    <string name="menu_hidden_pull">Pull down at the top of the page shows the bar</string>
+    <string name="menu_hidden_tap">Two-finger tap shows the bar</string>
+    <string name="menu_hidden_none">Neither: the app\'s settings stay reachable with a long press on its icon.</string>
+    <string name="menuhidden_note_82">Header bar hidden: choose how it comes, with a pull down at the top of the page, a two-finger tap, both or neither (Settings → Screen and menu).</string>
+</resources>

@@ -8,7 +8,7 @@
     <string name="file_previous_text">The app goes back to the file shown before: %1$s. What the page saved stays. The same button brings the newer file back.</string>
     <string name="file_keeps_data">A new version of the file keeps what the page saved. The file before it is kept, to go back to.</string>
     <string name="file_unreadable">Could not read the file.</string>
-    <string name="file_too_big">The file is too large (over 20 MB).</string>
+    <string name="file_too_big">The file is too large (over 50 MB).</string>
     <string name="file_newer">Return to the newer file</string>
     <string name="file_newer_title">Return to the newer file?</string>
     <string name="file_newer_text">The app shows the newer file again: %1$s. What the page saved stays.</string>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">允許在省電模式下重新整理</string>
-    <string name="saver_refresh_desc">會消耗更多電量。需要允許 Wrappli 在背景執行。</string>
     <string name="saver_refresh_allow">允許 Wrappli 在背景執行</string>
     <string name="saver_note_58">應用程式關閉時的自動重新整理在省電模式下也可以運作（預設關閉：設定、行為）。</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">螢幕和選單</string>
+    <string name="screen_menu">選單</string>
+    <string name="bars_title">系統列</string>
+    <string name="bars_shown">顯示</string>
+    <string name="bars_shown_detail">狀態列和導覽列</string>
+    <string name="bars_status">隱藏狀態列</string>
+    <string name="bars_status_detail">保留導覽列，返回手勢不會讓列重新出現</string>
+    <string name="bars_none">全部隱藏</string>
+    <string name="bars_none_detail">全螢幕：從邊緣滑動即可看到</string>
+    <string name="address_under">在標題列中應用程式名稱下方顯示頁面網址</string>
+    <string name="screen_note_79">選單和系統列現在分開選擇：全螢幕時也可使用標題列或雙指輕觸（設定 → 螢幕和選單）。</string>
+    <string name="linecolor_note_80">載入條和下拉重新整理箭頭使用應用程式的顏色；下方頁面顏色太接近時會自動加深或調淡。</string>
+</resources>

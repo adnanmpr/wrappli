@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">自動重新整理</string>
-    <string name="refresh_auto_desc">應用程式開啟時，網頁會自動重新載入。可在應用程式選單中停止和開始。</string>
-    <string name="refresh_every">間隔</string>
-    <string name="refresh_background">應用程式關閉時也重新整理</string>
-    <string name="refresh_background_desc">可在某些網站保持登入。Android 最多允許每 15 分鐘一次。</string>
     <string name="refresh_note_54">網頁可以每隔幾秒或幾分鐘自動重新整理，應用程式關閉時也可以（設定、行為）。</string>
-    <string name="refresh_hidden">僅在應用程式不在螢幕上時</string>
-    <string name="refresh_hidden_desc">查看時頁面絕不會重新載入。離開應用程式時重新整理，回來時已是最新。</string>
     <string name="refresh_note_76">自動重新整理可設為僅在應用程式不在螢幕上時進行，查看時頁面不會重新載入（設定，行為）。</string>
 </resources>

@@ -8,17 +8,24 @@ import net.wzmn.wrappli.webmanifest.LocalPage
  * never changes, so what the page saves stays across updates of the file.
  */
 object LocalFiles {
-    const val MAX_BYTES = 20 * 1024 * 1024
+    const val MAX_BYTES = 50 * 1024 * 1024
     const val HOST_SUFFIX = ".wrappli.invalid"
     private const val FILE_HOST = ".file$HOST_SUFFIX"
 
     class Page(val title: String, val startUrl: String, val themeColor: Int?, val iconPng: ByteArray?)
 
     fun read(bytes: ByteArray, fileName: String): Page {
-        val p = runCatching { LocalPage.read(bytes.decodeToString()) }.getOrNull()
+        val p = runCatching { LocalPage.read(head(bytes)) }.getOrNull()
         val title = p?.title ?: fileName.substringBeforeLast('.').ifEmpty { fileName }
         val icon = p?.iconDataUrls?.firstNotNullOfOrNull(::decode) ?: letter(title, p?.themeColor)
         return Page(title, newAddress(title), p?.themeColor, icon)
+    }
+
+    /** Name, color and icon are in the page's head: a large file (pictures, data) is not parsed whole. */
+    private fun head(bytes: ByteArray): String {
+        val text = bytes.decodeToString(0, minOf(bytes.size, 4 * 1024 * 1024))
+        val end = Regex("</head\\s*>", RegexOption.IGNORE_CASE).find(text)?.range?.last ?: return text
+        return text.substring(0, end + 1)
     }
 
     /** Whether [url] is such an app's own address. */

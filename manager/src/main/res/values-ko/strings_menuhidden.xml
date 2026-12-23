@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">숨김</string>
+    <string name="menu_hidden_detail">바와 버튼 없음</string>
+    <string name="menu_hidden_pull">페이지 맨 위에서 아래로 당기면 바 표시</string>
+    <string name="menu_hidden_tap">두 손가락 탭으로 바 표시</string>
+    <string name="menu_hidden_none">둘 다 끔: 앱 설정은 아이콘을 길게 눌러 열 수 있습니다.</string>
+    <string name="menuhidden_note_82">헤더 바 숨김: 나타나는 방법을 고르세요. 페이지 맨 위에서 아래로 당기기, 두 손가락 탭, 둘 다 또는 없음(설정 → 화면 및 메뉴).</string>
+</resources>

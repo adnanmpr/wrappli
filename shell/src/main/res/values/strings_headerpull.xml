@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="header_pull_hint">Pull down at the top to show the menu</string>
+</resources>

@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">自动刷新</string>
-    <string name="refresh_auto_desc">应用打开时，网页会自动重新加载。可在应用菜单中停止和开始。</string>
-    <string name="refresh_every">间隔</string>
-    <string name="refresh_background">应用关闭时也刷新</string>
-    <string name="refresh_background_desc">可在某些网站保持登录。Android 最多允许每 15 分钟一次。</string>
     <string name="refresh_note_54">网页可以每隔几秒或几分钟自动刷新，应用关闭时也可以（设置、行为）。</string>
-    <string name="refresh_hidden">仅在应用不在屏幕上时</string>
-    <string name="refresh_hidden_desc">查看时页面绝不会重新加载。离开应用时刷新，回来时已是最新。</string>
     <string name="refresh_note_76">自动刷新可设为仅在应用不在屏幕上时进行，查看时页面不会重新加载（设置，行为）。</string>
 </resources>

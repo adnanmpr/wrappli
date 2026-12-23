@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">非表示</string>
+    <string name="menu_hidden_detail">バーもボタンもなし</string>
+    <string name="menu_hidden_pull">ページの一番上で下に引くとバーを表示</string>
+    <string name="menu_hidden_tap">2本指タップでバーを表示</string>
+    <string name="menu_hidden_none">どちらもなし: アプリの設定はアイコンの長押しで開けます。</string>
+    <string name="menuhidden_note_82">ヘッダーバー非表示: 表示方法を選べます。ページの一番上で下に引く、2本指タップ、両方、またはなし（設定 → 画面とメニュー）。</string>
+</resources>

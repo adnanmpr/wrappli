@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">לאפשר רענון במצב חיסכון בסוללה</string>
-    <string name="saver_refresh_desc">צורך יותר סוללה. צריך לאשר ל-Wrappli לפעול ברקע.</string>
     <string name="saver_refresh_allow">לאשר ל-Wrappli לפעול ברקע</string>
     <string name="saver_note_58">רענון אוטומטי כשהאפליקציה סגורה יכול לעבוד גם כשחיסכון בסוללה פועל (כבוי עד שמדליקים: הגדרות, התנהגות).</string>
 </resources>

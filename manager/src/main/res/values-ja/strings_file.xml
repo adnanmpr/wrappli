@@ -8,7 +8,7 @@
     <string name="file_previous_text">アプリは前に表示していたファイルに戻ります：%1$s。ページが保存したデータは残ります。同じボタンで新しいファイルに戻せます。</string>
     <string name="file_keeps_data">新しいバージョンのファイルでも、ページが保存したデータは残ります。以前のファイルは戻せるように保管されます。</string>
     <string name="file_unreadable">ファイルを読み込めませんでした。</string>
-    <string name="file_too_big">ファイルが大きすぎます（20 MB 超）。</string>
+    <string name="file_too_big">ファイルが大きすぎます（50 MB 超）。</string>
     <string name="file_newer">新しいファイルに戻す</string>
     <string name="file_newer_title">新しいファイルに戻しますか？</string>
     <string name="file_newer_text">アプリは新しいファイルを再び表示します：%1$s。ページが保存したデータは残ります。</string>

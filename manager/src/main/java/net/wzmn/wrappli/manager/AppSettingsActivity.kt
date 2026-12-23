@@ -39,6 +39,15 @@ class AppSettingsActivity : ComponentActivity() {
 
     private var controller: ManagerController? = null
 
+    /**
+     * Opened from an app with a language of its own: its settings in that language, not Wrappli's (owner,
+     * 2026-12-22: a Hebrew LinkedIn app showed English settings). Null: Wrappli's.
+     */
+    private var appResources: android.content.res.Resources? = null
+    private var appConfig: android.content.res.Configuration? = null
+
+    override fun getResources(): android.content.res.Resources = appResources ?: super.getResources()
+
     override fun onResume() {
         super.onResume()
         controller?.installPermissionBack()
@@ -52,6 +61,12 @@ class AppSettingsActivity : ComponentActivity() {
         val record = pkg?.let { AppStore.get(this, it) }
         if (pkg == null || record == null) { finish(); return }
         val url = intent.getStringExtra(EXTRA_URL)
+        if (record.language.isNotEmpty()) {
+            val conf = android.content.res.Configuration(super.getResources().configuration)
+            conf.setLocales(android.os.LocaleList(java.util.Locale.forLanguageTag(record.language)))
+            appConfig = conf
+            appResources = createConfigurationContext(conf).resources
+        }
         val fromAdBlock = intent.getBooleanExtra(EXTRA_AD_BLOCK, false)
         AdBlockNav.open = fromAdBlock
         val controller = ManagerController(applicationContext, lifecycleScope)
@@ -59,7 +74,7 @@ class AppSettingsActivity : ComponentActivity() {
         controller.refresh()
         controller.startEdit(record)
 
-        setContent {
+        setContent { AppLanguage(appConfig) {
             val ctx = LocalContext.current
             WrappliTheme(colorScheme = appColors(ctx, ThemeSetting.isDark())) {
                 Surface(Modifier.fillMaxSize()) {
@@ -74,10 +89,19 @@ class AppSettingsActivity : ComponentActivity() {
                         }
                     }
                     val e = controller.edit
-                    if (AdBlockNav.open) {
+                    val motion = androidx.compose.runtime.remember { Motion.on() }
+                    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+                    // Wrappli's ad blocking over the settings (from Privacy): the same slide as between the settings' pages.
+                    androidx.compose.animation.AnimatedContent(AdBlockNav.open, transitionSpec = { sharedAxis(targetState, motion, rtl) }, label = "adBlock") { adBlock ->
+                    if (adBlock) {
                         AdBlockScreen { if (fromAdBlock) finish() else AdBlockNav.open = false }
                     } else if (e != null) {
-                        EditScreen(controller, e, openOn = intent.getStringExtra(EXTRA_PAGE), onBack = ::finish)
+                        EditScreen(controller, e, openOn = intent.getStringExtra(EXTRA_PAGE), onBack = ::finish, onOpenWrappli = {
+                            startActivity(android.content.Intent(this@AppSettingsActivity, MainActivity::class.java)
+                                .setAction(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                            finish()
+                        })
                     } else if (controller.busy) {
                         // Saved what needs the app built again: wait for the install, then the app opens.
                         Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
@@ -87,8 +111,21 @@ class AppSettingsActivity : ComponentActivity() {
                     } else {
                         LaunchedEffect(Unit) { finish() }
                     }
+                    }
                 }
             }
-        }
+        } }
     }
+}
+
+/** [conf]'s language and direction for what is inside (strings come from the activity's resources). */
+@androidx.compose.runtime.Composable
+private fun AppLanguage(conf: android.content.res.Configuration?, content: @androidx.compose.runtime.Composable () -> Unit) {
+    if (conf == null) { content(); return }
+    val dir = if (conf.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalConfiguration provides conf,
+        androidx.compose.ui.platform.LocalLayoutDirection provides dir,
+        content = content,
+    )
 }

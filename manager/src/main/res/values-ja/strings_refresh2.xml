@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">ページが自動で再読み込みされます。アプリのメニューで一時停止できます。</string>
+    <string name="refresh_when">タイミング</string>
+    <string name="refresh_open">アプリを開いているとき</string>
+    <string name="refresh_open_detail">見ているときだけ。</string>
+    <string name="refresh_away">アプリがバックグラウンドのとき</string>
+    <string name="refresh_away_detail">見ている間は再読み込みせず、戻ったときに最新になります。</string>
+    <string name="refresh_always">常に</string>
+    <string name="refresh_always_detail">開いているときもバックグラウンドでも。</string>
+    <string name="refresh_every_label">間隔</string>
+    <string name="refresh_seconds">秒</string>
+    <string name="refresh_minutes">分</string>
+    <string name="refresh_hours">時間</string>
+    <string name="refresh_too_short">10 秒以上</string>
+    <string name="refresh_android_min">バックグラウンドでは Android の更新は最短 15 分ごとです。</string>
+    <string name="refresh_saver">バッテリーセーバー中も</string>
+    <string name="refresh_saver_desc">バッテリーの消費が増えます。</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">アプリの既定の設定</string>
+    <string name="def_summary">新しいアプリ用。既存のアプリにも適用できます</string>
+    <string name="def_note">新しいアプリはこの設定で始まります。ここで変えた内容は、あとで既存のアプリに適用できます。</string>
+    <string name="def_changes">変更: %d</string>
+    <string name="def_review">確認して適用</string>
+    <string name="def_ext_summary">新しいアプリでオン: %d</string>
+    <string name="def_ext_note">ここでオンにした拡張機能は、新しいアプリすべてでオンになります。</string>
+    <string name="def_ext_none">Wrappli にはまだ拡張機能がありません。</string>
+    <string name="def_on">オン</string>
+    <string name="def_off">オフ</string>
+    <string name="def_apply_title">アプリに適用</string>
+    <string name="def_apply">適用</string>
+    <string name="def_applied">%d 個のアプリに適用しました</string>
+    <string name="def_apply_to">適用先…</string>
+    <string name="def_to_all">すべてのアプリ (%d)</string>
+    <string name="def_to_some">アプリを選ぶ…</string>
+    <string name="def_to_new">新しいアプリのみ</string>
+    <string name="def_reset">アプリを既定の設定に戻す</string>
+    <string name="def_choose_title">アプリを選ぶ</string>
+    <string name="def_mode_all_warn">選んだアプリで、これらのページの設定がすべて置き換わります。1 つのアプリ用に設定したものも含みます。</string>
+    <string name="def_discard_title">変更を元に戻しますか？</string>
+    <string name="def_discard_text">デフォルト設定がこれらの変更の前の状態に戻ります。アプリには影響しません。</string>
+    <string name="def_discard">変更を元に戻す</string>
+    <string name="def_discard_back">そのままにする</string>
+</resources>

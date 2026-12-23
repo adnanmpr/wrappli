@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">La pagina si ricarica da sola. Si può mettere in pausa dal menu dell\'app.</string>
+    <string name="refresh_when">Quando</string>
+    <string name="refresh_open">Con l\'app aperta</string>
+    <string name="refresh_open_detail">Solo mentre la guardi.</string>
+    <string name="refresh_away">Con l\'app in background</string>
+    <string name="refresh_away_detail">Mai mentre la guardi, così è aggiornata quando torni.</string>
+    <string name="refresh_always">Sempre</string>
+    <string name="refresh_always_detail">Aperta e in background.</string>
+    <string name="refresh_every_label">Ogni</string>
+    <string name="refresh_seconds">secondi</string>
+    <string name="refresh_minutes">minuti</string>
+    <string name="refresh_hours">ore</string>
+    <string name="refresh_too_short">Almeno 10 secondi</string>
+    <string name="refresh_android_min">In background Android aggiorna al massimo ogni 15 minuti.</string>
+    <string name="refresh_saver">Anche con il risparmio energetico</string>
+    <string name="refresh_saver_desc">Consuma più batteria.</string>
+</resources>

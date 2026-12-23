@@ -30,6 +30,8 @@ object AdBlock {
     const val CATALOG_PAGE = "https://github.com/serverless-dns/blocklists"
 
     private const val EASYLIST = "https://easylist.to/easylist/easylist.txt"
+    /** AdGuard's "Mobile App Banners" (GPL-3.0): the sites' own "get our app" banners and sheets, in uBlock's syntax. */
+    private const val APP_BANNERS = "https://filters.adtidy.org/extension/ublock/filters/20.txt"
 
     /** EasyList's lists for one language, by the phone's languages. */
     private val REGIONAL = mapOf(
@@ -43,7 +45,7 @@ object AdBlock {
 
     private fun pageRuleLists(): List<String> {
         val langs = android.os.LocaleList.getDefault().let { l -> (0 until l.size()).map { l[it].language } }
-        return (listOf(EASYLIST) + langs.mapNotNull { REGIONAL[it] }).distinct()
+        return (listOf(EASYLIST, APP_BANNERS) + langs.mapNotNull { REGIONAL[it] }).distinct()
     }
 
     /** Lists chosen from the start besides the catalog's "recommended" ones, by their catalog name. */

@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">Actualisation automatique</string>
-    <string name="refresh_auto_desc">La page se recharge seule tant que l\'application est ouverte. Le menu de l\'application l\'arrête et la relance.</string>
-    <string name="refresh_every">Fréquence</string>
-    <string name="refresh_background">Même quand l\'application est fermée</string>
-    <string name="refresh_background_desc">Permet de rester connecté à certains sites. Android l\'autorise au plus toutes les 15 minutes.</string>
     <string name="refresh_note_54">La page peut s\'actualiser seule toutes les quelques secondes ou minutes, même application fermée (Paramètres, Comportement).</string>
-    <string name="refresh_hidden">Seulement quand l\'app n\'est pas à l\'écran</string>
-    <string name="refresh_hidden_desc">La page ne se recharge jamais pendant que vous la regardez. Elle s\'actualise quand vous quittez l\'app, et elle est à jour à votre retour.</string>
     <string name="refresh_note_76">L\'actualisation automatique peut fonctionner seulement quand l\'app n\'est pas à l\'écran : la page ne se recharge jamais sous vos yeux (Paramètres, Comportement).</string>
 </resources>

@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Обновляет страницу</string>
     <string name="main_screen_header">Панель заголовка</string>
     <string name="main_screen_button">Кнопка меню</string>
-    <string name="main_screen_full_nav">Полный экран с панелью навигации</string>
-    <string name="main_screen_full">Полный экран</string>
     <string name="main_screen_header_detail">Название и меню приложения над страницей</string>
     <string name="main_screen_button_detail">Круглая кнопка меню у края страницы</string>
-    <string name="main_screen_full_nav_detail">Строка состояния скрыта, панель навигации остаётся, поэтому жест «назад» не возвращает панели; круглая кнопка меню</string>
-    <string name="main_screen_full_detail">Панели Android тоже скрыты (чтобы их показать, проведите от края); круглая кнопка меню</string>
-    <string name="main_screen">Экран</string>
     <string name="main_perm_camera">Камера</string>
     <string name="main_perm_microphone">Микрофон</string>
     <string name="main_perm_location">Местоположение</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Что делает жест «потянуть вниз»</string>
     <string name="main_greyed_out">Серый цвет</string>
     <string name="main_show_address">Показывать адрес</string>
-    <string name="main_show_address_desc">На панели заголовка вместо названия страницы показывается её адрес</string>
     <string name="main_darken_sites">Затемнять сайты без тёмной темы</string>
     <string name="main_darken_sites_desc">Когда приложение тёмное, сайты без собственной тёмной темы затемняются</string>
     <string name="main_bg_play">Продолжать воспроизведение в фоне</string>

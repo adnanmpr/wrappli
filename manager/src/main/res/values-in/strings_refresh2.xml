@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Halaman dimuat ulang sendiri. Bisa dijeda dari menu aplikasi.</string>
+    <string name="refresh_when">Kapan</string>
+    <string name="refresh_open">Saat aplikasi terbuka</string>
+    <string name="refresh_open_detail">Hanya saat Anda melihatnya.</string>
+    <string name="refresh_away">Saat aplikasi di latar belakang</string>
+    <string name="refresh_away_detail">Tidak pernah saat Anda melihatnya, jadi sudah baru saat Anda kembali.</string>
+    <string name="refresh_always">Selalu</string>
+    <string name="refresh_always_detail">Saat terbuka dan di latar belakang.</string>
+    <string name="refresh_every_label">Setiap</string>
+    <string name="refresh_seconds">detik</string>
+    <string name="refresh_minutes">menit</string>
+    <string name="refresh_hours">jam</string>
+    <string name="refresh_too_short">Minimal 10 detik</string>
+    <string name="refresh_android_min">Di latar belakang Android memuat ulang paling sering 15 menit sekali.</string>
+    <string name="refresh_saver">Juga saat Penghemat Baterai</string>
+    <string name="refresh_saver_desc">Memakai lebih banyak baterai.</string>
+</resources>

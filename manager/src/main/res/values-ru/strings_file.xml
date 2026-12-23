@@ -8,7 +8,7 @@
     <string name="file_previous_text">Приложение вернётся к файлу, показанному раньше: %1$s. Сохранённое страницей останется. Та же кнопка вернёт более новый файл.</string>
     <string name="file_keeps_data">Новая версия файла сохраняет то, что сохранила страница. Предыдущий файл хранится, чтобы к нему можно было вернуться.</string>
     <string name="file_unreadable">Не удалось прочитать файл.</string>
-    <string name="file_too_big">Файл слишком большой (больше 20 МБ).</string>
+    <string name="file_too_big">Файл слишком большой (больше 50 МБ).</string>
     <string name="file_newer">Вернуться к более новому файлу</string>
     <string name="file_newer_title">Вернуться к более новому файлу?</string>
     <string name="file_newer_text">Приложение снова покажет более новый файл: %1$s. Сохранённое страницей останется.</string>

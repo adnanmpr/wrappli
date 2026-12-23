@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Links zu anderen Websites</string>
+    <string name="links_other_sites_browser">Im Browser öffnen</string>
+    <string name="links_other_sites_browser_desc">Ein angetippter Link zu einer anderen Website öffnet sich im Browser statt in der App, außer eine andere App auf dem Telefon öffnet ihn. Die Anmeldung über eine andere Website bleibt in der App.</string>
+    <string name="incognito_title">Inkognito</string>
+    <string name="incognito_desc">Nichts, was die Website speichert, bleibt nach dem Besuch: Anmeldungen, Cookies, gespeicherte Daten und der Cache werden beim Schließen der App gelöscht.</string>
+    <string name="incognito_on_title">Inkognito einschalten?</string>
+    <string name="incognito_on_text">Die Anmeldungen der App und alles, was die Website darin gespeichert hat, werden beim nächsten Schließen oder Öffnen der App gelöscht.</string>
+    <string name="incognito_turn_on">Einschalten</string>
+    <string name="links_note_84">Links zu anderen Websites können sich im Browser statt in der App öffnen (Einstellungen → Umgang mit Links).</string>
+    <string name="incognito_note_85">Inkognito: Anmeldungen, Cookies und alles, was die Website gespeichert hat, werden beim Schließen der App gelöscht (Einstellungen → Datenschutz und Berechtigungen).</string>
+    <string name="header_note_86">Eingeblendete Kopfleiste: Tippen auf die Seite oder Ziehen nach oben blendet sie aus, erneutes Ziehen nach unten behält sie.</string>
+    <string name="pull_note_87">Ziehen oben auf der Seite (Kopfleiste oder Aktualisieren) beginnt nur mit einer neuen Berührung, wenn die Seite schon oben ist; Hochscrollen bis oben löst es nicht mehr aus.</string>
+</resources>

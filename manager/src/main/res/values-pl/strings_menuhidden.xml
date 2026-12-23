@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Ukryty</string>
+    <string name="menu_hidden_detail">Bez paska i przycisku</string>
+    <string name="menu_hidden_pull">Przeciągnięcie w dół na górze strony pokazuje pasek</string>
+    <string name="menu_hidden_tap">Dotknięcie dwoma palcami pokazuje pasek</string>
+    <string name="menu_hidden_none">Żadne: ustawienia aplikacji są dostępne po przytrzymaniu jej ikony.</string>
+    <string name="menuhidden_note_82">Pasek nagłówka ukryty: wybierz, jak się pojawia — przeciągnięciem w dół na górze strony, dotknięciem dwoma palcami, obydwoma albo wcale (Ustawienia → Ekran i menu).</string>
+</resources>

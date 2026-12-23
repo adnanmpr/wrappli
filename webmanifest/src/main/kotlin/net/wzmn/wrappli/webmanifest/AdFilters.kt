@@ -56,7 +56,7 @@ class AdFilters private constructor(
     /** No ad blocking at all on this page (`@@||site^$document`). */
     fun pageAllowed(pageHost: String): Boolean = pageExempt(pageHost.lowercase(), PAGE_DOCUMENT)
 
-    /** CSS selectors of what to hide on a page of [pageHost]. */
+    /** CSS selectors of what to hide on a page of [pageHost]; an entry with `{` is a whole CSS rule (from `:style(…)`). */
     fun hiding(pageHost: String): List<String> {
         val host = pageHost.lowercase()
         if (pageExempt(host, PAGE_DOCUMENT) || pageExempt(host, PAGE_ELEMHIDE)) return emptyList()
@@ -150,6 +150,20 @@ class AdFilters private constructor(
         /** Selectors only some blockers understand; the page would reject the whole rule. */
         private val EXTENDED = listOf(":-abp-", ":has-text(", ":contains(", ":xpath(", ":matches-css", ":upward(", ":remove(", ":style(", ":min-text-length(", ":watch-attr(", ":matches-path(", ":others(", ":if(", ":if-not(", ":nth-ancestor(", ":matches-attr(", ":matches-prop(")
 
+        /**
+         * `sel:style(decl)` as the CSS rule `sel{decl}`; null when [s] is not one, or its declarations could reach
+         * outside the rule (braces, comments) or the network (`url(`, `@import`).
+         */
+        internal fun styleRule(s: String): String? {
+            val at = s.lastIndexOf(":style(")
+            if (at <= 0 || !s.endsWith(")")) return null
+            val sel = s.substring(0, at)
+            val decl = s.substring(at + 7, s.length - 1).trim()
+            if (decl.isEmpty() || sel.contains(":style(")) return null
+            if (listOf("{", "}", "/*", "\\", "url(", "@import", "image-set(").any { decl.lowercase().contains(it) }) return null
+            return "$sel{$decl}"
+        }
+
         fun parse(text: String): AdFilters {
             val hostRules = HashMap<String, MutableList<NetRule>>()
             val hostExceptions = HashMap<String, MutableList<NetRule>>()
@@ -169,9 +183,12 @@ class AdFilters private constructor(
                 if (line.isEmpty() || line.startsWith("!") || line.startsWith("[")) continue
                 val cosmetic = COSMETIC.find(line)
                 if (cosmetic != null) {
-                    val (domainsPart, sep, selector) = cosmetic.destructured
+                    val (domainsPart, sep, rawSelector) = cosmetic.destructured
                     if (sep != "##" && sep != "#@#") continue
-                    if (selector.isBlank() || EXTENDED.any { selector.contains(it) } || selector.startsWith("+js(")) continue
+                    if (rawSelector.isBlank() || rawSelector.startsWith("+js(")) continue
+                    // "selector:style(declarations)": a style for it rather than hiding it, kept as a CSS rule.
+                    val selector = styleRule(rawSelector) ?: if (rawSelector.contains(":style(")) continue else rawSelector
+                    if (EXTENDED.any { selector.substringBefore('{').contains(it) }) continue
                     val domains = domainsPart.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
                     val on = domains.filterNot { it.startsWith("~") }
                     val notOn = domains.filter { it.startsWith("~") }.map { it.substring(1) }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Standaardinstellingen voor apps</string>
+    <string name="def_summary">Voor nieuwe apps, en om toe te passen op je apps</string>
+    <string name="def_note">Nieuwe apps beginnen met deze instellingen. Wat je hier wijzigt, kun je daarna op je apps toepassen.</string>
+    <string name="def_changes">Wijzigingen: %d</string>
+    <string name="def_review">Bekijken en toepassen</string>
+    <string name="def_ext_summary">Aan in nieuwe apps: %d</string>
+    <string name="def_ext_note">Extensies die hier aan staan, staan aan in elke nieuwe app.</string>
+    <string name="def_ext_none">Nog geen extensies toegevoegd aan Wrappli.</string>
+    <string name="def_on">Aan</string>
+    <string name="def_off">Uit</string>
+    <string name="def_apply_title">Toepassen op je apps</string>
+    <string name="def_apply">Toepassen</string>
+    <string name="def_applied">Toegepast op %d apps</string>
+    <string name="def_apply_to">Toepassen op…</string>
+    <string name="def_to_all">Alle apps (%d)</string>
+    <string name="def_to_some">Apps kiezen…</string>
+    <string name="def_to_new">Alleen nieuwe apps</string>
+    <string name="def_reset">Apps terugzetten naar standaard</string>
+    <string name="def_choose_title">Apps kiezen</string>
+    <string name="def_mode_all_warn">Elke instelling op deze pagina\'s wordt vervangen in de gekozen apps, ook die voor één app.</string>
+    <string name="def_discard_title">Wijzigingen ongedaan maken?</string>
+    <string name="def_discard_text">De standaardinstellingen gaan terug naar hoe ze vóór deze wijzigingen waren. Je apps blijven ongewijzigd.</string>
+    <string name="def_discard">Wijzigingen ongedaan maken</string>
+    <string name="def_discard_back">Behouden</string>
+</resources>

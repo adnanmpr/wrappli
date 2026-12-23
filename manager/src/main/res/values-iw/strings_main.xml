@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">מרעננת את הדף</string>
     <string name="main_screen_header">שורת כותרת</string>
     <string name="main_screen_button">לחצן תפריט</string>
-    <string name="main_screen_full_nav">מסך מלא עם סרגל ניווט</string>
-    <string name="main_screen_full">מסך מלא</string>
     <string name="main_screen_header_detail">שם האפליקציה והתפריט שלה מעל הדף</string>
     <string name="main_screen_button_detail">לחצן תפריט עגול בקצה הדף</string>
-    <string name="main_screen_full_nav_detail">שורת המצב מוסתרת וסרגל הניווט נשאר, כך שמחוות החזרה לא מחזירה את הסרגלים; לחצן התפריט העגול</string>
-    <string name="main_screen_full_detail">גם הסרגלים של Android מוסתרים (החלקה מהקצה מציגה אותם); לחצן התפריט העגול</string>
-    <string name="main_screen">מסך</string>
     <string name="main_perm_camera">מצלמה</string>
     <string name="main_perm_microphone">מיקרופון</string>
     <string name="main_perm_location">מיקום</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">מה עושה משיכה למטה</string>
     <string name="main_greyed_out">מושבת</string>
     <string name="main_show_address">הצגת הכתובת</string>
-    <string name="main_show_address_desc">שורת הכותרת מציגה את כתובת הדף במקום את הכותרת שלו</string>
     <string name="main_darken_sites">הכהיית אתרים בלי עיצוב כהה</string>
     <string name="main_darken_sites_desc">כשהאפליקציה כהה, אתרים שאין להם מראה כהה משלהם יוכהו</string>
     <string name="main_bg_play">המשך ניגון ברקע</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Liens vers d’autres sites</string>
+    <string name="links_other_sites_browser">Ouvrir dans le navigateur</string>
+    <string name="links_other_sites_browser_desc">Un lien touché vers un autre site s’ouvre dans votre navigateur plutôt que dans l’appli, sauf si une autre appli du téléphone l’ouvre. La connexion via un autre site reste dans l’appli.</string>
+    <string name="incognito_title">Navigation privée</string>
+    <string name="incognito_desc">Rien de ce que garde le site ne survit à la visite : connexions, cookies, données enregistrées et cache sont supprimés à la fermeture de l’appli.</string>
+    <string name="incognito_on_title">Activer la navigation privée ?</string>
+    <string name="incognito_on_text">Les connexions de l’appli et tout ce que le site y a enregistré seront supprimés à la prochaine fermeture ou ouverture de l’appli.</string>
+    <string name="incognito_turn_on">Activer</string>
+    <string name="links_note_84">Les liens vers d’autres sites peuvent s’ouvrir dans votre navigateur plutôt que dans l’appli (Paramètres → Gestion des liens).</string>
+    <string name="incognito_note_85">Navigation privée : connexions, cookies et tout ce que le site a enregistré sont supprimés à la fermeture de l’appli (Paramètres → Confidentialité et autorisations).</string>
+    <string name="header_note_86">Barre d’en-tête affichée : un toucher sur la page ou un glissement vers le haut la masque, tirer de nouveau vers le bas la garde.</string>
+    <string name="pull_note_87">Tirer en haut de la page (barre d\'en-tête ou actualisation) ne commence qu\'avec un nouveau toucher, la page déjà en haut ; remonter jusqu\'en haut ne le déclenche plus.</string>
+</resources>

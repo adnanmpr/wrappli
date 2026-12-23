@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Прихована</string>
+    <string name="menu_hidden_detail">Ні панелі, ні кнопки</string>
+    <string name="menu_hidden_pull">Потягнути вниз угорі сторінки — показати панель</string>
+    <string name="menu_hidden_tap">Дотик двома пальцями — показати панель</string>
+    <string name="menu_hidden_none">Жодного: налаштування застосунку відкриваються довгим натисканням на його значок.</string>
+    <string name="menuhidden_note_82">Верхня панель прихована: виберіть, як вона з’являється — потягнувши вниз угорі сторінки, дотиком двома пальцями, обома способами або ніяк (Налаштування → Екран і меню).</string>
+</resources>

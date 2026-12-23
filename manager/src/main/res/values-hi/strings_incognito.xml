@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">दूसरी साइटों के लिंक</string>
+    <string name="links_other_sites_browser">ब्राउज़र में खोलें</string>
+    <string name="links_other_sites_browser_desc">दूसरी साइट का लिंक टैप करने पर ऐप के बजाय आपके ब्राउज़र में खुलता है, जब तक फ़ोन का कोई दूसरा ऐप उसे न खोले। किसी दूसरी साइट से साइन इन ऐप में ही रहता है।</string>
+    <string name="incognito_title">गुप्त मोड</string>
+    <string name="incognito_desc">साइट जो कुछ रखती है वह विज़िट के बाद नहीं बचता: ऐप बंद करने पर साइन-इन, कुकी, सहेजा गया डेटा और कैश मिटा दिए जाते हैं।</string>
+    <string name="incognito_on_title">गुप्त मोड चालू करें?</string>
+    <string name="incognito_on_text">ऐप के साइन-इन और साइट ने उसमें जो कुछ सहेजा है, वह ऐप के अगली बार बंद या खुलने पर मिटा दिया जाएगा।</string>
+    <string name="incognito_turn_on">चालू करें</string>
+    <string name="links_note_84">दूसरी साइटों के लिंक ऐप के बजाय आपके ब्राउज़र में खुल सकते हैं (सेटिंग → लिंक का संचालन)।</string>
+    <string name="incognito_note_85">गुप्त मोड: ऐप बंद करने पर साइन-इन, कुकी और साइट का सहेजा सब कुछ मिटा दिया जाता है (सेटिंग → निजता और अनुमतियाँ)।</string>
+    <string name="header_note_86">दिखाई गई हेडर बार: पेज पर टैप या ऊपर की ओर खींचने से वह फिर छिपती है, फिर से नीचे खींचने पर बनी रहती है।</string>
+    <string name="pull_note_87">पेज के ऊपर खींचना (हेडर बार या रीफ़्रेश) अब सिर्फ़ नए स्पर्श से शुरू होता है जब पेज पहले से ऊपर हो; ऊपर तक स्क्रॉल करने से यह शुरू नहीं होता।</string>
+</resources>

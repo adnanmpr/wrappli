@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Tautan ke situs lain</string>
+    <string name="links_other_sites_browser">Buka di browser</string>
+    <string name="links_other_sites_browser_desc">Tautan ke situs lain yang diketuk terbuka di browser, bukan di aplikasi, kecuali aplikasi lain di ponsel membukanya. Masuk melalui situs lain tetap di aplikasi.</string>
+    <string name="incognito_title">Penyamaran</string>
+    <string name="incognito_desc">Tidak ada yang disimpan situs yang bertahan setelah kunjungan: info masuk, cookie, data tersimpan, dan cache dihapus saat aplikasi ditutup.</string>
+    <string name="incognito_on_title">Aktifkan penyamaran?</string>
+    <string name="incognito_on_text">Info masuk aplikasi dan semua yang disimpan situs di dalamnya akan dihapus saat aplikasi ditutup atau dibuka berikutnya.</string>
+    <string name="incognito_turn_on">Aktifkan</string>
+    <string name="links_note_84">Tautan ke situs lain dapat terbuka di browser, bukan di aplikasi (Setelan → Penanganan tautan).</string>
+    <string name="incognito_note_85">Penyamaran: info masuk, cookie, dan semua yang disimpan situs dihapus saat aplikasi ditutup (Setelan → Privasi dan izin).</string>
+    <string name="header_note_86">Bilah header yang dimunculkan: ketukan di halaman atau tarikan ke atas menyembunyikannya, menarik ke bawah lagi mempertahankannya.</string>
+    <string name="pull_note_87">Tarikan di atas halaman (bilah judul atau muat ulang) hanya dimulai dengan sentuhan baru saat halaman sudah di atas; menggulir ke atas tidak lagi memicunya.</string>
+</resources>

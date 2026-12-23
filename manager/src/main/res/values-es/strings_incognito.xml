@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Enlaces a otros sitios</string>
+    <string name="links_other_sites_browser">Abrir en el navegador</string>
+    <string name="links_other_sites_browser_desc">Un enlace a otro sitio que tocas se abre en tu navegador en lugar de en la app, salvo que otra app del teléfono lo abra. El inicio de sesión a través de otro sitio sigue en la app.</string>
+    <string name="incognito_title">Incógnito</string>
+    <string name="incognito_desc">Nada de lo que guarda el sitio sobrevive a la visita: los inicios de sesión, las cookies, los datos guardados y la caché se borran al cerrar la app.</string>
+    <string name="incognito_on_title">¿Activar incógnito?</string>
+    <string name="incognito_on_text">Los inicios de sesión de la app y todo lo que el sitio guardó en ella se borrarán la próxima vez que la app se cierre o se abra.</string>
+    <string name="incognito_turn_on">Activar</string>
+    <string name="links_note_84">Los enlaces a otros sitios pueden abrirse en tu navegador en lugar de en la app (Ajustes → Gestión de enlaces).</string>
+    <string name="incognito_note_85">Incógnito: los inicios de sesión, las cookies y todo lo que guardó el sitio se borran al cerrar la app (Ajustes → Privacidad y permisos).</string>
+    <string name="header_note_86">Barra de cabecera mostrada: un toque en la página o arrastrar hacia arriba la oculta; volver a tirar hacia abajo la mantiene.</string>
+    <string name="pull_note_87">Tirar en la parte superior (barra de título o recargar) solo empieza con un toque nuevo con la página ya arriba; desplazarse hasta arriba ya no lo activa.</string>
+</resources>

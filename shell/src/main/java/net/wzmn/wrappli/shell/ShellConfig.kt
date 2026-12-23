@@ -84,6 +84,10 @@ data class ShellConfig(
     val tvLinks: Boolean = true,
     /** Opening the app from its icon takes its notifications away ([WebPush.clearShown]). */
     val clearOnOpen: Boolean = false,
+    /** Tapped links to other sites open in the browser when no other app takes them. */
+    val otherSitesBrowser: Boolean = false,
+    /** Nothing the sites keep outlives a run of the app (Incognito). */
+    val incognito: Boolean = false,
     /** [Offline]: without a connection, what was loaded before. */
     val offlineCopy: Boolean = false,
     /** [Offline]: never to the network. */
@@ -95,6 +99,12 @@ data class ShellConfig(
     val autoRefreshSaver: Boolean = false,
     /** Only while the app is not on the screen ([AutoRefresh]). */
     val autoRefreshHidden: Boolean = false,
+    /** Header bar hidden, with no menu button: a quick two-finger tap brings it over the page. */
+    val headerTap: Boolean = false,
+    /** Header bar hidden, with no menu button: a long pull down at the top of the page brings it ([PageRefreshLayout.headerPull]). */
+    val headerPull: Boolean = false,
+    /** Header bar hidden and no menu button: [headerTap] and [headerPull] each on or off (neither: settings from the icon's long press). */
+    val menuHidden: Boolean = false,
     /** Made from an HTML file inside the app ([LocalFile]), not a site. */
     val localFile: Boolean = false,
     /** What pulling down does when it is on (refresh or reader), also while it is off. */
@@ -147,7 +157,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "extensions", "offlineCopy", "offlineOnly",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -243,6 +253,8 @@ data class ShellConfig(
                 readerLinks = json["readerLinks"] != false,
                 tvLinks = json["tvLinks"] != false,
                 clearOnOpen = json["clearOnOpen"] == true,
+                otherSitesBrowser = json["otherSitesBrowser"] == true,
+                incognito = json["incognito"] == true,
                 offlineCopy = json["offlineCopy"] == true || json["offlineOnly"] == true,
                 offlineOnly = json["offlineOnly"] == true,
                 autoRefresh = json["autoRefresh"] == true,
@@ -250,6 +262,9 @@ data class ShellConfig(
                 autoRefreshBackground = json["autoRefreshBackground"] == true,
                 autoRefreshSaver = json["autoRefreshSaver"] == true,
                 autoRefreshHidden = json["autoRefreshHidden"] == true,
+                headerTap = json["headerTap"] == true,
+                headerPull = json["headerPull"] == true,
+                menuHidden = json["menuHidden"] == true,
                 localFile = json["localFile"] == true,
                 pullKind = (json["pullKind"] as? String)?.takeIf { it == PULL_REFRESH || it == PULL_READER },
                 userScripts = (json["userScripts"] as? String)?.takeIf { it.matches(Regex("[0-9a-f]{64}")) } ?: "",

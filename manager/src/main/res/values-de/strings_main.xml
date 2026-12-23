@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Lädt die Seite neu</string>
     <string name="main_screen_header">Kopfleiste</string>
     <string name="main_screen_button">Menüschaltfläche</string>
-    <string name="main_screen_full_nav">Vollbild mit Navigationsleiste</string>
-    <string name="main_screen_full">Vollbild</string>
     <string name="main_screen_header_detail">Name und Menü der App über der Seite</string>
     <string name="main_screen_button_detail">Eine runde Menüschaltfläche am Rand der Seite</string>
-    <string name="main_screen_full_nav_detail">Statusleiste ausgeblendet, Navigationsleiste bleibt, damit die Zurück-Geste die Leisten nicht wieder einblendet; die runde Menüschaltfläche</string>
-    <string name="main_screen_full_detail">Auch die Android-Leisten sind ausgeblendet (zum Einblenden vom Rand wischen); die runde Menüschaltfläche</string>
-    <string name="main_screen">Bildschirm</string>
     <string name="main_perm_camera">Kamera</string>
     <string name="main_perm_microphone">Mikrofon</string>
     <string name="main_perm_location">Standort</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Was das Herunterziehen bewirkt</string>
     <string name="main_greyed_out">Ausgegraut</string>
     <string name="main_show_address">Adresse anzeigen</string>
-    <string name="main_show_address_desc">Die Kopfleiste zeigt die Adresse der Seite statt ihres Titels</string>
     <string name="main_darken_sites">Websites ohne dunkles Design abdunkeln</string>
     <string name="main_darken_sites_desc">Wenn die App dunkel ist, werden Websites ohne eigenes dunkles Design abgedunkelt</string>
     <string name="main_bg_play">Im Hintergrund weiter abspielen</string>

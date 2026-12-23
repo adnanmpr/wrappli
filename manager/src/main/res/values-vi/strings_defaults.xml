@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Cài đặt mặc định cho ứng dụng</string>
+    <string name="def_summary">Cho ứng dụng mới, và để áp dụng cho ứng dụng của bạn</string>
+    <string name="def_note">Ứng dụng mới bắt đầu với các cài đặt này. Những gì bạn đổi ở đây có thể áp dụng sau cho các ứng dụng của bạn.</string>
+    <string name="def_changes">Thay đổi: %d</string>
+    <string name="def_review">Xem lại và áp dụng</string>
+    <string name="def_ext_summary">Bật trong ứng dụng mới: %d</string>
+    <string name="def_ext_note">Tiện ích bật ở đây sẽ bật trong mọi ứng dụng mới.</string>
+    <string name="def_ext_none">Chưa có tiện ích nào được thêm vào Wrappli.</string>
+    <string name="def_on">Bật</string>
+    <string name="def_off">Tắt</string>
+    <string name="def_apply_title">Áp dụng cho ứng dụng của bạn</string>
+    <string name="def_apply">Áp dụng</string>
+    <string name="def_applied">Đã áp dụng cho %d ứng dụng</string>
+    <string name="def_apply_to">Áp dụng cho…</string>
+    <string name="def_to_all">Tất cả ứng dụng (%d)</string>
+    <string name="def_to_some">Chọn ứng dụng…</string>
+    <string name="def_to_new">Chỉ ứng dụng mới</string>
+    <string name="def_reset">Đặt lại ứng dụng về mặc định</string>
+    <string name="def_choose_title">Chọn ứng dụng</string>
+    <string name="def_mode_all_warn">Mọi cài đặt trên các trang này sẽ bị thay thế trong các ứng dụng được chọn, kể cả cài đặt cho một ứng dụng.</string>
+    <string name="def_discard_title">Hoàn tác các thay đổi?</string>
+    <string name="def_discard_text">Cài đặt mặc định trở về như trước những thay đổi này. Ứng dụng của bạn không bị ảnh hưởng.</string>
+    <string name="def_discard">Hoàn tác thay đổi</string>
+    <string name="def_discard_back">Giữ lại</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">ऐप्स की डिफ़ॉल्ट सेटिंग्स</string>
+    <string name="def_summary">नए ऐप्स के लिए, और मौजूदा ऐप्स पर लागू करने के लिए</string>
+    <string name="def_note">नए ऐप्स इन्हीं सेटिंग्स से शुरू होते हैं। यहाँ जो बदलें उसे बाद में मौजूदा ऐप्स पर लागू किया जा सकता है।</string>
+    <string name="def_changes">बदलाव: %d</string>
+    <string name="def_review">देखें और लागू करें</string>
+    <string name="def_ext_summary">नए ऐप्स में चालू: %d</string>
+    <string name="def_ext_note">यहाँ चालू किए एक्सटेंशन हर नए ऐप में चालू रहेंगे।</string>
+    <string name="def_ext_none">Wrappli में अभी कोई एक्सटेंशन नहीं जोड़ा गया।</string>
+    <string name="def_on">चालू</string>
+    <string name="def_off">बंद</string>
+    <string name="def_apply_title">अपने ऐप्स पर लागू करें</string>
+    <string name="def_apply">लागू करें</string>
+    <string name="def_applied">%d ऐप्स पर लागू किया</string>
+    <string name="def_apply_to">इन पर लागू करें…</string>
+    <string name="def_to_all">सभी ऐप्स (%d)</string>
+    <string name="def_to_some">ऐप्स चुनें…</string>
+    <string name="def_to_new">सिर्फ़ नए ऐप्स</string>
+    <string name="def_reset">ऐप्स को डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="def_choose_title">ऐप्स चुनें</string>
+    <string name="def_mode_all_warn">चुने गए ऐप्स में इन पेजों की हर सेटिंग बदल दी जाएगी, एक ऐप के लिए सेट की गई भी।</string>
+    <string name="def_discard_title">बदलाव पूर्ववत करें?</string>
+    <string name="def_discard_text">डिफ़ॉल्ट सेटिंग्स इन बदलावों से पहले जैसी हो जाएँगी। आपके ऐप्स पर असर नहीं पड़ेगा।</string>
+    <string name="def_discard">बदलाव पूर्ववत करें</string>
+    <string name="def_discard_back">रखें</string>
+</resources>

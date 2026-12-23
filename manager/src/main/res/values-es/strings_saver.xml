@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Permitir actualización en modo Ahorro de batería</string>
-    <string name="saver_refresh_desc">Gasta más batería. Wrappli debe poder funcionar en segundo plano.</string>
     <string name="saver_refresh_allow">Permitir que Wrappli funcione en segundo plano</string>
     <string name="saver_note_58">La recarga automática con la aplicación cerrada también puede funcionar con el ahorro de batería (desactivado hasta que lo actives: Ajustes, Comportamiento).</string>
 </resources>

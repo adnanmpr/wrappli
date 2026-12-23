@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Masquée</string>
+    <string name="menu_hidden_detail">Ni barre ni bouton</string>
+    <string name="menu_hidden_pull">Tirer vers le bas en haut de la page affiche la barre</string>
+    <string name="menu_hidden_tap">Toucher avec deux doigts affiche la barre</string>
+    <string name="menu_hidden_none">Aucun des deux : les réglages de l’appli restent accessibles par un appui long sur son icône.</string>
+    <string name="menuhidden_note_82">Barre d’en-tête masquée : choisissez comment elle vient, en tirant vers le bas en haut de la page, en touchant avec deux doigts, les deux ou aucun (Réglages → Écran et menu).</string>
+</resources>

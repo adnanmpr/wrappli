@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Tải lại trang</string>
     <string name="main_screen_header">Thanh tiêu đề</string>
     <string name="main_screen_button">Nút menu</string>
-    <string name="main_screen_full_nav">Toàn màn hình có thanh điều hướng</string>
-    <string name="main_screen_full">Toàn màn hình</string>
     <string name="main_screen_header_detail">Tên và menu của ứng dụng phía trên trang</string>
     <string name="main_screen_button_detail">Nút menu tròn ở mép trang</string>
-    <string name="main_screen_full_nav_detail">Ẩn thanh trạng thái, giữ thanh điều hướng, nên cử chỉ quay lại không làm các thanh hiện ra; nút menu tròn</string>
-    <string name="main_screen_full_detail">Các thanh của Android cũng bị ẩn (vuốt từ mép để xem); nút menu tròn</string>
-    <string name="main_screen">Màn hình</string>
     <string name="main_perm_camera">Máy ảnh</string>
     <string name="main_perm_microphone">Micrô</string>
     <string name="main_perm_location">Vị trí</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Kéo xuống để làm gì</string>
     <string name="main_greyed_out">Bị làm mờ</string>
     <string name="main_show_address">Hiện địa chỉ</string>
-    <string name="main_show_address_desc">Thanh tiêu đề hiện địa chỉ của trang thay cho tiêu đề</string>
     <string name="main_darken_sites">Làm tối trang web không có giao diện tối</string>
     <string name="main_darken_sites_desc">Khi ứng dụng ở chế độ tối, các trang web không có giao diện tối riêng sẽ được làm tối</string>
     <string name="main_bg_play">Tiếp tục phát trong nền</string>

@@ -99,6 +99,22 @@ class ApkEngineTest {
         }
     }
 
+    /** The opening screen's icon background is a color in the resource table; the rest of the table stays as it was. */
+    @Test fun splashIconBackgroundIsWritten() {
+        fun splash(apk: File): Pair<Set<Int>, Int> = ZipFile(apk).use { z ->
+            val table = z.getInputStream(z.getEntry("resources.arsc")).use { com.reandroid.arsc.chunk.TableBlock.load(it) }
+            val entry = table.getLocalResource("color", ApkEngine.SPLASH_ICON_BACKGROUND)!!
+            entry.iterator().asSequence().map { it.resValue.data }.toSet() to ApkEngine.resourcePaths(table, "xml", ApkEngine.SECURITY_CONFIG).size
+        }
+        val (plain, plainXml) = splash(build("splash-plain.apk"))
+        assertEquals(setOf(0), plain)
+        val apk = File(tmp, "splash-red.apk").also { ApkEngine.build(template, ShellSpec(pkg, "X", 1, config, "example.com", splashIconBackground = 0xff850105.toInt()), key, it) }
+        val (red, redXml) = splash(apk)
+        assertEquals(setOf(0xff850105.toInt()), red)
+        assertEquals(plainXml, redXml)
+        ApkVerifier.Builder(apk).setMinCheckedPlatformVersion(ApkEngine.MIN_SDK).build().verify().let { assertTrue(it.errors.toString(), it.isVerified) }
+    }
+
     @Test fun placeholderIconIsReadable() {
         val icon = ApkEngine.placeholderIcon(template)
         assertTrue(icon.foregroundPng.isNotEmpty() && icon.backgroundPng.isNotEmpty())

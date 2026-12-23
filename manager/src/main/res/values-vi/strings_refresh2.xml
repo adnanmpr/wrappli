@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Trang tự tải lại. Có thể tạm dừng trong menu của ứng dụng.</string>
+    <string name="refresh_when">Khi nào</string>
+    <string name="refresh_open">Khi ứng dụng đang mở</string>
+    <string name="refresh_open_detail">Chỉ khi bạn đang xem.</string>
+    <string name="refresh_away">Khi ứng dụng chạy nền</string>
+    <string name="refresh_away_detail">Không bao giờ khi bạn đang xem, để trang luôn mới khi bạn quay lại.</string>
+    <string name="refresh_always">Luôn luôn</string>
+    <string name="refresh_always_detail">Cả khi mở lẫn khi chạy nền.</string>
+    <string name="refresh_every_label">Mỗi</string>
+    <string name="refresh_seconds">giây</string>
+    <string name="refresh_minutes">phút</string>
+    <string name="refresh_hours">giờ</string>
+    <string name="refresh_too_short">Ít nhất 10 giây</string>
+    <string name="refresh_android_min">Khi chạy nền, Android làm mới tối đa 15 phút một lần.</string>
+    <string name="refresh_saver">Cả khi Tiết kiệm pin</string>
+    <string name="refresh_saver_desc">Tốn pin hơn.</string>
+</resources>

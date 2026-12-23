@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Ricarica la pagina</string>
     <string name="main_screen_header">Barra dell\'intestazione</string>
     <string name="main_screen_button">Pulsante del menu</string>
-    <string name="main_screen_full_nav">Schermo intero con barra di navigazione</string>
-    <string name="main_screen_full">Schermo intero</string>
     <string name="main_screen_header_detail">Il nome e il menu dell\'app sopra la pagina</string>
     <string name="main_screen_button_detail">Un pulsante del menu rotondo sul bordo della pagina</string>
-    <string name="main_screen_full_nav_detail">Barra di stato nascosta, barra di navigazione mantenuta, così il gesto Indietro non fa riapparire le barre; il pulsante del menu rotondo</string>
-    <string name="main_screen_full_detail">Nascoste anche le barre di Android (scorri dal bordo per vederle); il pulsante del menu rotondo</string>
-    <string name="main_screen">Schermo</string>
     <string name="main_perm_camera">Fotocamera</string>
     <string name="main_perm_microphone">Microfono</string>
     <string name="main_perm_location">Posizione</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Cosa fa il trascinamento verso il basso</string>
     <string name="main_greyed_out">Disattivato (grigio)</string>
     <string name="main_show_address">Mostra l\'indirizzo</string>
-    <string name="main_show_address_desc">La barra dell\'intestazione mostra l\'indirizzo della pagina invece del titolo</string>
     <string name="main_darken_sites">Scurisci i siti senza tema scuro</string>
     <string name="main_darken_sites_desc">Quando l\'app è scura, i siti senza un aspetto scuro proprio vengono scuriti</string>
     <string name="main_bg_play">Continua la riproduzione in background</string>

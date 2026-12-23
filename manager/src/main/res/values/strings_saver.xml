@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Allow refresh in Battery Saver</string>
-    <string name="saver_refresh_desc">Uses more battery. Wrappli must be allowed to run in the background.</string>
     <string name="saver_refresh_allow">Allow Wrappli to run in the background</string>
     <string name="saver_note_58">Auto refresh while the app is closed can also work when the battery saver is on (off until you turn it on: Settings, Behavior).</string>
 </resources>

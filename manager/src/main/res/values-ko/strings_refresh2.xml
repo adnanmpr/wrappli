@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">페이지가 저절로 새로고침됩니다. 앱 메뉴에서 일시 중지할 수 있습니다.</string>
+    <string name="refresh_when">언제</string>
+    <string name="refresh_open">앱이 열려 있을 때</string>
+    <string name="refresh_open_detail">보고 있을 때만.</string>
+    <string name="refresh_away">앱이 백그라운드에 있을 때</string>
+    <string name="refresh_away_detail">보고 있을 때는 절대 안 함. 돌아오면 최신 상태입니다.</string>
+    <string name="refresh_always">항상</string>
+    <string name="refresh_always_detail">열려 있을 때와 백그라운드 모두.</string>
+    <string name="refresh_every_label">간격</string>
+    <string name="refresh_seconds">초</string>
+    <string name="refresh_minutes">분</string>
+    <string name="refresh_hours">시간</string>
+    <string name="refresh_too_short">10초 이상</string>
+    <string name="refresh_android_min">백그라운드에서 Android는 최대 15분에 한 번 새로고침합니다.</string>
+    <string name="refresh_saver">절전 모드에서도</string>
+    <string name="refresh_saver_desc">배터리를 더 사용합니다.</string>
+</resources>

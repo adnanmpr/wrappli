@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Vernieuwt de pagina</string>
     <string name="main_screen_header">Kopbalk</string>
     <string name="main_screen_button">Menuknop</string>
-    <string name="main_screen_full_nav">Volledig scherm met navigatiebalk</string>
-    <string name="main_screen_full">Volledig scherm</string>
     <string name="main_screen_header_detail">De naam en het menu van de app boven de pagina</string>
     <string name="main_screen_button_detail">Een ronde menuknop aan de rand van de pagina</string>
-    <string name="main_screen_full_nav_detail">De statusbalk is verborgen en de navigatiebalk blijft staan, zodat de terug-beweging de balken niet terugbrengt; de ronde menuknop</string>
-    <string name="main_screen_full_detail">Ook de balken van Android zijn verborgen (veeg vanaf de rand om ze te zien); de ronde menuknop</string>
-    <string name="main_screen">Scherm</string>
     <string name="main_perm_camera">Camera</string>
     <string name="main_perm_microphone">Microfoon</string>
     <string name="main_perm_location">Locatie</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Wat omlaag trekken doet</string>
     <string name="main_greyed_out">Grijs weergegeven</string>
     <string name="main_show_address">Adres tonen</string>
-    <string name="main_show_address_desc">De kopbalk toont het adres van de pagina in plaats van de titel</string>
     <string name="main_darken_sites">Sites zonder donker ontwerp donker maken</string>
     <string name="main_darken_sites_desc">Als de app donker is, worden sites zonder eigen donkere weergave donker gemaakt</string>
     <string name="main_bg_play">Op de achtergrond blijven afspelen</string>

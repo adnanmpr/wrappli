@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">The page reloads by itself. The app\'s menu can pause it.</string>
+    <string name="refresh_when">When</string>
+    <string name="refresh_open">While the app is open</string>
+    <string name="refresh_open_detail">Only while you look at it.</string>
+    <string name="refresh_away">While the app is in the background</string>
+    <string name="refresh_away_detail">Never while you look at it, so it is up to date when you come back.</string>
+    <string name="refresh_always">Always</string>
+    <string name="refresh_always_detail">Both while open and in the background.</string>
+    <string name="refresh_every_label">Every</string>
+    <string name="refresh_seconds">seconds</string>
+    <string name="refresh_minutes">minutes</string>
+    <string name="refresh_hours">hours</string>
+    <string name="refresh_too_short">At least 10 seconds</string>
+    <string name="refresh_android_min">In the background Android refreshes at most once every 15 minutes.</string>
+    <string name="refresh_saver">Also in Battery Saver</string>
+    <string name="refresh_saver_desc">Uses more battery.</string>
+</resources>

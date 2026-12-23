@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Ẩn</string>
+    <string name="menu_hidden_detail">Không thanh, không nút</string>
+    <string name="menu_hidden_pull">Kéo xuống ở đầu trang để hiện thanh</string>
+    <string name="menu_hidden_tap">Chạm hai ngón để hiện thanh</string>
+    <string name="menu_hidden_none">Không cái nào: cài đặt của ứng dụng vẫn mở được bằng cách nhấn giữ biểu tượng.</string>
+    <string name="menuhidden_note_82">Thanh tiêu đề ẩn: chọn cách hiện ra, kéo xuống ở đầu trang, chạm hai ngón, cả hai hoặc không (Cài đặt → Màn hình và menu).</string>
+</resources>

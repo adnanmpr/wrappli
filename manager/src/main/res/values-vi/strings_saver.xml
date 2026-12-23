@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Cho phép làm mới ở chế độ Tiết kiệm pin</string>
-    <string name="saver_refresh_desc">Tốn pin hơn. Wrappli phải được phép chạy trong nền.</string>
     <string name="saver_refresh_allow">Cho phép Wrappli chạy trong nền</string>
     <string name="saver_note_58">Tự động tải lại khi ứng dụng đóng cũng có thể hoạt động khi bật trình tiết kiệm pin (mặc định tắt: Cài đặt, Hành vi).</string>
 </resources>

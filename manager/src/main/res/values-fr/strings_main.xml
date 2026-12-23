@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Actualise la page</string>
     <string name="main_screen_header">Barre d\'en-tête</string>
     <string name="main_screen_button">Bouton de menu</string>
-    <string name="main_screen_full_nav">Plein écran avec barre de navigation</string>
-    <string name="main_screen_full">Plein écran</string>
     <string name="main_screen_header_detail">Le nom de l\'application et son menu au-dessus de la page</string>
     <string name="main_screen_button_detail">Un bouton de menu rond au bord de la page</string>
-    <string name="main_screen_full_nav_detail">Barre d\'état masquée, barre de navigation conservée, pour que le geste de retour ne fasse pas réapparaître les barres ; le bouton de menu rond</string>
-    <string name="main_screen_full_detail">Les barres d\'Android aussi sont masquées (glissez depuis le bord pour les voir) ; le bouton de menu rond</string>
-    <string name="main_screen">Écran</string>
     <string name="main_perm_camera">Appareil photo</string>
     <string name="main_perm_microphone">Micro</string>
     <string name="main_perm_location">Position</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Effet du tirage vers le bas</string>
     <string name="main_greyed_out">Grisé</string>
     <string name="main_show_address">Afficher l\'adresse</string>
-    <string name="main_show_address_desc">La barre d\'en-tête affiche l\'adresse de la page plutôt que son titre</string>
     <string name="main_darken_sites">Assombrir les sites sans thème sombre</string>
     <string name="main_darken_sites_desc">Quand l\'application est sombre, les sites sans thème sombre propre sont assombris</string>
     <string name="main_bg_play">Continuer la lecture en arrière-plan</string>

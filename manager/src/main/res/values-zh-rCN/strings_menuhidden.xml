@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">隐藏</string>
+    <string name="menu_hidden_detail">没有栏也没有按钮</string>
+    <string name="menu_hidden_pull">在页面顶部下拉显示标题栏</string>
+    <string name="menu_hidden_tap">双指轻点显示标题栏</string>
+    <string name="menu_hidden_none">都不选：应用设置可通过长按其图标打开。</string>
+    <string name="menuhidden_note_82">标题栏隐藏：可选择显示方式——在页面顶部下拉、双指轻点、两者或都不（设置 → 屏幕和菜单）。</string>
+</resources>

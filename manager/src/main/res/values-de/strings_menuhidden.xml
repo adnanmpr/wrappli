@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Ausgeblendet</string>
+    <string name="menu_hidden_detail">Keine Leiste und kein Knopf</string>
+    <string name="menu_hidden_pull">Nach unten ziehen oben auf der Seite zeigt die Leiste</string>
+    <string name="menu_hidden_tap">Tippen mit zwei Fingern zeigt die Leiste</string>
+    <string name="menu_hidden_none">Keins von beiden: Die Einstellungen der App erreichst du mit langem Drücken auf ihr Symbol.</string>
+    <string name="menuhidden_note_82">Kopfleiste ausgeblendet: wähle, wie sie kommt – nach unten ziehen oben auf der Seite, Tippen mit zwei Fingern, beides oder keins (Einstellungen → Bildschirm und Menü).</string>
+</resources>

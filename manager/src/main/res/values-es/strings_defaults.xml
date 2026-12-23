@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Ajustes predeterminados de las apps</string>
+    <string name="def_summary">Para apps nuevas, y para aplicar a tus apps</string>
+    <string name="def_note">Las apps nuevas empiezan con estos ajustes. Lo que cambies aquí se puede aplicar después a tus apps.</string>
+    <string name="def_changes">Cambios: %d</string>
+    <string name="def_review">Revisar y aplicar</string>
+    <string name="def_ext_summary">Activas en apps nuevas: %d</string>
+    <string name="def_ext_note">Las extensiones activadas aquí estarán activas en cada app nueva.</string>
+    <string name="def_ext_none">Aún no hay extensiones añadidas a Wrappli.</string>
+    <string name="def_on">Activado</string>
+    <string name="def_off">Desactivado</string>
+    <string name="def_apply_title">Aplicar a tus apps</string>
+    <string name="def_apply">Aplicar</string>
+    <string name="def_applied">Aplicado a %d apps</string>
+    <string name="def_apply_to">Aplicar a…</string>
+    <string name="def_to_all">Todas las apps (%d)</string>
+    <string name="def_to_some">Elegir apps…</string>
+    <string name="def_to_new">Solo apps nuevas</string>
+    <string name="def_reset">Restablecer las apps a los predeterminados</string>
+    <string name="def_choose_title">Elegir apps</string>
+    <string name="def_mode_all_warn">Se sustituye cada ajuste de estas páginas en las apps elegidas, también los fijados para una sola app.</string>
+    <string name="def_discard_title">¿Deshacer los cambios?</string>
+    <string name="def_discard_text">Los ajustes predeterminados vuelven a como estaban antes de estos cambios. Tus apps no se tocan.</string>
+    <string name="def_discard">Deshacer cambios</string>
+    <string name="def_discard_back">Mantener</string>
+</resources>

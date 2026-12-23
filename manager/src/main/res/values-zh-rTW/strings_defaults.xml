@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">應用程式的預設設定</string>
+    <string name="def_summary">用於新應用程式，也可套用到你現有的應用程式</string>
+    <string name="def_note">新應用程式會以這些設定開始。在這裡變更的內容之後可以套用到你現有的應用程式。</string>
+    <string name="def_changes">變更：%d</string>
+    <string name="def_review">檢視並套用</string>
+    <string name="def_ext_summary">在新應用程式中開啟：%d</string>
+    <string name="def_ext_note">在這裡開啟的擴充功能會在每個新應用程式中開啟。</string>
+    <string name="def_ext_none">尚未在 Wrappli 中新增擴充功能。</string>
+    <string name="def_on">開</string>
+    <string name="def_off">關</string>
+    <string name="def_apply_title">套用到你的應用程式</string>
+    <string name="def_apply">套用</string>
+    <string name="def_applied">已套用到 %d 個應用程式</string>
+    <string name="def_apply_to">套用到…</string>
+    <string name="def_to_all">所有應用程式（%d）</string>
+    <string name="def_to_some">選擇應用程式…</string>
+    <string name="def_to_new">僅新應用程式</string>
+    <string name="def_reset">將應用程式重設為預設設定</string>
+    <string name="def_choose_title">選擇應用程式</string>
+    <string name="def_mode_all_warn">所選應用程式中這些頁面上的每項設定都會被取代，包括為單一應用程式設定的。</string>
+    <string name="def_discard_title">復原變更？</string>
+    <string name="def_discard_text">預設設定將回到這些變更之前的狀態。你的應用程式不受影響。</string>
+    <string name="def_discard">復原變更</string>
+    <string name="def_discard_back">保留</string>
+</resources>

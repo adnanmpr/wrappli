@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Ekran i menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Paski systemowe</string>
+    <string name="bars_shown">Widoczne</string>
+    <string name="bars_shown_detail">Pasek stanu i pasek nawigacji</string>
+    <string name="bars_status">Pasek stanu ukryty</string>
+    <string name="bars_status_detail">Pasek nawigacji zostaje, więc gest wstecz nie przywraca pasków</string>
+    <string name="bars_none">Oba ukryte</string>
+    <string name="bars_none_detail">Pełny ekran: przesuń od krawędzi, by je zobaczyć</string>
+    <string name="address_under">Adres strony pod nazwą aplikacji na pasku tytułu</string>
+    <string name="screen_note_79">Menu i paski systemowe to teraz osobne wybory: pasek tytułu lub dotknięcie dwoma palcami także na pełnym ekranie (Ustawienia → Ekran i menu).</string>
+    <string name="linecolor_note_80">Pasek ładowania i strzałka przeciągnięcia, by odświeżyć, mają kolor aplikacji — ciemniejszy lub jaśniejszy, gdy strona pod nimi jest zbyt podobna.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Schermo e menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Barre di sistema</string>
+    <string name="bars_shown">Visibili</string>
+    <string name="bars_shown_detail">Barra di stato e barra di navigazione</string>
+    <string name="bars_status">Barra di stato nascosta</string>
+    <string name="bars_status_detail">La barra di navigazione resta, così il gesto Indietro non fa ricomparire le barre</string>
+    <string name="bars_none">Entrambe nascoste</string>
+    <string name="bars_none_detail">Schermo intero: scorri dal bordo per vederle</string>
+    <string name="address_under">L\'indirizzo della pagina sotto il nome dell\'app nella barra del titolo</string>
+    <string name="screen_note_79">Menu e barre di sistema sono ora scelte separate: la barra del titolo o il tocco con due dita anche a schermo intero (Impostazioni → Schermo e menu).</string>
+    <string name="linecolor_note_80">La linea di caricamento e la freccia di trascina per aggiornare hanno il colore dell’app, più scuro o più chiaro se la pagina sotto è troppo simile.</string>
+</resources>

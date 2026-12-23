@@ -32,13 +32,13 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
     private var leaving = false
 
     private val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-    /**
-     * The site's own opening color, but never a bright one in the dark; else the color of Android's opening screen just
-     * before (the theme's window background), so nothing changes when this one takes its place.
-     */
     private var emblem: Emblem? = null
-    private val back = config.backgroundColor?.let { it or 0xff000000.toInt() }?.takeIf { !night || Color.luminance(it) < 0.2f }
-        ?: TypedValue().takeIf { context.theme.resolveAttribute(android.R.attr.windowBackground, it, true) && it.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT }?.data
+    /**
+     * Always the color of Android's opening screen (the theme's window background), which comes just before when the app
+     * is opened from its icon: opened any other way (by Wrappli after an update) it looks the same, and nothing changes
+     * when this one takes Android's place. The site's color is on the ring.
+     */
+    private val back = TypedValue().takeIf { context.theme.resolveAttribute(android.R.attr.windowBackground, it, true) && it.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT }?.data
         ?: if (night) 0xff121212.toInt() else Color.WHITE
 
     init {
@@ -47,11 +47,11 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
         isClickable = true
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         contentDescription = config.name
-        val ring = listOfNotNull(config.themeColor?.let { it or 0xff000000.toInt() }, accent).firstOrNull { contrast(it, back) >= 1.8f }
-            ?: if (Color.luminance(back) > 0.5f) Color.BLACK else Color.WHITE
+        // The app's color, darker or lighter when too close to the background (as the loading line).
+        val ring = LineColor.readable(config.themeColor ?: accent, back)
         val icon = if (withIcon) runCatching { context.packageManager.getApplicationIcon(context.applicationInfo) }.getOrNull() else null
         // Android's own opening screen shows the icon 192dp wide (ICON_DP): the same size here, so nothing jumps.
-        val size = ((if (withIcon) ICON_DP + 2 * (GAP_DP + 3.5f) else 48f) * density).toInt()
+        val size = ((if (withIcon) ICON_DP + 2 * (GAP_DP + 3.5f + ROOM_DP) else 48f) * density).toInt()
         addView(emblem ?: Emblem(context, icon, ring, back).also { emblem = it }, LayoutParams(size, size, Gravity.CENTER))
         if (withIcon) Remembered.load(context)?.let { show(it, null) }
         addView(status.apply {
@@ -59,7 +59,7 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER
             alpha = 0f
-            translationY = size / 2 + 36 * density
+            translationY = size / 2 + (36 - if (withIcon) ROOM_DP else 0f) * density
         }, LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER).apply { marginStart = (32 * density).toInt(); marginEnd = marginStart })
     }
 
@@ -140,12 +140,6 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
         }
     }
 
-    private fun contrast(a: Int, b: Int): Float {
-        val x = Color.luminance(a) + 0.05f
-        val y = Color.luminance(b) + 0.05f
-        return maxOf(x, y) / minOf(x, y)
-    }
-
     /** What the wait is for, under the ring, or null to take it off. False: the cover is gone already. */
     fun say(text: String?): Boolean {
         if (leaving || !isAttachedToWindow) return false
@@ -200,9 +194,10 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
         /**
          * Android's own opening screen draws only the icon's front layer when its background is one color and that color is
          * near the screen's, or is grey while the front stands out from the screen; else the whole icon (LinkedIn: its blue
-         * square). The same rule here, so nothing changes when this cover takes its place.
+         * square). The same rule here, so nothing changes when this cover takes its place. Wrappli gives one-color backgrounds
+         * to Android as the opening screen's icon background, and Android then draws the whole icon: so does this cover.
          */
-        private val foregroundOnly = (icon as? AdaptiveIconDrawable)?.let { a ->
+        private val foregroundOnly = if (splashIconBackground(context) != Color.TRANSPARENT) false else (icon as? AdaptiveIconDrawable)?.let { a ->
             val bg = a.background?.let(::colors) ?: return@let true
             val first = bg.first()
             fun near(c: Int) = listOf(16, 8, 0).all { sh -> kotlin.math.abs((c shr sh and 255) - (first shr sh and 255)) <= 12 }
@@ -210,6 +205,38 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
             val fg = a.foreground?.let(::colors)?.filter { it ushr 24 >= 128 }?.groupingBy { it and 0xf0f0f0 }?.eachCount()?.maxByOrNull { it.value }?.key?.let { it or 0xff080808.toInt() }
             similar(back, first) || (grey(first) && (fg == null || !similar(back, fg)))
         } ?: true
+
+        /** The color Wrappli set behind the icon on Android's opening screen (12+); with one, Android draws the whole icon. */
+        private fun splashIconBackground(context: Context): Int =
+            if (android.os.Build.VERSION.SDK_INT < 31) Color.TRANSPARENT
+            else context.obtainStyledAttributes(intArrayOf(android.R.attr.windowSplashScreenIconBackgroundColor)).run {
+                try { getColor(0, Color.TRANSPARENT) } finally { recycle() }
+            }
+
+        /** Room kept around the ring for a wider gap (an icon with corners); none without an icon (the ring alone). */
+        private val room = if (icon != null) ROOM_DP * density else 0f
+        /** The icon's radius as this view draws it itself. */
+        private val iconRadius get() = width / 2f - (3.5f + GAP_DP) * density - room
+
+        /**
+         * How far the phone's icon shape reaches from its middle, against a circle in the same square: 1 for a circle (Pixel),
+         * about 1.2 for a rounded square (Samsung). Taken from the shape Android declares for icons (the same one its opening
+         * screen draws), not guessed from the picture.
+         */
+        private val reach: Float = (icon as? AdaptiveIconDrawable)?.let { runCatching { reachOf(it.iconMask) }.getOrNull() } ?: 1f
+
+        /** Extra gap between the icon and the ring for a shape with corners, which otherwise come close to the ring. */
+        private val extra = ((reach - 1f) * ICON_DP / 2f).coerceIn(0f, ROOM_DP) * density
+
+        /**
+         * Scale for the ring (drawn on the whole view) so it goes around an icon of [radius] with the usual gap, plus [extra];
+         * the gap grows with the icon, as Android's picture may be larger or smaller than this view's own icon.
+         */
+        private fun ringScale(radius: Float): Float {
+            val own = iconRadius
+            if (own <= 0f) return 1f
+            return radius / own * (own + (3.5f + GAP_DP) * density + extra) / (width / 2f)
+        }
 
         /** Its pixels, drawn small. */
         private fun colors(d: Drawable): List<Int> {
@@ -257,7 +284,7 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
                 getLocationInWindow(place)
                 val r = android.graphics.RectF(at).apply { offset(-place[0].toFloat(), -place[1].toFloat()) }
                 canvas.drawBitmap(picture, null, r, null)
-                val k = (r.width() / 2f) / (mid - (3.5f + GAP_DP) * density)
+                val k = ringScale(r.width() / 2f)
                 canvas.save()
                 canvas.translate(r.centerX() - mid, r.centerY() - height / 2f)
                 canvas.scale(k, k, mid, height / 2f)
@@ -270,7 +297,7 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
             val whole = icon is AdaptiveIconDrawable && !foregroundOnly
             if (whole) { canvas.save(); canvas.scale(160f / 192f, 160f / 192f, mid, height / 2f) }
             if (icon != null) {
-                val s = mid - (3.5f + GAP_DP) * density
+                val s = iconRadius
                 canvas.save()
                 circle.rewind()
                 circle.addCircle(mid, mid, s, Path.Direction.CW)
@@ -283,14 +310,19 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
                 } else icon.run { setBounds((mid - s).toInt(), (mid - s).toInt(), (mid + s).toInt(), (mid + s).toInt()); draw(canvas) }
                 canvas.restore()
             }
+            canvas.save()
+            ringScale(iconRadius).let { canvas.scale(it, it, mid, height / 2f) }
             ring.setBounds(0, 0, width, height)
             ring.draw(canvas)
+            canvas.restore()
             if (whole) canvas.restore()
         }
     }
 
     private companion object {
         const val ICON_DP = 192f
+        /** At most this much extra gap for icons with corners (a square reaches 1.41 times a circle's radius). */
+        const val ROOM_DP = 16f
         /** Between the icon and the ring. */
         const val GAP_DP = 10f
         const val LOOK_MS = 80L
@@ -299,4 +331,20 @@ class LoadingCover(context: Context, private val web: WebView, config: ShellConf
         /** A page that never comes nor fails: its own state, with the loading line, says more by then. */
         const val LONGEST_MS = 30_000L
     }
+}
+
+/** Farthest point of an icon [shape] from the middle of its square, against half the square's side. */
+private fun reachOf(shape: Path): Float {
+    val b = android.graphics.RectF().also { shape.computeBounds(it, true) }
+    val half = maxOf(b.width(), b.height()) / 2f
+    if (half <= 0f) return 1f
+    val cx = b.centerX(); val cy = b.centerY()
+    val m = android.graphics.PathMeasure(shape, false)
+    val pt = FloatArray(2)
+    var far = 0f
+    do {
+        val len = m.length
+        for (i in 0..200) if (m.getPosTan(len * i / 200f, pt, null)) far = maxOf(far, kotlin.math.hypot(pt[0] - cx, pt[1] - cy))
+    } while (m.nextContour())
+    return (far / half).coerceIn(1f, 1.5f)
 }

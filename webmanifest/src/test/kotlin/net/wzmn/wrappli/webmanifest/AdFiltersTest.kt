@@ -56,6 +56,19 @@ class AdFiltersTest {
         assertTrue(f.pageAllowed("trusted.example"))
     }
 
+    @Test fun styles() {
+        val s = AdFilters.parse(
+            """
+            app.example##body:style(overflow: auto !important;)
+            app.example##.sheet:has(a[href*="play.google.com"])
+            app.example##.x:style(background: url(https://t.example/p.png))
+            app.example##.y:style(color: red} body{display:none)
+            app.example##.z:upward(2):style(top: 0)
+            """.trimIndent(),
+        )
+        assertEquals(listOf("body{overflow: auto !important;}", ".sheet:has(a[href*=\"play.google.com\"])"), s.hiding("www.app.example"))
+    }
+
     @Test fun hiding() {
         assertEquals(listOf(".ad-box", "#sidebar-ad", ".not-there"), f.hiding("news.example"))
         assertEquals(listOf("#sidebar-ad", ".not-there", ".local-ad"), f.hiding("www.site.co.il"))

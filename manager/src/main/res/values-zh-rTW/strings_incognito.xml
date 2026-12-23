@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">連往其他網站的連結</string>
+    <string name="links_other_sites_browser">在瀏覽器中開啟</string>
+    <string name="links_other_sites_browser_desc">輕觸的其他網站連結會在瀏覽器中開啟，而不是在應用程式內，除非手機上的其他應用程式會開啟它。透過其他網站登入仍留在應用程式內。</string>
+    <string name="incognito_title">無痕模式</string>
+    <string name="incognito_desc">網站保存的任何內容都不會在造訪後留下：關閉應用程式時會刪除登入資訊、Cookie、已儲存的資料和快取。</string>
+    <string name="incognito_on_title">要開啟無痕模式嗎？</string>
+    <string name="incognito_on_text">應用程式的登入資訊和網站在其中儲存的所有內容，會在應用程式下次關閉或開啟時刪除。</string>
+    <string name="incognito_turn_on">開啟</string>
+    <string name="links_note_84">連往其他網站的連結可以在瀏覽器中開啟，而不是在應用程式內（設定 → 連結處理）。</string>
+    <string name="incognito_note_85">無痕模式：關閉應用程式時會刪除登入資訊、Cookie 和網站儲存的所有內容（設定 → 隱私和權限）。</string>
+    <string name="header_note_86">已拉出的標題列：輕觸頁面或向上拖曳會再次隱藏，再次向下拉則保留。</string>
+    <string name="pull_note_87">在頁面頂端下拉(標題列或重新整理)只在頁面已在頂端時的新一次觸控中開始;向上捲動到頂端不再觸發它。</string>
+</resources>

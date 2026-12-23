@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">페이지를 새로고침합니다</string>
     <string name="main_screen_header">헤더 바</string>
     <string name="main_screen_button">메뉴 버튼</string>
-    <string name="main_screen_full_nav">탐색 바가 있는 전체 화면</string>
-    <string name="main_screen_full">전체 화면</string>
     <string name="main_screen_header_detail">페이지 위에 앱 이름과 메뉴 표시</string>
     <string name="main_screen_button_detail">페이지 가장자리에 둥근 메뉴 버튼 표시</string>
-    <string name="main_screen_full_nav_detail">상태 표시줄은 숨기고 탐색 바는 유지하여 뒤로 가기 동작으로 바가 다시 나타나지 않습니다. 둥근 메뉴 버튼 표시</string>
-    <string name="main_screen_full_detail">Android 바도 숨김(가장자리에서 스와이프하면 표시). 둥근 메뉴 버튼 표시</string>
-    <string name="main_screen">화면</string>
     <string name="main_perm_camera">카메라</string>
     <string name="main_perm_microphone">마이크</string>
     <string name="main_perm_location">위치</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">아래로 당길 때의 동작</string>
     <string name="main_greyed_out">회색으로 표시됨</string>
     <string name="main_show_address">주소 표시</string>
-    <string name="main_show_address_desc">헤더 바에 페이지 제목 대신 주소를 표시합니다</string>
     <string name="main_darken_sites">다크 디자인이 없는 사이트 어둡게</string>
     <string name="main_darken_sites_desc">앱이 다크 모드일 때 자체 다크 디자인이 없는 사이트를 어둡게 표시합니다</string>
     <string name="main_bg_play">백그라운드에서 계속 재생</string>

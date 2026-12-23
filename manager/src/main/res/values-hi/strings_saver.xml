@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">बैटरी सेवर में रीफ़्रेश की अनुमति दें</string>
-    <string name="saver_refresh_desc">ज़्यादा बैटरी खर्च होती है। Wrappli को बैकग्राउंड में चलने की अनुमति चाहिए।</string>
     <string name="saver_refresh_allow">Wrappli को बैकग्राउंड में चलने दें</string>
     <string name="saver_note_58">ऐप बंद होने पर अपने आप रीफ़्रेश अब बैटरी सेवर चालू होने पर भी काम कर सकता है (चालू करने तक बंद: सेटिंग, व्यवहार)।</string>
 </resources>

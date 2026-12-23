@@ -8,7 +8,7 @@
     <string name="file_previous_text">Uygulama daha önce gösterilen dosyaya döner: %1$s. Sayfanın kaydettikleri kalır. Aynı düğme daha yeni dosyayı geri getirir.</string>
     <string name="file_keeps_data">Dosyanın yeni sürümü sayfanın kaydettiklerini korur. Önceki dosya, geri dönmek için saklanır.</string>
     <string name="file_unreadable">Dosya okunamadı.</string>
-    <string name="file_too_big">Dosya çok büyük (20 MB üzeri).</string>
+    <string name="file_too_big">Dosya çok büyük (50 MB üzeri).</string>
     <string name="file_newer">Daha yeni dosyaya dön</string>
     <string name="file_newer_title">Daha yeni dosyaya dönülsün mü?</string>
     <string name="file_newer_text">Uygulama daha yeni dosyayı yeniden gösterir: %1$s. Sayfanın kaydettikleri kalır.</string>

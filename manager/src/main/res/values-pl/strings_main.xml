@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Odświeża stronę</string>
     <string name="main_screen_header">Pasek nagłówka</string>
     <string name="main_screen_button">Przycisk menu</string>
-    <string name="main_screen_full_nav">Pełny ekran z paskiem nawigacji</string>
-    <string name="main_screen_full">Pełny ekran</string>
     <string name="main_screen_header_detail">Nazwa i menu aplikacji nad stroną</string>
     <string name="main_screen_button_detail">Okrągły przycisk menu na krawędzi strony</string>
-    <string name="main_screen_full_nav_detail">Pasek stanu ukryty, pasek nawigacji zachowany, więc gest cofania nie przywraca pasków; okrągły przycisk menu</string>
-    <string name="main_screen_full_detail">Paski Androida również ukryte (przesuń od krawędzi, aby je zobaczyć); okrągły przycisk menu</string>
-    <string name="main_screen">Ekran</string>
     <string name="main_perm_camera">Aparat</string>
     <string name="main_perm_microphone">Mikrofon</string>
     <string name="main_perm_location">Lokalizacja</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Co robi przeciągnięcie w dół</string>
     <string name="main_greyed_out">Wyszarzone</string>
     <string name="main_show_address">Pokazuj adres</string>
-    <string name="main_show_address_desc">Pasek nagłówka pokazuje adres strony zamiast jej tytułu</string>
     <string name="main_darken_sites">Przyciemniaj witryny bez ciemnego motywu</string>
     <string name="main_darken_sites_desc">Gdy aplikacja jest ciemna, witryny bez własnego ciemnego wyglądu są przyciemniane</string>
     <string name="main_bg_play">Odtwarzaj dalej w tle</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">پنهان</string>
+    <string name="menu_hidden_detail">بدون نوار و دکمه</string>
+    <string name="menu_hidden_pull">کشیدن به پایین در بالای صفحه نوار را نشان می‌دهد</string>
+    <string name="menu_hidden_tap">ضربه با دو انگشت نوار را نشان می‌دهد</string>
+    <string name="menu_hidden_none">هیچ‌کدام: تنظیمات برنامه با فشار طولانی روی نمادش در دسترس است.</string>
+    <string name="menuhidden_note_82">نوار بالا پنهان است: انتخاب کنید چطور بیاید، با کشیدن به پایین در بالای صفحه، ضربهٔ دو انگشتی، هر دو یا هیچ‌کدام (تنظیمات ← صفحه و منو).</string>
+</resources>

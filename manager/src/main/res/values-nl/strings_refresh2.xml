@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">De pagina laadt vanzelf opnieuw. Pauzeren kan in het menu van de app.</string>
+    <string name="refresh_when">Wanneer</string>
+    <string name="refresh_open">Als de app open is</string>
+    <string name="refresh_open_detail">Alleen terwijl je ernaar kijkt.</string>
+    <string name="refresh_away">Als de app op de achtergrond is</string>
+    <string name="refresh_away_detail">Nooit terwijl je kijkt, zodat hij bij terugkomst actueel is.</string>
+    <string name="refresh_always">Altijd</string>
+    <string name="refresh_always_detail">Open en op de achtergrond.</string>
+    <string name="refresh_every_label">Elke</string>
+    <string name="refresh_seconds">seconden</string>
+    <string name="refresh_minutes">minuten</string>
+    <string name="refresh_hours">uur</string>
+    <string name="refresh_too_short">Minstens 10 seconden</string>
+    <string name="refresh_android_min">Op de achtergrond vernieuwt Android hooguit eens per 15 minuten.</string>
+    <string name="refresh_saver">Ook in batterijbesparing</string>
+    <string name="refresh_saver_desc">Gebruikt meer batterij.</string>
+</resources>

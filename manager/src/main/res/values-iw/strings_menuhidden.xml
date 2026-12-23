@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">מוסתר</string>
+    <string name="menu_hidden_detail">בלי סרגל ובלי כפתור</string>
+    <string name="menu_hidden_pull">משיכה למטה בראש הדף מציגה את הסרגל</string>
+    <string name="menu_hidden_tap">הקשה בשתי אצבעות מציגה את הסרגל</string>
+    <string name="menu_hidden_none">אף אחד מהם: ההגדרות של האפליקציה זמינות בלחיצה ארוכה על האייקון שלה.</string>
+    <string name="menuhidden_note_82">סרגל כותרת מוסתר: בוחרים איך הוא מופיע, במשיכה למטה בראש הדף, בהקשה בשתי אצבעות, בשתיהן או באף אחת (הגדרות ← מסך ותפריט).</string>
+</resources>

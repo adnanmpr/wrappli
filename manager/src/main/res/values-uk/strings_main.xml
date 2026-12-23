@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Оновлює сторінку</string>
     <string name="main_screen_header">Панель заголовка</string>
     <string name="main_screen_button">Кнопка меню</string>
-    <string name="main_screen_full_nav">Повний екран із панеллю навігації</string>
-    <string name="main_screen_full">Повний екран</string>
     <string name="main_screen_header_detail">Назва й меню застосунку над сторінкою</string>
     <string name="main_screen_button_detail">Кругла кнопка меню на краю сторінки</string>
-    <string name="main_screen_full_nav_detail">Рядок стану прихований, панель навігації залишається, тож жест «назад» не повертає панелі; кругла кнопка меню</string>
-    <string name="main_screen_full_detail">Панелі Android теж приховані (проведіть від краю, щоб їх побачити); кругла кнопка меню</string>
-    <string name="main_screen">Екран</string>
     <string name="main_perm_camera">Камера</string>
     <string name="main_perm_microphone">Мікрофон</string>
     <string name="main_perm_location">Геолокація</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Що робить потягування вниз</string>
     <string name="main_greyed_out">Неактивно</string>
     <string name="main_show_address">Показувати адресу</string>
-    <string name="main_show_address_desc">Панель заголовка показує адресу сторінки замість її назви</string>
     <string name="main_darken_sites">Затемнювати сайти без темного оформлення</string>
     <string name="main_darken_sites_desc">Коли застосунок темний, сайти без власного темного вигляду затемнюються</string>
     <string name="main_bg_play">Відтворювати у фоні</string>

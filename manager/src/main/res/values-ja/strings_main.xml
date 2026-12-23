@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">ページを更新する</string>
     <string name="main_screen_header">ヘッダーバー</string>
     <string name="main_screen_button">メニューボタン</string>
-    <string name="main_screen_full_nav">ナビゲーションバー付きの全画面</string>
-    <string name="main_screen_full">全画面</string>
     <string name="main_screen_header_detail">ページの上にアプリ名とメニューを表示</string>
     <string name="main_screen_button_detail">ページの端に丸いメニューボタンを表示</string>
-    <string name="main_screen_full_nav_detail">ステータスバーを隠し、ナビゲーションバーは残すため、戻るジェスチャーでバーが再表示されません。丸いメニューボタンを表示</string>
-    <string name="main_screen_full_detail">Android のバーも非表示(端からスワイプすると表示)。丸いメニューボタンを表示</string>
-    <string name="main_screen">画面</string>
     <string name="main_perm_camera">カメラ</string>
     <string name="main_perm_microphone">マイク</string>
     <string name="main_perm_location">位置情報</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">下に引っ張ったときの動作</string>
     <string name="main_greyed_out">グレーアウト</string>
     <string name="main_show_address">アドレスを表示</string>
-    <string name="main_show_address_desc">ヘッダーバーにページのタイトルではなくアドレスを表示します</string>
     <string name="main_darken_sites">ダークデザインのないサイトを暗くする</string>
     <string name="main_darken_sites_desc">アプリがダークのとき、独自のダークデザインがないサイトを暗くします</string>
     <string name="main_bg_play">バックグラウンドで再生を続ける</string>

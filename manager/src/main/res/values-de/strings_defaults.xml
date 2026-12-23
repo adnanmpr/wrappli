@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Standardeinstellungen für Apps</string>
+    <string name="def_summary">Für neue Apps und zum Übernehmen in deine Apps</string>
+    <string name="def_note">Neue Apps starten mit diesen Einstellungen. Was du hier änderst, kannst du danach in deine Apps übernehmen.</string>
+    <string name="def_changes">Änderungen: %d</string>
+    <string name="def_review">Prüfen und übernehmen</string>
+    <string name="def_ext_summary">In neuen Apps an: %d</string>
+    <string name="def_ext_note">Hier eingeschaltete Erweiterungen sind in jeder neuen App an.</string>
+    <string name="def_ext_none">Noch keine Erweiterungen in Wrappli hinzugefügt.</string>
+    <string name="def_on">An</string>
+    <string name="def_off">Aus</string>
+    <string name="def_apply_title">In deine Apps übernehmen</string>
+    <string name="def_apply">Übernehmen</string>
+    <string name="def_applied">In %d Apps übernommen</string>
+    <string name="def_apply_to">Übernehmen für…</string>
+    <string name="def_to_all">Alle Apps (%d)</string>
+    <string name="def_to_some">Apps auswählen…</string>
+    <string name="def_to_new">Nur neue Apps</string>
+    <string name="def_reset">Apps auf Standard zurücksetzen</string>
+    <string name="def_choose_title">Apps auswählen</string>
+    <string name="def_mode_all_warn">Jede Einstellung dieser Seiten wird in den gewählten Apps ersetzt, auch die für eine einzelne App gesetzten.</string>
+    <string name="def_discard_title">Änderungen verwerfen?</string>
+    <string name="def_discard_text">Die Standardeinstellungen werden auf den Stand vor diesen Änderungen zurückgesetzt. Deine Apps bleiben unverändert.</string>
+    <string name="def_discard">Änderungen verwerfen</string>
+    <string name="def_discard_back">Behalten</string>
+</resources>

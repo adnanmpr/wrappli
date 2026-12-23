@@ -118,13 +118,8 @@
     <string name="main_pull_refresh">Refreshes the page</string>
     <string name="main_screen_header">Header bar</string>
     <string name="main_screen_button">Menu button</string>
-    <string name="main_screen_full_nav">Full screen with navigation bar</string>
-    <string name="main_screen_full">Full screen</string>
     <string name="main_screen_header_detail">The app\'s name and menu above the page</string>
     <string name="main_screen_button_detail">A round menu button on the edge of the page</string>
-    <string name="main_screen_full_nav_detail">The status bar hidden, the navigation bar kept, so the back gesture doesn\'t bring the bars back; the round menu button</string>
-    <string name="main_screen_full_detail">Android\'s bars hidden too (swipe from the edge to see them); the round menu button</string>
-    <string name="main_screen">Screen</string>
     <string name="main_perm_camera">Camera</string>
     <string name="main_perm_microphone">Microphone</string>
     <string name="main_perm_location">Location</string>
@@ -142,7 +137,6 @@
     <string name="main_what_pulling_does">What pulling down does</string>
     <string name="main_greyed_out">Greyed out</string>
     <string name="main_show_address">Show the address</string>
-    <string name="main_show_address_desc">The header bar shows the page\'s address instead of its title</string>
     <string name="main_darken_sites">Darken sites without a dark design</string>
     <string name="main_darken_sites_desc">When the app is dark, sites with no dark look of their own are darkened</string>
     <string name="main_bg_play">Keep playing in the background</string>

@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">刷新页面</string>
     <string name="main_screen_header">标题栏</string>
     <string name="main_screen_button">菜单按钮</string>
-    <string name="main_screen_full_nav">全屏(保留导航栏)</string>
-    <string name="main_screen_full">全屏</string>
     <string name="main_screen_header_detail">在页面上方显示应用名称和菜单</string>
     <string name="main_screen_button_detail">在页面边缘显示圆形菜单按钮</string>
-    <string name="main_screen_full_nav_detail">隐藏状态栏、保留导航栏,这样返回手势不会让系统栏重新出现;显示圆形菜单按钮</string>
-    <string name="main_screen_full_detail">同时隐藏 Android 系统栏(从边缘滑动可显示);显示圆形菜单按钮</string>
-    <string name="main_screen">屏幕</string>
     <string name="main_perm_camera">相机</string>
     <string name="main_perm_microphone">麦克风</string>
     <string name="main_perm_location">位置信息</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">下拉的作用</string>
     <string name="main_greyed_out">已置灰</string>
     <string name="main_show_address">显示地址</string>
-    <string name="main_show_address_desc">标题栏显示页面的地址,而不是标题</string>
     <string name="main_darken_sites">将没有深色设计的网站变暗</string>
     <string name="main_darken_sites_desc">应用处于深色模式时,自身没有深色外观的网站会被变暗</string>
     <string name="main_bg_play">在后台继续播放</string>

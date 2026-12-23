@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Aktualisierung im Energiesparmodus zulassen</string>
-    <string name="saver_refresh_desc">Verbraucht mehr Akku. Wrappli muss im Hintergrund laufen dürfen.</string>
     <string name="saver_refresh_allow">Wrappli im Hintergrund erlauben</string>
     <string name="saver_note_58">Das automatische Neuladen bei geschlossener App kann auch im Energiesparmodus arbeiten (aus, bis es eingeschaltet wird: Einstellungen, Verhalten).</string>
 </resources>

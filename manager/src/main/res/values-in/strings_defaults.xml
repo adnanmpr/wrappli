@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Setelan default aplikasi</string>
+    <string name="def_summary">Untuk aplikasi baru, dan untuk diterapkan ke aplikasi Anda</string>
+    <string name="def_note">Aplikasi baru dimulai dengan setelan ini. Yang Anda ubah di sini bisa lalu diterapkan ke aplikasi Anda.</string>
+    <string name="def_changes">Perubahan: %d</string>
+    <string name="def_review">Tinjau dan terapkan</string>
+    <string name="def_ext_summary">Aktif di aplikasi baru: %d</string>
+    <string name="def_ext_note">Ekstensi yang diaktifkan di sini aktif di setiap aplikasi baru.</string>
+    <string name="def_ext_none">Belum ada ekstensi yang ditambahkan ke Wrappli.</string>
+    <string name="def_on">Aktif</string>
+    <string name="def_off">Nonaktif</string>
+    <string name="def_apply_title">Terapkan ke aplikasi Anda</string>
+    <string name="def_apply">Terapkan</string>
+    <string name="def_applied">Diterapkan ke %d aplikasi</string>
+    <string name="def_apply_to">Terapkan ke…</string>
+    <string name="def_to_all">Semua aplikasi (%d)</string>
+    <string name="def_to_some">Pilih aplikasi…</string>
+    <string name="def_to_new">Hanya aplikasi baru</string>
+    <string name="def_reset">Setel ulang aplikasi ke default</string>
+    <string name="def_choose_title">Pilih aplikasi</string>
+    <string name="def_mode_all_warn">Setiap setelan di halaman ini diganti di aplikasi yang dipilih, juga yang diatur untuk satu aplikasi.</string>
+    <string name="def_discard_title">Batalkan perubahan?</string>
+    <string name="def_discard_text">Setelan default kembali seperti sebelum perubahan ini. Aplikasi Anda tidak diubah.</string>
+    <string name="def_discard">Batalkan perubahan</string>
+    <string name="def_discard_back">Simpan</string>
+</resources>

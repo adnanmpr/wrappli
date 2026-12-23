@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">הדף נטען מחדש מעצמו. אפשר להשהות בתפריט של האפליקציה.</string>
+    <string name="refresh_when">מתי</string>
+    <string name="refresh_open">כשהאפליקציה פתוחה</string>
+    <string name="refresh_open_detail">רק בזמן שמסתכלים עליה.</string>
+    <string name="refresh_away">כשהאפליקציה ברקע</string>
+    <string name="refresh_away_detail">אף פעם לא בזמן שמסתכלים, כך שהדף עדכני כשחוזרים.</string>
+    <string name="refresh_always">תמיד</string>
+    <string name="refresh_always_detail">גם כשהיא פתוחה וגם ברקע.</string>
+    <string name="refresh_every_label">כל</string>
+    <string name="refresh_seconds">שניות</string>
+    <string name="refresh_minutes">דקות</string>
+    <string name="refresh_hours">שעות</string>
+    <string name="refresh_too_short">לפחות 10 שניות</string>
+    <string name="refresh_android_min">ברקע אנדרואיד מרענן לכל היותר פעם ב-15 דקות.</string>
+    <string name="refresh_saver">גם בחיסכון בסוללה</string>
+    <string name="refresh_saver_desc">צורך יותר סוללה.</string>
+</resources>

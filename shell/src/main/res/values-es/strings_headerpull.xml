@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="header_pull_hint">Desliza hacia abajo arriba del todo para ver el menú</string>
+</resources>

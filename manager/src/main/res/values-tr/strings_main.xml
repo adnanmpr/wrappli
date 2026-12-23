@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Sayfayı yeniler</string>
     <string name="main_screen_header">Üst çubuk</string>
     <string name="main_screen_button">Menü düğmesi</string>
-    <string name="main_screen_full_nav">Gezinme çubuklu tam ekran</string>
-    <string name="main_screen_full">Tam ekran</string>
     <string name="main_screen_header_detail">Sayfanın üstünde uygulamanın adı ve menüsü</string>
     <string name="main_screen_button_detail">Sayfanın kenarında yuvarlak bir menü düğmesi</string>
-    <string name="main_screen_full_nav_detail">Durum çubuğu gizlenir, gezinme çubuğu kalır; böylece geri hareketi çubukları geri getirmez; yuvarlak menü düğmesi</string>
-    <string name="main_screen_full_detail">Android\'in çubukları da gizlenir (görmek için kenardan kaydırın); yuvarlak menü düğmesi</string>
-    <string name="main_screen">Ekran</string>
     <string name="main_perm_camera">Kamera</string>
     <string name="main_perm_microphone">Mikrofon</string>
     <string name="main_perm_location">Konum</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Aşağı çekince ne olsun</string>
     <string name="main_greyed_out">Soluk</string>
     <string name="main_show_address">Adresi göster</string>
-    <string name="main_show_address_desc">Üst çubuk, sayfanın başlığı yerine adresini gösterir</string>
     <string name="main_darken_sites">Koyu tasarımı olmayan siteleri koyulaştır</string>
     <string name="main_darken_sites_desc">Uygulama koyu olduğunda, kendi koyu görünümü olmayan siteler koyulaştırılır</string>
     <string name="main_bg_play">Arka planda oynatmaya devam et</string>

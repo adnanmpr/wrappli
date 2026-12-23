@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">屏幕和菜单</string>
+    <string name="screen_menu">菜单</string>
+    <string name="bars_title">系统栏</string>
+    <string name="bars_shown">显示</string>
+    <string name="bars_shown_detail">状态栏和导航栏</string>
+    <string name="bars_status">隐藏状态栏</string>
+    <string name="bars_status_detail">保留导航栏，返回手势不会让栏重新出现</string>
+    <string name="bars_none">全部隐藏</string>
+    <string name="bars_none_detail">全屏：从边缘滑动即可看到</string>
+    <string name="address_under">在标题栏中应用名称下方显示页面地址</string>
+    <string name="screen_note_79">菜单和系统栏现在分开选择：全屏时也可使用标题栏或双指轻点（设置 → 屏幕和菜单）。</string>
+    <string name="linecolor_note_80">加载条和下拉刷新箭头使用应用的颜色；下方页面颜色太接近时会自动加深或调浅。</string>
+</resources>

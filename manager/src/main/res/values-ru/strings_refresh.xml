@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">Автообновление</string>
-    <string name="refresh_auto_desc">Страница сама загружается заново, пока приложение открыто. Остановить и запустить можно в меню приложения.</string>
-    <string name="refresh_every">Как часто</string>
-    <string name="refresh_background">И когда приложение закрыто</string>
-    <string name="refresh_background_desc">Помогает не выходить из аккаунта на некоторых сайтах. Android разрешает это не чаще раза в 15 минут.</string>
     <string name="refresh_note_54">Страница может сама обновляться каждые несколько секунд или минут, даже когда приложение закрыто (Настройки, Поведение).</string>
-    <string name="refresh_hidden">Только когда приложение не на экране</string>
-    <string name="refresh_hidden_desc">Страница никогда не перезагружается, пока вы на неё смотрите. Она обновляется, когда вы выходите из приложения, и при возвращении уже свежая.</string>
     <string name="refresh_note_76">Автообновление может работать только когда приложение не на экране, чтобы страница не перезагружалась, пока вы смотрите (Настройки, Поведение).</string>
 </resources>

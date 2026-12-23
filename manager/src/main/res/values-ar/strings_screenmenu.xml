@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">الشاشة والقائمة</string>
+    <string name="screen_menu">القائمة</string>
+    <string name="bars_title">أشرطة النظام</string>
+    <string name="bars_shown">ظاهرة</string>
+    <string name="bars_shown_detail">شريط الحالة وشريط التنقل</string>
+    <string name="bars_status">شريط الحالة مخفي</string>
+    <string name="bars_status_detail">يبقى شريط التنقل، فلا تُظهر إيماءة الرجوع الأشرطة من جديد</string>
+    <string name="bars_none">كلاهما مخفي</string>
+    <string name="bars_none_detail">ملء الشاشة: اسحب من الحافة لرؤيتها</string>
+    <string name="address_under">عنوان الصفحة تحت اسم التطبيق في شريط العنوان</string>
+    <string name="screen_note_79">أصبحت القائمة وأشرطة النظام خيارين منفصلين: شريط العنوان أو النقر بإصبعين في ملء الشاشة أيضًا (الإعدادات ← الشاشة والقائمة).</string>
+    <string name="linecolor_note_80">شريط التحميل وسهم السحب للتحديث بلون التطبيق، أغمق أو أفتح عندما تكون الصفحة تحتهما قريبة منه.</string>
+</resources>

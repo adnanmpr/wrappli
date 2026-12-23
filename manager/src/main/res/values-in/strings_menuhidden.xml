@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Tersembunyi</string>
+    <string name="menu_hidden_detail">Tanpa bilah dan tombol</string>
+    <string name="menu_hidden_pull">Tarik ke bawah di atas halaman menampilkan bilah</string>
+    <string name="menu_hidden_tap">Ketuk dua jari menampilkan bilah</string>
+    <string name="menu_hidden_none">Tidak keduanya: setelan aplikasi tetap bisa dibuka dengan menekan lama ikonnya.</string>
+    <string name="menuhidden_note_82">Bilah judul tersembunyi: pilih cara memunculkannya, tarik ke bawah di atas halaman, ketuk dua jari, keduanya, atau tidak sama sekali (Setelan → Layar dan menu).</string>
+</resources>

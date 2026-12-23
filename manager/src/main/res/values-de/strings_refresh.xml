@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">Automatisch aktualisieren</string>
-    <string name="refresh_auto_desc">Die Seite lädt sich selbst neu, solange die App offen ist. Im Menü der App lässt es sich anhalten und starten.</string>
-    <string name="refresh_every">Wie oft</string>
-    <string name="refresh_background">Auch wenn die App geschlossen ist</string>
-    <string name="refresh_background_desc">Hält dich bei manchen Websites angemeldet. Android erlaubt es höchstens alle 15 Minuten.</string>
     <string name="refresh_note_54">Die Seite kann sich alle paar Sekunden oder Minuten selbst aktualisieren, auch wenn die App geschlossen ist (Einstellungen, Verhalten).</string>
-    <string name="refresh_hidden">Nur wenn die App nicht angezeigt wird</string>
-    <string name="refresh_hidden_desc">Die Seite lädt nie neu, während du sie ansiehst. Sie wird aktualisiert, wenn du die App verlässt, und ist bei deiner Rückkehr aktuell.</string>
     <string name="refresh_note_76">Die automatische Aktualisierung kann nur laufen, wenn die App nicht angezeigt wird – die Seite lädt nie neu, während du sie ansiehst (Einstellungen, Verhalten).</string>
 </resources>

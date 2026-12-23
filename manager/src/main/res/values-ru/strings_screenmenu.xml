@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Экран и меню</string>
+    <string name="screen_menu">Меню</string>
+    <string name="bars_title">Системные панели</string>
+    <string name="bars_shown">Показаны</string>
+    <string name="bars_shown_detail">Строка состояния и панель навигации</string>
+    <string name="bars_status">Строка состояния скрыта</string>
+    <string name="bars_status_detail">Панель навигации остаётся, поэтому жест «назад» не возвращает панели</string>
+    <string name="bars_none">Обе скрыты</string>
+    <string name="bars_none_detail">Полный экран: проведите от края, чтобы их увидеть</string>
+    <string name="address_under">Адрес страницы под названием приложения на верхней панели</string>
+    <string name="screen_note_79">Меню и системные панели теперь выбираются отдельно: верхняя панель или касание двумя пальцами и в полноэкранном режиме (Настройки → Экран и меню).</string>
+    <string name="linecolor_note_80">Полоса загрузки и стрелка «потяните, чтобы обновить» теперь цвета приложения — темнее или светлее, если страница под ними слишком похожа.</string>
+</resources>

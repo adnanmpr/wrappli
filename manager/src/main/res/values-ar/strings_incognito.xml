@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">روابط إلى مواقع أخرى</string>
+    <string name="links_other_sites_browser">فتح في المتصفح</string>
+    <string name="links_other_sites_browser_desc">يُفتح الرابط إلى موقع آخر عند النقر عليه في متصفحك بدلًا من التطبيق، ما لم يفتحه تطبيق آخر على الهاتف. يبقى تسجيل الدخول عبر موقع آخر داخل التطبيق.</string>
+    <string name="incognito_title">التصفح المتخفي</string>
+    <string name="incognito_desc">لا يبقى شيء مما يحفظه الموقع بعد الزيارة: تُحذف جلسات تسجيل الدخول وملفات تعريف الارتباط والبيانات المحفوظة وذاكرة التخزين المؤقت عند إغلاق التطبيق.</string>
+    <string name="incognito_on_title">تشغيل التصفح المتخفي؟</string>
+    <string name="incognito_on_text">ستُحذف جلسات تسجيل الدخول في التطبيق وكل ما حفظه الموقع فيه في المرة القادمة التي يُغلق فيها التطبيق أو يُفتح.</string>
+    <string name="incognito_turn_on">تشغيل</string>
+    <string name="links_note_84">يمكن فتح الروابط إلى مواقع أخرى في متصفحك بدلًا من التطبيق (الإعدادات ← التعامل مع الروابط).</string>
+    <string name="incognito_note_85">التصفح المتخفي: تُحذف جلسات تسجيل الدخول وملفات تعريف الارتباط وكل ما حفظه الموقع عند إغلاق التطبيق (الإعدادات ← الخصوصية والأذونات).</string>
+    <string name="header_note_86">شريط العنوان الظاهر: نقرة على الصفحة أو سحب للأعلى يخفيه مجددًا، والسحب للأسفل مرة أخرى يبقيه.</string>
+    <string name="pull_note_87">السحب في أعلى الصفحة (شريط العنوان أو التحديث) يبدأ فقط بلمسة جديدة والصفحة في أعلاها بالفعل؛ التمرير إلى الأعلى لم يعد يتحول إليه.</string>
+</resources>

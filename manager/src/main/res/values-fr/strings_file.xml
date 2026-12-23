@@ -8,7 +8,7 @@
     <string name="file_previous_text">L’app revient au fichier affiché avant : %1$s. Ce que la page a enregistré reste. Le même bouton ramène le fichier plus récent.</string>
     <string name="file_keeps_data">Une nouvelle version du fichier garde ce que la page a enregistré. Le fichier précédent est conservé pour y revenir.</string>
     <string name="file_unreadable">Impossible de lire le fichier.</string>
-    <string name="file_too_big">Le fichier est trop volumineux (plus de 20 Mo).</string>
+    <string name="file_too_big">Le fichier est trop volumineux (plus de 50 Mo).</string>
     <string name="file_newer">Revenir au fichier plus récent</string>
     <string name="file_newer_title">Revenir au fichier plus récent ?</string>
     <string name="file_newer_text">L’app affiche à nouveau le fichier plus récent : %1$s. Ce que la page a enregistré reste.</string>

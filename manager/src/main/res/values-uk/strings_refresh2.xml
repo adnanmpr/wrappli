@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Сторінка перезавантажується сама. Призупинити можна в меню застосунку.</string>
+    <string name="refresh_when">Коли</string>
+    <string name="refresh_open">Коли застосунок відкритий</string>
+    <string name="refresh_open_detail">Лише поки ви на нього дивитеся.</string>
+    <string name="refresh_away">Коли застосунок у фоні</string>
+    <string name="refresh_away_detail">Ніколи, поки ви дивитеся, — коли повернетеся, сторінка свіжа.</string>
+    <string name="refresh_always">Завжди</string>
+    <string name="refresh_always_detail">І відкритим, і у фоні.</string>
+    <string name="refresh_every_label">Кожні</string>
+    <string name="refresh_seconds">секунди</string>
+    <string name="refresh_minutes">хвилини</string>
+    <string name="refresh_hours">години</string>
+    <string name="refresh_too_short">Щонайменше 10 секунд</string>
+    <string name="refresh_android_min">У фоні Android оновлює не частіше ніж раз на 15 хвилин.</string>
+    <string name="refresh_saver">Також в режимі енергозбереження</string>
+    <string name="refresh_saver_desc">Витрачає більше заряду.</string>
+</resources>

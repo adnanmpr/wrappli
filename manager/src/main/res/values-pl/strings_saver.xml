@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Zezwalaj na odświeżanie w trybie oszczędzania baterii</string>
-    <string name="saver_refresh_desc">Zużywa więcej baterii. Wrappli musi mieć zgodę na działanie w tle.</string>
     <string name="saver_refresh_allow">Zezwól Wrappli na działanie w tle</string>
     <string name="saver_note_58">Automatyczne odświeżanie przy zamkniętej aplikacji może działać także przy oszczędzaniu baterii (domyślnie wyłączone: Ustawienia, Zachowanie).</string>
 </resources>

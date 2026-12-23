@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Скрыта</string>
+    <string name="menu_hidden_detail">Ни панели, ни кнопки</string>
+    <string name="menu_hidden_pull">Потянуть вниз вверху страницы — показать панель</string>
+    <string name="menu_hidden_tap">Касание двумя пальцами — показать панель</string>
+    <string name="menu_hidden_none">Ни то, ни другое: настройки приложения открываются долгим нажатием на его значок.</string>
+    <string name="menuhidden_note_82">Верхняя панель скрыта: выберите, как она появляется — потянув вниз вверху страницы, касанием двумя пальцами, обоими способами или никак (Настройки → Экран и меню).</string>
+</resources>

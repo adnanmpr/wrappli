@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Налаштування за замовчуванням для застосунків</string>
+    <string name="def_summary">Для нових застосунків і для застосування до ваших застосунків</string>
+    <string name="def_note">Нові застосунки починають із цих налаштувань. Зміни тут потім можна застосувати до ваших застосунків.</string>
+    <string name="def_changes">Змін: %d</string>
+    <string name="def_review">Переглянути й застосувати</string>
+    <string name="def_ext_summary">Увімкнено в нових застосунках: %d</string>
+    <string name="def_ext_note">Розширення, увімкнені тут, увімкнені в кожному новому застосунку.</string>
+    <string name="def_ext_none">У Wrappli ще немає розширень.</string>
+    <string name="def_on">Увімк.</string>
+    <string name="def_off">Вимк.</string>
+    <string name="def_apply_title">Застосувати до застосунків</string>
+    <string name="def_apply">Застосувати</string>
+    <string name="def_applied">Застосовано до застосунків: %d</string>
+    <string name="def_apply_to">Застосувати до…</string>
+    <string name="def_to_all">Усі застосунки (%d)</string>
+    <string name="def_to_some">Вибрати застосунки…</string>
+    <string name="def_to_new">Лише нові застосунки</string>
+    <string name="def_reset">Скинути застосунки до налаштувань за замовчуванням</string>
+    <string name="def_choose_title">Вибір застосунків</string>
+    <string name="def_mode_all_warn">Усі налаштування цих сторінок буде замінено у вибраних застосунках, зокрема задані для одного застосунку.</string>
+    <string name="def_discard_title">Скасувати зміни?</string>
+    <string name="def_discard_text">Типові налаштування повернуться до стану перед цими змінами. Ваші застосунки не змінюються.</string>
+    <string name="def_discard">Скасувати зміни</string>
+    <string name="def_discard_back">Залишити</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Bildschirm und Menü</string>
+    <string name="screen_menu">Menü</string>
+    <string name="bars_title">Systemleisten</string>
+    <string name="bars_shown">Angezeigt</string>
+    <string name="bars_shown_detail">Statusleiste und Navigationsleiste</string>
+    <string name="bars_status">Statusleiste ausgeblendet</string>
+    <string name="bars_status_detail">Die Navigationsleiste bleibt, damit die Zurück-Geste die Leisten nicht wieder einblendet</string>
+    <string name="bars_none">Beide ausgeblendet</string>
+    <string name="bars_none_detail">Vollbild: vom Rand wischen, um sie zu sehen</string>
+    <string name="address_under">Die Adresse der Seite unter dem App-Namen in der Kopfleiste</string>
+    <string name="screen_note_79">Menü und Systemleisten sind jetzt getrennte Einstellungen: Kopfleiste oder Tippen mit zwei Fingern auch im Vollbild (Einstellungen → Bildschirm und Menü).</string>
+    <string name="linecolor_note_80">Die Ladelinie und der Pfeil zum Aktualisieren haben die Farbe der App, dunkler oder heller, wenn die Seite darunter zu ähnlich ist.</string>
+</resources>

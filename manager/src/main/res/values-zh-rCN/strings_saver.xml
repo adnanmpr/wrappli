@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">允许在省电模式下刷新</string>
-    <string name="saver_refresh_desc">会消耗更多电量。需要允许 Wrappli 在后台运行。</string>
     <string name="saver_refresh_allow">允许 Wrappli 在后台运行</string>
     <string name="saver_note_58">应用关闭时的自动刷新在省电模式下也可以工作（默认关闭：设置、行为）。</string>
 </resources>

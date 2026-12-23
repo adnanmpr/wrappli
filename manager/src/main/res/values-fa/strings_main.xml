@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">صفحه را نوسازی می‌کند</string>
     <string name="main_screen_header">نوار عنوان</string>
     <string name="main_screen_button">دکمهٔ منو</string>
-    <string name="main_screen_full_nav">تمام‌صفحه با نوار ناوبری</string>
-    <string name="main_screen_full">تمام‌صفحه</string>
     <string name="main_screen_header_detail">نام برنامه و منو بالای صفحه</string>
     <string name="main_screen_button_detail">یک دکمهٔ منوی گرد در لبهٔ صفحه</string>
-    <string name="main_screen_full_nav_detail">نوار وضعیت پنهان، نوار ناوبری باقی؛ ژست بازگشت نوارها را برنمی‌گرداند؛ دکمهٔ منوی گرد</string>
-    <string name="main_screen_full_detail">نوارهای Android هم پنهان (برای دیدن آن‌ها از لبه بکشید)؛ دکمهٔ منوی گرد</string>
-    <string name="main_screen">صفحه</string>
     <string name="main_perm_camera">دوربین</string>
     <string name="main_perm_microphone">میکروفون</string>
     <string name="main_perm_location">مکان</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">کار کشیدن به پایین</string>
     <string name="main_greyed_out">خاکستری</string>
     <string name="main_show_address">نمایش نشانی</string>
-    <string name="main_show_address_desc">نوار عنوان به‌جای عنوان صفحه، نشانی آن را نشان می‌دهد</string>
     <string name="main_darken_sites">تیره کردن سایت‌های بدون طراحی تیره</string>
     <string name="main_darken_sites_desc">وقتی برنامه تیره است، سایت‌هایی که ظاهر تیرهٔ خودشان را ندارند تیره می‌شوند</string>
     <string name="main_bg_play">ادامهٔ پخش در پس‌زمینه</string>

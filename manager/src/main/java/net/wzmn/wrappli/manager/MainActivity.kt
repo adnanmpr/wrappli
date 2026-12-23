@@ -88,6 +88,12 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Surface
@@ -214,7 +220,9 @@ class MainActivity : ComponentActivity() {
                         controller.showUpdates -> Screen.UPDATES
                         controller.showExtensions -> Screen.EXTENSIONS
                         controller.showOtherApps -> Screen.OTHER_APPS
+                        // Over the defaults too: their Block ads row opens it (it did nothing there).
                         controller.showAdBlock || AdBlockNav.open -> Screen.AD_BLOCK
+                        controller.showDefaults -> Screen.DEFAULTS
                         controller.showSettings && draft == null && edit == null -> Screen.SETTINGS
                         controller.creating != null -> controller.creating!!
                         draft != null -> draft
@@ -253,6 +261,7 @@ class MainActivity : ComponentActivity() {
                             Screen.UPDATES -> SelfUpdateScreen { controller.showUpdates = false }
                             Screen.EXTENSIONS -> ExtensionsPage(controller.extensions, null, controller.apps.map { it.record }, { controller.takesLive(it, "extensions") }, null) { controller.showExtensions = false; controller.extensions.home() }
                             Screen.OTHER_APPS -> OtherAppLinksScreen { controller.showOtherApps = false }
+                            Screen.DEFAULTS -> DefaultsScreen(controller) { controller.showDefaults = false; controller.defaultsPage = SettingsPage.MAIN }
                             Screen.AD_BLOCK -> AdBlockScreen { controller.showAdBlock = false; AdBlockNav.open = false }
                             Screen.SETTINGS -> WrappliSettingsScreen(controller) { controller.showSettings = false }
                             is Creating -> CreatingScreen(controller, s)
@@ -637,7 +646,7 @@ private const val ENTER_STEP_MS = 45f
 private const val ENTER_ITEM_MS = 280f
 
 /** The manager's screens that need nothing but the controller; the others are their own state ([Draft], [EditState], [Creating]). */
-internal enum class Screen { HOME, ADD, SETTINGS, NOTIFICATIONS, UPDATES, EXTENSIONS, OTHER_APPS, AD_BLOCK, DRAFT, EDIT, CREATING }
+internal enum class Screen { HOME, ADD, SETTINGS, NOTIFICATIONS, UPDATES, EXTENSIONS, OTHER_APPS, DEFAULTS, AD_BLOCK, DRAFT, EDIT, CREATING }
 
 /** The kind of screen, so a draft being typed into stays one screen (no animation on each change). */
 internal fun screenKind(s: Any): Screen = when (s) {
@@ -649,10 +658,32 @@ internal fun screenKind(s: Any): Screen = when (s) {
 }
 
 /** How deep a screen is, for the direction it slides. */
+/** How deep a page of an app's settings is: its first page, a group, the icon (under App details). */
+private fun settingsDepth(p: SettingsPage): Int = when (p) {
+    SettingsPage.MAIN -> 0
+    SettingsPage.ICON -> 2
+    else -> 1
+}
+
+/**
+ * Material's shared axis: a deeper screen comes in from the end side, going back reverses it; nothing when
+ * animations are off ([motion]).
+ */
+internal fun sharedAxis(forward: Boolean, motion: Boolean, rtl: Boolean): androidx.compose.animation.ContentTransform {
+    if (!motion) return androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+    val sign = (if (forward) 1 else -1) * (if (rtl) -1 else 1)
+    val slide = 30
+    return (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(210, delayMillis = 60)) +
+        androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(300)) { w -> sign * slide * w / 360 }) togetherWith
+        (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(90)) +
+            androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(300)) { w -> -sign * slide * w / 360 })
+}
+
 internal fun screenDepth(s: Screen): Int = when (s) {
     Screen.HOME -> 0
     Screen.ADD, Screen.SETTINGS, Screen.EDIT -> 1
     Screen.DRAFT, Screen.CREATING -> 2
+    Screen.AD_BLOCK -> 3
     else -> 2
 }
 
@@ -1268,7 +1299,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
                 Icon(if (more) UiIcons.ExpandLess else UiIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (more) {
-                for (p in listOf(SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.ADVANCED)) {
+                for (p in listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.ADVANCED)) {
                     NavRow(p.title, summary(p, d)) { draftPage = p }
                 }
             }
@@ -1290,8 +1321,8 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
 }
 
 /** The pages of an app's settings: the list, and one page per group. */
-private enum class SettingsPage(@StringRes val titleRes: Int) {
-    MAIN(R.string.main_settings), DETAILS(R.string.main_page_details), BEHAVIOR(R.string.main_page_behavior), LOOK(R.string.main_appearance),
+internal enum class SettingsPage(@StringRes val titleRes: Int) {
+    MAIN(R.string.main_settings), DETAILS(R.string.main_page_details), BEHAVIOR(R.string.main_page_behavior), SCREEN(R.string.page_screen), LOOK(R.string.main_appearance),
     MEDIA(R.string.main_page_media), NOTIFICATIONS(R.string.main_notifications), PRIVACY(R.string.main_page_privacy), ADVANCED(R.string.main_page_advanced), ICON(R.string.main_icon), OPEN_LINKS(R.string.main_page_link_handling),
     USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title),
     ;
@@ -1312,13 +1343,15 @@ private val FINDABLE = listOf(
     Findable(R.string.main_pull_gesture, R.string.main_what_pulling_does, SettingsPage.BEHAVIOR),
     Findable(R.string.reader_always, R.string.reader_always_desc, SettingsPage.BEHAVIOR),
     Findable(R.string.reader_links, R.string.reader_links_desc, SettingsPage.BEHAVIOR),
-    Findable(R.string.refresh_auto, R.string.refresh_auto_desc, SettingsPage.BEHAVIOR),
-    Findable(R.string.refresh_hidden, R.string.refresh_hidden_desc, SettingsPage.BEHAVIOR),
-    Findable(R.string.refresh_background, R.string.refresh_background_desc, SettingsPage.BEHAVIOR),
-    Findable(R.string.saver_refresh, R.string.saver_refresh_desc, SettingsPage.BEHAVIOR),
-    Findable(R.string.main_screen, null, SettingsPage.LOOK),
-    Findable(R.string.main_camera_space, null, SettingsPage.LOOK),
-    Findable(R.string.main_show_address, R.string.main_show_address_desc, SettingsPage.LOOK),
+    Findable(R.string.refresh_auto, R.string.refresh_auto_short, SettingsPage.BEHAVIOR),
+    Findable(R.string.refresh_away, R.string.refresh_away_detail, SettingsPage.BEHAVIOR),
+    Findable(R.string.refresh_saver, R.string.refresh_saver_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.screen_menu, R.string.menu_hidden_pull, SettingsPage.SCREEN),
+    Findable(R.string.screen_menu, R.string.menu_hidden_tap, SettingsPage.SCREEN),
+    Findable(R.string.main_screen_header, R.string.main_screen_button, SettingsPage.SCREEN),
+    Findable(R.string.bars_title, R.string.bars_none_detail, SettingsPage.SCREEN),
+    Findable(R.string.main_camera_space, null, SettingsPage.SCREEN),
+    Findable(R.string.main_show_address, R.string.address_under, SettingsPage.SCREEN),
     Findable(R.string.main_app_color, null, SettingsPage.LOOK),
     Findable(R.string.main_theme, null, SettingsPage.LOOK),
     Findable(R.string.lang_title, null, SettingsPage.LOOK),
@@ -1334,6 +1367,8 @@ private val FINDABLE = listOf(
     Findable(R.string.main_safe_browsing, R.string.main_safe_browsing_desc, SettingsPage.PRIVACY),
     Findable(R.string.lock_switch, R.string.lock_switch_desc, SettingsPage.PRIVACY),
     Findable(R.string.lock_after_title, null, SettingsPage.PRIVACY),
+    Findable(R.string.incognito_title, R.string.incognito_desc, SettingsPage.PRIVACY),
+    Findable(R.string.links_other_sites_browser, R.string.links_other_sites_browser_desc, SettingsPage.OPEN_LINKS),
     Findable(R.string.main_http_title, null, SettingsPage.PRIVACY),
     Findable(R.string.main_trusted_certificates, null, SettingsPage.PRIVACY),
     Findable(R.string.main_desktop_site, null, SettingsPage.ADVANCED),
@@ -1435,77 +1470,126 @@ private fun pullLabel(v: String) = when (v) {
     else -> stringResource(R.string.main_pull_refresh)
 }
 
-/** The ways an app's screen can look: header bar, floating menu button, full screen (with the button), with or without the navigation bar. */
-private enum class ScreenKind { HEADER, BUTTON, FULL_NAV, FULL }
+/** How the app's menu is reached. */
+private enum class MenuKind { HEADER, BUTTON, HIDDEN }
 
-private fun screenOf(s: AppSettingsState) = when {
-    s.fullScreen && s.keepNavigationBar -> ScreenKind.FULL_NAV
-    s.fullScreen -> ScreenKind.FULL
-    s.headerShown -> ScreenKind.HEADER
-    else -> ScreenKind.BUTTON
+/** Android's system bars: shown, status bar hidden, or both hidden (full screen). */
+private enum class BarsKind { SHOWN, STATUS, NONE }
+
+private fun menuOf(s: AppSettingsState) = when {
+    s.headerShown -> MenuKind.HEADER
+    s.menuHidden || s.headerTap || s.headerPull -> MenuKind.HIDDEN
+    else -> MenuKind.BUTTON
+}
+
+private fun barsOf(s: AppSettingsState) = when {
+    !s.fullScreen -> BarsKind.SHOWN
+    s.keepNavigationBar -> BarsKind.STATUS
+    else -> BarsKind.NONE
 }
 
 @Composable
-private fun screenLabel(k: ScreenKind) = when (k) {
-    ScreenKind.HEADER -> stringResource(R.string.main_screen_header)
-    ScreenKind.BUTTON -> stringResource(R.string.main_screen_button)
-    ScreenKind.FULL_NAV -> stringResource(R.string.main_screen_full_nav)
-    ScreenKind.FULL -> stringResource(R.string.main_screen_full)
-}
+private fun menuLabel(k: MenuKind) = stringResource(when (k) {
+    MenuKind.HEADER -> R.string.main_screen_header
+    MenuKind.BUTTON -> R.string.main_screen_button
+    MenuKind.HIDDEN -> R.string.menu_hidden
+})
 
 @Composable
-private fun screenDetail(k: ScreenKind) = when (k) {
-    ScreenKind.HEADER -> stringResource(R.string.main_screen_header_detail)
-    ScreenKind.BUTTON -> stringResource(R.string.main_screen_button_detail)
-    ScreenKind.FULL_NAV -> stringResource(R.string.main_screen_full_nav_detail)
-    ScreenKind.FULL -> stringResource(R.string.main_screen_full_detail)
+private fun barsLabel(k: BarsKind) = stringResource(when (k) {
+    BarsKind.SHOWN -> R.string.bars_shown
+    BarsKind.STATUS -> R.string.bars_status
+    BarsKind.NONE -> R.string.bars_none
+})
+
+/** A list of radio rows, each with a line under it; [ok] false greys a row out (the app needs an update for it). */
+@Composable
+private fun <T> RadioRows(title: String, items: List<T>, selected: T, label: @Composable (T) -> String, detail: @Composable (T) -> String,
+    ok: (T) -> Boolean = { true }, under: @Composable (T) -> Unit = {}, pick: (T) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(horizontal = ROW_INSET).padding(top = 12.dp, bottom = 4.dp))
+        Column(Modifier.selectableGroup()) {
+            for (k in items) {
+                val enabled = ok(k)
+                Row(
+                    Modifier.fillMaxWidth().wideRow().heightIn(min = 56.dp)
+                        .selectable(selected = selected == k, enabled = enabled, role = androidx.compose.ui.semantics.Role.RadioButton) { pick(k) }
+                        .padding(horizontal = ROW_INSET),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected == k, onClick = null, enabled = enabled)
+                    Column(Modifier.padding(start = 16.dp)) {
+                        Text(label(k), style = MaterialTheme.typography.bodyLarge,
+                            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(detail(k), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (selected == k) Box(Modifier.padding(start = 40.dp)) { under(k) }
+            }
+        }
+    }
 }
 
 /**
- * Header bar, menu button or full screen: one choice. Full screen always comes with the menu
- * button, so the menu is never out of reach. Leaving full screen goes back to the header choice
- * made before.
+ * The menu and the system bars: two choices. Apps from before they were separate know full screen only with the
+ * round button (and the two-finger tap only with the bars shown): those combinations are greyed until the app is updated.
  */
 @Composable
-private fun ScreenChoice(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.main_screen), style = MaterialTheme.typography.bodyLarge)
-        var missing = false
-        Column(Modifier.selectableGroup().padding(start = 8.dp)) {
-            for (k in ScreenKind.entries) {
-                val ok = when (k) {
-                    ScreenKind.FULL -> g.supported("fullScreen", null)
-                    ScreenKind.FULL_NAV -> g.supported("keepNavigationBar", null)
-                    else -> true
-                }
-                if (!ok) missing = true
-                val selected = screenOf(s) == k
-                Row(
-                    Modifier.fillMaxWidth().wideRow().heightIn(min = 56.dp)
-                        .selectable(selected = selected, enabled = ok, role = androidx.compose.ui.semantics.Role.RadioButton) {
-                            if (k == ScreenKind.FULL || k == ScreenKind.FULL_NAV) {
-                                if (!s.fullScreen) { s.fullScreen = true; changed("fullScreen") }
-                                val keep = k == ScreenKind.FULL_NAV
-                                if (s.keepNavigationBar != keep) { s.keepNavigationBar = keep; changed("keepNavigationBar") }
-                            } else {
-                                if (s.fullScreen) { s.fullScreen = false; changed("fullScreen") }
-                                val header = k == ScreenKind.HEADER
-                                if (s.headerShown != header) { s.headerShown = header; changed("headerShown") }
-                            }
-                        }.padding(horizontal = ROW_INSET),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = selected, onClick = null, enabled = ok)
-                    Column(Modifier.padding(start = 16.dp)) {
-                        Text(screenLabel(k), style = MaterialTheme.typography.bodyLarge,
-                            color = if (ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(screenDetail(k), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+private fun ScreenAndMenu(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
+    val combos = g.supported(SettingVersions.SCREEN_COMBOS, null)
+    val menu = menuOf(s)
+    val bars = barsOf(s)
+    RadioRows(stringResource(R.string.screen_menu), MenuKind.entries, menu, { menuLabel(it) },
+        detail = { stringResource(when (it) {
+            MenuKind.HEADER -> R.string.main_screen_header_detail
+            MenuKind.BUTTON -> R.string.main_screen_button_detail
+            MenuKind.HIDDEN -> R.string.menu_hidden_detail
+        }) },
+        ok = { it == MenuKind.BUTTON || ((it != MenuKind.HIDDEN || g.supported("menuHidden", null)) && (bars == BarsKind.SHOWN || combos)) },
+        under = {
+            if (it == MenuKind.HEADER) Gated(g, "showAddress", stringResource(R.string.main_show_address)) {
+                SwitchRow(stringResource(R.string.main_show_address), stringResource(R.string.address_under), s.showAddress) { on -> s.showAddress = on; changed("showAddress") }
             }
-        }
-        if (missing) NeedsUpdateRow(stringResource(R.string.main_screen_full), g.onUpdate)
+            if (it == MenuKind.HIDDEN) Column(Modifier.fillMaxWidth()) {
+                // Each way of bringing the bar on its own; neither leaves the settings on the icon's long press.
+                SwitchRow(stringResource(R.string.menu_hidden_pull), null, s.headerPull) { on -> s.headerPull = on; changed("headerPull") }
+                SwitchRow(stringResource(R.string.menu_hidden_tap), null, s.headerTap) { on -> s.headerTap = on; changed("headerTap") }
+                if (!s.headerPull && !s.headerTap) Text(stringResource(R.string.menu_hidden_none), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = ROW_INSET, vertical = 4.dp))
+            }
+        },
+    ) { k ->
+        val header = k == MenuKind.HEADER
+        val hidden = k == MenuKind.HIDDEN
+        if (s.headerShown != header) { s.headerShown = header; changed("headerShown") }
+        if (s.menuHidden != hidden) { s.menuHidden = hidden; changed("menuHidden") }
+        // Hidden starts with the pull down on (the owner's default); the other choices use neither.
+        val pull = hidden
+        if (s.headerPull != pull) { s.headerPull = pull; changed("headerPull") }
+        if (!hidden && s.headerTap) { s.headerTap = false; changed("headerTap") }
     }
+    RadioRows(stringResource(R.string.bars_title), BarsKind.entries, bars, { barsLabel(it) },
+        detail = { stringResource(when (it) {
+            BarsKind.SHOWN -> R.string.bars_shown_detail
+            BarsKind.STATUS -> R.string.bars_status_detail
+            BarsKind.NONE -> R.string.bars_none_detail
+        }) },
+        ok = { when (it) {
+            BarsKind.SHOWN -> true
+            BarsKind.STATUS -> g.supported("keepNavigationBar", null) && (menu == MenuKind.BUTTON || combos)
+            BarsKind.NONE -> g.supported("fullScreen", null) && (menu == MenuKind.BUTTON || combos)
+        } },
+        under = { if (it != BarsKind.SHOWN) Gated(g, "cameraSpace", stringResource(R.string.main_camera_space)) { CameraSpaceRow(s, changed) } },
+    ) { k ->
+        val full = k != BarsKind.SHOWN
+        if (s.fullScreen != full) { s.fullScreen = full; changed("fullScreen") }
+        if (full) {
+            val keep = k == BarsKind.STATUS
+            if (s.keepNavigationBar != keep) { s.keepNavigationBar = keep; changed("keepNavigationBar") }
+        }
+    }
+    if (!combos) NeedsUpdateRow(stringResource(R.string.bars_title), g.onUpdate)
 }
 
 @Composable
@@ -1525,7 +1609,8 @@ private fun summary(page: SettingsPage, s: AppSettingsState): String = when (pag
     SettingsPage.OPEN_LINKS -> openingLinksSummary(s)
     // What is inside: a few things that stand for the page, not all of it.
     SettingsPage.BEHAVIOR -> contents(stringResource(if (Tv.isTv(LocalContext.current)) R.string.tv_links else R.string.main_pull_gesture), stringResource(R.string.reader_view), stringResource(R.string.refresh_auto))
-    SettingsPage.LOOK -> contents(stringResource(R.string.main_screen), stringResource(R.string.main_theme), stringResource(R.string.lang_title))
+    SettingsPage.SCREEN -> contents(menuLabel(menuOf(s)), stringResource(R.string.bars_title) + ": " + barsLabel(barsOf(s)))
+    SettingsPage.LOOK -> contents(stringResource(R.string.main_app_color), stringResource(R.string.main_theme), stringResource(R.string.lang_title))
     SettingsPage.MEDIA -> contents(stringResource(R.string.main_bg_play), stringResource(R.string.main_floating_video))
     SettingsPage.PRIVACY -> contents(stringResource(R.string.main_site_permissions), stringResource(R.string.main_ads), stringResource(R.string.lock_section))
     SettingsPage.NOTIFICATIONS -> stringResource(if ("notifications" in s.blockedPermissions) R.string.main_summary_notif_off else R.string.main_summary_notif_on)
@@ -1543,8 +1628,11 @@ private fun SettingsGroup(
     changed: (String) -> Unit, color: (@Composable () -> Unit)? = null, appId: String? = null,
     /** An app that exists: http is part of the app itself, so a change is confirmed and installs it again. */
     onPlainHttp: ((String) -> Unit)? = null,
+    /** The default settings for apps: no http choice (each app's own, part of the app itself). */
+    defaults: Boolean = false,
 ) {
     when (page) {
+        SettingsPage.SCREEN -> Gated(g, "headerShown", stringResource(R.string.page_screen)) { ScreenAndMenu(s, g, changed) }
         SettingsPage.BEHAVIOR -> {
             if (Tv.isTv(LocalContext.current)) Gated(g, "tvLinks", stringResource(R.string.tv_links)) {
                 SwitchRow(stringResource(R.string.tv_links), stringResource(if (s.tvLinks) R.string.tv_links_on else R.string.tv_links_off), s.tvLinks) { s.tvLinks = it; changed("tvLinks") }
@@ -1590,11 +1678,6 @@ private fun SettingsGroup(
             Gated(g, "autoRefresh", stringResource(R.string.refresh_auto)) { AutoRefreshRows(s, g, changed) }
         }
         SettingsPage.LOOK -> {
-            Gated(g, "headerShown", stringResource(R.string.main_screen)) { ScreenChoice(s, g, changed) }
-            if (s.fullScreen) Gated(g, "cameraSpace", stringResource(R.string.main_camera_space)) { CameraSpaceRow(s, changed) }
-            Gated(g, "showAddress", stringResource(R.string.main_show_address)) {
-                SwitchRow(stringResource(R.string.main_show_address), stringResource(R.string.main_show_address_desc), s.showAddress) { s.showAddress = it; changed("showAddress") }
-            }
             color?.invoke()
             Gated(g, "theme", stringResource(R.string.main_theme)) { AppThemeChoice(s.theme) { s.theme = it; changed("theme") } }
             Gated(g, "language", stringResource(R.string.lang_title)) {
@@ -1681,8 +1764,12 @@ private fun SettingsGroup(
                 ) { on -> weakenLock(!on) { s.appLock = on; changed("appLock") } }
                 if (s.appLock) AppLockAfterChoice(s.appLockAfter) { v -> weakenLock(v > s.appLockAfter) { s.appLockAfter = v; changed("appLockAfter") } }
             }
-            SectionLabel(stringResource(R.string.main_connections))
-            PlainHttpChoice(s.plainHttp) { v -> if (onPlainHttp != null) onPlainHttp(v) else { s.plainHttp = v; changed("plainHttp") } }
+            SectionLabel(stringResource(R.string.incognito_title))
+            Gated(g, "incognito", stringResource(R.string.incognito_title)) {
+                IncognitoRow(s, ask = s is EditState) { changed("incognito") }
+            }
+            if (!defaults) SectionLabel(stringResource(R.string.main_connections))
+            if (!defaults) PlainHttpChoice(s.plainHttp) { v -> if (onPlainHttp != null) onPlainHttp(v) else { s.plainHttp = v; changed("plainHttp") } }
         }
         SettingsPage.ADVANCED -> {
             if (!forNewApp) Gated(g, "desktop", stringResource(R.string.main_desktop_site)) { DesktopSwitch(s.desktop) { s.desktop = it; changed("desktop") } }
@@ -1718,6 +1805,7 @@ private fun SettingsGroup(
             appId?.let { AppIdRow(it) }
         }
         SettingsPage.OPEN_LINKS -> {
+            OtherSitesRow(s, g, changed)
             OpeningLinks(s, host, states = null, patterns = emptyList()) { changed("linkHandlers") }
         }
         else -> {}
@@ -1870,12 +1958,14 @@ private fun NotificationsStatus(r: AppRecord, gate: Gate) {
 private fun origin(url: String): String = android.net.Uri.parse(url).let { "${it.scheme}://${it.host?.lowercase()}:${it.port}" }
 
 @Composable
-internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, openOn: String? = null) {
+internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, openOn: String? = null, onOpenWrappli: (() -> Unit)? = null) {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) c.setCustomIcon(e, uri)
     }
     val pickIcon = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-    var page by rememberSaveable { mutableStateOf(if (openOn == "media") SettingsPage.MEDIA else SettingsPage.MAIN) }
+    // Kept on the edit too: Wrappli's ad blocking screen (from Privacy) replaces this one, and Back must land on the same page.
+    var page by rememberSaveable { mutableStateOf(e.settingsPage?.let { n -> SettingsPage.entries.firstOrNull { it.name == n } } ?: if (openOn == "media") SettingsPage.MEDIA else SettingsPage.MAIN) }
+    LaunchedEffect(page) { e.settingsPage = page.name }
     var search by rememberSaveable { mutableStateOf("") }
     val r = e.record
     // A copy is made only on "Create copy"; an app that exists takes each change at once.
@@ -1884,7 +1974,10 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
     val gate = if (!live) Gate.ALL else Gate({ k, v -> c.takesLive(e.record, k, v) }, { c.reinstall(e.record) })
     val changed: (String) -> Unit = { key -> if (live) { e.touched += key; c.applyLive(e) } }
 
-    when (page) {
+    val motion = remember { Motion.on() }
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    androidx.compose.animation.AnimatedContent(page, transitionSpec = { sharedAxis(settingsDepth(targetState) >= settingsDepth(initialState), motion, rtl) }, label = "settingsPages") { shown ->
+    when (shown) {
         SettingsPage.ICON -> {
             IconScreen(e.preview, onBack = { page = SettingsPage.DETAILS }, actions = {
                 OutlinedButton(onClick = pickIcon) { Text(stringResource(R.string.main_choose_image)) }
@@ -1967,6 +2060,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                     mismatch = { h -> if (choices >= 0) LinkChoices.mismatch(ctx, fresh, states, h) else null },
                     set = { h, v -> LinkChoices.set(ctx, r.packageName, h, v); choices++ },
                 ) else null
+                OtherSitesRow(e, gate, changed)
                 OpeningLinks(e, android.net.Uri.parse(e.startUrl).host, states, fresh.registeredPatterns, choice) {}
                 if (installed) {
                     if (!differs) OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.openLinkSettings(r.packageName) }) { Text(stringResource(R.string.main_turn_on_off_android)) }
@@ -2049,7 +2143,9 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
         }
         SettingsPage.MAIN -> {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-                TopBar(stringResource(if (e.isNewCopy) R.string.main_new_copy else R.string.main_settings), onBack = onBack)
+                // Opened from the app: ⋮ leads to Wrappli itself (its settings are one tap from there).
+                TopBar(stringResource(if (e.isNewCopy) R.string.main_new_copy else R.string.main_settings), onBack = onBack,
+                    menu = onOpenWrappli?.let { open -> { close -> DropdownMenuItem(text = { Text(stringResource(R.string.open_wrappli)) }, onClick = { close(); open() }) } })
                 Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -2071,7 +2167,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         }
                     }
                     // A copy not made yet has no scripts of its own.
-                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
+                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
                         .filter { live || (it != SettingsPage.USER_SCRIPTS && it != SettingsPage.EXTENSIONS) }
                     OutlinedTextField(
                         value = search, onValueChange = { search = it }, singleLine = true,
@@ -2104,7 +2200,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
             }
         }
         else -> {
-            val p = page
+            val p = shown
             var newHttp by remember { mutableStateOf<String?>(null) }
             newHttp?.let { v ->
                 AlertDialog(
@@ -2139,6 +2235,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 }
             }
         }
+    }
     }
 }
 
@@ -2372,7 +2469,8 @@ private fun BlockAdsRow(checked: Boolean, onChange: (Boolean) -> Unit) {
     var asking by remember { mutableStateOf(false) }
     val idle = checked && !ab.enabled
     Row(
-        Modifier.fillMaxWidth().wideRow().clickable { if (!ab.enabled && (idle || !checked)) asking = true else onChange(!checked) }.padding(horizontal = ROW_INSET).padding(vertical = 8.dp),
+        // The name leads to Wrappli's ad blocking (lists, updates); only the switch turns it on or off here (owner, 2026-12-22).
+        Modifier.fillMaxWidth().wideRow().clickable { AdBlockNav.open = true }.padding(horizontal = ROW_INSET).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 16.dp)) {
@@ -2380,7 +2478,7 @@ private fun BlockAdsRow(checked: Boolean, onChange: (Boolean) -> Unit) {
             if (idle) Text(stringResource(R.string.ab_idle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             else Text(stringResource(R.string.main_block_ads_on), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(checked = checked, onCheckedChange = { on -> if (on && !ab.enabled) asking = true else onChange(on) })
+        SplitSwitch(checked) { on -> if (on && !ab.enabled) asking = true else onChange(on) }
     }
     if (asking) AlertDialog(
         onDismissRequest = { asking = false },
@@ -2702,6 +2800,33 @@ private fun OpeningLinks(
     LinkTypes(s.linkHandlers, host, patterns) { s.linkHandlers = it; onChange() }
 }
 
+/** Tapped links to other sites: inside the app (as always) or in the browser. */
+@Composable
+private fun OtherSitesRow(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
+    SectionLabel(stringResource(R.string.links_other_sites_title))
+    Gated(g, "otherSitesBrowser", stringResource(R.string.links_other_sites_browser)) {
+        SwitchRow(stringResource(R.string.links_other_sites_browser), stringResource(R.string.links_other_sites_browser_desc), s.otherSitesBrowser) {
+            s.otherSitesBrowser = it; changed("otherSitesBrowser")
+        }
+    }
+}
+
+/** Incognito; turning it on in an app that exists says first what will be deleted ([ask]). */
+@Composable
+private fun IncognitoRow(s: AppSettingsState, ask: Boolean, changed: () -> Unit) {
+    var confirm by remember { mutableStateOf(false) }
+    SwitchRow(stringResource(R.string.incognito_title), stringResource(R.string.incognito_desc), s.incognito) { on ->
+        if (on && ask) confirm = true else { s.incognito = on; changed() }
+    }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.incognito_on_title)) },
+        text = { Text(stringResource(R.string.incognito_on_text)) },
+        confirmButton = { TextButton(onClick = { confirm = false; s.incognito = true; changed() }) { Text(stringResource(R.string.incognito_turn_on)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(android.R.string.cancel)) } },
+    )
+}
+
 /** One address: where it comes from, what Android does with its links, the user's switch, and ✕ for the user's own. */
 @Composable
 private fun AddressRow(h: String, from: String?, states: Map<String, LinkApproval.State>?, choice: LinkChoiceUi?, onRemove: (() -> Unit)? = null) {
@@ -2785,36 +2910,91 @@ private fun AppThemeChoice(value: String, onChange: (String) -> Unit) {
     }
 }
 
-/** Auto refresh: on or off, how often, and whether also while the app is closed. */
-@OptIn(ExperimentalLayoutApi::class)
+/** When the page refreshes by itself: while the app is open, only in the background, or both. */
+private enum class RefreshWhen { OPEN, AWAY, ALWAYS }
+
+private fun refreshWhenOf(s: AppSettingsState) = when {
+    s.autoRefreshHidden -> RefreshWhen.AWAY
+    s.autoRefreshBackground -> RefreshWhen.ALWAYS
+    else -> RefreshWhen.OPEN
+}
+
+/** Auto refresh: on or off, when, and how often (any number of seconds, minutes or hours). */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun AutoRefreshRows(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        SwitchRow(stringResource(R.string.refresh_auto), stringResource(R.string.refresh_auto_short), s.autoRefresh) { s.autoRefresh = it; changed("autoRefresh") }
+        if (!s.autoRefresh) return@Column
+        val now = refreshWhenOf(s)
+        RadioRows(stringResource(R.string.refresh_when), RefreshWhen.entries, now,
+            label = { stringResource(when (it) { RefreshWhen.OPEN -> R.string.refresh_open; RefreshWhen.AWAY -> R.string.refresh_away; RefreshWhen.ALWAYS -> R.string.refresh_always }) },
+            detail = { stringResource(when (it) { RefreshWhen.OPEN -> R.string.refresh_open_detail; RefreshWhen.AWAY -> R.string.refresh_away_detail; RefreshWhen.ALWAYS -> R.string.refresh_always_detail }) },
+            ok = { it != RefreshWhen.AWAY || g.supported("autoRefreshHidden", null) },
+        ) { k ->
+            val hidden = k == RefreshWhen.AWAY
+            val background = k != RefreshWhen.OPEN
+            if (s.autoRefreshHidden != hidden) { s.autoRefreshHidden = hidden; changed("autoRefreshHidden") }
+            if (s.autoRefreshBackground != background) { s.autoRefreshBackground = background; changed("autoRefreshBackground") }
+        }
+        RefreshInterval(s, background = now != RefreshWhen.OPEN, changed)
+        if (now != RefreshWhen.OPEN) Gated(g, "autoRefreshSaver", stringResource(R.string.refresh_saver)) { SaverRefreshRow(s, changed) }
+    }
+}
+
+/** Units for the interval, in seconds. */
+/** The longest interval: a week. */
+private const val MAX_REFRESH = 7 * 24 * 3600L
+
+private val REFRESH_UNITS = listOf(1 to R.string.refresh_seconds, 60 to R.string.refresh_minutes, 3600 to R.string.refresh_hours)
+
+/** A number and a unit; a few chips fill both in at once. Under 10 seconds is not saved. */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun RefreshInterval(s: AppSettingsState, background: Boolean, changed: (String) -> Unit) {
+    fun unitOf(sec: Int) = if (sec % 3600 == 0) 3600 else if (sec % 60 == 0) 60 else 1
+    var unit by remember { mutableStateOf(unitOf(s.autoRefreshEvery)) }
+    var text by remember { mutableStateOf((s.autoRefreshEvery / unit).toString()) }
+    val n = text.toIntOrNull()
+    val seconds = n?.toLong()?.times(unit)
+    val tooShort = seconds == null || seconds < 10
+    fun save(t: String, u: Int) {
+        text = t; unit = u
+        val v = t.toIntOrNull()?.toLong()?.times(u) ?: return
+        // Over a week (only hours can get there): the most there is, said in the field.
+        if (v > MAX_REFRESH) { save((MAX_REFRESH / u).toString(), u); return }
+        if (v in 10..MAX_REFRESH && v.toInt() != s.autoRefreshEvery) { s.autoRefreshEvery = v.toInt(); changed("autoRefreshEvery") }
+    }
     val locale = LocalContext.current.resources.configuration.locales[0]
     val times = remember(locale) { android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT) }
-    Column(Modifier.fillMaxWidth()) {
-        SwitchRow(stringResource(R.string.refresh_auto), stringResource(R.string.refresh_auto_desc), s.autoRefresh) { s.autoRefresh = it; changed("autoRefresh") }
-        if (s.autoRefresh) {
-            Text(stringResource(R.string.refresh_every), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (v in listOf(10, 30, 60, 300, 900, 1800, 3600)) {
-                    val t = when {
-                        v < 60 -> android.icu.util.Measure(v, android.icu.util.MeasureUnit.SECOND)
-                        v < 3600 -> android.icu.util.Measure(v / 60, android.icu.util.MeasureUnit.MINUTE)
-                        else -> android.icu.util.Measure(v / 3600, android.icu.util.MeasureUnit.HOUR)
-                    }
-                    FilterChip(selected = s.autoRefreshEvery == v, onClick = { s.autoRefreshEvery = v; changed("autoRefreshEvery") }, label = { Text(times.format(t)) })
+    Column(Modifier.fillMaxWidth().padding(horizontal = ROW_INSET).padding(top = 12.dp)) {
+        Text(stringResource(R.string.refresh_every_label), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(bottom = 8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { t -> if (t.length <= 4 && t.all { it.isDigit() }) save(t, unit) },
+                singleLine = true,
+                isError = tooShort,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+                modifier = Modifier.width(88.dp),
+            )
+            SingleChoiceSegmentedButtonRow(Modifier.weight(1f).padding(start = 12.dp)) {
+                REFRESH_UNITS.forEachIndexed { i, (u, name) ->
+                    SegmentedButton(selected = unit == u, onClick = { save(text, u) },
+                        shape = SegmentedButtonDefaults.itemShape(i, REFRESH_UNITS.size), icon = {}) { Text(stringResource(name), maxLines = 1) }
                 }
             }
-            Gated(g, "autoRefreshHidden", stringResource(R.string.refresh_hidden)) {
-                // Off the screen the refresh comes from Android's job too, so "also while closed" goes with it.
-                SwitchRow(stringResource(R.string.refresh_hidden), stringResource(R.string.refresh_hidden_desc), s.autoRefreshHidden) {
-                    s.autoRefreshHidden = it; changed("autoRefreshHidden")
-                    if (it && !s.autoRefreshBackground) { s.autoRefreshBackground = true; changed("autoRefreshBackground") }
-                }
-            }
-            SwitchRow(stringResource(R.string.refresh_background), stringResource(R.string.refresh_background_desc), s.autoRefreshBackground) { s.autoRefreshBackground = it; changed("autoRefreshBackground") }
-            if (s.autoRefreshBackground) Gated(g, "autoRefreshSaver", stringResource(R.string.saver_refresh)) { SaverRefreshRow(s, changed) }
         }
+        if (tooShort) Text(stringResource(R.string.refresh_too_short), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+            for ((v, u) in listOf(30 to 1, 5 to 60, 1 to 3600)) {
+                val m = android.icu.util.Measure(v, when (u) { 1 -> android.icu.util.MeasureUnit.SECOND; 60 -> android.icu.util.MeasureUnit.MINUTE; else -> android.icu.util.MeasureUnit.HOUR })
+                SuggestionChip(onClick = { save(v.toString(), u) }, label = { Text(times.format(m)) })
+            }
+        }
+        if (background && s.autoRefreshEvery < 15 * 60)
+            Text(stringResource(R.string.refresh_android_min), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
@@ -2828,7 +3008,7 @@ private fun SaverRefreshRow(s: AppSettingsState, changed: (String) -> Unit) {
     fun ask() = runCatching {
         ctx.startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:${ctx.packageName}")))
     }
-    SwitchRow(stringResource(R.string.saver_refresh), stringResource(R.string.saver_refresh_desc), s.autoRefreshSaver) {
+    SwitchRow(stringResource(R.string.refresh_saver), stringResource(R.string.refresh_saver_desc), s.autoRefreshSaver) {
         s.autoRefreshSaver = it
         changed("autoRefreshSaver")
         if (it && !allowed) ask()
@@ -3202,5 +3382,240 @@ private fun FailureDialog(c: ManagerController, row: AppRow, close: () -> Unit) 
                 TextButton(onClick = done) { Text(stringResource(R.string.main_close)) }
             }
         },
+    )
+}
+
+/**
+ * "Default settings for apps" (Wrappli's settings): the same pages as an app's settings, without what belongs to one
+ * site (name, address, icon, links, user scripts). New apps start with them. Every change is counted in a bar at the
+ * bottom, from where they are applied to the apps that exist (or let go: new apps only).
+ */
+@Composable
+internal fun DefaultsScreen(c: ManagerController, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    var page by c::defaultsPage
+    // Made again when the changes are undone.
+    var reloads by remember { mutableIntStateOf(0) }
+    val e = remember(reloads) {
+        val d = AppDefaults.current(ctx)
+        EditState(d.record, null).also { it.blockAds = d.record.blockAds ?: AdBlock.isOn(ctx) }
+    }
+    var version by remember { mutableIntStateOf(0) }
+    val defaults = remember(version) { AppDefaults.current(ctx) }
+    val changes = remember(version) { AppDefaults.changes(ctx) }
+    val changed: (String) -> Unit = { key ->
+        e.touched += key
+        val cur = AppDefaults.current(ctx)
+        var r = cur.record.withSettings(e)
+        // Ad blocking not chosen here: new apps keep following Wrappli's own ad blocking.
+        if ("blockAds" !in e.touched && cur.record.blockAds == null) r = r.copy(blockAds = null)
+        AppDefaults.save(ctx, cur.copy(record = r))
+        version++
+    }
+    // The review of the changes (false), or the reset of the apps to all the defaults (true).
+    var dialog by remember { mutableStateOf<Boolean?>(null) }
+    dialog?.let { reset -> DefaultsApplyDialog(c, reset, changes, version, onDone = { dialog = null; version++ }) }
+    var discarding by remember { mutableStateOf(false) }
+    if (discarding) AlertDialog(
+        onDismissRequest = { discarding = false },
+        title = { Text(stringResource(R.string.def_discard_title)) },
+        text = { Text(stringResource(R.string.def_discard_text)) },
+        confirmButton = { TextButton(onClick = { AppDefaults.discard(ctx); discarding = false; reloads++; version++ }) { Text(stringResource(R.string.def_discard)) } },
+        dismissButton = { TextButton(onClick = { discarding = false }) { Text(stringResource(R.string.def_discard_back)) } },
+    )
+    val bar: @Composable () -> Unit = {
+        if (changes.isNotEmpty()) Surface(color = MaterialTheme.colorScheme.secondaryContainer, tonalElevation = 3.dp) {
+            Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { discarding = true }) {
+                    Icon(UiIcons.Close, contentDescription = stringResource(R.string.def_discard), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
+                Text(stringResource(R.string.def_changes, changes.size), style = MaterialTheme.typography.bodyLarge, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.weight(1f).padding(end = 8.dp))
+                Button(onClick = { dialog = false }) { Text(stringResource(R.string.def_review)) }
+            }
+        }
+    }
+    val menu: @Composable (close: () -> Unit) -> Unit = { close ->
+        DropdownMenuItem(text = { Text(stringResource(R.string.def_reset)) }, enabled = c.apps.isNotEmpty(), onClick = { close(); dialog = true })
+    }
+    when (page) {
+        SettingsPage.MAIN -> SettingsFrame(stringResource(R.string.def_title), onBack, note = stringResource(R.string.def_note), menu = menu, bottom = bar) {
+            for (p in DEFAULT_PAGES) NavRow(p.title, if (p == SettingsPage.EXTENSIONS) stringResource(R.string.def_ext_summary, defaults.extensions.size) else summary(p, e)) { page = p }
+        }
+        SettingsPage.EXTENSIONS -> SettingsFrame(SettingsPage.EXTENSIONS.title, { page = SettingsPage.MAIN }, note = stringResource(R.string.def_ext_note), bottom = bar) {
+            val list = remember { ExtensionStore.list(ctx) }
+            if (list.isEmpty()) Text(stringResource(R.string.def_ext_none), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            for (x in list) SwitchRow(x.name, null, x.id in defaults.extensions) { on ->
+                val cur = AppDefaults.current(ctx)
+                AppDefaults.save(ctx, cur.copy(extensions = if (on) cur.extensions + x.id else cur.extensions - x.id))
+                version++
+            }
+        }
+        else -> SettingsFrame(page.title, { page = SettingsPage.MAIN }, bottom = bar) {
+            SettingsGroup(page, e, Gate.ALL, forNewApp = true, host = null, changed = changed, defaults = true)
+        }
+    }
+}
+
+private val DEFAULT_PAGES = listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.EXTENSIONS, SettingsPage.ADVANCED)
+
+/** One line of the changes: the setting's name. */
+@Composable
+private fun defaultsLineName(line: String, extNames: Map<String, String>): String =
+    if (line.startsWith(AppDefaults.EXT)) extNames[line.removePrefix(AppDefaults.EXT)] ?: line.removePrefix(AppDefaults.EXT)
+    else stringResource(when (line) {
+        "menu" -> R.string.screen_menu
+        "bars" -> R.string.bars_title
+        "showAddress" -> R.string.main_show_address
+        "cameraSpace" -> R.string.main_camera_space
+        "tvLinks" -> R.string.tv_links
+        "pull" -> R.string.main_pull_gesture
+        "readerAlways" -> R.string.reader_always
+        "readerLinks" -> R.string.reader_links
+        "autoRefresh" -> R.string.refresh_auto
+        "autoRefreshSaver" -> R.string.refresh_saver
+        "theme" -> R.string.main_theme
+        "language" -> R.string.lang_title
+        "darkenSites" -> R.string.main_darken_sites
+        "backgroundPlay" -> R.string.main_bg_play
+        "pictureInPicture" -> R.string.main_floating_video
+        "blockedPermissions" -> R.string.main_site_permissions
+        "clearOnOpen" -> R.string.notif_clear
+        "otherSitesBrowser" -> R.string.links_other_sites_browser
+        "incognito" -> R.string.incognito_title
+        "blockAds" -> R.string.main_block_ads
+        "safeBrowsing" -> R.string.main_safe_browsing
+        "appLock" -> R.string.lock_switch
+        "userAgent" -> R.string.main_user_agent
+        else -> R.string.offline_copy
+    })
+
+/** The value of a line, said shortly; null when there is no short way to say it (the name alone is shown). */
+@Composable
+private fun defaultsLineValue(line: String, s: AppSettingsState, ext: Set<String>): String? {
+    @Composable fun onOff(v: Boolean) = stringResource(if (v) R.string.def_on else R.string.def_off)
+    if (line.startsWith(AppDefaults.EXT)) return onOff(line.removePrefix(AppDefaults.EXT) in ext)
+    return when (line) {
+        "menu" -> menuLabel(menuOf(s))
+        "bars" -> barsLabel(barsOf(s))
+        "showAddress" -> onOff(s.showAddress)
+        "tvLinks" -> onOff(s.tvLinks)
+        "pull" -> if (s.pullOn) pullLabel(s.pullAction) else onOff(false)
+        "readerAlways" -> onOff(s.readerAlways)
+        "readerLinks" -> onOff(s.readerLinks)
+        "autoRefresh" -> if (!s.autoRefresh) onOff(false) else {
+            val locale = LocalContext.current.resources.configuration.locales[0]
+            val v = s.autoRefreshEvery
+            val m = when {
+                v % 3600 == 0 -> android.icu.util.Measure(v / 3600, android.icu.util.MeasureUnit.HOUR)
+                v % 60 == 0 -> android.icu.util.Measure(v / 60, android.icu.util.MeasureUnit.MINUTE)
+                else -> android.icu.util.Measure(v, android.icu.util.MeasureUnit.SECOND)
+            }
+            android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT).format(m)
+        }
+        "autoRefreshSaver" -> onOff(s.autoRefreshSaver)
+        "theme" -> themeLabel(s.theme)
+        "language" -> if (s.language.isEmpty()) stringResource(R.string.lang_system) else LanguageSetting.name(s.language)
+        "darkenSites" -> onOff(s.darkenSites)
+        "backgroundPlay" -> onOff(s.backgroundPlay)
+        "pictureInPicture" -> onOff(s.pictureInPicture)
+        "clearOnOpen" -> onOff(s.clearOnOpen)
+        "otherSitesBrowser" -> onOff(s.otherSitesBrowser)
+        "incognito" -> onOff(s.incognito)
+        "blockAds" -> onOff(s.blockAds)
+        "safeBrowsing" -> onOff(s.safeBrowsing)
+        "appLock" -> onOff(s.appLock)
+        "offline" -> onOff(s.offlineCopy)
+        else -> null
+    }
+}
+
+/**
+ * Applying the defaults. The review ([reset] false): the changed lines, each can be left out. The reset: every default
+ * setting, with a warning. Below, one button opens to whom: every app, chosen apps, or (the review) new apps only.
+ * Weakening an app's lock asks for the phone's unlock first, as in the app's settings.
+ */
+@Composable
+private fun DefaultsApplyDialog(c: ManagerController, reset: Boolean, changes: List<String>, version: Int, onDone: () -> Unit) {
+    val ctx = LocalContext.current
+    var left by remember { mutableStateOf(emptySet<String>()) }
+    val all = remember { c.apps.map { it.record } }
+    var chosen by remember { mutableStateOf(all.map { it.packageName }.toSet()) }
+    var choosing by remember { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
+    val now = remember(version) { AppDefaults.current(ctx) }
+    val was = remember(version) { AppDefaults.base(ctx) }
+    val nowState = remember(version) { EditState(now.record, null).also { it.blockAds = now.record.blockAds ?: AdBlock.isOn(ctx) } }
+    val wasState = remember(version) { EditState(was.record, null).also { it.blockAds = was.record.blockAds ?: AdBlock.isOn(ctx) } }
+    val extNames = remember { ExtensionStore.list(ctx).associate { it.id to it.name } }
+    val lockTitle = stringResource(R.string.lock_confirm_title)
+    val lockText = stringResource(R.string.lock_confirm_desc)
+    val lines = if (reset) AppDefaults.everything(ctx) else changes - left
+    fun apply(pkgs: Set<String>) {
+        val targets = all.filter { it.packageName in pkgs }
+        val go = {
+            val n = c.applyDefaults(lines, targets.map { it.packageName }, reset)
+            android.widget.Toast.makeText(ctx, ctx.getString(R.string.def_applied, n), android.widget.Toast.LENGTH_SHORT).show()
+            onDone()
+        }
+        val d = now.record
+        val weaker = "appLock" in lines && targets.any { it.appLock && (!d.appLock || d.appLockAfter > it.appLockAfter) }
+        val activity = ctx as? android.app.Activity
+        if (weaker && activity != null) ConfirmIdentity.ask(activity, lockTitle, lockText) { go() } else go()
+    }
+    if (choosing) {
+        AlertDialog(
+            onDismissRequest = { choosing = false },
+            title = { Text(stringResource(R.string.def_choose_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    for (r in all) Row(Modifier.fillMaxWidth().clickable { chosen = if (r.packageName in chosen) chosen - r.packageName else chosen + r.packageName }.padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = r.packageName in chosen, onCheckedChange = null)
+                        Text(r.label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+                    }
+                }
+            },
+            confirmButton = { TextButton(enabled = chosen.isNotEmpty(), onClick = { apply(chosen) }) { Text(stringResource(R.string.def_apply)) } },
+            dismissButton = { TextButton(onClick = { choosing = false }) { Text(stringResource(R.string.main_cancel)) } },
+        )
+        return
+    }
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(stringResource(if (reset) R.string.def_reset else R.string.def_apply_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                if (reset) Text(stringResource(R.string.def_mode_all_warn), style = MaterialTheme.typography.bodyMedium)
+                else for (line in changes) {
+                    Row(Modifier.fillMaxWidth().clickable { left = if (line in left) left - line else left + line }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = line !in left, onCheckedChange = null)
+                        Column(Modifier.padding(start = 12.dp)) {
+                            Text(defaultsLineName(line, extNames), style = MaterialTheme.typography.bodyLarge)
+                            val before = defaultsLineValue(line, wasState, was.extensions)
+                            val after = defaultsLineValue(line, nowState, now.extensions)
+                            if (after != null) Text(if (before != null && before != after) "$before → $after" else after,
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Box {
+                Button(enabled = lines.isNotEmpty(), onClick = { menu = true }) {
+                    Text(stringResource(R.string.def_apply_to))
+                    Icon(UiIcons.ExpandMore, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+                }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.def_to_all, all.size)) }, enabled = all.isNotEmpty(),
+                        onClick = { menu = false; apply(all.map { it.packageName }.toSet()) })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.def_to_some)) }, enabled = all.isNotEmpty(), onClick = { menu = false; choosing = true })
+                    if (!reset) DropdownMenuItem(text = { Text(stringResource(R.string.def_to_new)) }, onClick = { menu = false; AppDefaults.settle(ctx); onDone() })
+                }
+            }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.main_cancel)) } },
     )
 }

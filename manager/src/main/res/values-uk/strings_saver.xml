@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Дозволити оновлення в режимі енергозбереження</string>
-    <string name="saver_refresh_desc">Витрачає більше заряду. Wrappli потрібно дозволити працювати у фоні.</string>
     <string name="saver_refresh_allow">Дозволити Wrappli працювати у фоні</string>
     <string name="saver_note_58">Автооновлення при закритому застосунку може працювати і з увімкненим заощадженням заряду (типово вимкнено: Налаштування, Поведінка).</string>
 </resources>

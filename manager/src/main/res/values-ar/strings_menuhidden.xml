@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">مخفي</string>
+    <string name="menu_hidden_detail">بلا شريط ولا زر</string>
+    <string name="menu_hidden_pull">السحب للأسفل في أعلى الصفحة يُظهر الشريط</string>
+    <string name="menu_hidden_tap">النقر بإصبعين يُظهر الشريط</string>
+    <string name="menu_hidden_none">لا هذا ولا ذاك: تبقى إعدادات التطبيق متاحة بالضغط المطوّل على أيقونته.</string>
+    <string name="menuhidden_note_82">شريط العنوان مخفي: اختر كيف يظهر، بالسحب للأسفل في أعلى الصفحة أو بالنقر بإصبعين أو بكليهما أو بلا شيء (الإعدادات ← الشاشة والقائمة).</string>
+</resources>

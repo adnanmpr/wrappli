@@ -8,7 +8,7 @@
     <string name="file_previous_text">应用会回到之前显示的文件：%1$s。页面保存的数据仍保留。同一个按钮可再回到较新的文件。</string>
     <string name="file_keeps_data">文件的新版本会保留页面保存的数据。之前的文件会保留，方便返回。</string>
     <string name="file_unreadable">无法读取文件。</string>
-    <string name="file_too_big">文件太大（超过 20 MB）。</string>
+    <string name="file_too_big">文件太大（超过 50 MB）。</string>
     <string name="file_newer">返回较新的文件</string>
     <string name="file_newer_title">返回较新的文件？</string>
     <string name="file_newer_text">应用会再次显示较新的文件：%1$s。页面保存的数据仍保留。</string>

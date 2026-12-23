@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Layar dan menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Bilah sistem</string>
+    <string name="bars_shown">Ditampilkan</string>
+    <string name="bars_shown_detail">Bilah status dan bilah navigasi</string>
+    <string name="bars_status">Bilah status tersembunyi</string>
+    <string name="bars_status_detail">Bilah navigasi tetap ada, agar gestur kembali tidak memunculkan bilah lagi</string>
+    <string name="bars_none">Keduanya tersembunyi</string>
+    <string name="bars_none_detail">Layar penuh: geser dari tepi untuk melihatnya</string>
+    <string name="address_under">Alamat halaman di bawah nama aplikasi pada bilah judul</string>
+    <string name="screen_note_79">Menu dan bilah sistem kini pilihan terpisah: bilah judul atau ketuk dua jari juga di layar penuh (Setelan → Layar dan menu).</string>
+    <string name="linecolor_note_80">Garis pemuatan dan panah tarik untuk memuat ulang memakai warna aplikasi, lebih gelap atau terang bila halaman di bawahnya terlalu mirip.</string>
+</resources>

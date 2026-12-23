@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Configurações padrão dos apps</string>
+    <string name="def_summary">Para apps novos, e para aplicar aos seus apps</string>
+    <string name="def_note">Os apps novos começam com estas configurações. O que você mudar aqui pode depois ser aplicado aos seus apps.</string>
+    <string name="def_changes">Alterações: %d</string>
+    <string name="def_review">Revisar e aplicar</string>
+    <string name="def_ext_summary">Ativas em apps novos: %d</string>
+    <string name="def_ext_note">As extensões ativadas aqui ficam ativas em todo app novo.</string>
+    <string name="def_ext_none">Nenhuma extensão adicionada ao Wrappli ainda.</string>
+    <string name="def_on">Ativado</string>
+    <string name="def_off">Desativado</string>
+    <string name="def_apply_title">Aplicar aos seus apps</string>
+    <string name="def_apply">Aplicar</string>
+    <string name="def_applied">Aplicado a %d apps</string>
+    <string name="def_apply_to">Aplicar a…</string>
+    <string name="def_to_all">Todos os apps (%d)</string>
+    <string name="def_to_some">Escolher apps…</string>
+    <string name="def_to_new">Só apps novos</string>
+    <string name="def_reset">Redefinir os apps para o padrão</string>
+    <string name="def_choose_title">Escolher apps</string>
+    <string name="def_mode_all_warn">Cada configuração destas páginas é substituída nos apps escolhidos, inclusive as definidas para um só app.</string>
+    <string name="def_discard_title">Desfazer as alterações?</string>
+    <string name="def_discard_text">As configurações padrão voltam ao que eram antes destas alterações. Seus apps não são alterados.</string>
+    <string name="def_discard">Desfazer alterações</string>
+    <string name="def_discard_back">Manter</string>
+</resources>

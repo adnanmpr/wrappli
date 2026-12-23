@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Екран і меню</string>
+    <string name="screen_menu">Меню</string>
+    <string name="bars_title">Системні панелі</string>
+    <string name="bars_shown">Показано</string>
+    <string name="bars_shown_detail">Рядок стану й панель навігації</string>
+    <string name="bars_status">Рядок стану приховано</string>
+    <string name="bars_status_detail">Панель навігації лишається, тож жест «назад» не повертає панелі</string>
+    <string name="bars_none">Обидві приховано</string>
+    <string name="bars_none_detail">Повний екран: проведіть від краю, щоб їх побачити</string>
+    <string name="address_under">Адреса сторінки під назвою застосунку на верхній панелі</string>
+    <string name="screen_note_79">Меню й системні панелі тепер вибираються окремо: верхня панель або дотик двома пальцями й у повноекранному режимі (Налаштування → Екран і меню).</string>
+    <string name="linecolor_note_80">Смуга завантаження і стрілка «потягніть, щоб оновити» тепер кольору застосунку — темніші чи світліші, якщо сторінка під ними надто схожа.</string>
+</resources>

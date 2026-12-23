@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">تُعاد الصفحة تلقائيًا. يمكن إيقافها مؤقتًا من قائمة التطبيق.</string>
+    <string name="refresh_when">متى</string>
+    <string name="refresh_open">عندما يكون التطبيق مفتوحًا</string>
+    <string name="refresh_open_detail">فقط أثناء النظر إليه.</string>
+    <string name="refresh_away">عندما يكون التطبيق في الخلفية</string>
+    <string name="refresh_away_detail">ليس أثناء النظر إليه أبدًا، لتكون محدّثة عند العودة.</string>
+    <string name="refresh_always">دائمًا</string>
+    <string name="refresh_always_detail">مفتوحًا وفي الخلفية معًا.</string>
+    <string name="refresh_every_label">كل</string>
+    <string name="refresh_seconds">ثوانٍ</string>
+    <string name="refresh_minutes">دقائق</string>
+    <string name="refresh_hours">ساعات</string>
+    <string name="refresh_too_short">10 ثوانٍ على الأقل</string>
+    <string name="refresh_android_min">في الخلفية يحدّث أندرويد مرة كل 15 دقيقة على الأكثر.</string>
+    <string name="refresh_saver">أيضًا في توفير البطارية</string>
+    <string name="refresh_saver_desc">يستهلك بطارية أكثر.</string>
+</resources>

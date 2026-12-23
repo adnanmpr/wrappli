@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">起動画面にアイコン全体が背景ごと表示されるようになりました(背景が暗い場合も)。サイトに独自の色がないアプリは、読み込み表示がアイコンの色になります。</string>
+</resources>

@@ -8,7 +8,7 @@
     <string name="file_previous_text">應用程式會回到先前顯示的檔案：%1$s。頁面儲存的資料會保留。同一個按鈕可再回到較新的檔案。</string>
     <string name="file_keeps_data">檔案的新版本會保留頁面儲存的資料。先前的檔案會保留，以便返回。</string>
     <string name="file_unreadable">無法讀取檔案。</string>
-    <string name="file_too_big">檔案太大（超過 20 MB）。</string>
+    <string name="file_too_big">檔案太大（超過 50 MB）。</string>
     <string name="file_newer">回到較新的檔案</string>
     <string name="file_newer_title">要回到較新的檔案嗎？</string>
     <string name="file_newer_text">應用程式會再次顯示較新的檔案：%1$s。頁面儲存的資料會保留。</string>

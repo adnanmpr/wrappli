@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">L\'écran d\'ouverture affiche l\'icône entière avec son fond, même quand ce fond est sombre. Les applis dont le site n\'a pas de couleur propre affichent le chargement dans la couleur de leur icône.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">指向其他网站的链接</string>
+    <string name="links_other_sites_browser">在浏览器中打开</string>
+    <string name="links_other_sites_browser_desc">点按的其他网站链接会在浏览器中打开，而不是在应用内，除非手机上的其他应用会打开它。通过其他网站登录仍留在应用内。</string>
+    <string name="incognito_title">无痕模式</string>
+    <string name="incognito_desc">网站保存的任何内容都不会在访问后保留：关闭应用时会删除登录信息、Cookie、已保存的数据和缓存。</string>
+    <string name="incognito_on_title">开启无痕模式？</string>
+    <string name="incognito_on_text">应用的登录信息和网站在其中保存的所有内容将在应用下次关闭或打开时删除。</string>
+    <string name="incognito_turn_on">开启</string>
+    <string name="links_note_84">指向其他网站的链接可以在浏览器中打开，而不是在应用内（设置 → 链接处理）。</string>
+    <string name="incognito_note_85">无痕模式：关闭应用时会删除登录信息、Cookie 和网站保存的所有内容（设置 → 隐私和权限）。</string>
+    <string name="header_note_86">已拉出的标题栏：点按页面或向上拖动会再次隐藏，再次向下拉则保留。</string>
+    <string name="pull_note_87">在页面顶部下拉(标题栏或刷新)只在页面已在顶部时的新一次触摸中开始;向上滚动到顶部不再触发它。</string>
+</resources>

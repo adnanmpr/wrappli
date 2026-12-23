@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Страница перезагружается сама. Приостановить можно в меню приложения.</string>
+    <string name="refresh_when">Когда</string>
+    <string name="refresh_open">Когда приложение открыто</string>
+    <string name="refresh_open_detail">Только пока вы на него смотрите.</string>
+    <string name="refresh_away">Когда приложение в фоне</string>
+    <string name="refresh_away_detail">Никогда, пока вы смотрите, — при возвращении страница свежая.</string>
+    <string name="refresh_always">Всегда</string>
+    <string name="refresh_always_detail">И открытым, и в фоне.</string>
+    <string name="refresh_every_label">Каждые</string>
+    <string name="refresh_seconds">секунды</string>
+    <string name="refresh_minutes">минуты</string>
+    <string name="refresh_hours">часы</string>
+    <string name="refresh_too_short">Не меньше 10 секунд</string>
+    <string name="refresh_android_min">В фоне Android обновляет не чаще раза в 15 минут.</string>
+    <string name="refresh_saver">И в режиме энергосбережения</string>
+    <string name="refresh_saver_desc">Расходует больше батареи.</string>
+</resources>

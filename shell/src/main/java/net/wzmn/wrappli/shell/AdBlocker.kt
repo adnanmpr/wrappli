@@ -165,7 +165,9 @@ internal object AdBlocker {
         return """
             (function(){
               if (window.top !== window || document.querySelector('style[data-wrappli-ads]')) return;
-              var sels = $list;
+              // Whole rules (a selector with its own style, from :style()) one by one; the rest hidden in groups.
+              var all = $list, sels = [], rules = [];
+              all.forEach(function(s){ (s.indexOf('{') >= 0 ? rules : sels).push(s); });
               var st = document.createElement('style');
               st.setAttribute('data-wrappli-ads', '');
               (document.head || document.documentElement).appendChild(st);
@@ -176,6 +178,7 @@ internal object AdBlocker {
                 try { sh.insertRule(g.join(',') + '{display:none!important}', sh.cssRules.length); }
                 catch (e) { g.forEach(function(s){ try { sh.insertRule(s + '{display:none!important}', sh.cssRules.length); } catch (e2) {} }); }
               }
+              rules.forEach(function(r){ try { sh.insertRule(r, sh.cssRules.length); } catch (e) {} });
             })();
         """.trimIndent()
     }

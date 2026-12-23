@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Pantalla y menú</string>
+    <string name="screen_menu">Menú</string>
+    <string name="bars_title">Barras del sistema</string>
+    <string name="bars_shown">Visibles</string>
+    <string name="bars_shown_detail">Barra de estado y barra de navegación</string>
+    <string name="bars_status">Barra de estado oculta</string>
+    <string name="bars_status_detail">La barra de navegación se queda, para que el gesto de volver no haga reaparecer las barras</string>
+    <string name="bars_none">Ambas ocultas</string>
+    <string name="bars_none_detail">Pantalla completa: desliza desde el borde para verlas</string>
+    <string name="address_under">La dirección de la página bajo el nombre de la app en la barra superior</string>
+    <string name="screen_note_79">El menú y las barras del sistema son ahora opciones separadas: la barra superior o el toque con dos dedos también en pantalla completa (Ajustes → Pantalla y menú).</string>
+    <string name="linecolor_note_80">La línea de carga y la flecha de deslizar para actualizar usan el color de la app, más oscuro o más claro si la página de debajo se le parece demasiado.</string>
+</resources>

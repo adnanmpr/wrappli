@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">頁面會自動重新載入。可在應用程式選單中暫停。</string>
+    <string name="refresh_when">何時</string>
+    <string name="refresh_open">應用程式開啟時</string>
+    <string name="refresh_open_detail">只在你查看時。</string>
+    <string name="refresh_away">應用程式在背景時</string>
+    <string name="refresh_away_detail">查看時絕不重新整理，回來時頁面已是最新。</string>
+    <string name="refresh_always">一律</string>
+    <string name="refresh_always_detail">開啟時和背景都重新整理。</string>
+    <string name="refresh_every_label">每</string>
+    <string name="refresh_seconds">秒</string>
+    <string name="refresh_minutes">分鐘</string>
+    <string name="refresh_hours">小時</string>
+    <string name="refresh_too_short">至少 10 秒</string>
+    <string name="refresh_android_min">在背景中，Android 最多每 15 分鐘重新整理一次。</string>
+    <string name="refresh_saver">省電模式下也重新整理</string>
+    <string name="refresh_saver_desc">更耗電。</string>
+</resources>

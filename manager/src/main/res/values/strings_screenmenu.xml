@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Screen and menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">System bars</string>
+    <string name="bars_shown">Shown</string>
+    <string name="bars_shown_detail">Status bar and navigation bar</string>
+    <string name="bars_status">Status bar hidden</string>
+    <string name="bars_status_detail">The navigation bar stays, so the back gesture doesn\'t bring the bars back</string>
+    <string name="bars_none">Both hidden</string>
+    <string name="bars_none_detail">Full screen: swipe from the edge to see them</string>
+    <string name="address_under">The page\'s address under the app\'s name in the header bar</string>
+    <string name="screen_note_79">The menu and the system bars are now separate choices: the header bar or the two-finger tap also in full screen (Settings → Screen and menu).</string>
+    <string name="linecolor_note_80">The loading line and the pull-to-refresh arrow are in the app\'s color, darker or lighter when the page under them is too close to it.</string>
+</resources>

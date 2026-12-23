@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">קישורים לאתרים אחרים</string>
+    <string name="links_other_sites_browser">פתיחה בדפדפן</string>
+    <string name="links_other_sites_browser_desc">קישור לאתר אחר שמקישים עליו נפתח בדפדפן ולא בתוך האפליקציה, אלא אם אפליקציה אחרת בטלפון פותחת אותו. התחברות דרך אתר אחר נשארת באפליקציה.</string>
+    <string name="incognito_title">גלישה בסתר</string>
+    <string name="incognito_desc">שום דבר שהאתר שומר לא נשאר אחרי הביקור: ההתחברויות, העוגיות, הנתונים השמורים והמטמון נמחקים כשסוגרים את האפליקציה.</string>
+    <string name="incognito_on_title">להפעיל גלישה בסתר?</string>
+    <string name="incognito_on_text">ההתחברויות של האפליקציה וכל מה שהאתר שמר בה יימחקו בפעם הבאה שהאפליקציה תיסגר או תיפתח.</string>
+    <string name="incognito_turn_on">הפעלה</string>
+    <string name="links_note_84">קישורים לאתרים אחרים יכולים להיפתח בדפדפן במקום בתוך האפליקציה (הגדרות ← טיפול בקישורים).</string>
+    <string name="incognito_note_85">גלישה בסתר: ההתחברויות, העוגיות וכל מה שהאתר שמר נמחקים כשסוגרים את האפליקציה (הגדרות ← פרטיות והרשאות).</string>
+    <string name="header_note_86">סרגל כותרת שהוצג: הקשה על הדף או גרירה למעלה מסתירות אותו שוב, ומשיכה נוספת למטה משאירה אותו.</string>
+    <string name="pull_note_87">משיכה בראש הדף (סרגל הכותרת או רענון) מתחילה רק בנגיעה חדשה כשהדף כבר בראשו; גלילה למעלה עד הראש כבר לא נמשכת לתוכה.</string>
+</resources>

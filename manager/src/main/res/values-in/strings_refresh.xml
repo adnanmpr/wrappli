@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="refresh_auto">Muat ulang otomatis</string>
-    <string name="refresh_auto_desc">Halaman dimuat ulang sendiri selama aplikasi terbuka. Hentikan dan mulai dari menu aplikasi.</string>
-    <string name="refresh_every">Seberapa sering</string>
-    <string name="refresh_background">Juga saat aplikasi ditutup</string>
-    <string name="refresh_background_desc">Membuat Anda tetap masuk di beberapa situs. Android mengizinkannya paling sering sekali dalam 15 menit.</string>
     <string name="refresh_note_54">Halaman dapat dimuat ulang sendiri setiap beberapa detik atau menit, juga saat aplikasi ditutup (Setelan, Perilaku).</string>
-    <string name="refresh_hidden">Hanya saat aplikasi tidak di layar</string>
-    <string name="refresh_hidden_desc">Halaman tidak pernah dimuat ulang saat Anda melihatnya. Halaman diperbarui saat Anda meninggalkan aplikasi, jadi sudah terbaru saat Anda kembali.</string>
     <string name="refresh_note_76">Muat ulang otomatis bisa berjalan hanya saat aplikasi tidak di layar, jadi halaman tidak dimuat ulang saat Anda melihatnya (Setelan, Perilaku).</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">מסך ותפריט</string>
+    <string name="screen_menu">תפריט</string>
+    <string name="bars_title">סרגלי המערכת</string>
+    <string name="bars_shown">מוצגים</string>
+    <string name="bars_shown_detail">שורת המצב וסרגל הניווט</string>
+    <string name="bars_status">שורת המצב מוסתרת</string>
+    <string name="bars_status_detail">סרגל הניווט נשאר, כך שמחוות החזרה לא מחזירה את הסרגלים</string>
+    <string name="bars_none">שניהם מוסתרים</string>
+    <string name="bars_none_detail">מסך מלא: החלקה מהקצה מציגה אותם</string>
+    <string name="address_under">כתובת הדף מתחת לשם האפליקציה בשורת הכותרת</string>
+    <string name="screen_note_79">התפריט וסרגלי המערכת הם עכשיו שתי בחירות נפרדות: שורת כותרת או נגיעה בשתי אצבעות גם במסך מלא (הגדרות ← מסך ותפריט).</string>
+    <string name="linecolor_note_80">פס הטעינה והחץ של משיכה לרענון בצבע של האפליקציה, כהה או בהיר יותר כשהדף שמתחתיהם בצבע קרוב.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">A tela de abertura mostra o ícone inteiro com o fundo, mesmo quando o fundo é escuro. Apps cujo site não tem cor própria mostram o carregamento na cor do ícone.</string>
+</resources>

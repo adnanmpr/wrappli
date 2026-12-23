@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Verborgen</string>
+    <string name="menu_hidden_detail">Geen balk en geen knop</string>
+    <string name="menu_hidden_pull">Omlaag trekken bovenaan de pagina toont de balk</string>
+    <string name="menu_hidden_tap">Tikken met twee vingers toont de balk</string>
+    <string name="menu_hidden_none">Geen van beide: de instellingen van de app bereik je door lang op het pictogram te drukken.</string>
+    <string name="menuhidden_note_82">Kopbalk verborgen: kies hoe hij komt, omlaag trekken bovenaan de pagina, tikken met twee vingers, beide of geen (Instellingen → Scherm en menu).</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Écran et menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Barres système</string>
+    <string name="bars_shown">Affichées</string>
+    <string name="bars_shown_detail">Barre d\'état et barre de navigation</string>
+    <string name="bars_status">Barre d\'état masquée</string>
+    <string name="bars_status_detail">La barre de navigation reste, pour que le geste de retour ne fasse pas réapparaître les barres</string>
+    <string name="bars_none">Les deux masquées</string>
+    <string name="bars_none_detail">Plein écran : balayez depuis le bord pour les voir</string>
+    <string name="address_under">L\'adresse de la page sous le nom de l\'app dans la barre d\'en-tête</string>
+    <string name="screen_note_79">Le menu et les barres système sont maintenant deux choix séparés : la barre d\'en-tête ou l\'appui à deux doigts aussi en plein écran (Paramètres → Écran et menu).</string>
+    <string name="linecolor_note_80">La ligne de chargement et la flèche de tirer pour actualiser prennent la couleur de l’appli, plus foncée ou plus claire si la page en dessous est trop proche.</string>
+</resources>

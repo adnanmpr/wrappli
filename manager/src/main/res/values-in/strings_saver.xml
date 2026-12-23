@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Izinkan pemuatan ulang saat Penghemat Baterai aktif</string>
-    <string name="saver_refresh_desc">Memakai lebih banyak baterai. Wrappli harus diizinkan berjalan di latar belakang.</string>
     <string name="saver_refresh_allow">Izinkan Wrappli berjalan di latar belakang</string>
     <string name="saver_note_58">Muat ulang otomatis saat aplikasi tertutup juga dapat berjalan ketika penghemat baterai aktif (nonaktif sampai dinyalakan: Setelan, Perilaku).</string>
 </resources>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Autoriser l\'actualisation en mode Économiseur de batterie</string>
-    <string name="saver_refresh_desc">Consomme plus de batterie. Wrappli doit pouvoir fonctionner en arrière-plan.</string>
     <string name="saver_refresh_allow">Autoriser Wrappli en arrière-plan</string>
     <string name="saver_note_58">L\'actualisation automatique quand l\'application est fermée peut aussi fonctionner avec l\'économiseur de batterie (désactivé par défaut : Paramètres, Comportement).</string>
 </resources>

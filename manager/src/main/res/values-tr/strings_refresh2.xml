@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">Sayfa kendiliğinden yeniden yüklenir. Uygulamanın menüsünden duraklatılabilir.</string>
+    <string name="refresh_when">Ne zaman</string>
+    <string name="refresh_open">Uygulama açıkken</string>
+    <string name="refresh_open_detail">Yalnızca siz bakarken.</string>
+    <string name="refresh_away">Uygulama arka plandayken</string>
+    <string name="refresh_away_detail">Siz bakarken asla; döndüğünüzde güncel olur.</string>
+    <string name="refresh_always">Her zaman</string>
+    <string name="refresh_always_detail">Hem açıkken hem arka planda.</string>
+    <string name="refresh_every_label">Her</string>
+    <string name="refresh_seconds">saniye</string>
+    <string name="refresh_minutes">dakika</string>
+    <string name="refresh_hours">saat</string>
+    <string name="refresh_too_short">En az 10 saniye</string>
+    <string name="refresh_android_min">Arka planda Android en fazla 15 dakikada bir yeniler.</string>
+    <string name="refresh_saver">Pil tasarrufunda da</string>
+    <string name="refresh_saver_desc">Daha fazla pil kullanır.</string>
+</resources>

@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">Memuat ulang halaman</string>
     <string name="main_screen_header">Bilah header</string>
     <string name="main_screen_button">Tombol menu</string>
-    <string name="main_screen_full_nav">Layar penuh dengan bilah navigasi</string>
-    <string name="main_screen_full">Layar penuh</string>
     <string name="main_screen_header_detail">Nama dan menu aplikasi di atas halaman</string>
     <string name="main_screen_button_detail">Tombol menu bulat di tepi halaman</string>
-    <string name="main_screen_full_nav_detail">Bilah status disembunyikan, bilah navigasi tetap tampil, sehingga gestur kembali tidak memunculkan bilah lagi; tombol menu bulat</string>
-    <string name="main_screen_full_detail">Bilah Android juga disembunyikan (geser dari tepi untuk melihatnya); tombol menu bulat</string>
-    <string name="main_screen">Layar</string>
     <string name="main_perm_camera">Kamera</string>
     <string name="main_perm_microphone">Mikrofon</string>
     <string name="main_perm_location">Lokasi</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">Fungsi tarik ke bawah</string>
     <string name="main_greyed_out">Abu-abu</string>
     <string name="main_show_address">Tampilkan alamat</string>
-    <string name="main_show_address_desc">Bilah header menampilkan alamat halaman, bukan judulnya</string>
     <string name="main_darken_sites">Gelapkan situs tanpa desain gelap</string>
     <string name="main_darken_sites_desc">Saat aplikasi gelap, situs yang tidak punya tampilan gelap sendiri akan digelapkan</string>
     <string name="main_bg_play">Terus putar di latar belakang</string>

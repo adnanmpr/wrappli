@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">画面とメニュー</string>
+    <string name="screen_menu">メニュー</string>
+    <string name="bars_title">システムバー</string>
+    <string name="bars_shown">表示</string>
+    <string name="bars_shown_detail">ステータスバーとナビゲーションバー</string>
+    <string name="bars_status">ステータスバーを非表示</string>
+    <string name="bars_status_detail">ナビゲーションバーは残るので、戻るジェスチャーでバーが再表示されません</string>
+    <string name="bars_none">両方を非表示</string>
+    <string name="bars_none_detail">全画面：端からスワイプすると表示</string>
+    <string name="address_under">ヘッダーバーのアプリ名の下にページのアドレス</string>
+    <string name="screen_note_79">メニューとシステムバーを別々に選べるようになりました：全画面でもヘッダーバーや2本指タップを使えます（設定 → 画面とメニュー）。</string>
+    <string name="linecolor_note_80">読み込み中のラインと引っ張って更新の矢印がアプリの色になりました。下のページと近い色のときは濃く、または淡くなります。</string>
+</resources>

@@ -8,7 +8,7 @@
     <string name="file_previous_text">앱이 이전에 표시하던 파일로 돌아갑니다: %1$s. 페이지가 저장한 데이터는 유지됩니다. 같은 버튼으로 새 파일로 다시 돌아갈 수 있습니다.</string>
     <string name="file_keeps_data">새 버전의 파일도 페이지가 저장한 데이터를 유지합니다. 이전 파일은 돌아갈 수 있도록 보관됩니다.</string>
     <string name="file_unreadable">파일을 읽을 수 없습니다.</string>
-    <string name="file_too_big">파일이 너무 큽니다(20MB 초과).</string>
+    <string name="file_too_big">파일이 너무 큽니다(50MB 초과).</string>
     <string name="file_newer">새 파일로 돌아가기</string>
     <string name="file_newer_title">새 파일로 돌아갈까요?</string>
     <string name="file_newer_text">앱이 새 파일을 다시 표시합니다: %1$s. 페이지가 저장한 데이터는 유지됩니다.</string>

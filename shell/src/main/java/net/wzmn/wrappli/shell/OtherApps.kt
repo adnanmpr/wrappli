@@ -37,8 +37,10 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
      * For a tapped link to [url], leaving [fromHost]'s site. True when it was taken here: opened
      * in the other app ([left] runs) or being asked about ([stay] runs if the user stays).
      * False: load it as usual. [cancel]: the question was closed without an answer.
+     * [toBrowser]: the app's setting "links to other sites open in the browser": where no other
+     * app takes the link (or the user stays out of it), the browser opens it instead of this app.
      */
-    fun handle(url: Uri, fromHost: String?, stay: () -> Unit, left: () -> Unit = {}, cancel: () -> Unit = {}): Boolean {
+    fun handle(url: Uri, fromHost: String?, stay: () -> Unit, left: () -> Unit = {}, cancel: () -> Unit = {}, toBrowser: Boolean = false): Boolean {
         if (url.scheme != "https") return false
         val host = url.host ?: return false
         // A site the user listed in Wrappli, with the app or browser for it, comes before everything else.
@@ -54,7 +56,9 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
             // Its app is gone: as if the site was not listed.
         }
         if (fromHost != null && sameSite(host, fromHost)) return false
-        val apps = handlers(url).ifEmpty { return false }
+        // Not taken by another app: here, or in the browser when the app says so.
+        val elsewhere = { toBrowser && inBrowser(url, left) }
+        val apps = handlers(url).ifEmpty { return elsewhere() }
         // The user's choice for those apps first (one chosen to open; all chosen to stay), then the general one.
         val opens = prefs.getStringSet(KEY_OPEN, emptySet())!!
         val stays = prefs.getStringSet(KEY_STAY, emptySet())!!
@@ -63,9 +67,9 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
             left()
             return true
         }
-        if (apps.all { it.pkg in stays }) return false
+        if (apps.all { it.pkg in stays }) return elsewhere()
         when (prefs.getString(KEY_MODE, MODE_ASK)) {
-            MODE_STAY -> return false
+            MODE_STAY -> return elsewhere()
             // Several apps: which one is still the user's to say.
             MODE_OPEN -> if (apps.size == 1) {
                 if (!open(url, apps[0].pkg)) return false
@@ -148,6 +152,25 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
             ?.let { (site, pkg, mode, label) ->
                 SiteRule(site, App(pkg, label, runCatching { activity.packageManager.getApplicationIcon(pkg) }.getOrNull()), mode)
             }
+    }
+
+    /**
+     * [url] in the browser the user chose (any browser, never an app that claims the site, nor this
+     * one). Not a sign-in through another site: that must come back here with its cookies.
+     */
+    private fun inBrowser(url: Uri, left: () -> Unit): Boolean {
+        if (SignIn.returnAddress(url) != null) return false
+        val intent = Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .apply { selector = Intent(Intent.ACTION_VIEW, Uri.fromParts("https", "", null)).addCategory(Intent.CATEGORY_BROWSABLE) }
+        return try {
+            activity.startActivity(intent)
+            left()
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     private fun isInstalled(pkg: String) = runCatching { activity.packageManager.getApplicationInfo(pkg, 0).enabled }.getOrDefault(false)

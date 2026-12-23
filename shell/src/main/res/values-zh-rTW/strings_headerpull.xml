@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="header_pull_hint">在頂端下拉即可開啟選單</string>
+</resources>

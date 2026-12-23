@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_auto_short">La page se recharge d\'elle-même. Le menu de l\'appli permet de la mettre en pause.</string>
+    <string name="refresh_when">Quand</string>
+    <string name="refresh_open">Quand l\'appli est ouverte</string>
+    <string name="refresh_open_detail">Seulement pendant que vous la regardez.</string>
+    <string name="refresh_away">Quand l\'appli est en arrière-plan</string>
+    <string name="refresh_away_detail">Jamais pendant que vous la regardez : elle est à jour à votre retour.</string>
+    <string name="refresh_always">Toujours</string>
+    <string name="refresh_always_detail">Ouverte et en arrière-plan.</string>
+    <string name="refresh_every_label">Toutes les</string>
+    <string name="refresh_seconds">secondes</string>
+    <string name="refresh_minutes">minutes</string>
+    <string name="refresh_hours">heures</string>
+    <string name="refresh_too_short">Au moins 10 secondes</string>
+    <string name="refresh_android_min">En arrière-plan, Android actualise au plus toutes les 15 minutes.</string>
+    <string name="refresh_saver">Aussi en économie de batterie</string>
+    <string name="refresh_saver_desc">Consomme plus de batterie.</string>
+</resources>

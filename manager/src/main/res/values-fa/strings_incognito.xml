@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">پیوند به سایت‌های دیگر</string>
+    <string name="links_other_sites_browser">باز کردن در مرورگر</string>
+    <string name="links_other_sites_browser_desc">پیوندی به سایت دیگر که روی آن ضربه می‌زنید به‌جای برنامه در مرورگر باز می‌شود، مگر اینکه برنامهٔ دیگری در گوشی آن را باز کند. ورود از طریق سایت دیگر در برنامه می‌ماند.</string>
+    <string name="incognito_title">حالت ناشناس</string>
+    <string name="incognito_desc">هیچ چیزی که سایت نگه می‌دارد بعد از بازدید نمی‌ماند: ورودها، کوکی‌ها، داده‌های ذخیره‌شده و حافظهٔ پنهان هنگام بستن برنامه پاک می‌شوند.</string>
+    <string name="incognito_on_title">حالت ناشناس روشن شود؟</string>
+    <string name="incognito_on_text">ورودهای برنامه و هر چیزی که سایت در آن ذخیره کرده، دفعهٔ بعد که برنامه بسته یا باز شود پاک می‌شود.</string>
+    <string name="incognito_turn_on">روشن کردن</string>
+    <string name="links_note_84">پیوندهای سایت‌های دیگر می‌توانند به‌جای برنامه در مرورگر باز شوند (تنظیمات ← مدیریت پیوندها).</string>
+    <string name="incognito_note_85">حالت ناشناس: ورودها، کوکی‌ها و هر چیزی که سایت ذخیره کرده هنگام بستن برنامه پاک می‌شوند (تنظیمات ← حریم خصوصی و مجوزها).</string>
+    <string name="header_note_86">نوار عنوان نمایان‌شده: ضربه روی صفحه یا کشیدن به بالا آن را پنهان می‌کند و کشیدن دوباره به پایین آن را نگه می‌دارد.</string>
+    <string name="pull_note_87">کشیدن در بالای صفحه (نوار سرصفحه یا بازخوانی) فقط با لمس تازه‌ای شروع می‌شود که صفحه از قبل در بالا باشد؛ پیمایش تا بالا دیگر به آن نمی‌رسد.</string>
+</resources>

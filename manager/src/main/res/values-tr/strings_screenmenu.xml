@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Ekran ve menü</string>
+    <string name="screen_menu">Menü</string>
+    <string name="bars_title">Sistem çubukları</string>
+    <string name="bars_shown">Gösteriliyor</string>
+    <string name="bars_shown_detail">Durum çubuğu ve gezinme çubuğu</string>
+    <string name="bars_status">Durum çubuğu gizli</string>
+    <string name="bars_status_detail">Gezinme çubuğu kalır, böylece geri hareketi çubukları geri getirmez</string>
+    <string name="bars_none">İkisi de gizli</string>
+    <string name="bars_none_detail">Tam ekran: görmek için kenardan kaydırın</string>
+    <string name="address_under">Başlık çubuğunda uygulama adının altında sayfanın adresi</string>
+    <string name="screen_note_79">Menü ve sistem çubukları artık ayrı seçimler: başlık çubuğu ya da iki parmakla dokunma tam ekranda da (Ayarlar → Ekran ve menü).</string>
+    <string name="linecolor_note_80">Yükleme çizgisi ve yenilemek için çekme oku uygulamanın renginde; alttaki sayfa ona çok yakınsa daha koyu ya da açık.</string>
+</resources>

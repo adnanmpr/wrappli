@@ -8,7 +8,7 @@
     <string name="file_previous_text">Aplikasi kembali ke file yang ditampilkan sebelumnya: %1$s. Data yang disimpan halaman tetap ada. Tombol yang sama mengembalikan file yang lebih baru.</string>
     <string name="file_keeps_data">Versi baru file tetap menyimpan data halaman. File sebelumnya disimpan untuk kembali ke sana.</string>
     <string name="file_unreadable">Tidak dapat membaca file.</string>
-    <string name="file_too_big">File terlalu besar (lebih dari 20 MB).</string>
+    <string name="file_too_big">File terlalu besar (lebih dari 50 MB).</string>
     <string name="file_newer">Kembali ke file yang lebih baru</string>
     <string name="file_newer_title">Kembali ke file yang lebih baru?</string>
     <string name="file_newer_text">Aplikasi menampilkan lagi file yang lebih baru: %1$s. Data yang disimpan halaman tetap ada.</string>

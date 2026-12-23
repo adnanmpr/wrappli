@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">Tela e menu</string>
+    <string name="screen_menu">Menu</string>
+    <string name="bars_title">Barras do sistema</string>
+    <string name="bars_shown">Visíveis</string>
+    <string name="bars_shown_detail">Barra de status e barra de navegação</string>
+    <string name="bars_status">Barra de status oculta</string>
+    <string name="bars_status_detail">A barra de navegação fica, para que o gesto de voltar não traga as barras de volta</string>
+    <string name="bars_none">Ambas ocultas</string>
+    <string name="bars_none_detail">Tela cheia: deslize da borda para vê-las</string>
+    <string name="address_under">O endereço da página sob o nome do app na barra superior</string>
+    <string name="screen_note_79">O menu e as barras do sistema agora são escolhas separadas: a barra superior ou o toque com dois dedos também em tela cheia (Configurações → Tela e menu).</string>
+    <string name="linecolor_note_80">A linha de carregamento e a seta de puxar para atualizar usam a cor do app, mais escura ou mais clara quando a página embaixo é parecida demais.</string>
+</resources>

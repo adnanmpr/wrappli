@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">Ekran otwarcia pokazuje całą ikonę z jej tłem, także gdy tło jest ciemne. Aplikacje, których strona nie ma własnego koloru, pokazują ładowanie w kolorze swojej ikony.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Ustawienia domyślne aplikacji</string>
+    <string name="def_summary">Dla nowych aplikacji i do zastosowania w Twoich aplikacjach</string>
+    <string name="def_note">Nowe aplikacje zaczynają z tymi ustawieniami. To, co tu zmienisz, możesz potem zastosować w swoich aplikacjach.</string>
+    <string name="def_changes">Zmiany: %d</string>
+    <string name="def_review">Przejrzyj i zastosuj</string>
+    <string name="def_ext_summary">Włączone w nowych aplikacjach: %d</string>
+    <string name="def_ext_note">Rozszerzenia włączone tutaj są włączone w każdej nowej aplikacji.</string>
+    <string name="def_ext_none">Nie dodano jeszcze rozszerzeń do Wrappli.</string>
+    <string name="def_on">Wł.</string>
+    <string name="def_off">Wył.</string>
+    <string name="def_apply_title">Zastosuj w aplikacjach</string>
+    <string name="def_apply">Zastosuj</string>
+    <string name="def_applied">Zastosowano w %d aplikacjach</string>
+    <string name="def_apply_to">Zastosuj w…</string>
+    <string name="def_to_all">Wszystkie aplikacje (%d)</string>
+    <string name="def_to_some">Wybierz aplikacje…</string>
+    <string name="def_to_new">Tylko nowe aplikacje</string>
+    <string name="def_reset">Przywróć aplikacjom ustawienia domyślne</string>
+    <string name="def_choose_title">Wybierz aplikacje</string>
+    <string name="def_mode_all_warn">Każde ustawienie z tych stron zostanie zastąpione w wybranych aplikacjach, także ustawione dla jednej aplikacji.</string>
+    <string name="def_discard_title">Cofnąć zmiany?</string>
+    <string name="def_discard_text">Ustawienia domyślne wrócą do stanu sprzed tych zmian. Twoje aplikacje pozostaną bez zmian.</string>
+    <string name="def_discard">Cofnij zmiany</string>
+    <string name="def_discard_back">Zachowaj</string>
+</resources>

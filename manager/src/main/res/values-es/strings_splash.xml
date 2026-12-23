@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">La pantalla de inicio muestra el icono completo con su fondo, también cuando el fondo es oscuro. Las apps cuyo sitio no tiene color propio muestran la carga en el color de su icono.</string>
+</resources>

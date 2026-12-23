@@ -240,8 +240,8 @@ class PopupHost(
         val bg = themeColor?.let { it or 0xff000000.toInt() } ?: 0xff37474f.toInt()
         val fg = if (isLight(bg)) 0xff000000.toInt() else 0xffffffff.toInt()
         title.setTextColor(fg)
-        // The bar's color on the page when it shows there, else the bar's text color.
-        progress.progressTintList = android.content.res.ColorStateList.valueOf(if (isLight(bg) == isLight(pageColor)) fg else bg)
+        // The bar's color, darker or lighter when too close to the page's.
+        progress.progressTintList = android.content.res.ColorStateList.valueOf(LineColor.readable(bg, pageColor))
         spinner.indeterminateTintList = android.content.res.ColorStateList.valueOf(if (night) 0xffbbbbbb.toInt() else 0xff666666.toInt())
         val bar = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL

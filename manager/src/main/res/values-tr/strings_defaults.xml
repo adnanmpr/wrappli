@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Uygulamalar için varsayılan ayarlar</string>
+    <string name="def_summary">Yeni uygulamalar için ve mevcut uygulamalarınıza uygulamak için</string>
+    <string name="def_note">Yeni uygulamalar bu ayarlarla başlar. Burada değiştirdiklerinizi sonra uygulamalarınıza uygulayabilirsiniz.</string>
+    <string name="def_changes">Değişiklik: %d</string>
+    <string name="def_review">İncele ve uygula</string>
+    <string name="def_ext_summary">Yeni uygulamalarda açık: %d</string>
+    <string name="def_ext_note">Burada açılan uzantılar her yeni uygulamada açık olur.</string>
+    <string name="def_ext_none">Wrappli\'ye henüz uzantı eklenmedi.</string>
+    <string name="def_on">Açık</string>
+    <string name="def_off">Kapalı</string>
+    <string name="def_apply_title">Uygulamalarınıza uygulayın</string>
+    <string name="def_apply">Uygula</string>
+    <string name="def_applied">%d uygulamaya uygulandı</string>
+    <string name="def_apply_to">Şuna uygula…</string>
+    <string name="def_to_all">Tüm uygulamalar (%d)</string>
+    <string name="def_to_some">Uygulama seç…</string>
+    <string name="def_to_new">Yalnızca yeni uygulamalar</string>
+    <string name="def_reset">Uygulamaları varsayılanlara sıfırla</string>
+    <string name="def_choose_title">Uygulama seç</string>
+    <string name="def_mode_all_warn">Seçilen uygulamalarda bu sayfalardaki her ayar değiştirilir; tek bir uygulama için ayarlananlar da.</string>
+    <string name="def_discard_title">Değişiklikler geri alınsın mı?</string>
+    <string name="def_discard_text">Varsayılan ayarlar bu değişikliklerden önceki hâline döner. Uygulamalarınız etkilenmez.</string>
+    <string name="def_discard">Değişiklikleri geri al</string>
+    <string name="def_discard_back">Koru</string>
+</resources>

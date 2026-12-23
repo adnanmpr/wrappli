@@ -8,7 +8,7 @@
     <string name="file_previous_text">האפליקציה חוזרת לקובץ שהוצג לפני כן: %1$s. מה שהדף שמר נשאר. אותו כפתור מחזיר את הקובץ החדש יותר.</string>
     <string name="file_keeps_data">גרסה חדשה של הקובץ שומרת את מה שהדף שמר. הקובץ הקודם נשמר, כדי שאפשר יהיה לחזור אליו.</string>
     <string name="file_unreadable">לא ניתן לקרוא את הקובץ.</string>
-    <string name="file_too_big">הקובץ גדול מדי (יותר מ-20MB).</string>
+    <string name="file_too_big">הקובץ גדול מדי (יותר מ-50MB).</string>
     <string name="file_newer">חזרה לקובץ החדש יותר</string>
     <string name="file_newer_title">לחזור לקובץ החדש יותר?</string>
     <string name="file_newer_text">האפליקציה מציגה שוב את הקובץ החדש יותר: %1$s. מה שהדף שמר נשאר.</string>

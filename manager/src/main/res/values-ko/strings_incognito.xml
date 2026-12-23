@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">다른 사이트 링크</string>
+    <string name="links_other_sites_browser">브라우저에서 열기</string>
+    <string name="links_other_sites_browser_desc">탭한 다른 사이트 링크가 앱이 아닌 브라우저에서 열립니다. 단, 휴대전화의 다른 앱이 여는 링크는 제외됩니다. 다른 사이트를 통한 로그인은 앱 안에 남습니다.</string>
+    <string name="incognito_title">시크릿 모드</string>
+    <string name="incognito_desc">사이트가 보관하는 것은 방문 후 남지 않습니다. 앱을 닫으면 로그인, 쿠키, 저장된 데이터, 캐시가 삭제됩니다.</string>
+    <string name="incognito_on_title">시크릿 모드를 켤까요?</string>
+    <string name="incognito_on_text">앱의 로그인과 사이트가 앱에 저장한 모든 것이 다음에 앱을 닫거나 열 때 삭제됩니다.</string>
+    <string name="incognito_turn_on">켜기</string>
+    <string name="links_note_84">다른 사이트 링크를 앱 대신 브라우저에서 열 수 있습니다(설정 → 링크 처리).</string>
+    <string name="incognito_note_85">시크릿 모드: 앱을 닫으면 로그인, 쿠키, 사이트가 저장한 모든 것이 삭제됩니다(설정 → 개인정보 보호 및 권한).</string>
+    <string name="header_note_86">표시된 헤더 바: 페이지를 탭하거나 위로 끌면 다시 숨겨지고, 다시 아래로 당기면 유지됩니다.</string>
+    <string name="pull_note_87">페이지 맨 위에서 당기기(헤더 바 또는 새로고침)는 페이지가 이미 맨 위일 때 새로 터치해야만 시작됩니다. 맨 위까지 스크롤해도 더 이상 시작되지 않습니다.</string>
+</resources>

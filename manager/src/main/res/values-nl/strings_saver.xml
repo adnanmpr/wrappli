@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Vernieuwen toestaan in Batterijbesparing</string>
-    <string name="saver_refresh_desc">Gebruikt meer batterij. Wrappli moet op de achtergrond mogen werken.</string>
     <string name="saver_refresh_allow">Wrappli op de achtergrond toestaan</string>
     <string name="saver_note_58">Automatisch vernieuwen met gesloten app kan ook werken als batterijbesparing aanstaat (uit tot je het aanzet: Instellingen, Gedrag).</string>
 </resources>

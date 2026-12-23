@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">バッテリー セーバー中の更新を許可</string>
-    <string name="saver_refresh_desc">バッテリーの消費が増えます。Wrappli のバックグラウンド動作を許可する必要があります。</string>
     <string name="saver_refresh_allow">Wrappli のバックグラウンド動作を許可</string>
     <string name="saver_note_58">アプリを閉じている間の自動更新が、バッテリーセーバーがオンのときも動作できます（初期設定はオフ：設定、動作）。</string>
 </resources>

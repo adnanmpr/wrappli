@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Настройки по умолчанию для приложений</string>
+    <string name="def_summary">Для новых приложений и для применения к вашим приложениям</string>
+    <string name="def_note">Новые приложения начинают с этих настроек. Изменения здесь потом можно применить к вашим приложениям.</string>
+    <string name="def_changes">Изменений: %d</string>
+    <string name="def_review">Просмотреть и применить</string>
+    <string name="def_ext_summary">Включены в новых приложениях: %d</string>
+    <string name="def_ext_note">Расширения, включённые здесь, включены в каждом новом приложении.</string>
+    <string name="def_ext_none">В Wrappli пока нет расширений.</string>
+    <string name="def_on">Вкл.</string>
+    <string name="def_off">Выкл.</string>
+    <string name="def_apply_title">Применить к приложениям</string>
+    <string name="def_apply">Применить</string>
+    <string name="def_applied">Применено к приложениям: %d</string>
+    <string name="def_apply_to">Применить к…</string>
+    <string name="def_to_all">Все приложения (%d)</string>
+    <string name="def_to_some">Выбрать приложения…</string>
+    <string name="def_to_new">Только новые приложения</string>
+    <string name="def_reset">Сбросить приложения к настройкам по умолчанию</string>
+    <string name="def_choose_title">Выбор приложений</string>
+    <string name="def_mode_all_warn">Все настройки этих страниц будут заменены в выбранных приложениях, в том числе заданные для одного приложения.</string>
+    <string name="def_discard_title">Отменить изменения?</string>
+    <string name="def_discard_text">Настройки по умолчанию вернутся к тому, какими были до этих изменений. Ваши приложения не затрагиваются.</string>
+    <string name="def_discard">Отменить изменения</string>
+    <string name="def_discard_back">Оставить</string>
+</resources>

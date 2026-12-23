@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Permitir atualização na Economia de bateria</string>
-    <string name="saver_refresh_desc">Gasta mais bateria. O Wrappli precisa poder funcionar em segundo plano.</string>
     <string name="saver_refresh_allow">Permitir o Wrappli em segundo plano</string>
     <string name="saver_note_58">A atualização automática com o aplicativo fechado também pode funcionar com a economia de bateria (desativado por padrão: Configurações, Comportamento).</string>
 </resources>

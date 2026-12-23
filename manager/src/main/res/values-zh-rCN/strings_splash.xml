@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">启动画面会显示带背景的完整图标,即使背景是深色。网站没有自己颜色的应用,加载提示使用其图标的颜色。</string>
+</resources>

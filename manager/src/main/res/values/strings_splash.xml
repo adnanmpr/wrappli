@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_note_83">The opening screen shows the whole icon with its background, also when that background is dark. Apps whose site has no color of its own show loading in their icon\'s color.</string>
+</resources>

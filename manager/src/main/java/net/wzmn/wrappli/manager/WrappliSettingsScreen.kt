@@ -96,6 +96,8 @@ internal fun WrappliSettingsScreen(c: ManagerController, onBack: () -> Unit) {
                 Item(UiIcons.Extension, stringResource(R.string.ext_title), stringResource(R.string.ext_experimental), more = more(R.string.ext_find, R.string.ext_chrome_store, R.string.ext_firefox_store)) { c.extensions.home(); c.showExtensions = true },
                 Item(UiIcons.Link, stringResource(R.string.oal_title), more = more(R.string.oal_mode_ask)) { c.showOtherApps = true },
                 if (c.apps.size > 1) Item(UiIcons.DragHandle, stringResource(R.string.main_reorder_apps)) { c.arrangeApps = true; onBack() } else null,
+                Item(UiIcons.Tune, stringResource(R.string.def_title), stringResource(R.string.def_summary),
+                    more = more(R.string.screen_menu, R.string.bars_title, R.string.refresh_auto, R.string.main_block_ads)) { c.showDefaults = true },
             ),
             listOf(
                 Item(UiIcons.Save, plain(stringResource(R.string.main_menu_backup)), enabled = !c.busy) { askBackupPassword = true },

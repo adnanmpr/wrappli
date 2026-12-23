@@ -62,10 +62,15 @@ interface AppSettingsState {
     var autoRefreshBackground: Boolean
     var autoRefreshSaver: Boolean
     var autoRefreshHidden: Boolean
+    var headerTap: Boolean
+    var headerPull: Boolean
+    var menuHidden: Boolean
     var autoRefreshEvery: Int
     var readerLinks: Boolean
     var tvLinks: Boolean
     var clearOnOpen: Boolean
+    var otherSitesBrowser: Boolean
+    var incognito: Boolean
     var offlineCopy: Boolean
     var offlineOnly: Boolean
     var cameraSpace: String
@@ -167,10 +172,15 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var autoRefreshBackground by mutableStateOf(false)
     override var autoRefreshSaver by mutableStateOf(false)
     override var autoRefreshHidden by mutableStateOf(false)
+    override var headerTap by mutableStateOf(false)
+    override var headerPull by mutableStateOf(false)
+    override var menuHidden by mutableStateOf(false)
     override var autoRefreshEvery by mutableStateOf(60)
     override var readerLinks by mutableStateOf(true)
     override var tvLinks by mutableStateOf(true)
     override var clearOnOpen by mutableStateOf(false)
+    override var otherSitesBrowser by mutableStateOf(false)
+    override var incognito by mutableStateOf(false)
     override var offlineCopy by mutableStateOf(false)
     override var offlineOnly by mutableStateOf(false)
     override var cameraSpace by mutableStateOf(CameraSpace.OFF)
@@ -193,6 +203,8 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     val siteIcons = SiteIconChoices()
     /** The app as saved; settings applied at once ([ManagerController.applyLive]) move it on. */
     var record by mutableStateOf(record0)
+    /** The settings page last shown ([EditScreen]), so a screen opened from it returns there. */
+    var settingsPage: String? = null
     val isNewCopy: Boolean get() = copiedFrom != null
     var label by mutableStateOf(record.label)
     var startUrl by mutableStateOf(record.startUrl)
@@ -224,10 +236,15 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var autoRefreshBackground by mutableStateOf(record.autoRefreshBackground)
     override var autoRefreshSaver by mutableStateOf(record.autoRefreshSaver)
     override var autoRefreshHidden by mutableStateOf(record.autoRefreshHidden)
+    override var headerTap by mutableStateOf(record.headerTap)
+    override var headerPull by mutableStateOf(record.headerPull)
+    override var menuHidden by mutableStateOf(record.menuHidden)
     override var autoRefreshEvery by mutableStateOf(record.autoRefreshEvery)
     override var readerLinks by mutableStateOf(record.readerLinks)
     override var tvLinks by mutableStateOf(record.tvLinks)
     override var clearOnOpen by mutableStateOf(record.clearOnOpen)
+    override var otherSitesBrowser by mutableStateOf(record.otherSitesBrowser)
+    override var incognito by mutableStateOf(record.incognito)
     override var offlineCopy by mutableStateOf(record.offlineCopy)
     override var offlineOnly by mutableStateOf(record.offlineOnly)
     override var cameraSpace by mutableStateOf(record.cameraSpace)
@@ -396,6 +413,9 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     var showAdBlock by mutableStateOf(false)
     var showOtherApps by mutableStateOf(false)
     var showExtensions by mutableStateOf(false)
+    var showDefaults by mutableStateOf(false)
+    /** The defaults' page shown, kept while Wrappli's ad blocking is opened over it. */
+    internal var defaultsPage by mutableStateOf(SettingsPage.MAIN)
     var showUpdates by mutableStateOf(false)
     /** Wrappli's own settings (the gear); the screens above open over it. */
     var showSettings by mutableStateOf(false)
@@ -566,6 +586,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             if (bytes.size > LocalFiles.MAX_BYTES) { message = ctx.getString(R.string.file_too_big); return@launch }
             val page = withContext(Dispatchers.Default) { LocalFiles.read(bytes, name) }
             val d = Draft(page.startUrl)
+            AppDefaults.fill(ctx, d)
             d.htmlBytes = bytes
             d.htmlName = name
             d.blockAds = false
@@ -620,6 +641,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val d = Draft(uri.toString())
         // On only when Wrappli blocks ads at all; turning it on asks to turn that on too.
         d.blockAds = AdBlock.isOn(ctx)
+        // The default settings for new apps (Wrappli's settings); a shared link's own come over them later.
+        AppDefaults.fill(ctx, d)
         d.fromLink = preset != null
         draft = d
         message = ""
@@ -797,10 +820,15 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefreshBackground = d.autoRefreshBackground,
             autoRefreshSaver = d.autoRefreshSaver,
             autoRefreshHidden = d.autoRefreshHidden,
+            headerTap = d.headerTap,
+            headerPull = d.headerPull,
+            menuHidden = d.menuHidden,
             autoRefreshEvery = d.autoRefreshEvery,
             readerLinks = d.readerLinks,
             tvLinks = d.tvLinks,
             clearOnOpen = d.clearOnOpen,
+            otherSitesBrowser = d.otherSitesBrowser,
+            incognito = d.incognito,
             offlineCopy = d.offlineCopy,
             offlineOnly = d.offlineOnly,
             cameraSpace = d.cameraSpace,
@@ -833,6 +861,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         creating = Creating(pkg, label, d.preview)
         unopened(pkg, true)
         if (d.addScripts) d.scripts.forEach { userScripts.add(pkg, it) }
+        runCatching { AppDefaults.extensionsFor(ctx).forEach { ExtensionStore.setOn(ctx, pkg, it, true) } }
         d.htmlBytes?.let { AppStore.saveHtml(ctx, pkg, it, keepPrevious = false, name = d.htmlName ?: "page.html") }
         buildAndInstall(record, d.iconPng, siteIconPng = if (Field.ICON in overrides) d.siteIconPng else d.iconPng)
     }
@@ -1218,10 +1247,15 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefreshBackground = e.autoRefreshBackground,
             autoRefreshSaver = e.autoRefreshSaver,
             autoRefreshHidden = e.autoRefreshHidden,
+            headerTap = e.headerTap,
+            headerPull = e.headerPull,
+            menuHidden = e.menuHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
+            otherSitesBrowser = e.otherSitesBrowser,
+            incognito = e.incognito,
             offlineCopy = e.offlineCopy,
             offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,
@@ -1321,10 +1355,15 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             autoRefreshBackground = e.autoRefreshBackground,
             autoRefreshSaver = e.autoRefreshSaver,
             autoRefreshHidden = e.autoRefreshHidden,
+            headerTap = e.headerTap,
+            headerPull = e.headerPull,
+            menuHidden = e.menuHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
+            otherSitesBrowser = e.otherSitesBrowser,
+            incognito = e.incognito,
             offlineCopy = e.offlineCopy,
             offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,
@@ -1350,6 +1389,37 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         if ("notifications" in saved.blockedPermissions && "notifications" !in r.blockedPermissions) MozillaPush.forgetApp(ctx, saved.packageName)
         sendSettings(saved.packageName)
         refresh()
+    }
+
+    /**
+     * The default settings of [lines] ([AppDefaults.GROUPS], `ext:<id>`) given to the apps [pkgs] and sent to
+     * them. Apps too old for a setting keep the value and take it with their next update. Afterwards the
+     * defaults' changes are counted from now.
+     */
+    fun applyDefaults(lines: Collection<String>, pkgs: Collection<String>, reset: Boolean = false): Int {
+        val d = AppDefaults.current(ctx)
+        val was = if (reset) null else AppDefaults.base(ctx)
+        val settings = lines.filterNot { it.startsWith(AppDefaults.EXT) }
+        val ext = lines.filter { it.startsWith(AppDefaults.EXT) }.map { it.removePrefix(AppDefaults.EXT) }
+        var n = 0
+        for (pkg in pkgs) {
+            val r = AppStore.get(ctx, pkg) ?: continue
+            val next = AppDefaults.applyTo(r, d, settings, was)
+            var touched = false
+            if (next != r) {
+                AppStore.save(ctx, next.copy(updatedAt = System.currentTimeMillis()))
+                if ("notifications" in next.blockedPermissions && "notifications" !in r.blockedPermissions) MozillaPush.forgetApp(ctx, pkg)
+                touched = true
+            }
+            for (id in ext) {
+                val on = id in d.extensions
+                if (ExtensionStore.isOn(ctx, pkg, id) != on) { runCatching { ExtensionStore.setOn(ctx, pkg, id, on) }; touched = true }
+            }
+            if (touched) { sendSettings(pkg); n++ }
+        }
+        AppDefaults.settle(ctx)
+        refresh()
+        return n
     }
 
     /** Wrappli's language chosen for every app too: each app's own choice is replaced, and sent to it. */

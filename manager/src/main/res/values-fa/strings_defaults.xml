@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">تنظیمات پیش‌فرض برنامه‌ها</string>
+    <string name="def_summary">برای برنامه‌های جدید، و اعمال روی برنامه‌های موجود</string>
+    <string name="def_note">برنامه‌های جدید با این تنظیمات شروع می‌شوند. آنچه اینجا تغییر می‌دهید را بعداً می‌توان روی برنامه‌های موجود اعمال کرد.</string>
+    <string name="def_changes">تغییرات: %d</string>
+    <string name="def_review">بررسی و اعمال</string>
+    <string name="def_ext_summary">فعال در برنامه‌های جدید: %d</string>
+    <string name="def_ext_note">افزونه‌هایی که اینجا روشن شوند در هر برنامهٔ جدید روشن‌اند.</string>
+    <string name="def_ext_none">هنوز افزونه‌ای به Wrappli اضافه نشده.</string>
+    <string name="def_on">روشن</string>
+    <string name="def_off">خاموش</string>
+    <string name="def_apply_title">اعمال روی برنامه‌ها</string>
+    <string name="def_apply">اعمال</string>
+    <string name="def_applied">روی %d برنامه اعمال شد</string>
+    <string name="def_apply_to">اعمال روی…</string>
+    <string name="def_to_all">همهٔ برنامه‌ها (%d)</string>
+    <string name="def_to_some">انتخاب برنامه‌ها…</string>
+    <string name="def_to_new">فقط برنامه‌های جدید</string>
+    <string name="def_reset">بازگرداندن برنامه‌ها به پیش‌فرض</string>
+    <string name="def_choose_title">انتخاب برنامه‌ها</string>
+    <string name="def_mode_all_warn">همهٔ تنظیمات این صفحه‌ها در برنامه‌های انتخاب‌شده جایگزین می‌شوند، حتی آنچه برای یک برنامه تنظیم شده.</string>
+    <string name="def_discard_title">تغییرات لغو شود؟</string>
+    <string name="def_discard_text">تنظیمات پیش‌فرض به حالت پیش از این تغییرات برمی‌گردند. برنامه‌های شما دست نمی‌خورند.</string>
+    <string name="def_discard">لغو تغییرات</string>
+    <string name="def_discard_back">نگه داشتن</string>
+</resources>

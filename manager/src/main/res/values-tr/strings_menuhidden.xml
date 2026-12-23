@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_hidden">Gizli</string>
+    <string name="menu_hidden_detail">Çubuk ve düğme yok</string>
+    <string name="menu_hidden_pull">Sayfanın üstünde aşağı çekmek çubuğu gösterir</string>
+    <string name="menu_hidden_tap">İki parmakla dokunmak çubuğu gösterir</string>
+    <string name="menu_hidden_none">Hiçbiri: uygulamanın ayarlarına simgesine uzun basarak ulaşılır.</string>
+    <string name="menuhidden_note_82">Başlık çubuğu gizli: nasıl geleceğini seçin, sayfanın üstünde aşağı çekerek, iki parmakla dokunarak, ikisi ya da hiçbiri (Ayarlar → Ekran ve menü).</string>
+</resources>

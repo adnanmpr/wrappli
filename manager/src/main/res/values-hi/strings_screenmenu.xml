@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="page_screen">स्क्रीन और मेनू</string>
+    <string name="screen_menu">मेनू</string>
+    <string name="bars_title">सिस्टम बार</string>
+    <string name="bars_shown">दिखते हैं</string>
+    <string name="bars_shown_detail">स्टेटस बार और नेविगेशन बार</string>
+    <string name="bars_status">स्टेटस बार छिपा</string>
+    <string name="bars_status_detail">नेविगेशन बार रहता है, ताकि वापस जाने का जेस्चर बार वापस न लाए</string>
+    <string name="bars_none">दोनों छिपे</string>
+    <string name="bars_none_detail">पूरी स्क्रीन: देखने के लिए किनारे से स्वाइप करें</string>
+    <string name="address_under">हेडर बार में ऐप के नाम के नीचे पेज का पता</string>
+    <string name="screen_note_79">मेनू और सिस्टम बार अब अलग-अलग विकल्प हैं: हेडर बार या दो उंगलियों से टैप पूरी स्क्रीन में भी (सेटिंग → स्क्रीन और मेनू)।</string>
+    <string name="linecolor_note_80">लोड होने की रेखा और खींचकर रीफ़्रेश करने का तीर ऐप के रंग में हैं; नीचे का पेज उसी जैसा हो तो गहरे या हल्के।</string>
+</resources>

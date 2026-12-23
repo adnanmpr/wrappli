@@ -114,13 +114,8 @@
     <string name="main_pull_refresh">重新整理頁面</string>
     <string name="main_screen_header">標題列</string>
     <string name="main_screen_button">選單按鈕</string>
-    <string name="main_screen_full_nav">全螢幕(保留導航欄)</string>
-    <string name="main_screen_full">全螢幕</string>
     <string name="main_screen_header_detail">在頁面上方顯示應用程式名稱和選單</string>
     <string name="main_screen_button_detail">在頁面邊緣顯示圓形選單按鈕</string>
-    <string name="main_screen_full_nav_detail">隱藏狀態列、保留導航欄,這樣返回手勢不會讓系統列重新出現;顯示圓形選單按鈕</string>
-    <string name="main_screen_full_detail">同時隱藏 Android 系統列(從邊緣滑動可顯示);顯示圓形選單按鈕</string>
-    <string name="main_screen">螢幕</string>
     <string name="main_perm_camera">相機</string>
     <string name="main_perm_microphone">麥克風</string>
     <string name="main_perm_location">位置資訊</string>
@@ -135,7 +130,6 @@
     <string name="main_what_pulling_does">下拉的作用</string>
     <string name="main_greyed_out">已置灰</string>
     <string name="main_show_address">顯示位址</string>
-    <string name="main_show_address_desc">標題列顯示頁面的位址,而不是標題</string>
     <string name="main_darken_sites">將沒有深色設計的網站變暗</string>
     <string name="main_darken_sites_desc">應用程式處於深色模式時,自身沒有深色外觀的網站會被變暗</string>
     <string name="main_bg_play">在背景繼續播放</string>

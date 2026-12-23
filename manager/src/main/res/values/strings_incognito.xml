@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Links to other sites</string>
+    <string name="links_other_sites_browser">Open in the browser</string>
+    <string name="links_other_sites_browser_desc">A tapped link to another site opens in your browser instead of in the app, unless another app on the phone opens it. Signing in through another site stays in the app.</string>
+    <string name="incognito_title">Incognito</string>
+    <string name="incognito_desc">Nothing the site keeps outlives a visit: sign-ins, cookies, saved data and the cache are deleted when the app is closed.</string>
+    <string name="incognito_on_title">Turn on incognito?</string>
+    <string name="incognito_on_text">The app\'s sign-ins and everything the site saved in it will be deleted the next time the app is closed or opened.</string>
+    <string name="incognito_turn_on">Turn on</string>
+    <string name="links_note_84">Links to other sites can open in your browser instead of in the app (Settings → Link handling).</string>
+    <string name="incognito_note_85">Incognito: sign-ins, cookies and everything the site saved are deleted when the app is closed (Settings → Privacy and permissions).</string>
+    <string name="header_note_86">Header bar brought out: a tap on the page or a drag up hides it again; pulling down again keeps it.</string>
+    <string name="pull_note_87">A pull at the top (header bar or refresh) starts only in a new touch that begins with the page already at its top; scrolling up to the top no longer runs into it.</string>
+</resources>

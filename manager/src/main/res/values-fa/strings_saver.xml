@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">اجازه تازه‌سازی در حالت بهینه‌سازی باتری</string>
-    <string name="saver_refresh_desc">باتری بیشتری مصرف می‌کند. Wrappli باید اجازهٔ اجرا در پس‌زمینه داشته باشد.</string>
     <string name="saver_refresh_allow">اجازه به Wrappli برای اجرا در پس‌زمینه</string>
     <string name="saver_note_58">تازه‌سازی خودکار هنگام بسته بودن برنامه می‌تواند با صرفه‌جویی باتری هم کار کند (خاموش است تا روشنش کنید: تنظیمات، رفتار).</string>
 </resources>

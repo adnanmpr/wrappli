@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="saver_refresh">Consenti l\'aggiornamento con Risparmio energetico</string>
-    <string name="saver_refresh_desc">Consuma più batteria. Wrappli deve poter funzionare in background.</string>
     <string name="saver_refresh_allow">Consenti a Wrappli di funzionare in background</string>
     <string name="saver_note_58">L\'aggiornamento automatico ad app chiusa può funzionare anche con il risparmio energetico (disattivato finché non lo attivi: Impostazioni, Comportamento).</string>
 </resources>

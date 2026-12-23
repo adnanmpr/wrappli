@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_title">Impostazioni predefinite delle app</string>
+    <string name="def_summary">Per le nuove app, e da applicare alle tue app</string>
+    <string name="def_note">Le nuove app partono con queste impostazioni. Ciò che cambi qui si può poi applicare alle tue app.</string>
+    <string name="def_changes">Modifiche: %d</string>
+    <string name="def_review">Rivedi e applica</string>
+    <string name="def_ext_summary">Attive nelle nuove app: %d</string>
+    <string name="def_ext_note">Le estensioni attivate qui sono attive in ogni nuova app.</string>
+    <string name="def_ext_none">Nessuna estensione aggiunta a Wrappli finora.</string>
+    <string name="def_on">Attivo</string>
+    <string name="def_off">Disattivo</string>
+    <string name="def_apply_title">Applica alle tue app</string>
+    <string name="def_apply">Applica</string>
+    <string name="def_applied">Applicato a %d app</string>
+    <string name="def_apply_to">Applica a…</string>
+    <string name="def_to_all">Tutte le app (%d)</string>
+    <string name="def_to_some">Scegli app…</string>
+    <string name="def_to_new">Solo nuove app</string>
+    <string name="def_reset">Ripristina le app ai predefiniti</string>
+    <string name="def_choose_title">Scegli app</string>
+    <string name="def_mode_all_warn">Ogni impostazione di queste pagine viene sostituita nelle app scelte, anche quelle impostate per una sola app.</string>
+    <string name="def_discard_title">Annullare le modifiche?</string>
+    <string name="def_discard_text">Le impostazioni predefinite tornano a com’erano prima di queste modifiche. Le tue app non vengono toccate.</string>
+    <string name="def_discard">Annulla modifiche</string>
+    <string name="def_discard_back">Mantieni</string>
+</resources>

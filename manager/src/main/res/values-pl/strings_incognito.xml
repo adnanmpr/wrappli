@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_other_sites_title">Linki do innych witryn</string>
+    <string name="links_other_sites_browser">Otwieraj w przeglądarce</string>
+    <string name="links_other_sites_browser_desc">Kliknięty link do innej witryny otwiera się w przeglądarce, a nie w aplikacji, chyba że otwiera go inna aplikacja na telefonie. Logowanie przez inną witrynę zostaje w aplikacji.</string>
+    <string name="incognito_title">Tryb incognito</string>
+    <string name="incognito_desc">Nic, co przechowuje witryna, nie zostaje po wizycie: logowania, pliki cookie, zapisane dane i pamięć podręczna są usuwane po zamknięciu aplikacji.</string>
+    <string name="incognito_on_title">Włączyć tryb incognito?</string>
+    <string name="incognito_on_text">Logowania aplikacji i wszystko, co witryna w niej zapisała, zostaną usunięte przy następnym zamknięciu lub otwarciu aplikacji.</string>
+    <string name="incognito_turn_on">Włącz</string>
+    <string name="links_note_84">Linki do innych witryn mogą otwierać się w przeglądarce zamiast w aplikacji (Ustawienia → Obsługa linków).</string>
+    <string name="incognito_note_85">Tryb incognito: logowania, pliki cookie i wszystko, co zapisała witryna, są usuwane po zamknięciu aplikacji (Ustawienia → Prywatność i uprawnienia).</string>
+    <string name="header_note_86">Wysunięty pasek nagłówka: dotknięcie strony lub przeciągnięcie w górę go chowa, ponowne pociągnięcie w dół go zostawia.</string>
+    <string name="pull_note_87">Pociągnięcie u góry strony (pasek nagłówka lub odświeżanie) zaczyna się tylko przy nowym dotyku, gdy strona jest już na górze; przewijanie do góry już go nie uruchamia.</string>
+</resources>
