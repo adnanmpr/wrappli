@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Clés d\'accès</string>
+    <string name="passkeys_switch">Proposer d\'enregistrer les clés d\'accès</string>
+    <string name="passkeys_desc">Chaque utilisation demande votre empreinte, votre visage ou le verrouillage de l\'écran. Pour en garder une copie, exportez-les dans un fichier.</string>
+    <string name="passkeys_note_88">Clés d\'accès : les sites peuvent enregistrer une clé d\'accès dans l\'appli, utilisée avec l\'empreinte ou le verrouillage de l\'écran (Paramètres → Mots de passe et clés d\'accès).</string>
+    <string name="secrets_title">Mots de passe et clés d\'accès</string>
+    <string name="passwords_switch">Proposer d\'enregistrer les mots de passe</string>
+    <string name="passwords_desc">Propose d\'enregistrer le mot de passe à la connexion et de le remplir la fois suivante. Chaque utilisation demande votre empreinte, votre visage ou le verrouillage de l\'écran.</string>
+    <string name="secrets_warn_title">Conservés uniquement sur ce téléphone</string>
+    <string name="secrets_warn_text">Chaque appli conserve ses propres mots de passe et clés d\'accès, uniquement sur ce téléphone. Si vous désinstallez l\'appli ou perdez le téléphone, personne ne pourra les récupérer, sauf si vous avez exporté un fichier. Gardez aussi un autre moyen de vous connecter.</string>
+    <string name="secrets_manage">Gérer les mots de passe et clés d\'accès</string>
+    <string name="secrets_manage_desc">Voir, modifier, supprimer, exporter et importer</string>
+    <string name="passwords_note_89">Mots de passe : l\'appli peut enregistrer vos mots de passe et les remplir, avec l\'empreinte ou le verrouillage de l\'écran (Paramètres → Mots de passe et clés d\'accès).</string>
+    <string name="secrets_def_note">Chaque appli conserve ses propres mots de passe et clés d\'accès, séparément des autres applis. Pour les voir, les modifier ou les exporter, ouvrez les paramètres de cette appli.</string>
+</resources>

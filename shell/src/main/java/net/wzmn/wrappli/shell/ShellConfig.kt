@@ -58,6 +58,10 @@ data class ShellConfig(
     val language: String = "",
     /** Google Safe Browsing in the app's pages (it checks addresses with Google; needs Google Play services). */
     val safeBrowsing: Boolean = false,
+    /** Sites may keep passkeys in the app ([Passkeys]). */
+    val passkeys: Boolean = false,
+    /** The app offers to save and fill passwords ([Passwords]). */
+    val passwords: Boolean = false,
     /** Other kinds of links the app opens, and the site address each one goes to. */
     val linkHandlers: List<LinkHandler> = emptyList(),
     /** Other hosts of the site this build opens links of ([OtherAddresses]). */
@@ -157,7 +161,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito", "passkeys", "passwords",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -239,6 +243,8 @@ data class ShellConfig(
                 headerShown = json["headerShown"] as? Boolean,
                 fullScreen = json["fullScreen"] == true,
                 safeBrowsing = json["safeBrowsing"] == true,
+                passkeys = json["passkeys"] == true,
+                passwords = json["passwords"] == true,
                 keepNavigationBar = json["keepNavigationBar"] == true,
                 cameraSpace = json["cameraSpace"] as? String ?: "",
                 cameraSpaceTall = json["cameraSpaceTall"] == true,

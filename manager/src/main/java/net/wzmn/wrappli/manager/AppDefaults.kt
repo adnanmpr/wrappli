@@ -45,6 +45,8 @@ object AppDefaults {
         "clearOnOpen" to listOf("clearOnOpen"),
         "otherSitesBrowser" to listOf("otherSitesBrowser"),
         "incognito" to listOf("incognito"),
+        "passkeys" to listOf("passkeys"),
+        "passwords" to listOf("passwords"),
         "blockAds" to listOf("blockAds"),
         "safeBrowsing" to listOf("safeBrowsing"),
         "appLock" to listOf("appLock", "appLockAfter"),
@@ -144,7 +146,7 @@ object AppDefaults {
         s.theme = r.theme; s.darkenSites = r.darkenSites; s.backgroundPlay = r.backgroundPlay; s.pictureInPicture = r.pictureInPicture
         s.fullScreen = r.fullScreen; s.safeBrowsing = r.safeBrowsing; s.keepNavigationBar = r.keepNavigationBar
         s.readerAlways = r.readerAlways; s.readerLinks = r.readerLinks; s.tvLinks = r.tvLinks; s.clearOnOpen = r.clearOnOpen
-        s.otherSitesBrowser = r.otherSitesBrowser; s.incognito = r.incognito
+        s.otherSitesBrowser = r.otherSitesBrowser; s.incognito = r.incognito; s.passkeys = r.passkeys; s.passwords = r.passwords
         s.autoRefresh = r.autoRefresh; s.autoRefreshEvery = r.autoRefreshEvery; s.autoRefreshBackground = r.autoRefreshBackground
         s.autoRefreshHidden = r.autoRefreshHidden; s.autoRefreshSaver = r.autoRefreshSaver; s.headerTap = r.headerTap; s.headerPull = r.headerPull; s.menuHidden = r.menuHidden
         s.offlineCopy = r.offlineCopy; s.offlineOnly = r.offlineOnly; s.cameraSpace = r.cameraSpace; s.cameraSpaceTall = r.cameraSpaceTall
@@ -173,7 +175,7 @@ internal fun AppRecord.withSettings(s: AppSettingsState): AppRecord = copy(
     theme = s.theme, darkenSites = s.darkenSites, backgroundPlay = s.backgroundPlay, pictureInPicture = s.pictureInPicture,
     fullScreen = s.fullScreen, safeBrowsing = s.safeBrowsing, keepNavigationBar = s.keepNavigationBar,
     readerAlways = s.readerAlways, readerLinks = s.readerLinks, tvLinks = s.tvLinks, clearOnOpen = s.clearOnOpen,
-    otherSitesBrowser = s.otherSitesBrowser, incognito = s.incognito,
+    otherSitesBrowser = s.otherSitesBrowser, incognito = s.incognito, passkeys = s.passkeys, passwords = s.passwords,
     autoRefresh = s.autoRefresh, autoRefreshEvery = s.autoRefreshEvery, autoRefreshBackground = s.autoRefreshBackground,
     autoRefreshHidden = s.autoRefreshHidden, autoRefreshSaver = s.autoRefreshSaver, headerTap = s.headerTap, headerPull = s.headerPull, menuHidden = s.menuHidden,
     offlineCopy = s.offlineCopy, offlineOnly = s.offlineOnly, cameraSpace = s.cameraSpace, cameraSpaceTall = s.cameraSpaceTall,

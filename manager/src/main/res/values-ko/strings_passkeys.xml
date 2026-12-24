@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">패스키</string>
+    <string name="passkeys_switch">패스키 저장 여부 확인</string>
+    <string name="passkeys_desc">사용할 때마다 지문, 얼굴 또는 화면 잠금이 필요합니다. 사본을 보관하려면 파일로 내보내세요.</string>
+    <string name="passkeys_note_88">패스키: 사이트가 앱에 패스키를 저장할 수 있으며, 지문이나 화면 잠금으로 사용합니다(설정 → 비밀번호 및 패스키).</string>
+    <string name="secrets_title">비밀번호 및 패스키</string>
+    <string name="passwords_switch">비밀번호 저장 여부 확인</string>
+    <string name="passwords_desc">로그인할 때 비밀번호 저장을 제안하고 다음번에 채워 줍니다. 사용할 때마다 지문, 얼굴 또는 화면 잠금이 필요합니다.</string>
+    <string name="secrets_warn_title">이 휴대전화에만 보관됨</string>
+    <string name="secrets_warn_text">각 앱은 비밀번호와 패스키를 이 휴대전화에만 보관합니다. 앱을 제거하거나 휴대전화를 잃어버리면, 파일을 내보내지 않은 한 아무도 복구할 수 없습니다. 다른 로그인 방법도 남겨 두세요.</string>
+    <string name="secrets_manage">비밀번호 및 패스키 관리</string>
+    <string name="secrets_manage_desc">보기, 수정, 삭제, 내보내기, 가져오기</string>
+    <string name="passwords_note_89">비밀번호: 앱이 비밀번호를 저장하고 지문이나 화면 잠금으로 채울 수 있습니다(설정 → 비밀번호 및 패스키).</string>
+    <string name="secrets_def_note">각 앱은 비밀번호와 패스키를 다른 앱과 따로 보관합니다. 보거나 수정하거나 내보내려면 해당 앱의 설정을 여세요.</string>
+</resources>

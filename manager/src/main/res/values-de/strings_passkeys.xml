@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Passkeys</string>
+    <string name="passkeys_switch">Speichern von Passkeys anbieten</string>
+    <string name="passkeys_desc">Jede Nutzung erfordert Fingerabdruck, Gesicht oder Displaysperre. Für eine Kopie exportierst du sie in eine Datei.</string>
+    <string name="passkeys_note_88">Passkeys: Websites können einen Passkey in der App speichern, der mit Fingerabdruck oder Displaysperre genutzt wird (Einstellungen → Passwörter und Passkeys).</string>
+    <string name="secrets_title">Passwörter und Passkeys</string>
+    <string name="passwords_switch">Speichern von Passwörtern anbieten</string>
+    <string name="passwords_desc">Bietet beim Anmelden an, das Passwort zu speichern, und füllt es beim nächsten Mal aus. Jede Nutzung erfordert Fingerabdruck, Gesicht oder Displaysperre.</string>
+    <string name="secrets_warn_title">Nur auf diesem Smartphone gespeichert</string>
+    <string name="secrets_warn_text">Jede App behält ihre eigenen Passwörter und Passkeys, nur auf diesem Smartphone. Wenn du die App deinstallierst oder das Smartphone verlierst, kann niemand sie wiederherstellen, es sei denn, du hast eine Datei exportiert. Behalte auch eine weitere Anmeldemöglichkeit.</string>
+    <string name="secrets_manage">Passwörter und Passkeys verwalten</string>
+    <string name="secrets_manage_desc">Ansehen, bearbeiten, löschen, exportieren und importieren</string>
+    <string name="passwords_note_89">Passwörter: Die App kann deine Passwörter speichern und ausfüllen, mit Fingerabdruck oder Displaysperre (Einstellungen → Passwörter und Passkeys).</string>
+    <string name="secrets_def_note">Jede App behält ihre eigenen Passwörter und Passkeys, getrennt von den anderen Apps. Zum Ansehen, Bearbeiten oder Exportieren öffne die Einstellungen der jeweiligen App.</string>
+</resources>

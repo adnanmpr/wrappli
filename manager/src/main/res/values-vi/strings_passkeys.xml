@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Khóa truy cập</string>
+    <string name="passkeys_switch">Đề nghị lưu khóa truy cập</string>
+    <string name="passkeys_desc">Mỗi lần dùng đều cần vân tay, khuôn mặt hoặc khóa màn hình. Để giữ bản sao, hãy xuất ra tệp.</string>
+    <string name="passkeys_note_88">Khóa truy cập: trang web có thể lưu khóa truy cập trong ứng dụng, dùng bằng vân tay hoặc khóa màn hình (Cài đặt → Mật khẩu và khóa truy cập).</string>
+    <string name="secrets_title">Mật khẩu và khóa truy cập</string>
+    <string name="passwords_switch">Đề nghị lưu mật khẩu</string>
+    <string name="passwords_desc">Đề nghị lưu mật khẩu khi bạn đăng nhập và điền mật khẩu vào lần sau. Mỗi lần dùng đều cần vân tay, khuôn mặt hoặc khóa màn hình.</string>
+    <string name="secrets_warn_title">Chỉ được lưu trên điện thoại này</string>
+    <string name="secrets_warn_text">Mỗi ứng dụng giữ mật khẩu và khóa truy cập riêng, chỉ trên điện thoại này. Nếu bạn gỡ cài đặt ứng dụng hoặc mất điện thoại, không ai có thể khôi phục chúng, trừ khi bạn đã xuất tệp. Hãy giữ cả một cách đăng nhập khác.</string>
+    <string name="secrets_manage">Quản lý mật khẩu và khóa truy cập</string>
+    <string name="secrets_manage_desc">Xem, chỉnh sửa, xóa, xuất và nhập</string>
+    <string name="passwords_note_89">Mật khẩu: ứng dụng có thể lưu mật khẩu của bạn và điền chúng, bằng vân tay hoặc khóa màn hình (Cài đặt → Mật khẩu và khóa truy cập).</string>
+    <string name="secrets_def_note">Mỗi ứng dụng giữ mật khẩu và khóa truy cập riêng, tách biệt với các ứng dụng khác. Để xem, chỉnh sửa hoặc xuất, hãy mở cài đặt của ứng dụng đó.</string>
+</resources>

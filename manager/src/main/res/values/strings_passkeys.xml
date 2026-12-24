@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → Passwords and passkeys: passkeys kept in the app itself -->
+    <string name="passkeys_title">Passkeys</string>
+    <string name="passkeys_switch">Offer to save passkeys</string>
+    <string name="passkeys_desc">Each use needs your fingerprint, face or screen lock. To keep a copy, export them to a file.</string>
+    <string name="passkeys_note_88">Passkeys: sites can save a passkey in the app, used with your fingerprint or screen lock (Settings → Passwords and passkeys).</string>
+    <string name="secrets_title">Passwords and passkeys</string>
+    <string name="passwords_switch">Offer to save passwords</string>
+    <string name="passwords_desc">Saves your password when you sign in, and autofills it the next time. Each use needs your fingerprint, face or screen lock.</string>
+    <string name="secrets_warn_title">Kept only on this phone</string>
+    <string name="secrets_warn_text">Each app keeps its own passwords and passkeys, only on this phone. If you uninstall the app or lose the phone, nobody can restore them, unless you exported a file. Keep another way to sign in too.</string>
+    <string name="secrets_manage">Manage passwords and passkeys</string>
+    <string name="secrets_manage_desc">See, edit, delete, export and import</string>
+    <string name="passwords_note_89">Passwords: the app can save your passwords and fill them, used with your fingerprint or screen lock (Settings → Passwords and passkeys).</string>
+    <string name="secrets_def_note">Each app keeps its own passwords and passkeys, apart from the other apps. To see, edit or export them, open that app\'s settings.</string>
+</resources>

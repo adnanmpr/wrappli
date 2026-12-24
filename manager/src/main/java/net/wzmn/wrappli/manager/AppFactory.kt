@@ -122,6 +122,8 @@ object AppFactory {
         "clearOnOpen" to record.clearOnOpen,
         "otherSitesBrowser" to record.otherSitesBrowser,
         "incognito" to record.incognito,
+        "passkeys" to record.passkeys,
+        "passwords" to record.passwords,
         "offlineCopy" to record.offlineCopy,
         "offlineOnly" to record.offlineOnly,
         "cameraSpace" to record.cameraSpace,

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Geçiş anahtarları</string>
+    <string name="passkeys_switch">Geçiş anahtarlarını kaydetmeyi öner</string>
+    <string name="passkeys_desc">Her kullanım parmak izi, yüz veya ekran kilidi gerektirir. Bir kopyasını saklamak için dosyaya dışa aktarın.</string>
+    <string name="passkeys_note_88">Geçiş anahtarları: siteler uygulamaya geçiş anahtarı kaydedebilir; parmak izi veya ekran kilidiyle kullanılır (Ayarlar → Şifreler ve geçiş anahtarları).</string>
+    <string name="secrets_title">Şifreler ve geçiş anahtarları</string>
+    <string name="passwords_switch">Şifreleri kaydetmeyi öner</string>
+    <string name="passwords_desc">Oturum açtığınızda şifreyi kaydetmeyi, sonraki sefer de doldurmayı önerir. Her kullanım parmak izi, yüz veya ekran kilidi gerektirir.</string>
+    <string name="secrets_warn_title">Yalnızca bu telefonda saklanır</string>
+    <string name="secrets_warn_text">Her uygulama kendi şifrelerini ve geçiş anahtarlarını yalnızca bu telefonda saklar. Uygulamayı kaldırırsanız veya telefonu kaybederseniz, dosya dışa aktarmadıysanız kimse bunları geri getiremez. Oturum açmak için başka bir yol da bulundurun.</string>
+    <string name="secrets_manage">Şifreleri ve geçiş anahtarlarını yönet</string>
+    <string name="secrets_manage_desc">Görüntüleme, düzenleme, silme, dışa ve içe aktarma</string>
+    <string name="passwords_note_89">Şifreler: uygulama şifrelerinizi kaydedip doldurabilir; parmak izi veya ekran kilidiyle kullanılır (Ayarlar → Şifreler ve geçiş anahtarları).</string>
+    <string name="secrets_def_note">Her uygulama kendi şifrelerini ve geçiş anahtarlarını diğer uygulamalardan ayrı saklar. Bunları görmek, düzenlemek veya dışa aktarmak için o uygulamanın ayarlarını açın.</string>
+</resources>

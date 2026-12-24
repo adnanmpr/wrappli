@@ -1299,7 +1299,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
                 Icon(if (more) UiIcons.ExpandLess else UiIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (more) {
-                for (p in listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.ADVANCED)) {
+                for (p in listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.PASSWORDS, SettingsPage.OPEN_LINKS, SettingsPage.ADVANCED)) {
                     NavRow(p.title, summary(p, d)) { draftPage = p }
                 }
             }
@@ -1324,7 +1324,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
 internal enum class SettingsPage(@StringRes val titleRes: Int) {
     MAIN(R.string.main_settings), DETAILS(R.string.main_page_details), BEHAVIOR(R.string.main_page_behavior), SCREEN(R.string.page_screen), LOOK(R.string.main_appearance),
     MEDIA(R.string.main_page_media), NOTIFICATIONS(R.string.main_notifications), PRIVACY(R.string.main_page_privacy), ADVANCED(R.string.main_page_advanced), ICON(R.string.main_icon), OPEN_LINKS(R.string.main_page_link_handling),
-    USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title),
+    USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title), PASSWORDS(R.string.secrets_title),
     ;
 
     val title: String @Composable get() = stringResource(titleRes)
@@ -1368,6 +1368,8 @@ private val FINDABLE = listOf(
     Findable(R.string.lock_switch, R.string.lock_switch_desc, SettingsPage.PRIVACY),
     Findable(R.string.lock_after_title, null, SettingsPage.PRIVACY),
     Findable(R.string.incognito_title, R.string.incognito_desc, SettingsPage.PRIVACY),
+    Findable(R.string.passkeys_title, R.string.passkeys_desc, SettingsPage.PASSWORDS),
+    Findable(R.string.passwords_switch, R.string.passwords_desc, SettingsPage.PASSWORDS),
     Findable(R.string.links_other_sites_browser, R.string.links_other_sites_browser_desc, SettingsPage.OPEN_LINKS),
     Findable(R.string.main_http_title, null, SettingsPage.PRIVACY),
     Findable(R.string.main_trusted_certificates, null, SettingsPage.PRIVACY),
@@ -1613,6 +1615,10 @@ private fun summary(page: SettingsPage, s: AppSettingsState): String = when (pag
     SettingsPage.LOOK -> contents(stringResource(R.string.main_app_color), stringResource(R.string.main_theme), stringResource(R.string.lang_title))
     SettingsPage.MEDIA -> contents(stringResource(R.string.main_bg_play), stringResource(R.string.main_floating_video))
     SettingsPage.PRIVACY -> contents(stringResource(R.string.main_site_permissions), stringResource(R.string.main_ads), stringResource(R.string.lock_section))
+    SettingsPage.PASSWORDS -> contents(
+        stringResource(R.string.passwords_switch) + ": " + stringResource(if (s.passwords) R.string.def_on else R.string.def_off),
+        stringResource(R.string.passkeys_title) + ": " + stringResource(if (s.passkeys) R.string.def_on else R.string.def_off),
+    )
     SettingsPage.NOTIFICATIONS -> stringResource(if ("notifications" in s.blockedPermissions) R.string.main_summary_notif_off else R.string.main_summary_notif_on)
     SettingsPage.ADVANCED -> stringResource(R.string.main_summary_advanced)
     else -> ""
@@ -1711,6 +1717,16 @@ private fun SettingsGroup(
             }
             if ("notifications" !in s.blockedPermissions) Gated(g, "clearOnOpen", stringResource(R.string.notif_clear)) {
                 SwitchRow(stringResource(R.string.notif_clear), stringResource(R.string.notif_clear_desc), s.clearOnOpen) { s.clearOnOpen = it; changed("clearOnOpen") }
+            }
+        }
+        SettingsPage.PASSWORDS -> {
+            // No list here: each app has its own, in its own settings.
+            if (defaults) Text(stringResource(R.string.secrets_def_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Gated(g, "passwords", stringResource(R.string.passwords_switch)) {
+                KeptHereSwitch(stringResource(R.string.passwords_switch), stringResource(R.string.passwords_desc), s.passwords) { s.passwords = it; changed("passwords") }
+            }
+            Gated(g, "passkeys", stringResource(R.string.passkeys_switch)) {
+                KeptHereSwitch(stringResource(R.string.passkeys_switch), stringResource(R.string.passkeys_desc), s.passkeys) { s.passkeys = it; changed("passkeys") }
             }
         }
         SettingsPage.PRIVACY -> {
@@ -2102,7 +2118,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                     Button(enabled = !c.locked(e.record.packageName) && dirty && e.label.isNotBlank(), modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = save) { Text(stringResource(R.string.main_save)) }
                 }) else null,
             ) {
-                if (c.message.isNotEmpty()) Text(c.message, style = MaterialTheme.typography.bodyMedium)
+                c.messageFor(r.packageName).let { if (it.isNotEmpty()) Text(it, style = MaterialTheme.typography.bodyMedium) }
                 IconAndName(
                     e.preview, e.label, { e.label = it; e.reset -= Field.LABEL }, onIconClick = { page = SettingsPage.ICON },
                     onLabelReset = if (e.labelIsOwn) ({ c.resetLabel(e) }) else null,
@@ -2157,7 +2173,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                             Text(r.localFile ?: android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    if (c.message.isNotEmpty()) Text(c.message, style = MaterialTheme.typography.bodyMedium)
+                    c.messageFor(r.packageName).let { if (it.isNotEmpty()) Text(it, style = MaterialTheme.typography.bodyMedium) }
                     if (installed && !SettingVersions.supported(r.notesSeen, "theme")) {
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2167,7 +2183,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         }
                     }
                     // A copy not made yet has no scripts of its own.
-                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
+                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.PASSWORDS, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
                         .filter { live || (it != SettingsPage.USER_SCRIPTS && it != SettingsPage.EXTENSIONS) }
                     OutlinedTextField(
                         value = search, onValueChange = { search = it }, singleLine = true,
@@ -2227,6 +2243,10 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 )
                 if (installed && p == SettingsPage.NOTIFICATIONS && "notifications" !in e.blockedPermissions) {
                     NotificationsStatus(r, gate)
+                }
+                if (installed && p == SettingsPage.PASSWORDS && gate.supported("passwords", null)) {
+                    val ctx = LocalContext.current
+                    NavRow(stringResource(R.string.secrets_manage), stringResource(R.string.secrets_manage_desc)) { openSecrets(ctx, r.packageName) }
                 }
                 if (installed && (p == SettingsPage.LOOK || p == SettingsPage.PRIVACY)) {
                     Gated(gate, SettingVersions.SITE_DATA, stringResource(if (p == SettingsPage.LOOK) R.string.main_text_and_zoom else R.string.main_per_site_and_certs)) {
@@ -2809,6 +2829,26 @@ private fun OtherSitesRow(s: AppSettingsState, g: Gate, changed: (String) -> Uni
             s.otherSitesBrowser = it; changed("otherSitesBrowser")
         }
     }
+}
+
+/** A switch for keeping something in the app only: turning it on says once what is lost with the app or the phone. */
+@Composable
+private fun KeptHereSwitch(label: String, more: String, on: Boolean, change: (Boolean) -> Unit) {
+    var confirm by remember { mutableStateOf(false) }
+    SwitchRow(label, more, on) { if (it) confirm = true else change(false) }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.secrets_warn_title)) },
+        text = { Text(stringResource(R.string.secrets_warn_text)) },
+        confirmButton = { TextButton(onClick = { confirm = false; change(true) }) { Text(stringResource(R.string.incognito_turn_on)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(android.R.string.cancel)) } },
+    )
+}
+
+/** The list of the app's passwords and passkeys: a screen of the app itself (only it can open them), over this one, so Back returns here. */
+private fun openSecrets(ctx: android.content.Context, pkg: String) {
+    runCatching { ctx.startActivity(android.content.Intent().setClassName(pkg, "net.wzmn.wrappli.shell.SecretsActivity")) }
+        .onFailure { android.widget.Toast.makeText(ctx, R.string.main_needs_update, android.widget.Toast.LENGTH_LONG).show() }
 }
 
 /** Incognito; turning it on in an app that exists says first what will be deleted ([ask]). */
@@ -3458,7 +3498,7 @@ internal fun DefaultsScreen(c: ManagerController, onBack: () -> Unit) {
     }
 }
 
-private val DEFAULT_PAGES = listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.EXTENSIONS, SettingsPage.ADVANCED)
+private val DEFAULT_PAGES = listOf(SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.PASSWORDS, SettingsPage.EXTENSIONS, SettingsPage.ADVANCED)
 
 /** One line of the changes: the setting's name. */
 @Composable
@@ -3484,6 +3524,8 @@ private fun defaultsLineName(line: String, extNames: Map<String, String>): Strin
         "clearOnOpen" -> R.string.notif_clear
         "otherSitesBrowser" -> R.string.links_other_sites_browser
         "incognito" -> R.string.incognito_title
+        "passkeys" -> R.string.passkeys_title
+        "passwords" -> R.string.passwords_switch
         "blockAds" -> R.string.main_block_ads
         "safeBrowsing" -> R.string.main_safe_browsing
         "appLock" -> R.string.lock_switch
@@ -3523,6 +3565,8 @@ private fun defaultsLineValue(line: String, s: AppSettingsState, ext: Set<String
         "clearOnOpen" -> onOff(s.clearOnOpen)
         "otherSitesBrowser" -> onOff(s.otherSitesBrowser)
         "incognito" -> onOff(s.incognito)
+        "passkeys" -> onOff(s.passkeys)
+        "passwords" -> onOff(s.passwords)
         "blockAds" -> onOff(s.blockAds)
         "safeBrowsing" -> onOff(s.safeBrowsing)
         "appLock" -> onOff(s.appLock)

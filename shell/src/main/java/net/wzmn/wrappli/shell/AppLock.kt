@@ -47,7 +47,7 @@ object AppLock {
     private var remaking = false
     private val covers = WeakHashMap<Activity, View>()
     /** What each covered screen does once it is unlocked. */
-    private val waiting = WeakHashMap<Activity, () -> Unit>()
+    private val waiting = WeakHashMap<Activity, LinkedHashMap<String, () -> Unit>>()
     private val backCallbacks = WeakHashMap<Activity, Any>()
 
     fun install(app: Application) {
@@ -174,12 +174,12 @@ object AppLock {
     /** True while [a] is covered (Back below Android 13 then leaves the app). */
     fun isCovered(a: Activity) = covers[a] != null
 
-    /** Runs [then] now, or once the user has unlocked [a] (from onResume on: the cover is put up there). The latest one only. */
-    fun whenOpen(a: Activity, then: () -> Unit) { if (isCovered(a)) waiting[a] = then else then() }
+    /** Runs [then] now, or once the user has unlocked [a] (from onResume on: the cover is put up there). The latest one only of each [what]. */
+    fun whenOpen(a: Activity, what: String = "", then: () -> Unit) { if (isCovered(a)) waiting.getOrPut(a) { LinkedHashMap() }[what] = then else then() }
 
     private fun uncover(a: Activity) {
         val v = covers.remove(a) ?: return
-        waiting.remove(a)?.let { then -> a.window.decorView.post { if (!a.isFinishing && !a.isDestroyed) then() } }
+        waiting.remove(a)?.values?.forEach { then -> a.window.decorView.post { if (!a.isFinishing && !a.isDestroyed) then() } }
         (v.parent as? ViewGroup)?.removeView(v)
         a.findViewById<View>(android.R.id.content)?.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

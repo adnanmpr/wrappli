@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">מפתחות גישה (Passkeys)</string>
+    <string name="passkeys_switch">הצעה לשמירת מפתחות גישה</string>
+    <string name="passkeys_desc">התחברות לאתרים בלי סיסמה. כל שימוש דורש טביעת אצבע, זיהוי פנים או נעילת מסך. כדי לשמור עותק, אפשר לייצא אותם לקובץ.</string>
+    <string name="passkeys_note_88">מפתחות גישה (Passkeys): אתרים יכולים לשמור מפתח גישה באפליקציה, והשימוש בו הוא בטביעת אצבע או בנעילת המסך (הגדרות ← סיסמאות ומפתחות גישה).</string>
+    <string name="secrets_title">סיסמאות ומפתחות גישה</string>
+    <string name="passwords_switch">הצעה לשמירת סיסמאות</string>
+    <string name="passwords_desc">הסיסמה נשמרת כשמתחברים, ומתמלאת אוטומטית בפעם הבאה. כל שימוש דורש טביעת אצבע, זיהוי פנים או נעילת מסך.</string>
+    <string name="secrets_warn_title">נשמר רק בטלפון הזה</string>
+    <string name="secrets_warn_text">כל אפליקציה שומרת את הסיסמאות ומפתחות הגישה שלה רק בטלפון הזה. אם האפליקציה תוסר או שהטלפון יאבד, אף אחד לא יוכל לשחזר אותם, אלא אם ייצאת קובץ. כדאי להשאיר עוד דרך להתחבר.</string>
+    <string name="secrets_manage">ניהול סיסמאות ומפתחות גישה</string>
+    <string name="secrets_manage_desc">צפייה, עריכה, מחיקה, ייצוא וייבוא</string>
+    <string name="passwords_note_89">סיסמאות: האפליקציה יכולה לשמור את הסיסמאות ולמלא אותן, בטביעת אצבע או בנעילת המסך (הגדרות ← סיסמאות ומפתחות גישה).</string>
+    <string name="secrets_def_note">כל אפליקציה שומרת את הסיסמאות ומפתחות הגישה שלה בנפרד משאר האפליקציות. כדי לראות, לערוך או לייצא אותם, יש לפתוח את ההגדרות של אותה אפליקציה.</string>
+</resources>

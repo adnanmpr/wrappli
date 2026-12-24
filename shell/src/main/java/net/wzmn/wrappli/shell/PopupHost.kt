@@ -298,7 +298,7 @@ class PopupHost(
         popup = null
         container = null
         onChange()
-        fun remove() { box?.let(root::removeView); Extensions.closed(p); p.destroy() }
+        fun remove() { box?.let(root::removeView); Extensions.closed(p); Passwords.closed(p); p.destroy() }
         if (box != null && box.visibility == View.VISIBLE) {
             // Back down the way it came.
             box.animate().translationY(root.height.toFloat()).setDuration(SLIDE_MS)

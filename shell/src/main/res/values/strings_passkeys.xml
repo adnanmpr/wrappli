@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page menu's item, and the window with the passkeys kept in this app -->
+    <string name="pk_title">Passkeys</string>
+    <!-- A site asks to make one -->
+    <string name="pk_create_title">Create a passkey?</string>
+    <!-- %1$s is the site, %2$s the account's name -->
+    <string name="pk_create_text">For %1$s, account %2$s. The passkey is kept in this app on this phone. If you uninstall the app or clear its data, it is lost, unless you exported it first (page menu → Passwords and passkeys). Keep another way to sign in too.</string>
+    <string name="pk_create">Create</string>
+    <string name="pk_not_now">Not now</string>
+    <!-- Title of Android's fingerprint / screen lock prompt; %1$s is the site -->
+    <string name="pk_sign_in">Sign in to %1$s</string>
+    <string name="pk_none">No passkey for %1$s in this app</string>
+    <string name="pk_exists">This app already has a passkey for this account at %1$s</string>
+    <string name="pk_gone">The passwords and passkeys in this app can no longer be opened, because the phone\'s screen lock was turned off. Import them from a file you exported.</string>
+    <string name="pk_delete_title">Delete this passkey?</string>
+    <!-- %1$s is the site, %2$s the account's name -->
+    <string name="pk_delete_text">You won\'t be able to sign in to %1$s (%2$s) with it anymore. Remove it in the site\'s settings too.</string>
+    <string name="pk_delete">Delete</string>
+    <string name="pk_password">Password</string>
+    <string name="pk_password_again">Password again</string>
+    <string name="pk_passwords_differ">The passwords differ.</string>
+    <string name="pk_wrong_password">Wrong password, or the file is damaged.</string>
+    <string name="pk_import_help">The password chosen when the backup was made.</string>
+    <string name="pk_export">Export…</string>
+    <string name="pk_import">Import…</string>
+    <string name="pk_export_title">Export passwords and passkeys</string>
+    <string name="pk_import_title">Import passwords and passkeys</string>
+    <string name="pk_export_help">The file will hold all the passwords and passkeys in this app. Choose a password of at least 8 characters, and keep it: without it the file cannot be opened.</string>
+    <string name="pk_exported">Exported: %1$d</string>
+    <string name="pk_imported">Added: %1$d</string>
+    <string name="pk_bad_file">This is not a file exported from a Wrappli app</string>
+    <string name="pk_failed">That didn\'t work. Try again.</string>
+    <string name="pk_keepass">Export for KeePassXC…</string>
+    <string name="pk_keepass_text">The file is not protected: anyone who gets it can sign in to %1$s as you. Import it in KeePassXC on a computer, then delete it.</string>
+    <string name="pk_continue">Continue</string>
+    <string name="pk_password_short">At least 8 characters</string>
+    <string name="sec_title">Passwords and passkeys</string>
+    <string name="sec_empty">Nothing saved in this app yet</string>
+    <string name="sec_no_lock">Set a screen lock on the phone first: it guards what is saved here</string>
+    <string name="pw_title">Passwords</string>
+    <string name="pw_never_for">Never saved for</string>
+    <string name="pw_save_q">Save the password of %1$s?</string>
+    <string name="pw_save_q_site">Save the password for %1$s?</string>
+    <string name="pw_update_q">Update the password of %1$s?</string>
+    <string name="pw_save">Save</string>
+    <string name="pw_update">Update</string>
+    <string name="pw_never">Never</string>
+    <string name="pw_save_title">Save password</string>
+    <string name="pw_saved">Password saved</string>
+    <string name="pw_fill">Fill in</string>
+    <string name="pw_choose">Choose account</string>
+    <string name="pw_show">Show password</string>
+    <string name="pw_copy">Copy password</string>
+    <string name="pw_copied">Password copied</string>
+    <string name="pw_edit">Edit</string>
+    <string name="pw_delete_title">Delete this password?</string>
+    <string name="pw_delete_text">The password of %2$s for %1$s will be deleted from this app.</string>
+    <string name="pw_user">User name</string>
+    <string name="pw_again">Ask again</string>
+    <string name="pw_again_text">You chose never to save passwords for this site. Ask about it again?</string>
+    <string name="pw_name_taken">This site already has an account with this name</string>
+    <string name="pk_skipped">Could not be read: %1$d</string>
+</resources>

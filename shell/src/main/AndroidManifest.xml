@@ -145,6 +145,13 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
             android:exported="false" />
 
+        <!-- The app's passwords and passkeys (SecretsActivity), also opened from its settings in Wrappli. It
+             shows nothing before the fingerprint or screen lock, and answers nothing to who opened it. -->
+        <activity
+            android:name="net.wzmn.wrappli.shell.SecretsActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:exported="true" />
+
         <!-- An extension's own window and settings page (ExtensionActivity.kt). -->
         <activity
             android:name="net.wzmn.wrappli.shell.ExtensionActivity"

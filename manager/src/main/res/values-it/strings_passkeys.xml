@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Passkey</string>
+    <string name="passkeys_switch">Chiedi di salvare le passkey</string>
+    <string name="passkeys_desc">Ogni utilizzo richiede impronta, volto o blocco schermo. Per tenerne una copia, esportale in un file.</string>
+    <string name="passkeys_note_88">Passkey: i siti possono salvare una passkey nell\'app, da usare con l\'impronta o il blocco schermo (Impostazioni → Password e passkey).</string>
+    <string name="secrets_title">Password e passkey</string>
+    <string name="passwords_switch">Chiedi di salvare le password</string>
+    <string name="passwords_desc">Propone di salvare la password quando accedi e di compilarla la volta dopo. Ogni utilizzo richiede impronta, volto o blocco schermo.</string>
+    <string name="secrets_warn_title">Conservate solo su questo telefono</string>
+    <string name="secrets_warn_text">Ogni app conserva le proprie password e passkey solo su questo telefono. Se disinstalli l\'app o perdi il telefono, nessuno potrà recuperarle, a meno che tu non abbia esportato un file. Tieni anche un altro modo per accedere.</string>
+    <string name="secrets_manage">Gestisci password e passkey</string>
+    <string name="secrets_manage_desc">Vedi, modifica, elimina, esporta e importa</string>
+    <string name="passwords_note_89">Password: l\'app può salvare le tue password e compilarle, con l\'impronta o il blocco schermo (Impostazioni → Password e passkey).</string>
+    <string name="secrets_def_note">Ogni app conserva le proprie password e passkey, separate dalle altre app. Per vederle, modificarle o esportarle, apri le impostazioni di quell\'app.</string>
+</resources>

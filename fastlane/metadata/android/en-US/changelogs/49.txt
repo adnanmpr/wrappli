@@ -1,0 +1,1 @@
+Pre-release. New per app, off until you turn it on: the app can save your passwords and fill them, and sites can save passkeys in it. Kept encrypted in that app on this phone, each use with your fingerprint, face or screen lock; export and import under a password. An app's settings no longer show the progress of other apps' updates during Update all. Also everything in beta.6.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Llaves de acceso</string>
+    <string name="passkeys_switch">Preguntar si quiero guardar llaves de acceso</string>
+    <string name="passkeys_desc">Cada uso requiere tu huella, tu cara o el bloqueo de pantalla. Para guardar una copia, expórtalas a un archivo.</string>
+    <string name="passkeys_note_88">Llaves de acceso: los sitios pueden guardar una llave de acceso en la app, que se usa con la huella o el bloqueo de pantalla (Ajustes → Contraseñas y llaves de acceso).</string>
+    <string name="secrets_title">Contraseñas y llaves de acceso</string>
+    <string name="passwords_switch">Preguntar si quiero guardar contraseñas</string>
+    <string name="passwords_desc">Ofrece guardar la contraseña al iniciar sesión y rellenarla la próxima vez. Cada uso requiere tu huella, tu cara o el bloqueo de pantalla.</string>
+    <string name="secrets_warn_title">Solo se guardan en este teléfono</string>
+    <string name="secrets_warn_text">Cada app guarda sus propias contraseñas y llaves de acceso, solo en este teléfono. Si desinstalas la app o pierdes el teléfono, nadie podrá recuperarlas, salvo que hayas exportado un archivo. Conserva también otra forma de iniciar sesión.</string>
+    <string name="secrets_manage">Gestionar contraseñas y llaves de acceso</string>
+    <string name="secrets_manage_desc">Ver, editar, eliminar, exportar e importar</string>
+    <string name="passwords_note_89">Contraseñas: la app puede guardar tus contraseñas y rellenarlas, con la huella o el bloqueo de pantalla (Ajustes → Contraseñas y llaves de acceso).</string>
+    <string name="secrets_def_note">Cada app guarda sus propias contraseñas y llaves de acceso, separadas de las demás apps. Para verlas, editarlas o exportarlas, abre los ajustes de esa app.</string>
+</resources>

@@ -29,6 +29,10 @@ object PageMenu {
     /** While one with a window of its own is on: its window, or which one ([Extensions.openFrom]). */
     val EXTENSIONS = Item(R.string.extensions, R.drawable.ic_extension)
 
+    /** While the app may keep passwords or passkeys: the list of them, and of the passwords ([SecretsActivity]). */
+    val SECRETS = Item(R.string.sec_title, R.drawable.ic_passkey)
+    @Volatile var secrets = false
+
     /** An app made from an HTML file ([LocalFile]): its private address means nothing to share or to open elsewhere. */
     @Volatile var localFile = false
 
@@ -41,6 +45,7 @@ object PageMenu {
         Item(R.string.reader_view, R.drawable.ic_reader),
         Item(R.string.text_and_zoom, R.drawable.ic_text_size, R.string.menu_text_and_zoom),
         null,
+    ) + listOfNotNull(SECRETS.takeIf { secrets }) + listOf(
         Item(R.string.site_permissions, R.drawable.ic_lock, R.string.menu_site_permissions),
         Item(R.string.app_settings, R.drawable.ic_settings),
     )

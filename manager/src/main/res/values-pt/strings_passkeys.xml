@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Chaves de acesso</string>
+    <string name="passkeys_switch">Oferecer para salvar chaves de acesso</string>
+    <string name="passkeys_desc">Cada uso exige sua impressão digital, seu rosto ou o bloqueio de tela. Para guardar uma cópia, exporte-as para um arquivo.</string>
+    <string name="passkeys_note_88">Chaves de acesso: os sites podem salvar uma chave de acesso no app, usada com a impressão digital ou o bloqueio de tela (Configurações → Senhas e chaves de acesso).</string>
+    <string name="secrets_title">Senhas e chaves de acesso</string>
+    <string name="passwords_switch">Oferecer para salvar senhas</string>
+    <string name="passwords_desc">Oferece salvar a senha quando você faz login e preenchê-la na próxima vez. Cada uso exige sua impressão digital, seu rosto ou o bloqueio de tela.</string>
+    <string name="secrets_warn_title">Guardadas apenas neste celular</string>
+    <string name="secrets_warn_text">Cada app guarda as próprias senhas e chaves de acesso, apenas neste celular. Se você desinstalar o app ou perder o celular, ninguém poderá recuperá-las, a menos que você tenha exportado um arquivo. Mantenha também outra forma de fazer login.</string>
+    <string name="secrets_manage">Gerenciar senhas e chaves de acesso</string>
+    <string name="secrets_manage_desc">Ver, editar, excluir, exportar e importar</string>
+    <string name="passwords_note_89">Senhas: o app pode salvar suas senhas e preenchê-las, com a impressão digital ou o bloqueio de tela (Configurações → Senhas e chaves de acesso).</string>
+    <string name="secrets_def_note">Cada app guarda as próprias senhas e chaves de acesso, separadas dos outros apps. Para ver, editar ou exportar, abra as configurações desse app.</string>
+</resources>

@@ -102,6 +102,8 @@ object TemplateNotes {
         Note(85, R.string.incognito_note_85),
         Note(86, R.string.header_note_86),
         Note(87, R.string.pull_note_87),
+        Note(88, R.string.passkeys_note_88),
+        Note(89, R.string.passwords_note_89),
     )
 
     val latest: Int get() = all.maxOf { it.number }

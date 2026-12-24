@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">パスキー</string>
+    <string name="passkeys_switch">パスキーを保存できるようにする</string>
+    <string name="passkeys_desc">使うたびに指紋、顔、または画面ロックでの確認が必要です。コピーを残すには、ファイルにエクスポートしてください。</string>
+    <string name="passkeys_note_88">パスキー: サイトがアプリにパスキーを保存でき、指紋または画面ロックで使えます（設定 → パスワードとパスキー）。</string>
+    <string name="secrets_title">パスワードとパスキー</string>
+    <string name="passwords_switch">パスワードを保存できるようにする</string>
+    <string name="passwords_desc">ログイン時にパスワードの保存を提案し、次回から入力します。使うたびに指紋、顔、または画面ロックでの確認が必要です。</string>
+    <string name="secrets_warn_title">このスマートフォンにのみ保存</string>
+    <string name="secrets_warn_text">パスワードとパスキーはアプリごとに、このスマートフォンにのみ保存されます。アプリをアンインストールしたりスマートフォンを紛失したりすると、ファイルをエクスポートしていない限り誰にも復元できません。別のログイン方法も残しておいてください。</string>
+    <string name="secrets_manage">パスワードとパスキーの管理</string>
+    <string name="secrets_manage_desc">表示、編集、削除、エクスポート、インポート</string>
+    <string name="passwords_note_89">パスワード: アプリがパスワードを保存し、指紋または画面ロックで入力できます（設定 → パスワードとパスキー）。</string>
+    <string name="secrets_def_note">パスワードとパスキーはアプリごとに別々に保存されます。表示、編集、エクスポートするには、そのアプリの設定を開いてください。</string>
+</resources>

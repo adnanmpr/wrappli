@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passkeys_title">Toegangssleutels</string>
+    <string name="passkeys_switch">Aanbieden om toegangssleutels op te slaan</string>
+    <string name="passkeys_desc">Elk gebruik vraagt om je vingerafdruk, gezicht of schermvergrendeling. Exporteer ze naar een bestand om een kopie te bewaren.</string>
+    <string name="passkeys_note_88">Toegangssleutels: sites kunnen een toegangssleutel in de app opslaan, te gebruiken met je vingerafdruk of schermvergrendeling (Instellingen → Wachtwoorden en toegangssleutels).</string>
+    <string name="secrets_title">Wachtwoorden en toegangssleutels</string>
+    <string name="passwords_switch">Aanbieden om wachtwoorden op te slaan</string>
+    <string name="passwords_desc">Biedt aan het wachtwoord op te slaan als je inlogt en het de volgende keer in te vullen. Elk gebruik vraagt om je vingerafdruk, gezicht of schermvergrendeling.</string>
+    <string name="secrets_warn_title">Alleen op deze telefoon bewaard</string>
+    <string name="secrets_warn_text">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, alleen op deze telefoon. Als je de app verwijdert of de telefoon kwijtraakt, kan niemand ze herstellen, tenzij je een bestand hebt geëxporteerd. Houd ook een andere manier om in te loggen.</string>
+    <string name="secrets_manage">Wachtwoorden en toegangssleutels beheren</string>
+    <string name="secrets_manage_desc">Bekijken, bewerken, verwijderen, exporteren en importeren</string>
+    <string name="passwords_note_89">Wachtwoorden: de app kan je wachtwoorden opslaan en invullen, met je vingerafdruk of schermvergrendeling (Instellingen → Wachtwoorden en toegangssleutels).</string>
+    <string name="secrets_def_note">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, los van de andere apps. Open de instellingen van die app om ze te bekijken, te bewerken of te exporteren.</string>
+</resources>
