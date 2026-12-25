@@ -8,9 +8,13 @@
     <string name="passwords_switch">Aanbieden om wachtwoorden op te slaan</string>
     <string name="passwords_desc">Biedt aan het wachtwoord op te slaan als je inlogt en het de volgende keer in te vullen. Elk gebruik vraagt om je vingerafdruk, gezicht of schermvergrendeling.</string>
     <string name="secrets_warn_title">Alleen op deze telefoon bewaard</string>
-    <string name="secrets_warn_text">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, alleen op deze telefoon. Als je de app verwijdert of de telefoon kwijtraakt, kan niemand ze herstellen, tenzij je een bestand hebt geëxporteerd. Houd ook een andere manier om in te loggen.</string>
+    <string name="secrets_warn_text">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, alleen op deze telefoon. Als je de app verwijdert, de telefoon kwijtraakt of de schermvergrendeling uitzet, kan niemand ze herstellen, tenzij je een bestand hebt geëxporteerd. Houd ook een andere manier om in te loggen.</string>
     <string name="secrets_manage">Wachtwoorden en toegangssleutels beheren</string>
     <string name="secrets_manage_desc">Bekijken, bewerken, verwijderen, exporteren en importeren</string>
     <string name="passwords_note_89">Wachtwoorden: de app kan je wachtwoorden opslaan en invullen, met je vingerafdruk of schermvergrendeling (Instellingen → Wachtwoorden en toegangssleutels).</string>
+    <string name="passwords_note_90">Wachtwoorden en toegangssleutels zijn veiliger: ze worden niet aangeboden op een site die ondanks een certificaatwaarschuwing is geopend, en de geopende lijst vergrendelt zichzelf na een tijdje. Aanbevolen voor iedereen die ze gebruikt.</string>
+    <string name="passwords_auto">Automatisch invullen bij laden van pagina</string>
+    <string name="passwords_auto_desc">Als er één account voor de site is opgeslagen, opent de vraag om vingerafdruk, gezicht of schermvergrendeling vanzelf bij het inlogformulier.</string>
+    <string name="passwords_note_91">Wachtwoorden: de app kan de vraag om je vingerafdruk vanzelf openen bij een inlogformulier, als er één account voor de site is opgeslagen (Instellingen → Wachtwoorden en toegangssleutels).</string>
     <string name="secrets_def_note">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, los van de andere apps. Open de instellingen van die app om ze te bekijken, te bewerken of te exporteren.</string>
 </resources>

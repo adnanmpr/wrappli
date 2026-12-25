@@ -1725,6 +1725,9 @@ private fun SettingsGroup(
             Gated(g, "passwords", stringResource(R.string.passwords_switch)) {
                 KeptHereSwitch(stringResource(R.string.passwords_switch), stringResource(R.string.passwords_desc), s.passwords) { s.passwords = it; changed("passwords") }
             }
+            if (s.passwords) Gated(g, "passwordsAuto", stringResource(R.string.passwords_auto)) {
+                SwitchRow(stringResource(R.string.passwords_auto), stringResource(R.string.passwords_auto_desc), s.passwordsAuto) { s.passwordsAuto = it; changed("passwordsAuto") }
+            }
             Gated(g, "passkeys", stringResource(R.string.passkeys_switch)) {
                 KeptHereSwitch(stringResource(R.string.passkeys_switch), stringResource(R.string.passkeys_desc), s.passkeys) { s.passkeys = it; changed("passkeys") }
             }

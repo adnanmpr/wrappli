@@ -41,6 +41,8 @@ object AppLock {
     private var unlocked = false
     private var unlockedAt = 0L
     private var ownTrip = false
+    /** A trip of our own longer than this is a way out like any other. */
+    private const val TRIP_MS = 5 * 60_000L
     /** The question on the screen now, if any: a late answer to an earlier one must not count as this one's end. */
     private var prompt: Any? = null
     /** A screen is being made again (changed settings, language): not a way out of the app and back. */
@@ -58,7 +60,7 @@ object AppLock {
             override fun onActivityStarted(a: Activity) {
                 // Right after unlocking: the screen lock's PIN screen may have hidden the app for a moment.
                 val justUnlocked = SystemClock.elapsedRealtime() - unlockedAt < 3_000
-                if (started == 0 && unlocked && !ownTrip && !justUnlocked && !remaking) {
+                if (started == 0 && unlocked && !(ownTrip && SystemClock.elapsedRealtime() - leftAt < TRIP_MS) && !justUnlocked && !remaking) {
                     val after = config(a)?.appLockAfter ?: 0
                     if (SystemClock.elapsedRealtime() - leftAt >= after * 1000L) unlocked = false
                 }

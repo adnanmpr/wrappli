@@ -8,9 +8,13 @@
     <string name="passwords_switch">Şifreleri kaydetmeyi öner</string>
     <string name="passwords_desc">Oturum açtığınızda şifreyi kaydetmeyi, sonraki sefer de doldurmayı önerir. Her kullanım parmak izi, yüz veya ekran kilidi gerektirir.</string>
     <string name="secrets_warn_title">Yalnızca bu telefonda saklanır</string>
-    <string name="secrets_warn_text">Her uygulama kendi şifrelerini ve geçiş anahtarlarını yalnızca bu telefonda saklar. Uygulamayı kaldırırsanız veya telefonu kaybederseniz, dosya dışa aktarmadıysanız kimse bunları geri getiremez. Oturum açmak için başka bir yol da bulundurun.</string>
+    <string name="secrets_warn_text">Her uygulama kendi şifrelerini ve geçiş anahtarlarını yalnızca bu telefonda saklar. Uygulamayı kaldırırsanız, telefonu kaybederseniz veya ekran kilidini kapatırsanız, dosya dışa aktarmadıysanız kimse bunları geri getiremez. Oturum açmak için başka bir yol da bulundurun.</string>
     <string name="secrets_manage">Şifreleri ve geçiş anahtarlarını yönet</string>
     <string name="secrets_manage_desc">Görüntüleme, düzenleme, silme, dışa ve içe aktarma</string>
     <string name="passwords_note_89">Şifreler: uygulama şifrelerinizi kaydedip doldurabilir; parmak izi veya ekran kilidiyle kullanılır (Ayarlar → Şifreler ve geçiş anahtarları).</string>
+    <string name="passwords_note_90">Şifreler ve geçiş anahtarları daha güvenli: sertifika uyarısına rağmen açılan bir sitede sunulmazlar ve açık liste bir süre sonra kendiliğinden kilitlenir. Kullanan herkese önerilir.</string>
+    <string name="passwords_auto">Sayfa yüklendiğinde otomatik doldur</string>
+    <string name="passwords_auto_desc">Site için tek bir hesap kayıtlıysa, oturum açma formunda parmak izi, yüz veya ekran kilidi isteği kendiliğinden açılır.</string>
+    <string name="passwords_note_91">Şifreler: site için tek bir hesap kayıtlıysa, uygulama oturum açma formu göründüğünde parmak izi isteğini kendiliğinden açabilir (Ayarlar → Şifreler ve geçiş anahtarları).</string>
     <string name="secrets_def_note">Her uygulama kendi şifrelerini ve geçiş anahtarlarını diğer uygulamalardan ayrı saklar. Bunları görmek, düzenlemek veya dışa aktarmak için o uygulamanın ayarlarını açın.</string>
 </resources>

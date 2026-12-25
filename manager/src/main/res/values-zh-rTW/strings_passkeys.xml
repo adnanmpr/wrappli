@@ -8,9 +8,13 @@
     <string name="passwords_switch">詢問是否儲存密碼</string>
     <string name="passwords_desc">登入時詢問是否儲存密碼，並在下次填入。每次使用都需要指紋、臉孔或螢幕鎖定驗證。</string>
     <string name="secrets_warn_title">只儲存在這支手機上</string>
-    <string name="secrets_warn_text">每個應用程式的密碼和密碼金鑰只會儲存在這支手機上。如果解除安裝應用程式或遺失手機，除非你已匯出檔案，否則任何人都無法復原。請同時保留其他登入方式。</string>
+    <string name="secrets_warn_text">每個應用程式的密碼和密碼金鑰只會儲存在這支手機上。如果解除安裝應用程式、遺失手機或關閉手機的螢幕鎖定，除非你已匯出檔案，否則任何人都無法復原。請同時保留其他登入方式。</string>
     <string name="secrets_manage">管理密碼和密碼金鑰</string>
     <string name="secrets_manage_desc">查看、編輯、刪除、匯出和匯入</string>
     <string name="passwords_note_89">密碼：應用程式可以儲存並填入你的密碼，使用指紋或螢幕鎖定驗證（設定 → 密碼和密碼金鑰）。</string>
+    <string name="passwords_note_90">密碼和密碼金鑰更安全了：在無視憑證警告而開啟的網站上不會提供它們，開啟的清單過一會兒會自動鎖定。建議所有使用者更新。</string>
+    <string name="passwords_auto">頁面載入時自動填入</string>
+    <string name="passwords_auto_desc">當網站只儲存了一個帳號時，指紋、臉孔或螢幕鎖定驗證會在登入表單處自動開啟。</string>
+    <string name="passwords_note_91">密碼：如果網站只儲存了一個帳號，登入表單出現時應用程式可以自動開啟指紋驗證（設定 → 密碼和密碼金鑰）。</string>
     <string name="secrets_def_note">每個應用程式會分開保存自己的密碼和密碼金鑰，與其他應用程式互不相通。如要查看、編輯或匯出，請開啟該應用程式的設定。</string>
 </resources>

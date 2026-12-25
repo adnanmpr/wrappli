@@ -30,6 +30,7 @@ class SecretsBar(val activity: Activity, val kind: Int, text: String, actions: L
             background = GradientDrawable().apply { setColor(container); cornerRadius = dp(20).toFloat() }
             elevation = dp(8).toFloat()
             isClickable = true
+            filterTouchesWhenObscured = true
             setPaddingRelative(dp(16), dp(8), dp(8), dp(8))
             addView(LinearLayout(activity).apply {
                 gravity = Gravity.CENTER_VERTICAL

@@ -22,12 +22,12 @@ import java.util.WeakHashMap
  * never as the page says). Kept in [Secrets]: saving and filling each take one unlock.
  *
  * The page's script tells what forms the page has and what was typed when one was sent; a password is given to a
- * page only after a tap on the bar and the unlock, and only to the page that had the form. Whether the
+ * page only after a tap on the bar (or none, where the user chose so) and the unlock, and only to the page that had the form. Whether the
  * site took the password shows in what follows: no password field for a moment means it did, the form again that
  * it did not. Main page of each WebView only.
  */
 object Passwords {
-    private class Page(val web: WebView, val activity: Activity, val doc: String, val origin: String, val password: Boolean, val fill: Boolean, val reply: JavaScriptReplyProxy)
+    private class Page(val web: WebView, val activity: Activity, val doc: String, val origin: String, val password: Boolean, val fill: Boolean, val auto: Boolean, val reply: JavaScriptReplyProxy)
     private class Typed(val web: WebView, val activity: Activity, val doc: String, val origin: String, val user: String, val password: String, val at: Long) {
         /** The form went since: if it comes back, the site refused. */
         var gone = false
@@ -36,6 +36,7 @@ object Passwords {
 
     private const val KEEP_MS = 120_000L
     private const val SETTLED_MS = 2_000L
+    private const val AUTO_MS = 400L
 
     private val main = Handler(Looper.getMainLooper())
     /** What each page last said it has. */
@@ -52,6 +53,10 @@ object Passwords {
     private var bar: SecretsBar? = null
     /** The page whose offer to fill was closed. */
     private var closedFor = ""
+    /** When the unlock question last opened by itself for a site ([ShellConfig.passwordsAuto]), and on which page. */
+    private class Asked(var doc: String, val at: Long) { var refused = false }
+    private val asked = mutableMapOf<String, Asked>()
+    private var auto: Runnable? = null
     private val decide = Runnable { val t = typed; typed = null; if (t != null) offerToSave(t) }
     private val forget = Runnable { typed = null; name = null; if (offered != null) hideBar() }
 
@@ -62,13 +67,13 @@ object Passwords {
             WebViewCompat.addWebMessageListener(w, "wrappliPasswords", setOf("*")) { view, message, source, isMainFrame, proxy ->
                 val origin = source.toString()
                 val m = runCatching { JSONObject(message.data.orEmpty()) }.getOrNull()
-                if (m != null && isMainFrame && SecretsFile.isOrigin(origin)) heard(activity, view, origin, m, proxy, config.incognito)
+                if (m != null && isMainFrame && SecretsFile.isOrigin(origin) && !ConnectionProblems.isDoubtful(origin)) heard(activity, view, origin, m, proxy, config)
             }
             WebViewCompat.addDocumentStartJavaScript(w, SCRIPT, setOf("*"))
         }.onFailure { Log.w(Secrets.TAG, "passwords: $it") }
     }
 
-    private fun heard(a: Activity, web: WebView, origin: String, m: JSONObject, proxy: JavaScriptReplyProxy, incognito: Boolean) {
+    private fun heard(a: Activity, web: WebView, origin: String, m: JSONObject, proxy: JavaScriptReplyProxy, config: ShellConfig) {
         val now = SystemClock.elapsedRealtime()
         val doc = m.optString("d").take(40)
         // Shown in the app's own bar: no line breaks, no marks that turn the text's direction.
@@ -76,7 +81,7 @@ object Passwords {
         fun later() { main.removeCallbacks(forget); main.postDelayed(forget, KEEP_MS) }
         when (m.optString("k")) {
             "user" -> { name = Typed(web, a, doc, origin, user, "", now); later() }
-            "given" -> if (!incognito) {
+            "given" -> if (!config.incognito) {
                 val password = m.optString("password")
                 if (password.isEmpty() || password.length > 1000) return
                 val who = user.ifEmpty { name?.takeIf { it.origin == origin && it.isFresh }?.user.orEmpty() }.ifEmpty { filled[origin].orEmpty() }
@@ -85,7 +90,9 @@ object Passwords {
                 later()
             }
             "form" -> {
-                val p = Page(web, a, doc, origin, m.optBoolean("p"), m.optBoolean("fill"), proxy)
+                val p = Page(web, a, doc, origin, m.optBoolean("p"), m.optBoolean("fill"), config.passwordsAuto && m.optBoolean("p") && m.optBoolean("empty"), proxy)
+                // The form went: when it comes again on the same page, it is another sign-in.
+                if (!p.password) asked[origin]?.doc = ""
                 pages[web] = p
                 typed?.takeIf { it.web === web }?.let { t ->
                     main.removeCallbacks(decide)
@@ -143,6 +150,7 @@ object Passwords {
 
     private fun offerToFill(p: Page) {
         val a = p.activity
+        auto?.let(main::removeCallbacks)
         // Behind a pop-up: not what the user sees.
         if (front[a].let { it != null && it !== p.web }) return
         // An offer to save is not pushed away by the next page.
@@ -157,13 +165,40 @@ object Passwords {
                 .setItems(mine.map { short(it.user).ifEmpty { hostOf(it.origin) } }.toTypedArray()) { _, i -> fill(p, mine[i]) }
                 .setOnCancelListener { offerToFill(p) }.show().also { choosing = it }
         })) { closedFor = p.doc }
+        if (one != null && p.auto) askSoon(p, one)
     }
 
-    private fun fill(p: Page, s: Secrets.Password) {
+    /**
+     * The unlock question without a tap on the bar (which stays when there is none): once for a page, not again after the
+     * user's no until the app is opened anew, and not when the form is back at once (the site refused the password).
+     */
+    private fun askSoon(p: Page, s: Secrets.Password) {
         val a = p.activity
-        Secrets.unlock(a, a.getString(R.string.pk_sign_in, hostOf(p.origin)), short(s.user), CancellationSignal(), { byUser -> if (!byUser) Secrets.say(a, a.getString(R.string.pk_failed)); offerToFill(p) }) { opened ->
+        val r = Runnable {
+            val last = asked[p.origin]
+            val now = SystemClock.elapsedRealtime()
+            // The window's focus: the app is what the user sees, with nothing of ours or of the site's over it.
+            if (pages[p.web] !== p || p.doc == closedFor || bar?.kind != SecretsBar.FILL || !a.hasWindowFocus() || AppLock.isCovered(a) || Secrets.isAsking) return@Runnable
+            if (last != null && (last.refused || last.doc == p.doc || now - last.at < KEEP_MS)) return@Runnable
+            asked[p.origin] = Asked(p.doc, now)
+            hideBar()
+            fill(p, s, byItself = true)
+        }
+        auto = r
+        main.postDelayed(r, AUTO_MS)
+    }
+
+    private fun fill(p: Page, s: Secrets.Password, byItself: Boolean = false) {
+        val a = p.activity
+        Secrets.unlock(a, a.getString(R.string.pk_sign_in, hostOf(p.origin)), short(s.user), CancellationSignal(), { byUser ->
+            if (byItself) asked[p.origin]?.refused = true else if (!byUser) Secrets.say(a, a.getString(R.string.pk_failed))
+            offerToFill(p)
+        }, confirm = byItself) { opened ->
             // The page may have moved on to its password field meanwhile (the same page, another message).
             val now = pages[p.web]?.takeIf { it.doc == p.doc && it.origin == p.origin } ?: p
+            // The page moved to another site, or its certificate came into doubt.
+            val shown = android.net.Uri.parse(p.web.url.orEmpty()).let { "${it.scheme}://${it.encodedAuthority}" }
+            if (shown != p.origin || ConnectionProblems.isDoubtful(p.origin)) { Log.i(Secrets.TAG, "password: the page was left"); return@unlock }
             val o = JSONObject().put("user", s.user)
             if (now.password) o.put("password", Secrets.open(s, opened).password)
             filled[p.origin] = s.user
@@ -202,6 +237,7 @@ object Passwords {
         if (typed?.activity === a) { main.removeCallbacks(decide); typed = null }
         if (name?.activity === a) name = null
         if (bar?.activity === a) hideBar()
+        auto?.let(main::removeCallbacks)
         choosing?.let { d -> runCatching { d.dismiss() } }
         choosing = null
     }
@@ -212,13 +248,15 @@ object Passwords {
     /** The screen is gone, and its pages with it. */
     fun closed(a: Activity) {
         onLeft(a)
+        if (a.isFinishing && a.isTaskRoot) asked.clear()
         front.remove(a)
         pages.values.removeAll { it.activity === a }
     }
 
     private fun short(user: String) = if (user.length > 60) user.take(59) + "…" else user
 
-    fun hostOf(origin: String): String = android.net.Uri.parse(origin).let { it.host.orEmpty().removePrefix("www.") + (if (it.port != -1) ":${it.port}" else "") }
+    /** The site's name as shown to the user; one without encryption says so. */
+    fun hostOf(origin: String): String = android.net.Uri.parse(origin).let { (if (it.scheme == "http") "http://" else "") + it.host.orEmpty().removePrefix("www.") + (if (it.port != -1) ":${it.port}" else "") }
 
     /** The page's side (tested on many kinds of forms outside the app). */
     private val SCRIPT = """
@@ -261,7 +299,7 @@ object Passwords {
           function tell(){
             timer = 0;
             var l = look(), now = { k: 'form', p: l.p.length > 0, u: !!l.name, fill: !l.fresh && !!(l.p.length || l.name) }, s = JSON.stringify(now);
-            if (s !== told) { told = s; send(now); }
+            if (s !== told) { told = s; now.empty = !(l.p[0] && l.p[0].value); send(now); }
           }
           function soon(ms){ if (!timer) timer = setTimeout(tell, ms); }
           // Sent (perhaps): what was typed. Whether the site took it shows in what comes next.

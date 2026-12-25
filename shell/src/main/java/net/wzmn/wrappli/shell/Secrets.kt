@@ -46,6 +46,8 @@ object Secrets {
     private const val ONCE = "once"
     /** The security chip made a key and then could not use it: the ordinary secure hardware instead. */
     private const val NO_CHIP = "noChip"
+    /** Letters kept of a [sameMark], 6 bits each. */
+    private const val MARK = 2
     const val B64 = Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP
 
     class Passkey(val id: String, val rpId: String, val userId: String, val userName: String, val created: Long, val sealed: String)
@@ -63,6 +65,8 @@ object Secrets {
     /** The question on the screen now: only the latest counts, an earlier one is dropped with its answer. */
     private class Question(val cancel: CancellationSignal, val failed: (Boolean) -> Unit) { var over = false }
     private var question: Question? = null
+    /** A question is open: one the user did not ask for must not take its place. */
+    val isAsking get() = question?.over == false
     private val endTrip = Runnable { AppLock.expectReturn(false) }
 
     /** The app is about to be covered by a screen it started itself (the PIN, a file picker): not a way out of it. */
@@ -71,9 +75,9 @@ object Secrets {
 
     /**
      * Android's own fingerprint / face / screen lock question, then [then] with the key that opens what is
-     * kept (wiped after it). [failed]: not answered, or [then] could not end; true when it was the user's own no.
+     * kept (wiped after it). [confirm]: a face alone is not enough, the user also taps. [failed]: not answered, or [then] could not end; true when it was the user's own no.
      */
-    fun unlock(a: Activity, title: String, text: String?, cancel: CancellationSignal, failed: (Boolean) -> Unit, then: (ByteArray) -> Unit) {
+    fun unlock(a: Activity, title: String, text: String?, cancel: CancellationSignal, failed: (Boolean) -> Unit, confirm: Boolean = false, then: (ByteArray) -> Unit) {
         question?.let { old -> if (!old.over) { old.over = true; runCatching { old.cancel.cancel() }; old.failed(true) } }
         val q = Question(cancel, failed)
         question = q
@@ -107,13 +111,13 @@ object Secrets {
         }
         fun lost() {
             // Android drops such keys when the phone's screen lock is turned off: what they closed is gone.
-            prefs(a).edit().clear().commit()
+            prefs(a).edit().remove(VAULT).remove(ONCE).remove("passwords").remove("passkeys").commit()
             runCatching { keys().deleteEntry(ALIAS) }
             say(a, a.getString(R.string.pk_gone))
             end(true, "the phone's key is gone")
         }
         val c = try { if (once) cipher() else null } catch (_: KeyPermanentlyInvalidatedException) { return lost() } catch (e: Exception) { return end(false, e.toString()) }
-        val b = BiometricPrompt.Builder(a).setTitle(title).setConfirmationRequired(false)
+        val b = BiometricPrompt.Builder(a).setTitle(title).setConfirmationRequired(confirm)
         if (!text.isNullOrEmpty()) b.setSubtitle(text)
         if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
         else @Suppress("DEPRECATION") b.setDeviceCredentialAllowed(true)
@@ -170,7 +174,13 @@ object Secrets {
     fun open(p: Passkey, opened: ByteArray) =
         SecretsFile.Passkey(p.id, p.rpId, p.userId, p.userName, p.created, SecretsFile.open(opened, Base64.decode(p.sealed, B64), bound("passkey", p.id, p.rpId, p.userId)))
 
-    fun passwords(c: Context) = read(c, "passwords") { Password(it.getString("origin"), it.getString("user"), it.optLong("created"), it.getString("password"), it.optString("same")) }
+    fun passwords(c: Context): List<Password> {
+        var long = false
+        val all = read(c, "passwords") { o -> Password(o.getString("origin"), o.getString("user"), o.optLong("created"), o.getString("password"), o.optString("same").also { if (it.length > MARK) long = true }.take(MARK)) }
+        // Kept whole before 2026-12-24: shortened where they are, too.
+        if (long) savePasswords(c, all)
+        return all
+    }
     fun savePasswords(c: Context, all: List<Password>): Boolean = prefs(c).edit().putString("passwords", JSONArray(all.map {
         JSONObject().put("origin", it.origin).put("user", it.user).put("created", it.created).put("password", it.sealed).put("same", it.same)
     }).toString()).commit()
@@ -184,12 +194,13 @@ object Secrets {
 
     /**
      * A mark of a password, made in the phone's secure hardware: the same password gives the same mark, so one
-     * just typed can be told from the kept one without unlocking, and the mark says nothing off this phone.
+     * just typed can be told from the kept one without unlocking, and the mark says nothing off this phone. Only 12 bits
+     * of it are kept: enough for that (one in 4096 is taken for the same), too few to find a password by trying many.
      */
     fun sameMark(origin: String, user: String, password: String): String = runCatching {
         val key = keys().getKey(ALIAS_SAME, null) as? SecretKey ?: KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_HMAC_SHA256, "AndroidKeyStore")
             .apply { init(KeyGenParameterSpec.Builder(ALIAS_SAME, KeyProperties.PURPOSE_SIGN).build()) }.generateKey()
-        b64(Mac.getInstance("HmacSHA256").run { init(key); doFinal(bound(origin, user, password)) })
+        b64(Mac.getInstance("HmacSHA256").run { init(key); doFinal(bound(origin, user, password)) }).take(MARK)
     }.getOrDefault("")
 
     /** Sites the user said never to save a password for. */

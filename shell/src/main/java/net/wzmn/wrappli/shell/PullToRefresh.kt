@@ -1,6 +1,7 @@
 package net.wzmn.wrappli.shell
 
 import android.content.Context
+import android.os.SystemClock
 import android.view.MotionEvent
 import android.webkit.WebView
 
@@ -14,6 +15,10 @@ import android.webkit.WebView
  * sees only the page's top level, so it would refresh while an inner list is scrolled down.
  */
 class ShellWebView(context: Context) : WebView(context) {
+    private var touchedAt = 0L
+    /** The user touched the page a moment ago: what it asks for now is probably that. */
+    val touchedLately get() = touchedAt > 0 && SystemClock.elapsedRealtime() - touchedAt < 5_000
+
     private var overscrolledTop = false
     /**
      * This touch scrolled the page before reaching its top: no pull (header bar or refresh) in it, as in Chromium
@@ -73,6 +78,7 @@ class ShellWebView(context: Context) : WebView(context) {
         private set
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_UP) touchedAt = SystemClock.elapsedRealtime()
         if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
             downX = ev.x; downY = ev.y
             overscrolledTop = false

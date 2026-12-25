@@ -16,6 +16,7 @@ import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
 import android.os.PersistableBundle
+import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
 import android.util.Log
@@ -76,6 +77,7 @@ class SecretsActivity : Activity() {
     private lateinit var scroll: ScrollView
     private lateinit var box: LinearLayout
     private var listAt = 0
+    private var leftAt = 0L
     private var onBack: Any? = null
 
     private class Colors(val back: Int, val text: Int, val dim: Int, val accent: Int)
@@ -123,6 +125,8 @@ class SecretsActivity : Activity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(colors.back)
+            // No taps through another app's window.
+            filterTouchesWhenObscured = true
             addView(bar, LinearLayout.LayoutParams(MATCH_PARENT, dp(64)))
             addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
             setOnApplyWindowInsetsListener { v, insets ->
@@ -144,7 +148,14 @@ class SecretsActivity : Activity() {
         AppLock.whenOpen(this, "secrets") { enter() }
     }
 
+    override fun onStart() {
+        super.onStart()
+        // The timer below stands still while the phone sleeps: the time itself is checked too.
+        if (picking && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt > PICKING_MS) { key?.fill(0); key = null; finish() }
+    }
+
     override fun onStop() {
+        leftAt = SystemClock.elapsedRealtime()
         // Under the file picker it waits, a while; under the phone's own PIN screen the answer decides.
         if (picking) main.postDelayed(tooLong, PICKING_MS)
         else if (!unlocking && !isChangingConfigurations) finish()
@@ -165,7 +176,7 @@ class SecretsActivity : Activity() {
             open(::list)
             toImport?.let { toImport = null; open { importPage(it) } }
         }
-        if (Secrets.passwords(this).isEmpty() && Secrets.passkeys(this).isEmpty()) start()
+        if (Secrets.passwords(this).isEmpty() && Secrets.passkeys(this).isEmpty() && Secrets.never(this).isEmpty()) start()
         else unlock({ finish() }) { start() }
     }
 
@@ -228,7 +239,7 @@ class SecretsActivity : Activity() {
         if (passwords.isEmpty() && passkeys.isEmpty()) text(getString(R.string.sec_empty))
         if (key != null && passwords.isNotEmpty()) { head(R.string.pw_title); for (p in passwords) row(Passwords.hostOf(p.origin), p.user, next = true) { open { password(p, false) } } }
         if (key != null && passkeys.isNotEmpty()) { head(R.string.pk_title); for (p in passkeys) row(p.rpId, p.userName, next = true) { open { passkey(p) } } }
-        if (never.isNotEmpty()) { head(R.string.pw_never_for); for (o in never) row(Passwords.hostOf(o)) { again(o) } }
+        if (key != null && never.isNotEmpty()) { head(R.string.pw_never_for); for (o in never) row(Passwords.hostOf(o)) { again(o) } }
         line()
         if (key != null && (passwords.isNotEmpty() || passkeys.isNotEmpty())) row(getString(R.string.pk_export)) { open(::exportPage) }
         row(getString(R.string.pk_import)) { pick(REQUEST_IMPORT, Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")) }
@@ -466,6 +477,6 @@ class SecretsActivity : Activity() {
     private fun confirm(title: Int, text: String, yes: Int, then: () -> Unit) = confirm(getString(title), text, yes, then)
     private fun confirm(title: String, text: String, yes: Int, then: () -> Unit) {
         AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(yes) { _, _ -> then() }.setNegativeButton(R.string.cancel, null).show()
-            .window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            .window?.run { addFlags(WindowManager.LayoutParams.FLAG_SECURE); decorView.filterTouchesWhenObscured = true }
     }
 }

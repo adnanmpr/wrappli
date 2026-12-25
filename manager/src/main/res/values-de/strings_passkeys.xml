@@ -8,9 +8,13 @@
     <string name="passwords_switch">Speichern von Passwörtern anbieten</string>
     <string name="passwords_desc">Bietet beim Anmelden an, das Passwort zu speichern, und füllt es beim nächsten Mal aus. Jede Nutzung erfordert Fingerabdruck, Gesicht oder Displaysperre.</string>
     <string name="secrets_warn_title">Nur auf diesem Smartphone gespeichert</string>
-    <string name="secrets_warn_text">Jede App behält ihre eigenen Passwörter und Passkeys, nur auf diesem Smartphone. Wenn du die App deinstallierst oder das Smartphone verlierst, kann niemand sie wiederherstellen, es sei denn, du hast eine Datei exportiert. Behalte auch eine weitere Anmeldemöglichkeit.</string>
+    <string name="secrets_warn_text">Jede App behält ihre eigenen Passwörter und Passkeys, nur auf diesem Smartphone. Wenn du die App deinstallierst, das Smartphone verlierst oder seine Displaysperre ausschaltest, kann niemand sie wiederherstellen, es sei denn, du hast eine Datei exportiert. Behalte auch eine weitere Anmeldemöglichkeit.</string>
     <string name="secrets_manage">Passwörter und Passkeys verwalten</string>
     <string name="secrets_manage_desc">Ansehen, bearbeiten, löschen, exportieren und importieren</string>
     <string name="passwords_note_89">Passwörter: Die App kann deine Passwörter speichern und ausfüllen, mit Fingerabdruck oder Displaysperre (Einstellungen → Passwörter und Passkeys).</string>
+    <string name="passwords_note_90">Passwörter und Passkeys sind sicherer: Sie werden nicht auf einer Website angeboten, die trotz Zertifikatswarnung geöffnet wurde, und die geöffnete Liste sperrt sich nach einer Weile selbst. Empfohlen für alle, die sie nutzen.</string>
+    <string name="passwords_auto">Beim Laden der Seite automatisch ausfüllen</string>
+    <string name="passwords_auto_desc">Ist für die Website ein Konto gespeichert, öffnet sich die Abfrage von Fingerabdruck, Gesicht oder Displaysperre beim Anmeldeformular von selbst.</string>
+    <string name="passwords_note_91">Passwörter: Die App kann die Fingerabdruck-Abfrage bei einem Anmeldeformular von selbst öffnen, wenn ein Konto für die Website gespeichert ist (Einstellungen → Passwörter und Passkeys).</string>
     <string name="secrets_def_note">Jede App behält ihre eigenen Passwörter und Passkeys, getrennt von den anderen Apps. Zum Ansehen, Bearbeiten oder Exportieren öffne die Einstellungen der jeweiligen App.</string>
 </resources>

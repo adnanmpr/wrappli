@@ -73,6 +73,7 @@ interface AppSettingsState {
     var incognito: Boolean
     var passkeys: Boolean
     var passwords: Boolean
+    var passwordsAuto: Boolean
     var offlineCopy: Boolean
     var offlineOnly: Boolean
     var cameraSpace: String
@@ -185,6 +186,7 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var incognito by mutableStateOf(false)
     override var passkeys by mutableStateOf(false)
     override var passwords by mutableStateOf(false)
+    override var passwordsAuto by mutableStateOf(false)
     override var offlineCopy by mutableStateOf(false)
     override var offlineOnly by mutableStateOf(false)
     override var cameraSpace by mutableStateOf(CameraSpace.OFF)
@@ -251,6 +253,7 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var incognito by mutableStateOf(record.incognito)
     override var passkeys by mutableStateOf(record.passkeys)
     override var passwords by mutableStateOf(record.passwords)
+    override var passwordsAuto by mutableStateOf(record.passwordsAuto)
     override var offlineCopy by mutableStateOf(record.offlineCopy)
     override var offlineOnly by mutableStateOf(record.offlineOnly)
     override var cameraSpace by mutableStateOf(record.cameraSpace)
@@ -841,6 +844,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             incognito = d.incognito,
             passkeys = d.passkeys,
             passwords = d.passwords,
+            passwordsAuto = d.passwordsAuto,
             offlineCopy = d.offlineCopy,
             offlineOnly = d.offlineOnly,
             cameraSpace = d.cameraSpace,
@@ -1270,6 +1274,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             incognito = e.incognito,
             passkeys = e.passkeys,
             passwords = e.passwords,
+            passwordsAuto = e.passwordsAuto,
             offlineCopy = e.offlineCopy,
             offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,
@@ -1380,6 +1385,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             incognito = e.incognito,
             passkeys = e.passkeys,
             passwords = e.passwords,
+            passwordsAuto = e.passwordsAuto,
             offlineCopy = e.offlineCopy,
             offlineOnly = e.offlineOnly,
             cameraSpace = e.cameraSpace,

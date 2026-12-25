@@ -66,7 +66,7 @@ class ConnectionProblems(
             if (kept.fingerprint == fingerprint) save(prefs, kept.copy(lastSeen = System.currentTimeMillis(), replaced = false))
             else if (!kept.replaced) save(prefs, kept.copy(replaced = true))
         }
-        if (host != null && (host.lowercase() in proceeded || (fingerprint != null && kept?.fingerprint == fingerprint))) { handler.proceed(); return }
+        if (host != null && ((host.lowercase() in proceeded && proceeded[host.lowercase()] == fingerprint) || (fingerprint != null && kept?.fingerprint == fingerprint))) { handler.proceed(); return }
         val ownPage = host != null && (pageHost == null || host.equals(pageHost, ignoreCase = true) || host.equals(requestedHost, ignoreCase = true))
         if (!ownPage) { handler.cancel(); return }
         val reason = activity.getString(
@@ -86,11 +86,12 @@ class ConnectionProblems(
         val choices = mutableListOf(
             ChoiceDialog.Choice(R.string.go_back) { handler.cancel(); if (view.canGoBack()) view.goBack() },
             ChoiceDialog.Choice(R.string.open_in_browser) { handler.cancel(); openExternally(Uri.parse(error.url)) },
-            ChoiceDialog.Choice(R.string.ssl_continue) { proceeded += host.lowercase(); handler.proceed() },
+            ChoiceDialog.Choice(R.string.ssl_continue) { proceeded[host.lowercase()] = fingerprint; doubtful += host.lowercase(); handler.proceed() },
         )
         if (fingerprint != null) choices += ChoiceDialog.Choice(R.string.ssl_always) {
             val until = runCatching { error.certificate.validNotAfterDate?.time }.getOrNull() ?: 0L
             save(prefs, Trusted(host.lowercase(), fingerprint, until, issuer(error).orEmpty(), System.currentTimeMillis(), false))
+            doubtful -= host.lowercase()
             handler.proceed()
         }
         // Closed without a choice: refused, as "Go back" without going back.
@@ -131,8 +132,13 @@ class ConnectionProblems(
     companion object {
         private const val KEY_PREFIX = "trustedCert:"
 
-        /** Hosts the user chose to continue to despite a certificate problem, until the app closes. */
-        private val proceeded = mutableSetOf<String>()
+        /** Hosts the user chose to continue to despite a certificate problem, until the app closes, and that very certificate (SHA-256). */
+        private val proceeded = mutableMapOf<String, String?>()
+        /** All of those since the app started, also ones forgotten since: a page of theirs may still be open. */
+        private val doubtful = mutableSetOf<String>()
+
+        /** The site at [origin] was opened despite its certificate: it may be somebody else, so no password or passkey is given to it. */
+        fun isDoubtful(origin: String): Boolean = Uri.parse(origin).let { it.scheme == "https" && it.host.orEmpty().lowercase() in doubtful }
 
         private fun parse(host: String, value: String): Trusted {
             // Before 2026-11-30 (evening) only the fingerprint was kept.
@@ -165,7 +171,7 @@ class ConnectionProblems(
         }
 
         /** Hosts trusted "this time" (until the app closes). */
-        fun trustedThisTime(): List<String> = proceeded.sorted()
+        fun trustedThisTime(): List<String> = proceeded.keys.sorted()
 
         /** Stop trusting [host]'s certificate: the site asks again on its next page. */
         fun forget(ctx: android.content.Context, host: String) {

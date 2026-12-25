@@ -8,9 +8,13 @@
     <string name="passwords_switch">パスワードを保存できるようにする</string>
     <string name="passwords_desc">ログイン時にパスワードの保存を提案し、次回から入力します。使うたびに指紋、顔、または画面ロックでの確認が必要です。</string>
     <string name="secrets_warn_title">このスマートフォンにのみ保存</string>
-    <string name="secrets_warn_text">パスワードとパスキーはアプリごとに、このスマートフォンにのみ保存されます。アプリをアンインストールしたりスマートフォンを紛失したりすると、ファイルをエクスポートしていない限り誰にも復元できません。別のログイン方法も残しておいてください。</string>
+    <string name="secrets_warn_text">パスワードとパスキーはアプリごとに、このスマートフォンにのみ保存されます。アプリをアンインストールしたり、スマートフォンを紛失したり、画面ロックをオフにしたりすると、ファイルをエクスポートしていない限り誰にも復元できません。別のログイン方法も残しておいてください。</string>
     <string name="secrets_manage">パスワードとパスキーの管理</string>
     <string name="secrets_manage_desc">表示、編集、削除、エクスポート、インポート</string>
     <string name="passwords_note_89">パスワード: アプリがパスワードを保存し、指紋または画面ロックで入力できます（設定 → パスワードとパスキー）。</string>
+    <string name="passwords_note_90">パスワードとパスキーがより安全になりました。証明書の警告を無視して開いたサイトでは提示されず、開いた一覧はしばらくすると自動でロックされます。利用中の方におすすめします。</string>
+    <string name="passwords_auto">ページ読み込み時に自動入力</string>
+    <string name="passwords_auto_desc">サイトのアカウントが1件だけ保存されている場合、ログインフォームで指紋・顔・画面ロックの確認が自動で開きます。</string>
+    <string name="passwords_note_91">パスワード: サイトのアカウントが1件だけ保存されている場合、ログインフォームで指紋の確認を自動で開けます（設定 → パスワードとパスキー）。</string>
     <string name="secrets_def_note">パスワードとパスキーはアプリごとに別々に保存されます。表示、編集、エクスポートするには、そのアプリの設定を開いてください。</string>
 </resources>

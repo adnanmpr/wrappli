@@ -25,11 +25,12 @@ home-screen shortcut:
 
 ## Features
 
-- **Quick setup**: share a link or type an address, and the site's name, icon and colors are filled in
+- **Quick setup**: share a link, or type an address or a site's name, and the name, icon and colors are filled in
+- **HTML files**: make an app from an HTML file on your phone
 - **Multiple accounts**: each app has its own sign-ins and storage, and you can make copies of an app
 - **VPN friendly**: VPN and firewall apps that work per app, such as RethinkDNS, can treat each site separately
 - **Icon editor**: your own picture, background, size, shape and color
-- **Layout**: a header bar, a floating menu button or full screen
+- **Layout**: a header bar, a floating menu button or no menu at all, with or without the system bars
 - **Dark mode**: for each app, also on sites that don't have one
 - **Reader view**: only the article's text and pictures
 - **Zoom and text size**: pinch to zoom works on every site
@@ -41,8 +42,11 @@ home-screen shortcut:
 - **Background playback**: sound keeps playing with the screen off, with lock screen controls
 - **Picture-in-picture**: full-screen video continues in a small floating window
 - **Link handling**: links to a site open in its app, and links to other sites can open in their own apps
+- **Offline use (experimental)**: pages you visited can open without a connection
 - **Auto refresh**: reloads the page at the interval you set
+- **Passwords and passkeys**: each app can save and fill its own, encrypted on your phone (off until you turn it on)
 - **App lock**: opens with your fingerprint, face or screen lock
+- **Incognito**: an app can forget everything each time it closes
 - **Site permissions**: allow the camera, microphone and location for each site
 - **Secure connections**: unencrypted pages are blocked, with exceptions for devices at home
 - **Sharing**: send an app with its settings as a link

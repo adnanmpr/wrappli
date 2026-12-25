@@ -1,0 +1,1 @@
+Pre-release. Passwords and passkeys, after a security review: not used on a site opened despite a certificate warning, our own question before a passkey a site asks for without a tap, the open list locks itself after a while, and more. Recommended for anyone who uses them.

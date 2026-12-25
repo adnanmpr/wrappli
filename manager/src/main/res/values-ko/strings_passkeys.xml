@@ -8,9 +8,13 @@
     <string name="passwords_switch">비밀번호 저장 여부 확인</string>
     <string name="passwords_desc">로그인할 때 비밀번호 저장을 제안하고 다음번에 채워 줍니다. 사용할 때마다 지문, 얼굴 또는 화면 잠금이 필요합니다.</string>
     <string name="secrets_warn_title">이 휴대전화에만 보관됨</string>
-    <string name="secrets_warn_text">각 앱은 비밀번호와 패스키를 이 휴대전화에만 보관합니다. 앱을 제거하거나 휴대전화를 잃어버리면, 파일을 내보내지 않은 한 아무도 복구할 수 없습니다. 다른 로그인 방법도 남겨 두세요.</string>
+    <string name="secrets_warn_text">각 앱은 비밀번호와 패스키를 이 휴대전화에만 보관합니다. 앱을 제거하거나 휴대전화를 잃어버리거나 화면 잠금을 끄면, 파일을 내보내지 않은 한 아무도 복구할 수 없습니다. 다른 로그인 방법도 남겨 두세요.</string>
     <string name="secrets_manage">비밀번호 및 패스키 관리</string>
     <string name="secrets_manage_desc">보기, 수정, 삭제, 내보내기, 가져오기</string>
     <string name="passwords_note_89">비밀번호: 앱이 비밀번호를 저장하고 지문이나 화면 잠금으로 채울 수 있습니다(설정 → 비밀번호 및 패스키).</string>
+    <string name="passwords_note_90">비밀번호와 패스키가 더 안전해졌습니다. 인증서 경고를 무시하고 연 사이트에서는 제공되지 않으며, 열린 목록은 잠시 후 자동으로 잠깁니다. 사용 중인 모든 분께 권장합니다.</string>
+    <string name="passwords_auto">페이지 로드 시 자동 완성</string>
+    <string name="passwords_auto_desc">사이트에 저장된 계정이 하나면 로그인 양식에서 지문, 얼굴 또는 화면 잠금 확인이 자동으로 열립니다.</string>
+    <string name="passwords_note_91">비밀번호: 사이트에 저장된 계정이 하나면 로그인 양식이 나타날 때 앱이 지문 확인을 자동으로 열 수 있습니다(설정 → 비밀번호 및 패스키).</string>
     <string name="secrets_def_note">각 앱은 비밀번호와 패스키를 다른 앱과 따로 보관합니다. 보거나 수정하거나 내보내려면 해당 앱의 설정을 여세요.</string>
 </resources>

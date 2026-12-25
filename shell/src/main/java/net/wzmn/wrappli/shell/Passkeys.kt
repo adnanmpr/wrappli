@@ -74,6 +74,7 @@ object Passkeys {
                 running?.takeIf { it.activity !== activity || it.activity.isDestroyed }?.drop("NotAllowedError", "another window asks")
                 when {
                     !isMainFrame -> r.refused("asked from a frame")
+                    ConnectionProblems.isDoubtful(source.toString()) -> r.refused("the site's certificate is not valid")
                     running != null -> r.refused("another request is open")
                     activity.isFinishing || AppLock.isCovered(activity) || !view.isShown -> r.refused("the page is not in front")
                     else -> { running = r; runCatching { start(r, view, source.toString(), m) }.onFailure { r.refused(it.toString()) } }
@@ -93,11 +94,11 @@ object Passkeys {
         val listed = m.optJSONArray("ids")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty().toSet()
         // The page may have been left while the question was open.
         fun stillThere() = Uri.parse(web.url.orEmpty()).let { "${it.scheme}://${it.encodedAuthority}" } == origin
-        if (creating) create(r, rpId, m, listed, clientData, ::stillThere) else signIn(r, rpId, listed, clientData, ::stillThere)
+        if (creating) create(r, rpId, m, listed, clientData, ::stillThere) else signIn(r, web, rpId, listed, clientData, ::stillThere)
     }
 
     private fun unlock(r: Request, title: String, text: String, then: (ByteArray) -> Unit) =
-        Secrets.unlock(r.activity, title, text, r.cancel, { byUser -> r.fail(if (byUser) "NotAllowedError" else "UnknownError", "not unlocked") }, then)
+        Secrets.unlock(r.activity, title, text, r.cancel, { byUser -> r.fail(if (byUser) "NotAllowedError" else "UnknownError", "not unlocked") }, confirm = true, then = then)
 
     private fun create(r: Request, rpId: String, m: JSONObject, exclude: Set<String>, clientData: ByteArray, stillThere: () -> Boolean) {
         val algs = m.optJSONArray("algs")
@@ -141,7 +142,7 @@ object Passkeys {
         ) { r.refused("closed") }
     }
 
-    private fun signIn(r: Request, rpId: String, allowed: Set<String>, clientData: ByteArray, stillThere: () -> Boolean) {
+    private fun signIn(r: Request, web: WebView, rpId: String, allowed: Set<String>, clientData: ByteArray, stillThere: () -> Boolean) {
         val a = r.activity
         val mine = Secrets.passkeys(a).filter { it.rpId == rpId && (allowed.isEmpty() || it.id in allowed) }.sortedByDescending { it.created }
         fun sign(p: Secrets.Passkey) = unlock(r, a.getString(R.string.pk_sign_in, p.rpId), p.userName) { opened ->
@@ -152,9 +153,11 @@ object Passkeys {
             Log.i(TAG, "passkey: signed in to ${p.rpId}")
             r.finish(answer(p.id, clientData, auth).put("signature", b64(signed)).put("userHandle", p.userId))
         }
-        when (mine.size) {
-            0 -> { say(a, a.getString(R.string.pk_none, rpId)); r.refused("none for $rpId") }
-            1 -> sign(mine[0])
+        // A site may ask by itself, as its page opens. A face is enough for Android's question, so without a tap just before, ours comes first.
+        val tapped = (web as? ShellWebView)?.touchedLately == true
+        when {
+            mine.isEmpty() -> { say(a, a.getString(R.string.pk_none, rpId)); r.refused("none for $rpId") }
+            mine.size == 1 && tapped -> sign(mine[0])
             else -> r.dialog = AlertDialog.Builder(a).setTitle(a.getString(R.string.pk_sign_in, rpId))
                 .setItems(mine.map { it.userName.ifEmpty { it.rpId } }.toTypedArray()) { _, i -> r.dialog = null; sign(mine[i]) }
                 .setOnCancelListener { r.refused("closed") }

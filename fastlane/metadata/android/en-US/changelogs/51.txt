@@ -1,0 +1,1 @@
+Pre-release. New switch, off until you turn it on: when one account is saved for a site, the fingerprint question opens by itself at the sign-in form (Settings, Passwords and passkeys, Ask to fill without tapping). Also everything in beta.8.

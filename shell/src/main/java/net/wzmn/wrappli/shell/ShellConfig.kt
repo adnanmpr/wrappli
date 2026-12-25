@@ -62,6 +62,8 @@ data class ShellConfig(
     val passkeys: Boolean = false,
     /** The app offers to save and fill passwords ([Passwords]). */
     val passwords: Boolean = false,
+    /** With one account kept for the site, the unlock question opens by itself at its sign-in form. */
+    val passwordsAuto: Boolean = false,
     /** Other kinds of links the app opens, and the site address each one goes to. */
     val linkHandlers: List<LinkHandler> = emptyList(),
     /** Other hosts of the site this build opens links of ([OtherAddresses]). */
@@ -161,7 +163,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito", "passkeys", "passwords",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito", "passkeys", "passwords", "passwordsAuto",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -245,6 +247,7 @@ data class ShellConfig(
                 safeBrowsing = json["safeBrowsing"] == true,
                 passkeys = json["passkeys"] == true,
                 passwords = json["passwords"] == true,
+                passwordsAuto = json["passwordsAuto"] == true,
                 keepNavigationBar = json["keepNavigationBar"] == true,
                 cameraSpace = json["cameraSpace"] as? String ?: "",
                 cameraSpaceTall = json["cameraSpaceTall"] == true,

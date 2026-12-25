@@ -8,9 +8,13 @@
     <string name="passwords_switch">Tawarkan untuk menyimpan sandi</string>
     <string name="passwords_desc">Menawarkan untuk menyimpan sandi saat Anda login dan mengisinya lain kali. Setiap penggunaan memerlukan sidik jari, wajah, atau kunci layar.</string>
     <string name="secrets_warn_title">Hanya disimpan di ponsel ini</string>
-    <string name="secrets_warn_text">Setiap aplikasi menyimpan sandi dan kunci sandinya sendiri, hanya di ponsel ini. Jika aplikasi di-uninstal atau ponsel hilang, tidak ada yang dapat memulihkannya, kecuali Anda telah mengekspor file. Tetap siapkan juga cara lain untuk login.</string>
+    <string name="secrets_warn_text">Setiap aplikasi menyimpan sandi dan kunci sandinya sendiri, hanya di ponsel ini. Jika aplikasi di-uninstal, ponsel hilang, atau kunci layarnya dinonaktifkan, tidak ada yang dapat memulihkannya, kecuali Anda telah mengekspor file. Tetap siapkan juga cara lain untuk login.</string>
     <string name="secrets_manage">Kelola sandi dan kunci sandi</string>
     <string name="secrets_manage_desc">Lihat, edit, hapus, ekspor, dan impor</string>
     <string name="passwords_note_89">Sandi: aplikasi dapat menyimpan sandi Anda dan mengisinya, dengan sidik jari atau kunci layar (Setelan → Sandi dan kunci sandi).</string>
+    <string name="passwords_note_90">Sandi dan kunci sandi lebih aman: tidak ditawarkan di situs yang dibuka meski ada peringatan sertifikat, dan daftar yang terbuka terkunci sendiri setelah beberapa saat. Disarankan bagi semua yang memakainya.</string>
+    <string name="passwords_auto">Isi otomatis saat halaman dimuat</string>
+    <string name="passwords_auto_desc">Jika satu akun tersimpan untuk situs, permintaan sidik jari, wajah, atau kunci layar terbuka sendiri di formulir masuk.</string>
+    <string name="passwords_note_91">Sandi: aplikasi dapat membuka sendiri permintaan sidik jari saat formulir masuk muncul, jika satu akun tersimpan untuk situs itu (Setelan → Sandi dan kunci sandi).</string>
     <string name="secrets_def_note">Setiap aplikasi menyimpan sandi dan kunci sandinya sendiri, terpisah dari aplikasi lain. Untuk melihat, mengedit, atau mengekspornya, buka setelan aplikasi tersebut.</string>
 </resources>
