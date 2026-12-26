@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Rotação em vídeo de tela cheia</string>
+    <string name="video_turn_video">Conforme o vídeo</string>
+    <string name="video_turn_video_desc">Vídeos largos giram para paisagem; os altos ficam em retrato</string>
+    <string name="video_turn_tilt">Conforme você segura o celular</string>
+    <string name="video_turn_tilt_desc">Gira com o celular, mesmo com a rotação automática desativada</string>
+    <string name="video_turn_phone">Conforme a configuração do celular</string>
+    <string name="video_turn_phone_desc">Gira só quando a rotação automática do Android está ativada</string>
+    <string name="video_turn_note_93">Vídeo em tela cheia: vídeos verticais ficam em retrato em vez de fechar, e você pode escolher como a tela gira (Configurações).</string>
+    <string name="blank_page_note_94">Ao voltar ao aplicativo depois de um tempo, uma página que ficava vazia, de uma só cor, agora é redesenhada sozinha.</string>
+</resources>

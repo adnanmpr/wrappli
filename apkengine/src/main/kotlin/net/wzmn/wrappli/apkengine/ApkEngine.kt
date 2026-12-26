@@ -26,6 +26,8 @@ class ShellSpec(
     val linkSchemes: List<String> = emptyList(),
     /** Other https hosts the app opens (the site's other addresses), at most [ApkEngine.HOST_SLOTS]. */
     val extraHosts: List<String> = emptyList(),
+    /** Android's names (MIME types) of the files the app opens, at most [ApkEngine.FILE_SLOTS]. */
+    val fileTypes: List<String> = emptyList(),
     /** Allow plain http at the Android level (`usesCleartextTraffic`); the app limits it further. */
     val cleartext: Boolean = false,
     /** More files for `assets/` (path inside it → bytes): an app made from an HTML file carries the file. */
@@ -59,6 +61,9 @@ object ApkEngine {
     /** Placeholder hosts `wrappli-host-0.invalid`… in the shell's third link intent filter. */
     const val HOST_PLACEHOLDER = "wrappli-host-"
     const val HOST_SLOTS = 8
+    /** Placeholder types `wrappli/file-0`… in the shell's file intent filter. */
+    const val FILE_PLACEHOLDER = "wrappli/file-"
+    const val FILE_SLOTS = 64
     const val CONFIG_ENTRY = "assets/wrapp.json"
     private const val MANIFEST_ENTRY = "AndroidManifest.xml"
     private const val TABLE_ENTRY = "resources.arsc"
@@ -160,6 +165,7 @@ object ApkEngine {
         val hosts = mutableListOf<ResXmlAttribute>()
         val schemeSlots = mutableListOf<ResXmlAttribute>()
         val hostSlots = mutableListOf<ResXmlAttribute>()
+        val fileSlots = mutableListOf<ResXmlAttribute>()
         for (element in manifest.recursiveElements().asSequence()) {
             for (attr in element.attributes.asSequence()) {
                 if (attr.valueType != ValueType.STRING) continue
@@ -168,6 +174,7 @@ object ApkEngine {
                 if (v == TEMPLATE_HOST) hosts += attr
                 if (v.startsWith(SCHEME_PLACEHOLDER)) schemeSlots += attr
                 if (v.startsWith(HOST_PLACEHOLDER)) hostSlots += attr
+                if (v.startsWith(FILE_PLACEHOLDER)) fileSlots += attr
             }
         }
         for (attr in toRename) {
@@ -182,6 +189,9 @@ object ApkEngine {
         // Places left over take the site's own host: Android's "Open by default" lists every host.
         val extra = spec.extraHosts.map { it.lowercase() }.distinct().take(HOST_SLOTS)
         hostSlots.forEachIndexed { i, attr -> attr.setValueAsString(extra.getOrElse(i) { spec.linkHost.lowercase() }) }
+        // Places left over keep a type no file has.
+        check(fileSlots.size == FILE_SLOTS) { "template has ${fileSlots.size} file places, expected $FILE_SLOTS" }
+        spec.fileTypes.map { it.lowercase() }.distinct().take(FILE_SLOTS).forEachIndexed { i, type -> fileSlots[i].setValueAsString(type) }
         if (spec.cleartext) {
             val attr = manifest.applicationElement.searchAttributeByResourceId(USES_CLEARTEXT_TRAFFIC)
                 ?: error("template has no usesCleartextTraffic")

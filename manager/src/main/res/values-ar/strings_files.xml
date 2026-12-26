@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">فتح الروابط خارج التطبيق</string>
+    <string name="links_out_none_desc">تُفتح الروابط داخل التطبيق. إذا كان تطبيق آخر على الهاتف مناسبًا للرابط، فستُسأل أولًا.</string>
+    <string name="links_out_domains">النطاقات الأخرى</string>
+    <string name="links_out_domains_desc">تُفتح روابط النطاقات الأخرى في التطبيق المناسب لها أو في المتصفح. تبقى النطاقات الفرعية لهذا الموقع وتسجيل الدخول عبر موقع آخر داخل التطبيق.</string>
+    <string name="links_out_all">النطاقات الأخرى والنطاقات الفرعية</string>
+    <string name="links_out_all_desc">تُفتح أيضًا روابط النطاقات الفرعية الأخرى لهذا الموقع خارج التطبيق. تبقى فيه عناوين التطبيق نفسه فقط.</string>
+    <string name="links_exceptions">الاستثناءات</string>
+    <string name="links_exceptions_desc">عناوين تُفتح دائمًا داخل التطبيق أو دائمًا خارجه.</string>
+    <string name="links_exception_in">داخل التطبيق</string>
+    <string name="links_exception_out">خارج التطبيق</string>
+    <string name="links_exception_add">إضافة استثناء</string>
+    <string name="links_exception_edit">تعديل الاستثناء</string>
+    <string name="links_note_95">يمكن أيضًا فتح روابط النطاقات الفرعية الأخرى للموقع خارج التطبيق، ويمكن تحديد استثناءات حسب العنوان (الإعدادات ← التعامل مع الروابط).</string>
+    <string name="files_title">التعامل مع الملفات</string>
+    <string name="files_switch">فتح الملفات المتوافقة</string>
+    <string name="files_switch_desc">يظهر التطبيق في \"فتح باستخدام\" في Android لأنواع الملفات التي تختارها. لا يتغير الملف الأصلي: ما تحفظه يُحفظ في التنزيلات.</string>
+    <string name="files_more">%1$s والمزيد</string>
+    <string name="files_note_96">التعامل مع الملفات: يمكن لتطبيقات المواقع التي تدعم ذلك (مثل Photopea) أن تظهر في \"فتح باستخدام\" في Android (الإعدادات ← التعامل مع الملفات). متوقف حتى تشغّله.</string>
+    <string name="links_out_none">متوقف</string>
+</resources>

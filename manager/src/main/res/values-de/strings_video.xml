@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Drehung bei Vollbildvideos</string>
+    <string name="video_turn_video">Nach dem Video</string>
+    <string name="video_turn_video_desc">Breite Videos im Querformat, hohe bleiben im Hochformat</string>
+    <string name="video_turn_tilt">Nach der Haltung des Telefons</string>
+    <string name="video_turn_tilt_desc">Dreht sich mit dem Telefon, auch wenn die automatische Drehung aus ist</string>
+    <string name="video_turn_phone">Nach der Einstellung des Telefons</string>
+    <string name="video_turn_phone_desc">Dreht sich nur, wenn die automatische Drehung von Android an ist</string>
+    <string name="video_turn_note_93">Vollbildvideos: Hohe Videos bleiben im Hochformat, statt sich zu schließen, und du kannst wählen, wie sich der Bildschirm dreht (Einstellungen).</string>
+    <string name="blank_page_note_94">Bleibt eine Seite nach der Rückkehr in die App leer und einfarbig, wird sie jetzt von selbst neu gezeichnet.</string>
+</resources>

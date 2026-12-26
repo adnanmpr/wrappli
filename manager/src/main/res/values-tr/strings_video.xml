@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Tam ekran videoda ekran dönüşü</string>
+    <string name="video_turn_video">Videoya göre</string>
+    <string name="video_turn_video_desc">Geniş videolar yatay döner, uzun videolar dikey kalır</string>
+    <string name="video_turn_tilt">Telefonu tutuşuna göre</string>
+    <string name="video_turn_tilt_desc">Otomatik döndürme kapalıyken de telefonla birlikte döner</string>
+    <string name="video_turn_phone">Telefonun ayarına göre</string>
+    <string name="video_turn_phone_desc">Yalnızca Android’in otomatik döndürmesi açıkken döner</string>
+    <string name="video_turn_note_93">Tam ekran video: dikey videolar kapanmak yerine dikey kalır ve ekranın nasıl döneceğini seçebilirsiniz (Ayarlar).</string>
+    <string name="blank_page_note_94">Bir süre sonra uygulamaya dönüldüğünde boş ve tek renk kalan sayfa artık kendiliğinden yeniden çiziliyor.</string>
+</resources>

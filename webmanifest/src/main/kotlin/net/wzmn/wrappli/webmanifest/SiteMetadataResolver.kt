@@ -24,6 +24,7 @@ object SiteMetadataResolver {
             hasManifest = manifest != null,
             linkHandlers = manifest?.protocolHandlers.orEmpty(),
             scopeHosts = manifest?.scopeExtensions.orEmpty(),
+            fileHandlers = manifest?.fileHandlers.orEmpty(),
         )
     }
 

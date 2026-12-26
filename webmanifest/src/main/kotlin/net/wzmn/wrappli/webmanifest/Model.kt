@@ -115,6 +115,8 @@ data class WebManifest(
     val protocolHandlers: List<LinkHandler> = emptyList(),
     /** Other hosts the site says are part of its app (`scope_extensions`, [HostPatterns]). */
     val scopeExtensions: List<String> = emptyList(),
+    /** Kinds of files the site opens (`file_handlers`). */
+    val fileHandlers: List<FileHandler> = emptyList(),
 )
 
 /** The final answer for one site: everything needed to build its app. */
@@ -133,11 +135,14 @@ data class SiteMetadata(
     val linkHandlers: List<LinkHandler> = emptyList(),
     /** Other hosts the site says are part of its app (manifest `scope_extensions`, [HostPatterns]). */
     val scopeHosts: List<String> = emptyList(),
+    /** Kinds of files the site opens (manifest `file_handlers`); null from an app that does not report them. */
+    val fileHandlers: List<FileHandler>? = null,
 ) {
     fun toJson(): Map<String, Any?> = mapOf(
         "label" to label, "startUrl" to startUrl, "scope" to scope, "display" to display,
         "themeColor" to themeColor?.let(CssColor::toHex), "backgroundColor" to backgroundColor?.let(CssColor::toHex),
         "hasManifest" to hasManifest, "scopeHosts" to scopeHosts,
+        "fileHandlers" to fileHandlers?.let(FileHandler::toJson),
         // Every picture the site names (addresses only), for "Icons from the site".
         "icons" to icons.take(24).map { mapOf("url" to it.url, "size" to it.size, "maskable" to it.maskable, "source" to it.source.name) },
     )
@@ -159,6 +164,7 @@ data class SiteMetadata(
             },
             hasManifest = m["hasManifest"] == true,
             scopeHosts = (m["scopeHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(HostPatterns::normalize).distinct().take(HostPatterns.MAX),
+            fileHandlers = m["fileHandlers"]?.let(FileHandler::fromJson),
         )
     }
 }

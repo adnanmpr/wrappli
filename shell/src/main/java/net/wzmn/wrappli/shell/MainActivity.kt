@@ -83,6 +83,7 @@ open class MainActivity : Activity(), PageFeatures {
     private lateinit var updates: AppUpdates
     private lateinit var link: ManagerLink
     private lateinit var otherApps: OtherApps
+    private lateinit var files: FileLaunch
     private var header: HeaderBar? = null
     /** The floating menu button, shown while the header bar is hidden. */
     private var tab: MenuTab? = null
@@ -107,7 +108,7 @@ open class MainActivity : Activity(), PageFeatures {
     private var headerOut = false
     /** What the page plays now (audible), for the "now playing" card and the floating window. */
     private var media: MediaWatch.State? = null
-    private val mediaWatch = MediaWatch({ at, inPage -> if (floats && (inPage || fullscreen.isOn)) floating?.show(at) }) { s -> onMedia(s) }
+    private val mediaWatch = MediaWatch({ at, inPage -> if (floats && (inPage || fullscreen.isOn)) floating?.show(at) }, { w, h -> fullscreen.onSize(w, h) }) { s -> onMedia(s) }
     private val downloads by lazy { Downloads(this) }
     private val sitePermissions by lazy { SitePermissions(this, config) }
     private val problems by lazy { ConnectionProblems(this, config, ::openExternally, ::openManager) }
@@ -124,10 +125,11 @@ open class MainActivity : Activity(), PageFeatures {
     private var readerInPopup = false
     private lateinit var find: FindInPage
     private lateinit var cameraStrip: CameraStrip
+    private var blankPage: BlankPage? = null
     private val findOpen: Boolean get() = ::find.isInitialized && find.isOpen
     /** The page waiting for files the user is picking (`<input type=file>`). */
     private var fileCallback: android.webkit.ValueCallback<Array<Uri>>? = null
-    private val fullscreen: Fullscreen by lazy { Fullscreen(this, { config.fullScreen }, { config.keepNavigationBar }, { config.backgroundPlay }) {
+    private val fullscreen: Fullscreen by lazy { Fullscreen(this, { config.fullScreen }, { config.keepNavigationBar }, { config.backgroundPlay }, { config.videoTurn }) {
         updateBackCallback(); updatePip(); updateMenuTab()
         fullscreen.shown?.let { floating?.watch(it) }
         // Full screen began or ended inside the floating window: it shows the other view from now on.
@@ -157,6 +159,7 @@ open class MainActivity : Activity(), PageFeatures {
             ?.removeDynamicShortcuts(listOf(ACTION_COPY, ACTION_SHARE, ACTION_BROWSER))
         link = ManagerLink(applicationContext, config)
         otherApps = OtherApps(this, link)
+        files = FileLaunch(this, config)
         // Before the first page: the user scripts added in Wrappli (fetched only when they changed).
         UserScriptRunner.sync(applicationContext, config, link)
         Extensions.sync(applicationContext, config, link)
@@ -316,6 +319,8 @@ open class MainActivity : Activity(), PageFeatures {
         // The strip kept clear of the camera: black, the app's color or the page's.
         cameraStrip = CameraStrip(this, root, config, barColor ?: MenuTab.DEFAULT_COLOR).also { it.start() }
         setContentView(root)
+        // Only on a return: while the app opens, the cover is over the page.
+        blankPage = BlankPage(this, root, web) { !started || fullscreen.isOn || popups.isOpen || errors.isShown || isInPictureInPictureMode || AppLock.isCovered(this) }
         floating = FloatingVideo(this, root, { mediaWatch.playingView?.takeIf { it === popups.webView } ?: web }) { fullscreen.shown }
         useCutout()
         // Always, also when not full screen: after full screen was turned off in Wrappli the screen
@@ -350,7 +355,7 @@ open class MainActivity : Activity(), PageFeatures {
             sslError = { v, h, e, host -> problems.onSslError(v, h, e, host) },
             pullToRefresh = { pullAction() == ShellConfig.PULL_REFRESH },
             onNavigated = { v, url -> noteKind(v); if (findOpen) find.onNavigated(v, url) },
-            otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel, toBrowser = config.otherSitesBrowser) },
+            otherApp = { u, from, stay, left, cancel -> !staysHere(u) && !isOwnSignIn(u) && otherApps.handle(u, from, stay, left, cancel, toBrowser = config.otherSitesBrowser || linkLeaves(u) == true, ownDomain = linkLeaves(u) == true) },
             showMenu = { anchor ->
                 // The same menu as the main page, without the switches that change the main screen (header bar, address, pull…).
                 PageMenuPopup(this).show(anchor, PageMenu.rows(menuLead()), isOn = { false }, alignEnd = true, top = topItems(), enabled = ::menuEnabled, overAnchor = true, quick = ::quickShare) { onPageMenu(it.label) }
@@ -402,6 +407,8 @@ open class MainActivity : Activity(), PageFeatures {
         if (AfterUpdate.restore(web, intent, again = savedInstanceState != null)) {
             // The page from before the update, with its history, and the windows that were over it.
             if (savedInstanceState == null) for ((i, u) in AfterUpdate.windows()) startActivity(Intent(this, WindowActivity::class.java).putExtra(EXTRA_WINDOW_URL, u).putExtra(AfterUpdate.EXTRA_INDEX, i))
+        } else if (savedInstanceState == null && files.takes(intent)) {
+            files.open(intent) { web.loadUrl(it.toString()) }
         } else if (savedInstanceState == null && handleShare(intent)) {
             // Loaded by handleShare.
         } else if (savedInstanceState != null && KeptPage.restore(web, savedInstanceState)) {
@@ -425,6 +432,7 @@ open class MainActivity : Activity(), PageFeatures {
             intent.getStringExtra(Extensions.EXTRA_EXTENSION)?.let { Extensions.openSettings(this, it) }
             return
         }
+        if (files.takes(intent)) { popups.close(); files.open(intent) { openIncoming(it) }; return }
         if (handleShare(intent)) return
         if (intent.action == WebPush.ACTION_NOTIFICATION_CLICK) {
             val target = notificationClick(intent)
@@ -1038,6 +1046,7 @@ open class MainActivity : Activity(), PageFeatures {
         offline.attach(w)
         WorkerMessages.install(w)
         DisplayMode.install(w, config)
+        files.install(w)
         AdBlocker.install(w)
         UserScriptRunner.install(w)
         Extensions.install(w)
@@ -1150,7 +1159,7 @@ open class MainActivity : Activity(), PageFeatures {
                     if (isOwnSignIn(url)) return signInElsewhere(url, request.hasGesture())
                     // A tapped link to another site that an app on the phone opens: ask (OtherApps).
                     if (!request.hasGesture() || staysHere(url)) return false
-                    return otherApps.handle(url, pageHost, stay = { view.loadUrl(url.toString()) }, toBrowser = config.otherSitesBrowser)
+                    return otherApps.handle(url, pageHost, stay = { view.loadUrl(url.toString()) }, toBrowser = config.otherSitesBrowser || linkLeaves(url) == true, ownDomain = linkLeaves(url) == true)
                 }
                 // Cleartext is not allowed; try the same page over https.
                 // Plain http: as is where the app allows unencrypted connections; otherwise its
@@ -1159,7 +1168,7 @@ open class MainActivity : Activity(), PageFeatures {
                     if (problems.httpAllowed(url)) return false
                     // A listed site, or one an app opens, is asked about by its secure address.
                     val safe = url.buildUpon().scheme("https").build()
-                    if (request.hasGesture() && !staysHere(safe) && otherApps.handle(safe, pageHost, stay = { upgradedFrom = url; view.loadUrl(safe.toString()) }, toBrowser = config.otherSitesBrowser)) return true
+                    if (request.hasGesture() && !staysHere(safe) && otherApps.handle(safe, pageHost, stay = { upgradedFrom = url; view.loadUrl(safe.toString()) }, toBrowser = config.otherSitesBrowser || linkLeaves(safe) == true, ownDomain = linkLeaves(safe) == true)) return true
                     upgradedFrom = url
                     // Not from inside this callback: WebView crashes (native CHECK) when a new
                     // load starts while it is still deciding about this one (an http link on a home dashboard).
@@ -1240,8 +1249,24 @@ open class MainActivity : Activity(), PageFeatures {
         return appHosts.isOwn(host) || config.startUrl.host?.let { OtherApps.sameSite(host, it) } == true
     }
 
+    /**
+     * What the app's own "Link handling" says of a tapped link to [url]: true, out of the app; false,
+     * in it; null, nothing in particular. The app's own address always stays; then the user's
+     * exceptions; then, when chosen so, the other addresses of the site's own domain leave as well,
+     * except for a sign-in there, which must come back with its cookies.
+     */
+    private fun linkLeaves(url: Uri): Boolean? {
+        val host = url.host ?: return false
+        val own = config.startUrl.host ?: return null
+        if (OtherApps.sameHost(host, own)) return false
+        net.wzmn.wrappli.webmanifest.LinkException.outside(config.linkExceptions, host)?.let { return it }
+        if (appHosts.isOwn(host)) return false
+        if (!config.otherSitesBrowser || !config.otherSubdomains || !OtherApps.sameSite(host, own)) return null
+        return SignIn.returnAddress(url) == null
+    }
+
     /** A link that is not another app's or browser's to open: this site's, unless the user listed its address in Wrappli. */
-    private fun staysHere(url: Uri): Boolean = leavesForOwn(url) && (appHosts.isOwn(url.host ?: return true) || !otherApps.isListed(url, config.startUrl.host))
+    private fun staysHere(url: Uri): Boolean = linkLeaves(url)?.not() ?: (leavesForOwn(url) && (appHosts.isOwn(url.host ?: return true) || !otherApps.isListed(url, config.startUrl.host)))
 
     // ---- signing in with another site's account, through its own app (SignIn) ----
 
@@ -1523,10 +1548,13 @@ open class MainActivity : Activity(), PageFeatures {
 
     /** Between onStart and onStop. */
     private var started = false
+    /** Stopped at least once: the next start is a return. */
+    private var left = false
 
     override fun onStart() {
         super.onStart()
         started = true
+        if (left) blankPage?.onStart()
         if (cardPlay) playFromCard(false)
         // The phone's screen is on again with the floating window open: it starts again but does not resume.
         if (isInPictureInPictureMode) web.onResume()
@@ -1552,6 +1580,8 @@ open class MainActivity : Activity(), PageFeatures {
 
     override fun onStop() {
         started = false
+        left = true
+        blankPage?.stop()
         Passkeys.onLeft(this)
         Passwords.onLeft(this)
         // The floating window was closed, or the app left without background play: stop playing.
@@ -1712,6 +1742,7 @@ open class MainActivity : Activity(), PageFeatures {
         AdBlocker.changed = null
         if (::errors.isInitialized) errors.hide()
         offline.close()
+        if (::files.isInitialized) files.close()
         if (WebPush.openWindow == ::openFromServiceWorker) WebPush.openWindow = null
         if (MediaService.isOf(this)) MediaService.stop(this)
         if (isFinishing) KeptPage.closed(web)

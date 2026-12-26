@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Посилання на інші сайти</string>
-    <string name="links_other_sites_browser">Відкривати в браузері</string>
-    <string name="links_other_sites_browser_desc">Натиснуте посилання на інший сайт відкривається в браузері, а не в застосунку, якщо його не відкриває інший застосунок на телефоні. Вхід через інший сайт залишається в застосунку.</string>
     <string name="incognito_title">Інкогніто</string>
     <string name="incognito_desc">Ніщо з того, що зберігає сайт, не залишається після візиту: входи, файли cookie, збережені дані й кеш видаляються під час закриття застосунку.</string>
     <string name="incognito_on_title">Увімкнути інкогніто?</string>

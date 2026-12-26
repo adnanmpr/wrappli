@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">指向其他网站的链接</string>
-    <string name="links_other_sites_browser">在浏览器中打开</string>
-    <string name="links_other_sites_browser_desc">点按的其他网站链接会在浏览器中打开，而不是在应用内，除非手机上的其他应用会打开它。通过其他网站登录仍留在应用内。</string>
     <string name="incognito_title">无痕模式</string>
     <string name="incognito_desc">网站保存的任何内容都不会在访问后保留：关闭应用时会删除登录信息、Cookie、已保存的数据和缓存。</string>
     <string name="incognito_on_title">开启无痕模式？</string>

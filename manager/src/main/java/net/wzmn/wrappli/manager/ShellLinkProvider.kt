@@ -275,6 +275,11 @@ class ShellLinkProvider : ContentProvider() {
             record = record.copy(siteHosts = meta.scopeHosts)
             AppStore.save(ctx, record)
         }
+        // The kinds of files it opens: for the choice in its settings; the ones chosen are part of the next build.
+        meta.fileHandlers?.takeIf { meta.hasManifest && it != record.siteFiles }?.let {
+            record = record.copy(siteFiles = it)
+            AppStore.save(ctx, record)
+        }
         // Every picture it saw, for "Icons from the site" (signed in, it may see others than Wrappli).
         AppStore.saveIconRefs(ctx, caller, meta.icons)
         // Only a picture shaped like an icon: a site with no icon but its share picture would offer that banner.

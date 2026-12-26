@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">סיבוב המסך בווידאו במסך מלא</string>
+    <string name="video_turn_video">לפי הסרטון</string>
+    <string name="video_turn_video_desc">סרטון רחב מסתובב לרוחב, סרטון לאורך נשאר לאורך</string>
+    <string name="video_turn_tilt">לפי אחיזת הטלפון</string>
+    <string name="video_turn_tilt_desc">המסך מסתובב עם הטלפון, גם כשהסיבוב האוטומטי כבוי</string>
+    <string name="video_turn_phone">לפי הגדרת הטלפון</string>
+    <string name="video_turn_phone_desc">המסך מסתובב רק כשהסיבוב האוטומטי של Android דלוק</string>
+    <string name="video_turn_note_93">וידאו במסך מלא: סרטונים לאורך נשארים לאורך במקום להיסגר, ואפשר לבחור איך המסך מסתובב (הגדרות ← וידאו וצליל).</string>
+    <string name="blank_page_note_94">בחזרה לאפליקציה אחרי זמן מה, דף שנשאר ריק ובצבע אחד מצויר עכשיו מחדש מעצמו.</string>
+</resources>

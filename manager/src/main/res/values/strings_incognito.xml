@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Links to other sites</string>
-    <string name="links_other_sites_browser">Open in the browser</string>
-    <string name="links_other_sites_browser_desc">A tapped link to another site opens in your browser instead of in the app, unless another app on the phone opens it. Signing in through another site stays in the app.</string>
     <string name="incognito_title">Incognito</string>
     <string name="incognito_desc">Nothing the site keeps outlives a visit: sign-ins, cookies, saved data and the cache are deleted when the app is closed.</string>
     <string name="incognito_on_title">Turn on incognito?</string>

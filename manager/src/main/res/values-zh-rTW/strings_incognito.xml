@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">連往其他網站的連結</string>
-    <string name="links_other_sites_browser">在瀏覽器中開啟</string>
-    <string name="links_other_sites_browser_desc">輕觸的其他網站連結會在瀏覽器中開啟，而不是在應用程式內，除非手機上的其他應用程式會開啟它。透過其他網站登入仍留在應用程式內。</string>
     <string name="incognito_title">無痕模式</string>
     <string name="incognito_desc">網站保存的任何內容都不會在造訪後留下：關閉應用程式時會刪除登入資訊、Cookie、已儲存的資料和快取。</string>
     <string name="incognito_on_title">要開啟無痕模式嗎？</string>

@@ -140,6 +140,16 @@ object Secrets {
         } catch (e: Exception) { tripOver(); end(false, e.toString()) }
     }
 
+    /**
+     * No other app's window over [v], in [w], while a password is offered or shown: nobody taps through one unknowingly.
+     * Android 12 and later take such windows away. Refusing covered touches instead (before) made the buttons do nothing,
+     * without a word, for whoever has a floating window or a screen dimmer.
+     */
+    fun noOverlays(w: android.view.Window?, v: android.view.View, on: Boolean) {
+        if (Build.VERSION.SDK_INT >= 31) runCatching { w?.setHideOverlayWindows(on) }.onFailure { Log.w(TAG, "overlays: $it") }
+        else v.filterTouchesWhenObscured = on
+    }
+
     /** A new one; [chip]: in the phone's security chip, else in its ordinary secure hardware. Only while there is no vault. */
     private fun hardwareKey(once: Boolean, chip: Boolean): SecretKey {
         val spec = KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)

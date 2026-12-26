@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Ouvrir les liens hors de l’appli</string>
+    <string name="links_out_none_desc">Les liens s’ouvrent dans l’appli. Si une autre appli du téléphone convient à un lien, la question vous est d’abord posée.</string>
+    <string name="links_out_domains">Autres domaines</string>
+    <string name="links_out_domains_desc">Les liens vers d’autres domaines s’ouvrent dans l’appli qui leur convient ou dans le navigateur. Les sous-domaines de ce site et la connexion via un autre site restent dans l’appli.</string>
+    <string name="links_out_all">Autres domaines et sous-domaines</string>
+    <string name="links_out_all_desc">Les liens vers les autres sous-domaines de ce site s’ouvrent aussi hors de l’appli. Seules les adresses de l’appli y restent.</string>
+    <string name="links_exceptions">Exceptions</string>
+    <string name="links_exceptions_desc">Adresses qui s’ouvrent toujours dans l’appli, ou toujours en dehors.</string>
+    <string name="links_exception_in">Dans l’appli</string>
+    <string name="links_exception_out">Hors de l’appli</string>
+    <string name="links_exception_add">Ajouter une exception</string>
+    <string name="links_exception_edit">Modifier l’exception</string>
+    <string name="links_note_95">Les liens vers d’autres sous-domaines du site peuvent aussi s’ouvrir hors de l’appli, avec des exceptions par adresse (Paramètres → Gestion des liens).</string>
+    <string name="files_title">Gestion des fichiers</string>
+    <string name="files_switch">Ouvrir les fichiers compatibles</string>
+    <string name="files_switch_desc">L’appli apparaît dans « Ouvrir avec » d’Android pour les types de fichiers choisis. Le fichier d’origine n’est pas modifié : ce que vous enregistrez va dans Téléchargements.</string>
+    <string name="files_more">%1$s et d’autres</string>
+    <string name="files_note_96">Gestion des fichiers : les applis des sites qui le permettent (comme Photopea) peuvent apparaître dans « Ouvrir avec » d’Android (Paramètres → Gestion des fichiers). Désactivé tant que vous ne l’activez pas.</string>
+    <string name="links_out_none">Désactivé</string>
+</resources>

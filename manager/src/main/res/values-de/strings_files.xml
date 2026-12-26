@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Links außerhalb der App öffnen</string>
+    <string name="links_out_none_desc">Links werden in der App geöffnet. Passt eine andere App auf dem Smartphone zu einem Link, wirst du zuerst gefragt.</string>
+    <string name="links_out_domains">Andere Domains</string>
+    <string name="links_out_domains_desc">Links zu anderen Domains werden in der passenden App oder im Browser geöffnet. Subdomains dieser Website und die Anmeldung über eine andere Website bleiben in der App.</string>
+    <string name="links_out_all">Andere Domains und Subdomains</string>
+    <string name="links_out_all_desc">Auch Links zu anderen Subdomains dieser Website werden außerhalb der App geöffnet. Nur die eigenen Adressen der App bleiben in ihr.</string>
+    <string name="links_exceptions">Ausnahmen</string>
+    <string name="links_exceptions_desc">Adressen, die immer in der App oder immer außerhalb geöffnet werden.</string>
+    <string name="links_exception_in">In der App</string>
+    <string name="links_exception_out">Außerhalb der App</string>
+    <string name="links_exception_add">Ausnahme hinzufügen</string>
+    <string name="links_exception_edit">Ausnahme ändern</string>
+    <string name="links_note_95">Auch Links zu anderen Subdomains der Website können außerhalb der App geöffnet werden, und Ausnahmen lassen sich je Adresse festlegen (Einstellungen → Umgang mit Links).</string>
+    <string name="files_title">Umgang mit Dateien</string>
+    <string name="files_switch">Unterstützte Dateien öffnen</string>
+    <string name="files_switch_desc">Die App erscheint bei Android unter „Öffnen mit“ für die gewählten Dateitypen. Die Originaldatei bleibt unverändert: Gespeichertes landet unter Downloads.</string>
+    <string name="files_more">%1$s und mehr</string>
+    <string name="files_note_96">Umgang mit Dateien: Apps von Websites, die das unterstützen (z. B. Photopea), können bei Android unter „Öffnen mit“ erscheinen (Einstellungen → Umgang mit Dateien). Aus, bis du es einschaltest.</string>
+    <string name="links_out_none">Aus</string>
+</resources>

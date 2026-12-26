@@ -16,5 +16,6 @@
     <string name="passwords_auto">Automatisch invullen bij laden van pagina</string>
     <string name="passwords_auto_desc">Als er één account voor de site is opgeslagen, opent de vraag om vingerafdruk, gezicht of schermvergrendeling vanzelf bij het inlogformulier.</string>
     <string name="passwords_note_91">Wachtwoorden: de app kan de vraag om je vingerafdruk vanzelf openen bij een inlogformulier, als er één account voor de site is opgeslagen (Instellingen → Wachtwoorden en toegangssleutels).</string>
+    <string name="passwords_note_92">Wachtwoorden: de knoppen werken ook als een andere app iets over het scherm toont (een zwevende bubbel, een schermdimmer).</string>
     <string name="secrets_def_note">Elke app bewaart zijn eigen wachtwoorden en toegangssleutels, los van de andere apps. Open de instellingen van die app om ze te bekijken, te bewerken of te exporteren.</string>
 </resources>

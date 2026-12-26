@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">全画面動画での画面の回転</string>
+    <string name="video_turn_video">動画に合わせる</string>
+    <string name="video_turn_video_desc">横長の動画は横向き、縦長の動画は縦向きのまま</string>
+    <string name="video_turn_tilt">端末の持ち方に合わせる</string>
+    <string name="video_turn_tilt_desc">自動回転がオフでも端末に合わせて回転</string>
+    <string name="video_turn_phone">端末の設定に合わせる</string>
+    <string name="video_turn_phone_desc">Android の自動回転がオンのときだけ回転</string>
+    <string name="video_turn_note_93">全画面動画: 縦長の動画が閉じずに縦向きのまま表示されます。画面の回転方法も選べます（設定）。</string>
+    <string name="blank_page_note_94">しばらくしてアプリに戻ったときに単色の空白のままだったページが、自動的に再描画されるようになりました。</string>
+</resources>

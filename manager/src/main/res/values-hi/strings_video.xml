@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">फ़ुल-स्क्रीन वीडियो में स्क्रीन घुमाना</string>
+    <string name="video_turn_video">वीडियो के अनुसार</string>
+    <string name="video_turn_video_desc">चौड़े वीडियो आड़े हो जाते हैं, लंबे वीडियो खड़े रहते हैं</string>
+    <string name="video_turn_tilt">फ़ोन पकड़ने के अनुसार</string>
+    <string name="video_turn_tilt_desc">फ़ोन के साथ घूमती है, ऑटो-रोटेट बंद होने पर भी</string>
+    <string name="video_turn_phone">फ़ोन की सेटिंग के अनुसार</string>
+    <string name="video_turn_phone_desc">तभी घूमती है जब Android का ऑटो-रोटेट चालू हो</string>
+    <string name="video_turn_note_93">फ़ुल-स्क्रीन वीडियो: लंबे वीडियो बंद होने के बजाय खड़े रहते हैं, और आप चुन सकते हैं कि स्क्रीन कैसे घूमे (सेटिंग)।</string>
+    <string name="blank_page_note_94">कुछ देर बाद ऐप में लौटने पर जो पेज खाली, एक ही रंग का रह जाता था, वह अब अपने आप फिर से दिखता है।</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_not_opened">%1$s לא פותחת קבצים מהסוג הזה</string>
+</resources>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">他のサイトへのリンク</string>
-    <string name="links_other_sites_browser">ブラウザで開く</string>
-    <string name="links_other_sites_browser_desc">タップした他のサイトへのリンクは、スマートフォンの別のアプリが開く場合を除き、アプリではなくブラウザで開きます。他のサイト経由のログインはアプリ内のままです。</string>
     <string name="incognito_title">シークレット モード</string>
     <string name="incognito_desc">サイトが保存したものは訪問後に残りません。アプリを閉じるとログイン、Cookie、保存データ、キャッシュが削除されます。</string>
     <string name="incognito_on_title">シークレット モードをオンにしますか？</string>

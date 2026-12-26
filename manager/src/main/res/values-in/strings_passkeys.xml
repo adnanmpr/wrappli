@@ -16,5 +16,6 @@
     <string name="passwords_auto">Isi otomatis saat halaman dimuat</string>
     <string name="passwords_auto_desc">Jika satu akun tersimpan untuk situs, permintaan sidik jari, wajah, atau kunci layar terbuka sendiri di formulir masuk.</string>
     <string name="passwords_note_91">Sandi: aplikasi dapat membuka sendiri permintaan sidik jari saat formulir masuk muncul, jika satu akun tersimpan untuk situs itu (Setelan → Sandi dan kunci sandi).</string>
+    <string name="passwords_note_92">Sandi: tombol juga berfungsi saat aplikasi lain menampilkan sesuatu di atas layar (balon mengambang, peredup layar).</string>
     <string name="secrets_def_note">Setiap aplikasi menyimpan sandi dan kunci sandinya sendiri, terpisah dari aplikasi lain. Untuk melihat, mengedit, atau mengekspornya, buka setelan aplikasi tersebut.</string>
 </resources>

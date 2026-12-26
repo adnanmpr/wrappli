@@ -16,5 +16,6 @@
     <string name="passwords_auto">ページ読み込み時に自動入力</string>
     <string name="passwords_auto_desc">サイトのアカウントが1件だけ保存されている場合、ログインフォームで指紋・顔・画面ロックの確認が自動で開きます。</string>
     <string name="passwords_note_91">パスワード: サイトのアカウントが1件だけ保存されている場合、ログインフォームで指紋の確認を自動で開けます（設定 → パスワードとパスキー）。</string>
+    <string name="passwords_note_92">パスワード: 他のアプリが画面の上に何かを表示しているとき（フローティングバブル、画面を暗くするアプリ）もボタンが使えます。</string>
     <string name="secrets_def_note">パスワードとパスキーはアプリごとに別々に保存されます。表示、編集、エクスポートするには、そのアプリの設定を開いてください。</string>
 </resources>

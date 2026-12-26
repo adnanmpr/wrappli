@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Tautan ke situs lain</string>
-    <string name="links_other_sites_browser">Buka di browser</string>
-    <string name="links_other_sites_browser_desc">Tautan ke situs lain yang diketuk terbuka di browser, bukan di aplikasi, kecuali aplikasi lain di ponsel membukanya. Masuk melalui situs lain tetap di aplikasi.</string>
     <string name="incognito_title">Penyamaran</string>
     <string name="incognito_desc">Tidak ada yang disimpan situs yang bertahan setelah kunjungan: info masuk, cookie, data tersimpan, dan cache dihapus saat aplikasi ditutup.</string>
     <string name="incognito_on_title">Aktifkan penyamaran?</string>

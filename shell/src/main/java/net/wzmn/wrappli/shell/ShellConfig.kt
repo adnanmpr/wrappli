@@ -42,6 +42,8 @@ data class ShellConfig(
     val backgroundPlay: Boolean = false,
     /** A full-screen video goes on in a floating window (picture-in-picture) when the app is left. */
     val pictureInPicture: Boolean = true,
+    /** How the screen turns for a video in full screen: [Fullscreen.BY_VIDEO], [Fullscreen.BY_TILT] or [Fullscreen.BY_PHONE]. */
+    val videoTurn: String = Fullscreen.BY_VIDEO,
     /** The app covers the whole screen: Android's bars hidden, the floating menu button instead of the header bar. */
     val fullScreen: Boolean = false,
     /** In full screen, keep Android's navigation bar (only the status bar is hidden). */
@@ -72,6 +74,8 @@ data class ShellConfig(
     val userHosts: List<String> = emptyList(),
     /** Addresses the site names in its manifest: the app's own once each confirms it ([AppHosts]). */
     val siteHosts: List<String> = emptyList(),
+    /** The kinds of files this build opens: those the site takes and the user chose. */
+    val fileHandlers: List<net.wzmn.wrappli.webmanifest.FileHandler> = emptyList(),
     /** App links learned from those hosts' pages, each back to its web address ([OtherAddresses]). */
     val linkPatterns: List<net.wzmn.wrappli.webmanifest.LinkPattern> = emptyList(),
     /**
@@ -92,6 +96,10 @@ data class ShellConfig(
     val clearOnOpen: Boolean = false,
     /** Tapped links to other sites open in the browser when no other app takes them. */
     val otherSitesBrowser: Boolean = false,
+    /** With [otherSitesBrowser]: other addresses of this site's own domain count as other sites too. */
+    val otherSubdomains: Boolean = false,
+    /** Addresses whose links always open outside the app, or always in it. */
+    val linkExceptions: List<net.wzmn.wrappli.webmanifest.LinkException> = emptyList(),
     /** Nothing the sites keep outlives a run of the app (Incognito). */
     val incognito: Boolean = false,
     /** [Offline]: without a connection, what was loaded before. */
@@ -161,9 +169,9 @@ data class ShellConfig(
         val LIVE_KEYS = setOf(
             "startUrl", "scope", "themeColor", "backgroundColor", "needsMetadata", "menuStyle", "desktop",
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
-            "backgroundPlay", "pictureInPicture", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
+            "backgroundPlay", "pictureInPicture", "videoTurn", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "incognito", "passkeys", "passwords", "passwordsAuto",
+            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "otherSubdomains", "linkExceptions", "incognito", "passkeys", "passwords", "passwordsAuto",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -234,12 +242,14 @@ data class ShellConfig(
                 darkenSites = json["darkenSites"] == true,
                 backgroundPlay = json["backgroundPlay"] == true,
                 pictureInPicture = json["pictureInPicture"] != false,
+                videoTurn = (json["videoTurn"] as? String)?.takeIf { it == Fullscreen.BY_TILT || it == Fullscreen.BY_PHONE } ?: Fullscreen.BY_VIDEO,
                 blockedPermissions = (json["blockedPermissions"] as? List<*>).orEmpty().filterIsInstance<String>().toSet(),
                 userAgentMode = json["userAgentMode"] as? String ?: net.wzmn.wrappli.webmanifest.UserAgents.MODE_CHROME,
                 userAgentCustom = (json["userAgentCustom"] as? String)?.takeIf { it.isNotBlank() && it.length < 1024 && it.none { c -> c < ' ' } },
                 linkHandlers = LinkHandler.fromJson(json["linkHandlers"]),
                 extraHosts = (json["extraHosts"] as? List<*>).orEmpty().filterIsInstance<String>().map { it.lowercase() },
                 userHosts = (json["userHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(net.wzmn.wrappli.webmanifest.HostPatterns::normalize),
+                fileHandlers = net.wzmn.wrappli.webmanifest.FileHandler.fromJson(json["fileHandlers"]),
                 siteHosts = (json["siteHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(net.wzmn.wrappli.webmanifest.HostPatterns::normalize),
                 linkPatterns = net.wzmn.wrappli.webmanifest.LinkPattern.fromJson(json["linkPatterns"]),
                 headerShown = json["headerShown"] as? Boolean,
@@ -263,6 +273,8 @@ data class ShellConfig(
                 tvLinks = json["tvLinks"] != false,
                 clearOnOpen = json["clearOnOpen"] == true,
                 otherSitesBrowser = json["otherSitesBrowser"] == true,
+                otherSubdomains = json["otherSubdomains"] == true,
+                linkExceptions = net.wzmn.wrappli.webmanifest.LinkException.fromJson(json["linkExceptions"]),
                 incognito = json["incognito"] == true,
                 offlineCopy = json["offlineCopy"] == true || json["offlineOnly"] == true,
                 offlineOnly = json["offlineOnly"] == true,

@@ -43,6 +43,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Slider
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.DropdownMenu
@@ -1286,6 +1287,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
             // Without its own color the app shows the background color there; show what the user sees.
             ColorField(stringResource(R.string.main_app_color), d.themeHex.ifEmpty { d.backgroundColor?.let(CssColor::toHex).orEmpty() }, { d.themeHex = it }, siteColors, logoColors = logo)
             if (d.iconPng != null) IconRow(d.preview) { iconScreen = true }
+            if (d.siteFiles.isNotEmpty()) SwitchRow(stringResource(R.string.files_switch), fileKinds(d.siteFiles), d.openFiles.isNotEmpty()) { d.openFiles = if (it) d.siteFiles.map { h -> h.key } else emptyList() }
             // Everything else, folded away so a new app is not a wall of settings: the same groups
             // as the app's settings, as starting values.
             Row(
@@ -1324,7 +1326,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
 internal enum class SettingsPage(@StringRes val titleRes: Int) {
     MAIN(R.string.main_settings), DETAILS(R.string.main_page_details), BEHAVIOR(R.string.main_page_behavior), SCREEN(R.string.page_screen), LOOK(R.string.main_appearance),
     MEDIA(R.string.main_page_media), NOTIFICATIONS(R.string.main_notifications), PRIVACY(R.string.main_page_privacy), ADVANCED(R.string.main_page_advanced), ICON(R.string.main_icon), OPEN_LINKS(R.string.main_page_link_handling),
-    USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title), PASSWORDS(R.string.secrets_title),
+    USER_SCRIPTS(R.string.us_title), EXTENSIONS(R.string.ext_title), PASSWORDS(R.string.secrets_title), OPEN_FILES(R.string.files_title),
     ;
 
     val title: String @Composable get() = stringResource(titleRes)
@@ -1360,6 +1362,7 @@ private val FINDABLE = listOf(
     Findable(R.string.main_force_zoom, R.string.main_force_zoom_desc, SettingsPage.LOOK),
     Findable(R.string.main_bg_play, R.string.main_bg_play_desc, SettingsPage.MEDIA),
     Findable(R.string.main_floating_video, R.string.main_floating_video_desc, SettingsPage.MEDIA),
+    Findable(R.string.video_turn, R.string.video_turn_video_desc, SettingsPage.MEDIA),
     Findable(R.string.main_notifications, null, SettingsPage.NOTIFICATIONS),
     Findable(R.string.notif_clear, R.string.notif_clear_desc, SettingsPage.NOTIFICATIONS),
     Findable(R.string.main_site_permissions, R.string.main_site_permissions_help, SettingsPage.PRIVACY),
@@ -1370,7 +1373,9 @@ private val FINDABLE = listOf(
     Findable(R.string.incognito_title, R.string.incognito_desc, SettingsPage.PRIVACY),
     Findable(R.string.passkeys_title, R.string.passkeys_desc, SettingsPage.PASSWORDS),
     Findable(R.string.passwords_switch, R.string.passwords_desc, SettingsPage.PASSWORDS),
-    Findable(R.string.links_other_sites_browser, R.string.links_other_sites_browser_desc, SettingsPage.OPEN_LINKS),
+    Findable(R.string.links_out_title, R.string.links_out_domains_desc, SettingsPage.OPEN_LINKS),
+    Findable(R.string.links_exceptions, R.string.links_exceptions_desc, SettingsPage.OPEN_LINKS),
+    Findable(R.string.files_switch, R.string.files_switch_desc, SettingsPage.OPEN_FILES),
     Findable(R.string.main_http_title, null, SettingsPage.PRIVACY),
     Findable(R.string.main_trusted_certificates, null, SettingsPage.PRIVACY),
     Findable(R.string.main_desktop_site, null, SettingsPage.ADVANCED),
@@ -1498,6 +1503,13 @@ private fun menuLabel(k: MenuKind) = stringResource(when (k) {
 })
 
 @Composable
+private fun videoTurnLabel(v: String) = stringResource(when (v) {
+    VideoTurn.TILT -> R.string.video_turn_tilt
+    VideoTurn.PHONE -> R.string.video_turn_phone
+    else -> R.string.video_turn_video
+})
+
+@Composable
 private fun barsLabel(k: BarsKind) = stringResource(when (k) {
     BarsKind.SHOWN -> R.string.bars_shown
     BarsKind.STATUS -> R.string.bars_status
@@ -1510,14 +1522,14 @@ private fun <T> RadioRows(title: String, items: List<T>, selected: T, label: @Co
     ok: (T) -> Boolean = { true }, under: @Composable (T) -> Unit = {}, pick: (T) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(horizontal = ROW_INSET).padding(top = 12.dp, bottom = 4.dp))
+            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
         Column(Modifier.selectableGroup()) {
             for (k in items) {
                 val enabled = ok(k)
                 Row(
                     Modifier.fillMaxWidth().wideRow().heightIn(min = 56.dp)
                         .selectable(selected = selected == k, enabled = enabled, role = androidx.compose.ui.semantics.Role.RadioButton) { pick(k) }
-                        .padding(horizontal = ROW_INSET),
+                        .padding(horizontal = ROW_INSET, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(selected = selected == k, onClick = null, enabled = enabled)
@@ -1609,11 +1621,12 @@ private fun contents(vararg parts: String) = parts.joinToString(" · ")
 private fun summary(page: SettingsPage, s: AppSettingsState): String = when (page) {
     SettingsPage.DETAILS -> stringResource(R.string.main_summary_details)
     SettingsPage.OPEN_LINKS -> openingLinksSummary(s)
+    SettingsPage.OPEN_FILES -> filesSummary(s)
     // What is inside: a few things that stand for the page, not all of it.
     SettingsPage.BEHAVIOR -> contents(stringResource(if (Tv.isTv(LocalContext.current)) R.string.tv_links else R.string.main_pull_gesture), stringResource(R.string.reader_view), stringResource(R.string.refresh_auto))
     SettingsPage.SCREEN -> contents(menuLabel(menuOf(s)), stringResource(R.string.bars_title) + ": " + barsLabel(barsOf(s)))
     SettingsPage.LOOK -> contents(stringResource(R.string.main_app_color), stringResource(R.string.main_theme), stringResource(R.string.lang_title))
-    SettingsPage.MEDIA -> contents(stringResource(R.string.main_bg_play), stringResource(R.string.main_floating_video))
+    SettingsPage.MEDIA -> contents(stringResource(R.string.main_bg_play), stringResource(R.string.main_floating_video), stringResource(R.string.video_turn))
     SettingsPage.PRIVACY -> contents(stringResource(R.string.main_site_permissions), stringResource(R.string.main_ads), stringResource(R.string.lock_section))
     SettingsPage.PASSWORDS -> contents(
         stringResource(R.string.passwords_switch) + ": " + stringResource(if (s.passwords) R.string.def_on else R.string.def_off),
@@ -1705,6 +1718,15 @@ private fun SettingsGroup(
             }
             Gated(g, "pictureInPicture", stringResource(R.string.main_floating_video)) {
                 SwitchRow(stringResource(R.string.main_floating_video), stringResource(R.string.main_floating_video_desc), s.pictureInPicture) { s.pictureInPicture = it; changed("pictureInPicture") }
+            }
+            // A television does not turn.
+            if (!Tv.isTv(LocalContext.current)) Gated(g, "videoTurn", stringResource(R.string.video_turn)) {
+                RadioRows(stringResource(R.string.video_turn), VideoTurn.ALL, s.videoTurn, { videoTurnLabel(it) },
+                    detail = { stringResource(when (it) {
+                        VideoTurn.TILT -> R.string.video_turn_tilt_desc
+                        VideoTurn.PHONE -> R.string.video_turn_phone_desc
+                        else -> R.string.video_turn_video_desc
+                    }) }) { s.videoTurn = it; changed("videoTurn") }
             }
         }
         SettingsPage.NOTIFICATIONS -> {
@@ -1827,6 +1849,7 @@ private fun SettingsGroup(
             OtherSitesRow(s, g, changed)
             OpeningLinks(s, host, states = null, patterns = emptyList()) { changed("linkHandlers") }
         }
+        SettingsPage.OPEN_FILES -> OpenFiles(s)
         else -> {}
     }
 }
@@ -2063,24 +2086,16 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 if (fresh.extraHosts != e.extraHosts) e.extraHosts = fresh.extraHosts
                 if (fresh.siteHosts != e.siteHosts) e.siteHosts = fresh.siteHosts
                 // Android opens some address differently from the user's choice here: only Android
-                // can change that, so say so first, with the way there.
+                // can change that, so the addresses begin with it, and the way there.
                 val shown = listOfNotNull(android.net.Uri.parse(e.startUrl).host) + fresh.filterHosts
                 val differs = choices >= 0 && installed && states != null && shown.any { LinkChoices.mismatch(ctx, fresh, states, it) != null }
-                if (differs) {
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(stringResource(R.string.links_mismatch), color = MaterialTheme.colorScheme.onErrorContainer)
-                            Button(modifier = Modifier.fillMaxWidth(), onClick = { c.openLinkSettings(r.packageName) }) { Text(stringResource(R.string.links_open_android)) }
-                        }
-                    }
-                }
                 val choice = if (installed && states != null) LinkChoiceUi(
                     wants = { h -> choices >= 0 && LinkChoices.wants(ctx, fresh, h) },
                     mismatch = { h -> if (choices >= 0) LinkChoices.mismatch(ctx, fresh, states, h) else null },
                     set = { h, v -> LinkChoices.set(ctx, r.packageName, h, v); choices++ },
                 ) else null
                 OtherSitesRow(e, gate, changed)
-                OpeningLinks(e, android.net.Uri.parse(e.startUrl).host, states, fresh.registeredPatterns, choice) {}
+                OpeningLinks(e, android.net.Uri.parse(e.startUrl).host, states, fresh.registeredPatterns, choice, toAndroid = if (differs) ({ c.openLinkSettings(r.packageName) }) else null) {}
                 if (installed) {
                     if (!differs) OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.openLinkSettings(r.packageName) }) { Text(stringResource(R.string.main_turn_on_off_android)) }
                     val unbuilt = !dirty && fresh.hostsUnbuilt
@@ -2089,6 +2104,24 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                     }
                 }
             }
+        }
+        SettingsPage.OPEN_FILES -> {
+            // Android reads the kinds from the app itself: saved with "Save", which installs it again.
+            val dirty = live && e.openFiles.toSet() != r.openFiles.toSet()
+            var confirmLeave by remember { mutableStateOf(false) }
+            if (confirmLeave) AlertDialog(
+                onDismissRequest = { confirmLeave = false },
+                title = { Text(stringResource(R.string.main_discard_changes_title)) },
+                confirmButton = { TextButton(onClick = { confirmLeave = false; e.openFiles = r.openFiles; page = SettingsPage.MAIN }) { Text(stringResource(R.string.main_discard)) } },
+                dismissButton = { TextButton(onClick = { confirmLeave = false }) { Text(stringResource(R.string.main_keep_editing)) } },
+            )
+            SettingsFrame(
+                SettingsPage.OPEN_FILES.title, onBack = { if (dirty) confirmLeave = true else page = SettingsPage.MAIN },
+                note = if (dirty) stringResource(R.string.main_saving_installs_again) else null,
+                bottom = if (live) ({
+                    Button(enabled = !c.locked(e.record.packageName) && dirty, modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = { c.saveEdit() }) { Text(stringResource(R.string.main_save)) }
+                }) else null,
+            ) { OpenFiles(e) }
         }
         SettingsPage.USER_SCRIPTS -> UserScriptsPage(
             c.userScripts, r.packageName, r.label, gate.supported("userScripts", null), gate.onUpdate,
@@ -2186,7 +2219,9 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         }
                     }
                     // A copy not made yet has no scripts of its own.
-                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.PASSWORDS, SettingsPage.OPEN_LINKS, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
+                    val pages = listOf(SettingsPage.DETAILS, SettingsPage.BEHAVIOR, SettingsPage.SCREEN, SettingsPage.LOOK, SettingsPage.MEDIA, SettingsPage.NOTIFICATIONS, SettingsPage.PRIVACY, SettingsPage.PASSWORDS, SettingsPage.OPEN_LINKS, SettingsPage.OPEN_FILES, SettingsPage.EXTENSIONS, SettingsPage.USER_SCRIPTS, SettingsPage.ADVANCED)
+                        // Only for a site that opens files.
+                        .filter { it != SettingsPage.OPEN_FILES || e.siteFiles.isNotEmpty() }
                         .filter { live || (it != SettingsPage.USER_SCRIPTS && it != SettingsPage.EXTENSIONS) }
                     OutlinedTextField(
                         value = search, onValueChange = { search = it }, singleLine = true,
@@ -2809,13 +2844,21 @@ private class LinkChoiceUi(
 @Composable
 private fun OpeningLinks(
     s: AppSettingsState, host: String?, states: Map<String, LinkApproval.State>?,
-    patterns: List<net.wzmn.wrappli.webmanifest.LinkPattern>, choice: LinkChoiceUi? = null, onChange: () -> Unit,
+    patterns: List<net.wzmn.wrappli.webmanifest.LinkPattern>, choice: LinkChoiceUi? = null,
+    /** Not null: Android opens some address otherwise than chosen here; leads to its page. */
+    toAndroid: (() -> Unit)? = null, onChange: () -> Unit,
 ) {
     SectionLabel(stringResource(R.string.main_addresses_title))
     Text(
         stringResource(R.string.main_addresses_help),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    if (toAndroid != null) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.links_mismatch), color = MaterialTheme.colorScheme.onErrorContainer)
+            Button(modifier = Modifier.fillMaxWidth(), onClick = toAndroid) { Text(stringResource(R.string.links_open_android)) }
+        }
+    }
     for (h in listOfNotNull(host)) AddressRow(h, null, states, choice)
     for (h in s.siteHosts.filter { it !in s.userHosts }) AddressRow(h, stringResource(R.string.hosts_from_site), states, choice)
     for (h in s.extraHosts.filter { it !in s.userHosts && it !in s.siteHosts }) AddressRow(h, stringResource(R.string.hosts_found), states, choice)
@@ -2823,13 +2866,127 @@ private fun OpeningLinks(
     LinkTypes(s.linkHandlers, host, patterns) { s.linkHandlers = it; onChange() }
 }
 
-/** Tapped links to other sites: inside the app (as always) or in the browser. */
+/** Which tapped links leave the app: [AppRecord.otherSitesBrowser] and [AppRecord.otherSubdomains] as one choice. */
+private enum class LinksOut { NONE, DOMAINS, ALL }
+
+private fun linksOutOf(s: AppSettingsState) = when {
+    !s.otherSitesBrowser -> LinksOut.NONE
+    s.otherSubdomains -> LinksOut.ALL
+    else -> LinksOut.DOMAINS
+}
+
+@Composable
+private fun linksOutLabel(v: LinksOut) = stringResource(when (v) { LinksOut.NONE -> R.string.links_out_none; LinksOut.DOMAINS -> R.string.links_out_domains; LinksOut.ALL -> R.string.links_out_all })
+
+/** Tapped links to other addresses: inside the app (as always) or outside it, and the addresses that go by their own rule. */
 @Composable
 private fun OtherSitesRow(s: AppSettingsState, g: Gate, changed: (String) -> Unit) {
-    SectionLabel(stringResource(R.string.links_other_sites_title))
-    Gated(g, "otherSitesBrowser", stringResource(R.string.links_other_sites_browser)) {
-        SwitchRow(stringResource(R.string.links_other_sites_browser), stringResource(R.string.links_other_sites_browser_desc), s.otherSitesBrowser) {
-            s.otherSitesBrowser = it; changed("otherSitesBrowser")
+    Gated(g, "otherSitesBrowser", stringResource(R.string.links_out_title)) {
+        RadioRows(stringResource(R.string.links_out_title), LinksOut.entries, linksOutOf(s), { linksOutLabel(it) },
+            detail = { stringResource(when (it) { LinksOut.NONE -> R.string.links_out_none_desc; LinksOut.DOMAINS -> R.string.links_out_domains_desc; LinksOut.ALL -> R.string.links_out_all_desc }) },
+            ok = { it != LinksOut.ALL || g.supported("otherSubdomains", null) },
+        ) { k ->
+            val subdomains = k == LinksOut.ALL
+            val out = k != LinksOut.NONE
+            if (s.otherSubdomains != subdomains) { s.otherSubdomains = subdomains; changed("otherSubdomains") }
+            if (s.otherSitesBrowser != out) { s.otherSitesBrowser = out; changed("otherSitesBrowser") }
+        }
+        Gated(g, "linkExceptions", stringResource(R.string.links_exceptions)) {
+            LinkExceptions(s.linkExceptions) { s.linkExceptions = it; changed("linkExceptions") }
+        }
+    }
+}
+
+/** The addresses that always open in the app, or always outside it; a tap changes one. */
+@Composable
+private fun LinkExceptions(list: List<net.wzmn.wrappli.webmanifest.LinkException>, onChange: (List<net.wzmn.wrappli.webmanifest.LinkException>) -> Unit) {
+    // null: closed; an empty pattern: a new one.
+    var editing by remember { mutableStateOf<net.wzmn.wrappli.webmanifest.LinkException?>(null) }
+    SectionLabel(stringResource(R.string.links_exceptions))
+    Text(stringResource(R.string.links_exceptions_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    for (x in list) Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).clickable { editing = x }.padding(vertical = 8.dp).padding(end = 8.dp)) {
+            Text("\u2066${x.pattern}\u2069", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(if (x.outside) R.string.links_exception_out else R.string.links_exception_in), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        IconButton(onClick = { onChange(list - x) }) { Icon(UiIcons.Delete, contentDescription = stringResource(R.string.hosts_remove, x.pattern)) }
+    }
+    if (list.size < net.wzmn.wrappli.webmanifest.LinkException.MAX) {
+        OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { editing = net.wzmn.wrappli.webmanifest.LinkException("", true) }) {
+            Icon(UiIcons.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.links_exception_add))
+        }
+    }
+    editing?.let { was ->
+        var text by remember(was) { mutableStateOf(was.pattern) }
+        var outside by remember(was) { mutableStateOf(was.outside) }
+        val h = net.wzmn.wrappli.webmanifest.HostPatterns.normalize(text)
+        val ok = h != null && list.none { it != was && it.pattern == h }
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text(stringResource(if (was.pattern.isEmpty()) R.string.links_exception_add else R.string.links_exception_edit)) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        text, { text = it }, singleLine = true, modifier = Modifier.fillMaxWidth().remoteLeavesField(), keyboardOptions = remoteKeyboard(KeyboardOptions(keyboardType = KeyboardType.Uri)),
+                        label = { Text(stringResource(R.string.hosts_address)) },
+                        supportingText = { Text(stringResource(R.string.hosts_help)) },
+                        isError = text.isNotBlank() && !ok,
+                    )
+                    Column(Modifier.selectableGroup()) {
+                        for (v in listOf(true, false)) Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected = outside == v, role = androidx.compose.ui.semantics.Role.RadioButton) { outside = v },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = outside == v, onClick = null)
+                            Text(stringResource(if (v) R.string.links_exception_out else R.string.links_exception_in), Modifier.padding(start = 16.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = ok, onClick = {
+                    val x = net.wzmn.wrappli.webmanifest.LinkException(h!!, outside)
+                    onChange(if (was.pattern.isEmpty()) list + x else list.map { if (it == was) x else it })
+                    editing = null
+                }) { Text(stringResource(if (was.pattern.isEmpty()) R.string.main_add else R.string.main_save)) }
+            },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text(stringResource(R.string.main_cancel)) } },
+        )
+    }
+}
+
+/** "PSD", "JPEG, JPG": a kind of file as people know it. */
+private fun fileLabel(h: net.wzmn.wrappli.webmanifest.FileHandler) = if (h.exts.isEmpty()) h.mime else h.exts.joinToString(", ") { it.uppercase(java.util.Locale.ROOT) }
+
+/** A few of the kinds, and that there are more. */
+@Composable
+private fun fileKinds(list: List<net.wzmn.wrappli.webmanifest.FileHandler>): String {
+    val few = list.take(4).joinToString(", ") { it.exts.firstOrNull()?.uppercase(java.util.Locale.ROOT) ?: it.mime }
+    return if (list.size > 4) stringResource(R.string.files_more, few) else few
+}
+
+@Composable
+private fun filesSummary(s: AppSettingsState): String {
+    val on = s.siteFiles.filter { it.key in s.openFiles }
+    return if (on.isEmpty()) stringResource(R.string.def_off) else fileKinds(on)
+}
+
+/** One switch for all the kinds of files the site opens, then a box for each. Off until the user turns it on. */
+@Composable
+private fun OpenFiles(s: AppSettingsState) {
+    val on = s.siteFiles.any { it.key in s.openFiles }
+    SwitchRow(stringResource(R.string.files_switch), stringResource(R.string.files_switch_desc), on) { s.openFiles = if (it) s.siteFiles.map { h -> h.key } else emptyList() }
+    if (on) for (h in s.siteFiles) {
+        val chosen = h.key in s.openFiles
+        Row(
+            Modifier.fillMaxWidth().wideRow().toggleable(chosen, role = androidx.compose.ui.semantics.Role.Checkbox) { s.openFiles = if (it) s.openFiles + h.key else s.openFiles - h.key }
+                .padding(horizontal = ROW_INSET).heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Checkbox(checked = chosen, onCheckedChange = null)
+            Text("\u2066${fileLabel(h)}\u2069", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -3523,9 +3680,10 @@ private fun defaultsLineName(line: String, extNames: Map<String, String>): Strin
         "darkenSites" -> R.string.main_darken_sites
         "backgroundPlay" -> R.string.main_bg_play
         "pictureInPicture" -> R.string.main_floating_video
+        "videoTurn" -> R.string.video_turn
         "blockedPermissions" -> R.string.main_site_permissions
         "clearOnOpen" -> R.string.notif_clear
-        "otherSitesBrowser" -> R.string.links_other_sites_browser
+        "otherSitesBrowser" -> R.string.links_out_title
         "incognito" -> R.string.incognito_title
         "passkeys" -> R.string.passkeys_title
         "passwords" -> R.string.passwords_switch
@@ -3565,8 +3723,9 @@ private fun defaultsLineValue(line: String, s: AppSettingsState, ext: Set<String
         "darkenSites" -> onOff(s.darkenSites)
         "backgroundPlay" -> onOff(s.backgroundPlay)
         "pictureInPicture" -> onOff(s.pictureInPicture)
+        "videoTurn" -> videoTurnLabel(s.videoTurn)
         "clearOnOpen" -> onOff(s.clearOnOpen)
-        "otherSitesBrowser" -> onOff(s.otherSitesBrowser)
+        "otherSitesBrowser" -> linksOutLabel(linksOutOf(s))
         "incognito" -> onOff(s.incognito)
         "passkeys" -> onOff(s.passkeys)
         "passwords" -> onOff(s.passwords)

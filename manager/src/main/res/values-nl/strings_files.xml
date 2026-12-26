@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Links buiten de app openen</string>
+    <string name="links_out_none_desc">Links worden in de app geopend. Past een andere app op de telefoon bij een link, dan wordt het eerst gevraagd.</string>
+    <string name="links_out_domains">Andere domeinen</string>
+    <string name="links_out_domains_desc">Links naar andere domeinen worden geopend in de app die erbij past, of in de browser. Subdomeinen van deze site en inloggen via een andere site blijven in de app.</string>
+    <string name="links_out_all">Andere domeinen en subdomeinen</string>
+    <string name="links_out_all_desc">Ook links naar andere subdomeinen van deze site worden buiten de app geopend. Alleen de eigen adressen van de app blijven erin.</string>
+    <string name="links_exceptions">Uitzonderingen</string>
+    <string name="links_exceptions_desc">Adressen die altijd in de app of altijd erbuiten worden geopend.</string>
+    <string name="links_exception_in">In de app</string>
+    <string name="links_exception_out">Buiten de app</string>
+    <string name="links_exception_add">Uitzondering toevoegen</string>
+    <string name="links_exception_edit">Uitzondering wijzigen</string>
+    <string name="links_note_95">Ook links naar andere subdomeinen van de site kunnen buiten de app worden geopend, en je kunt uitzonderingen per adres instellen (Instellingen → Linkafhandeling).</string>
+    <string name="files_title">Bestandsafhandeling</string>
+    <string name="files_switch">Ondersteunde bestanden openen</string>
+    <string name="files_switch_desc">De app verschijnt in \'Openen met\' van Android voor de bestandstypen die je kiest. Het originele bestand verandert niet: wat je opslaat, komt in Downloads.</string>
+    <string name="files_more">%1$s en meer</string>
+    <string name="files_note_96">Bestandsafhandeling: apps van sites die dit ondersteunen (zoals Photopea) kunnen in \'Openen met\' van Android verschijnen (Instellingen → Bestandsafhandeling). Uit totdat je het aanzet.</string>
+    <string name="links_out_none">Uit</string>
+</resources>

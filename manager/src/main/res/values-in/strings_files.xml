@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Buka tautan di luar aplikasi</string>
+    <string name="links_out_none_desc">Tautan dibuka di aplikasi. Jika aplikasi lain di ponsel cocok untuk suatu tautan, Anda ditanya dulu.</string>
+    <string name="links_out_domains">Domain lain</string>
+    <string name="links_out_domains_desc">Tautan ke domain lain dibuka di aplikasi yang cocok atau di browser. Subdomain situs ini dan login melalui situs lain tetap di aplikasi.</string>
+    <string name="links_out_all">Domain lain dan subdomain</string>
+    <string name="links_out_all_desc">Tautan ke subdomain lain dari situs ini juga dibuka di luar aplikasi. Hanya alamat aplikasi sendiri yang tetap di dalamnya.</string>
+    <string name="links_exceptions">Pengecualian</string>
+    <string name="links_exceptions_desc">Alamat yang selalu dibuka di aplikasi, atau selalu di luarnya.</string>
+    <string name="links_exception_in">Di aplikasi</string>
+    <string name="links_exception_out">Di luar aplikasi</string>
+    <string name="links_exception_add">Tambahkan pengecualian</string>
+    <string name="links_exception_edit">Ubah pengecualian</string>
+    <string name="links_note_95">Tautan ke subdomain lain dari situs juga dapat dibuka di luar aplikasi, dan Anda dapat mengatur pengecualian per alamat (Setelan → Penanganan tautan).</string>
+    <string name="files_title">Penanganan file</string>
+    <string name="files_switch">Buka file yang didukung</string>
+    <string name="files_switch_desc">Aplikasi muncul di \"Buka dengan\" Android untuk jenis file yang Anda pilih. File asli tidak berubah: yang Anda simpan masuk ke Download.</string>
+    <string name="files_more">%1$s dan lainnya</string>
+    <string name="files_note_96">Penanganan file: aplikasi dari situs yang mendukungnya (seperti Photopea) dapat muncul di \"Buka dengan\" Android (Setelan → Penanganan file). Nonaktif sampai Anda mengaktifkannya.</string>
+    <string name="links_out_none">Nonaktif</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Abrir enlaces fuera de la app</string>
+    <string name="links_out_none_desc">Los enlaces se abren en la app. Si otra app del teléfono es adecuada para un enlace, se te pregunta antes.</string>
+    <string name="links_out_domains">Otros dominios</string>
+    <string name="links_out_domains_desc">Los enlaces a otros dominios se abren en la app adecuada o en el navegador. Los subdominios de este sitio y el inicio de sesión con otro sitio se quedan en la app.</string>
+    <string name="links_out_all">Otros dominios y subdominios</string>
+    <string name="links_out_all_desc">Los enlaces a otros subdominios de este sitio también se abren fuera de la app. Solo se quedan en ella sus propias direcciones.</string>
+    <string name="links_exceptions">Excepciones</string>
+    <string name="links_exceptions_desc">Direcciones que se abren siempre en la app o siempre fuera de ella.</string>
+    <string name="links_exception_in">En la app</string>
+    <string name="links_exception_out">Fuera de la app</string>
+    <string name="links_exception_add">Añadir una excepción</string>
+    <string name="links_exception_edit">Cambiar la excepción</string>
+    <string name="links_note_95">Los enlaces a otros subdominios del sitio también pueden abrirse fuera de la app, y puedes definir excepciones por dirección (Ajustes → Gestión de enlaces).</string>
+    <string name="files_title">Gestión de archivos</string>
+    <string name="files_switch">Abrir archivos compatibles</string>
+    <string name="files_switch_desc">La app aparece en «Abrir con» de Android para los tipos de archivo que elijas. El archivo original no cambia: lo que guardes va a Descargas.</string>
+    <string name="files_more">%1$s y más</string>
+    <string name="files_note_96">Gestión de archivos: las apps de sitios que lo admiten (como Photopea) pueden aparecer en «Abrir con» de Android (Ajustes → Gestión de archivos). Desactivado hasta que lo actives.</string>
+    <string name="links_out_none">Desactivado</string>
+</resources>

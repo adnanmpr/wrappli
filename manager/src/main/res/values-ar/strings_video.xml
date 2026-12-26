@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">تدوير الشاشة في الفيديو بملء الشاشة</string>
+    <string name="video_turn_video">حسب الفيديو</string>
+    <string name="video_turn_video_desc">الفيديو العريض يدور أفقيًا، والطويل يبقى عموديًا</string>
+    <string name="video_turn_tilt">حسب إمساك الهاتف</string>
+    <string name="video_turn_tilt_desc">تدور مع الهاتف، حتى عند إيقاف التدوير التلقائي</string>
+    <string name="video_turn_phone">حسب إعداد الهاتف</string>
+    <string name="video_turn_phone_desc">تدور فقط عند تشغيل التدوير التلقائي في Android</string>
+    <string name="video_turn_note_93">الفيديو بملء الشاشة: تبقى مقاطع الفيديو الطويلة عمودية بدلًا من أن تُغلق، ويمكنك اختيار كيفية دوران الشاشة (الإعدادات).</string>
+    <string name="blank_page_note_94">عند العودة إلى التطبيق بعد فترة، تُرسم الآن الصفحة التي بقيت فارغة بلون واحد من جديد تلقائيًا.</string>
+</resources>

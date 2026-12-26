@@ -17,5 +17,6 @@
     <string name="passwords_auto">Autofill on page load</string>
     <string name="passwords_auto_desc">When a sign-in form opens and one account is saved for the site, the app asks for your fingerprint, face or screen lock right away and fills it in.</string>
     <string name="passwords_note_91">Passwords: the app can open the fingerprint question by itself when a sign-in form shows, if one account is saved for the site (Settings → Passwords and passkeys).</string>
+    <string name="passwords_note_92">Passwords: the buttons also work while another app shows something over the screen (a floating bubble, a screen dimmer).</string>
     <string name="secrets_def_note">Each app keeps its own passwords and passkeys, apart from the other apps. To see, edit or export them, open that app\'s settings.</string>
 </resources>

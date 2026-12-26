@@ -16,5 +16,6 @@
     <string name="passwords_auto">Sayfa yüklendiğinde otomatik doldur</string>
     <string name="passwords_auto_desc">Site için tek bir hesap kayıtlıysa, oturum açma formunda parmak izi, yüz veya ekran kilidi isteği kendiliğinden açılır.</string>
     <string name="passwords_note_91">Şifreler: site için tek bir hesap kayıtlıysa, uygulama oturum açma formu göründüğünde parmak izi isteğini kendiliğinden açabilir (Ayarlar → Şifreler ve geçiş anahtarları).</string>
+    <string name="passwords_note_92">Şifreler: düğmeler, başka bir uygulama ekranın üzerinde bir şey gösterirken de çalışır (kayan balon, ekran karartıcı).</string>
     <string name="secrets_def_note">Her uygulama kendi şifrelerini ve geçiş anahtarlarını diğer uygulamalardan ayrı saklar. Bunları görmek, düzenlemek veya dışa aktarmak için o uygulamanın ayarlarını açın.</string>
 </resources>

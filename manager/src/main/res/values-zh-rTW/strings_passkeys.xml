@@ -16,5 +16,6 @@
     <string name="passwords_auto">頁面載入時自動填入</string>
     <string name="passwords_auto_desc">當網站只儲存了一個帳號時，指紋、臉孔或螢幕鎖定驗證會在登入表單處自動開啟。</string>
     <string name="passwords_note_91">密碼：如果網站只儲存了一個帳號，登入表單出現時應用程式可以自動開啟指紋驗證（設定 → 密碼和密碼金鑰）。</string>
+    <string name="passwords_note_92">密碼：當其他應用程式在螢幕上層顯示內容（浮動泡泡、螢幕調暗工具）時，按鈕也能正常使用。</string>
     <string name="secrets_def_note">每個應用程式會分開保存自己的密碼和密碼金鑰，與其他應用程式互不相通。如要查看、編輯或匯出，請開啟該應用程式的設定。</string>
 </resources>

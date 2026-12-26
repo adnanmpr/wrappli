@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Links naar andere sites</string>
-    <string name="links_other_sites_browser">Openen in de browser</string>
-    <string name="links_other_sites_browser_desc">Een aangetikte link naar een andere site opent in je browser in plaats van in de app, tenzij een andere app op de telefoon hem opent. Inloggen via een andere site blijft in de app.</string>
     <string name="incognito_title">Incognito</string>
     <string name="incognito_desc">Niets van wat de site bewaart blijft na het bezoek: aanmeldingen, cookies, opgeslagen gegevens en de cache worden gewist als de app sluit.</string>
     <string name="incognito_on_title">Incognito aanzetten?</string>

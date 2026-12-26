@@ -16,5 +16,6 @@
     <string name="passwords_auto">Preenchimento automático ao carregar a página</string>
     <string name="passwords_auto_desc">Quando há uma só conta salva para o site, o pedido de impressão digital, rosto ou bloqueio de tela abre sozinho no formulário de login.</string>
     <string name="passwords_note_91">Senhas: o app pode abrir sozinho o pedido de impressão digital quando aparece um formulário de login, se houver uma só conta salva para o site (Configurações → Senhas e chaves de acesso).</string>
+    <string name="passwords_note_92">Senhas: os botões também funcionam quando outro app mostra algo sobre a tela (uma bolha flutuante, um redutor de brilho).</string>
     <string name="secrets_def_note">Cada app guarda as próprias senhas e chaves de acesso, separadas dos outros apps. Para ver, editar ou exportar, abra as configurações desse app.</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Apri i link fuori dall\'app</string>
+    <string name="links_out_none_desc">I link si aprono nell\'app. Se un\'altra app del telefono è adatta a un link, ti viene prima chiesto.</string>
+    <string name="links_out_domains">Altri domini</string>
+    <string name="links_out_domains_desc">I link ad altri domini si aprono nell\'app adatta o nel browser. I sottodomini di questo sito e l\'accesso tramite un altro sito restano nell\'app.</string>
+    <string name="links_out_all">Altri domini e sottodomini</string>
+    <string name="links_out_all_desc">Anche i link ad altri sottodomini di questo sito si aprono fuori dall\'app. Vi restano solo gli indirizzi dell\'app stessa.</string>
+    <string name="links_exceptions">Eccezioni</string>
+    <string name="links_exceptions_desc">Indirizzi che si aprono sempre nell\'app o sempre fuori.</string>
+    <string name="links_exception_in">Nell\'app</string>
+    <string name="links_exception_out">Fuori dall\'app</string>
+    <string name="links_exception_add">Aggiungi un\'eccezione</string>
+    <string name="links_exception_edit">Modifica l\'eccezione</string>
+    <string name="links_note_95">Anche i link ad altri sottodomini del sito possono aprirsi fuori dall\'app, e puoi impostare eccezioni per indirizzo (Impostazioni → Gestione dei link).</string>
+    <string name="files_title">Gestione dei file</string>
+    <string name="files_switch">Apri i file supportati</string>
+    <string name="files_switch_desc">L\'app compare in \"Apri con\" di Android per i tipi di file che scegli. Il file originale non cambia: ciò che salvi va in Download.</string>
+    <string name="files_more">%1$s e altri</string>
+    <string name="files_note_96">Gestione dei file: le app dei siti che lo supportano (come Photopea) possono comparire in \"Apri con\" di Android (Impostazioni → Gestione dei file). Disattivato finché non lo attivi.</string>
+    <string name="links_out_none">Disattivo</string>
+</resources>

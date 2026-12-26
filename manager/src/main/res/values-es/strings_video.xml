@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Rotación en vídeo a pantalla completa</string>
+    <string name="video_turn_video">Según el vídeo</string>
+    <string name="video_turn_video_desc">Los vídeos anchos giran a horizontal; los altos siguen en vertical</string>
+    <string name="video_turn_tilt">Según cómo sostienes el teléfono</string>
+    <string name="video_turn_tilt_desc">Gira con el teléfono, también con la rotación automática desactivada</string>
+    <string name="video_turn_phone">Según el ajuste del teléfono</string>
+    <string name="video_turn_phone_desc">Gira solo si la rotación automática de Android está activada</string>
+    <string name="video_turn_note_93">Vídeo a pantalla completa: los vídeos verticales siguen en vertical en lugar de cerrarse, y puedes elegir cómo gira la pantalla (Ajustes).</string>
+    <string name="blank_page_note_94">Al volver a la aplicación después de un rato, una página que quedaba vacía, de un solo color, ahora se vuelve a dibujar sola.</string>
+</resources>

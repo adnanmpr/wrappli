@@ -16,5 +16,6 @@
     <string name="passwords_auto">Autocompletar al cargar la página</string>
     <string name="passwords_auto_desc">Si hay una sola cuenta guardada para el sitio, la solicitud de huella, rostro o bloqueo de pantalla se abre sola en el formulario de inicio de sesión.</string>
     <string name="passwords_note_91">Contraseñas: la app puede abrir sola la solicitud de huella cuando aparece un formulario de inicio de sesión, si hay una sola cuenta guardada para el sitio (Ajustes → Contraseñas y llaves de acceso).</string>
+    <string name="passwords_note_92">Contraseñas: los botones también funcionan cuando otra app muestra algo sobre la pantalla (una burbuja flotante, un atenuador de pantalla).</string>
     <string name="secrets_def_note">Cada app guarda sus propias contraseñas y llaves de acceso, separadas de las demás apps. Para verlas, editarlas o exportarlas, abre los ajustes de esa app.</string>
 </resources>

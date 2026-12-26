@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Abrir links fora do app</string>
+    <string name="links_out_none_desc">Os links abrem no app. Se outro app do celular for adequado para um link, você é consultado antes.</string>
+    <string name="links_out_domains">Outros domínios</string>
+    <string name="links_out_domains_desc">Links para outros domínios abrem no app adequado ou no navegador. Os subdomínios deste site e o login por outro site ficam no app.</string>
+    <string name="links_out_all">Outros domínios e subdomínios</string>
+    <string name="links_out_all_desc">Links para outros subdomínios deste site também abrem fora do app. Só os endereços do próprio app ficam nele.</string>
+    <string name="links_exceptions">Exceções</string>
+    <string name="links_exceptions_desc">Endereços que sempre abrem no app ou sempre fora dele.</string>
+    <string name="links_exception_in">No app</string>
+    <string name="links_exception_out">Fora do app</string>
+    <string name="links_exception_add">Adicionar exceção</string>
+    <string name="links_exception_edit">Alterar a exceção</string>
+    <string name="links_note_95">Links para outros subdomínios do site também podem abrir fora do app, e você pode definir exceções por endereço (Configurações → Tratamento de links).</string>
+    <string name="files_title">Tratamento de arquivos</string>
+    <string name="files_switch">Abrir arquivos compatíveis</string>
+    <string name="files_switch_desc">O app aparece em \"Abrir com\" do Android para os tipos de arquivo que você escolher. O arquivo original não muda: o que você salvar vai para Downloads.</string>
+    <string name="files_more">%1$s e mais</string>
+    <string name="files_note_96">Tratamento de arquivos: apps de sites que oferecem isso (como o Photopea) podem aparecer em \"Abrir com\" do Android (Configurações → Tratamento de arquivos). Desativado até você ativar.</string>
+    <string name="links_out_none">Desativado</string>
+</resources>

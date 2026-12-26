@@ -27,7 +27,7 @@ import net.wzmn.wrappli.webmanifest.Json
  * only claim that something plays: the worst a lying one does is show the card or let the
  * full-screen view float.
  */
-class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, private val onState: (State) -> Unit) {
+class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, private val onFull: (width: Int, height: Int) -> Unit, private val onState: (State) -> Unit) {
     class State(
         val playing: Boolean,
         val video: Boolean,
@@ -76,6 +76,7 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
             WebViewCompat.addWebMessageListener(view, BRIDGE, setOf("*")) { from, message, _, mainFrame, reply ->
                 val m = runCatching { Json.parseObject(message.data ?: "") }.getOrNull() ?: return@addWebMessageListener
                 (m["float"] as? List<*>)?.let { l -> rect(l)?.let { onFloat(it, mainFrame) }; return@addWebMessageListener }
+                (m["full"] as? List<*>)?.let { l -> full(l); return@addWebMessageListener }
                 val playing = m["state"] == "playing"
                 // A pause from a frame other than the one playing changes nothing.
                 if (!playing && playingFrame != null && reply !== playingFrame) return@addWebMessageListener
@@ -101,6 +102,12 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
         // After a pause no frame plays: to the page that played last, which may be the pop-up's, not [view] (play did
         // nothing there, 2026-12-19).
         if (installed && frame != null) runCatching { frame.postMessage(action) } else Companion.control(playingView ?: view, action)
+    }
+
+    /** The size of the video now in full screen (0, 0: not known yet, or nothing there is a video). */
+    private fun full(l: List<*>) {
+        val n = l.map { (it as? Number)?.toInt()?.coerceIn(0, 100_000) ?: return }
+        if (n.size == 2) onFull(n[0], n[1])
     }
 
     private fun rect(l: List<*>?): RectF? {
@@ -135,6 +142,7 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
             override fun onMessage(port: WebMessagePort, message: WebMessage) {
                 val m = runCatching { Json.parseObject(message.data ?: return) }.getOrNull() ?: return
                 (m["float"] as? List<*>)?.let { l -> rect(l)?.let { onFloat(it, true) }; return }
+                (m["full"] as? List<*>)?.let { l -> full(l); return }
                 onState(state(m))
             }
         })
@@ -217,6 +225,37 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
                   }).catch(function(){});
                   return '';
                 };
+                // The video in full screen: the element itself, or the one inside a site's own player. Its size goes to the
+                // app, which turns the screen by it ([Fullscreen]); told again when it is known, or changes.
+                M.full = function(){
+                  var f = document.fullscreenElement; if (!f) return null;
+                  for (var i = 0; i < 5 && f.shadowRoot && f.shadowRoot.fullscreenElement; i++) f = f.shadowRoot.fullscreenElement;
+                  if (f.tagName === 'VIDEO') return f;
+                  if (M.el && M.el.tagName === 'VIDEO' && f.contains(M.el)) return M.el;
+                  var best = null, size = -1;
+                  [].forEach.call(f.querySelectorAll('video'), function(v){ var n = v.clientWidth * v.clientHeight; if (n > size) { best = v; size = n; } });
+                  return best;
+                };
+                M.tellFull = function(){
+                  var f = document.fullscreenElement; if (!f || f.tagName === 'IFRAME' || !M.port) return;
+                  var v = M.full();
+                  M.port.postMessage(JSON.stringify({full: v ? [v.videoWidth, v.videoHeight] : [0, 0]}));
+                };
+                document.addEventListener('fullscreenchange', M.tellFull, true);
+                ['loadedmetadata', 'resize'].forEach(function(t){ document.addEventListener(t, function(e){ if (e.target === M.full()) M.tellFull(); }, true); });
+                // The engine leaves full screen when the phone is turned away from the video's shape ("done watching"):
+                // to landscape under a tall one, upright under a wide one; and enters it when turned to the shape, so
+                // also when the screen turns back right after Back. Turning only turns the picture here; Back leaves.
+                // The engine listens on the window; which of the two events it takes has changed over time.
+                M.leftFull = -1e9;
+                document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement) M.leftFull = performance.now(); }, true);
+                M.turned = function(e){
+                  var v = M.full(), o = window.screen && screen.orientation;
+                  if (v ? o && v.videoWidth !== v.videoHeight && (v.videoWidth > v.videoHeight) !== /^landscape/.test(o.type)
+                    : performance.now() - M.leftFull < 1500) e.stopImmediatePropagation();
+                };
+                window.addEventListener('orientationchange', M.turned, true);
+                if (window.screen && screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', M.turned, true);
                 function audible(el){ return el && !el.muted && el.volume > 0; }
                 M.send = function(state){
                   var el = M.el; if (!M.port || !el) return;

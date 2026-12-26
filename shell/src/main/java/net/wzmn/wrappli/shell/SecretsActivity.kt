@@ -125,8 +125,7 @@ class SecretsActivity : Activity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(colors.back)
-            // No taps through another app's window.
-            filterTouchesWhenObscured = true
+            Secrets.noOverlays(window, this, true)
             addView(bar, LinearLayout.LayoutParams(MATCH_PARENT, dp(64)))
             addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
             setOnApplyWindowInsetsListener { v, insets ->
@@ -477,6 +476,6 @@ class SecretsActivity : Activity() {
     private fun confirm(title: Int, text: String, yes: Int, then: () -> Unit) = confirm(getString(title), text, yes, then)
     private fun confirm(title: String, text: String, yes: Int, then: () -> Unit) {
         AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(yes) { _, _ -> then() }.setNegativeButton(R.string.cancel, null).show()
-            .window?.run { addFlags(WindowManager.LayoutParams.FLAG_SECURE); decorView.filterTouchesWhenObscured = true }
+            .window?.run { addFlags(WindowManager.LayoutParams.FLAG_SECURE); Secrets.noOverlays(this, decorView, true) }
     }
 }

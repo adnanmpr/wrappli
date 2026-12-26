@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Rotation in full-screen video</string>
+    <string name="video_turn_video">By the video</string>
+    <string name="video_turn_video_desc">Wide videos turn to landscape, tall ones stay upright</string>
+    <string name="video_turn_tilt">By how you hold the phone</string>
+    <string name="video_turn_tilt_desc">Turns with the phone, also when auto-rotate is off</string>
+    <string name="video_turn_phone">By the phone\'s setting</string>
+    <string name="video_turn_phone_desc">Turns only when Android\'s auto-rotate is on</string>
+    <string name="video_turn_note_93">Full-screen video: tall videos stay upright instead of closing, and you can choose how the screen rotates (Settings → Video and sound).</string>
+    <string name="blank_page_note_94">Back in the app after a while, a page that stayed empty, in one color, is now drawn again by itself.</string>
+</resources>

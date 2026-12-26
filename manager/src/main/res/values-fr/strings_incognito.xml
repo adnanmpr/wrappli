@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Liens vers d’autres sites</string>
-    <string name="links_other_sites_browser">Ouvrir dans le navigateur</string>
-    <string name="links_other_sites_browser_desc">Un lien touché vers un autre site s’ouvre dans votre navigateur plutôt que dans l’appli, sauf si une autre appli du téléphone l’ouvre. La connexion via un autre site reste dans l’appli.</string>
     <string name="incognito_title">Navigation privée</string>
     <string name="incognito_desc">Rien de ce que garde le site ne survit à la visite : connexions, cookies, données enregistrées et cache sont supprimés à la fermeture de l’appli.</string>
     <string name="incognito_on_title">Activer la navigation privée ?</string>

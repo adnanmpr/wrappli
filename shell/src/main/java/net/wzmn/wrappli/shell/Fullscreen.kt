@@ -14,7 +14,7 @@ import android.widget.FrameLayout
 /**
  * Full-screen video (the site's "full screen" button, `requestFullscreen()`): the WebView hands
  * over a view, shown here over everything, black behind, system bars hidden (a swipe from the
- * edge shows them for a moment), the screen kept on, and turned to landscape. Back leaves it.
+ * edge shows them for a moment), the screen kept on, and turned by [turn]. Back leaves it.
  */
 class Fullscreen(
     private val activity: Activity,
@@ -23,6 +23,8 @@ class Fullscreen(
     /** In the app's full screen, the navigation bar stays (only the status bar is hidden). */
     private val appKeepsNavigation: () -> Boolean = { false },
     private val keepVisible: () -> Boolean = { false },
+    /** [BY_VIDEO]: a wide video in landscape, a tall one upright; [BY_TILT]: with the phone, also while Android's auto-rotate is off; [BY_PHONE]: as everywhere on the phone. */
+    private val turn: () -> String = { BY_VIDEO },
     private val onChange: () -> Unit,
 ) {
     private var view: View? = null
@@ -50,22 +52,51 @@ class Fullscreen(
         holder.addView(v, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         view = holder; callback = cb
         orientationBefore = activity.requestedOrientation
-        // Turn first, then show: the video's view is laid out once, at its final size.
-        // Landscape either way round; the phone's rotation lock still decides which.
-        activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
+        when (turn()) {
+            BY_TILT -> activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR
+            BY_PHONE -> Unit
+            // The page tells the video's size in a moment ([onSize]). Not told: wide, as most are.
+            else -> decor.postDelayed(unknown, NOT_TOLD_MS)
+        }
         activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             activity.window.attributes = activity.window.attributes.apply {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
-        val decor = activity.window.decorView as FrameLayout
         holder.setBackgroundColor(0xff000000.toInt())
         decor.addView(holder, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         setBars(visible = false)
         // Again once it is on screen: hiding before the view is attached does not always hold.
         holder.post { if (view === holder) setBars(visible = false) }
         onChange()
+    }
+
+    /**
+     * The size of the video in full screen; 0: not known yet. A tall video stays upright: turned to landscape it was
+     * small, and the engine left full screen at once (2026-12-25). A square one stays as the phone is.
+     */
+    fun onSize(width: Int, height: Int) {
+        if (view == null || turn() != BY_VIDEO) return
+        if (width <= 0 || height <= 0) return
+        decor.removeCallbacks(unknown)
+        activity.requestedOrientation = when {
+            width > height * 1.05f -> LANDSCAPE
+            height > width * 1.05f -> ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
+            else -> orientationBefore
+        }
+    }
+
+    private val decor get() = activity.window.decorView as FrameLayout
+    private val unknown = Runnable { if (view != null) activity.requestedOrientation = LANDSCAPE }
+
+    companion object {
+        const val BY_VIDEO = "video"
+        const val BY_TILT = "tilt"
+        const val BY_PHONE = "phone"
+        /** Either way round; the phone's rotation lock still decides which. */
+        private const val LANDSCAPE = ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE
+        private const val NOT_TOLD_MS = 700L
     }
 
     /** Leaves full screen, from Back or when the page asks. */
@@ -76,6 +107,7 @@ class Fullscreen(
         (v as ViewGroup).removeAllViews()
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setBars(visible = !appFullScreen(), keepNavigation = appKeepsNavigation())
+        decor.removeCallbacks(unknown)
         activity.requestedOrientation = orientationBefore
         callback?.onCustomViewHidden()
         callback = null

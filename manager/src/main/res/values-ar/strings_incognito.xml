@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">روابط إلى مواقع أخرى</string>
-    <string name="links_other_sites_browser">فتح في المتصفح</string>
-    <string name="links_other_sites_browser_desc">يُفتح الرابط إلى موقع آخر عند النقر عليه في متصفحك بدلًا من التطبيق، ما لم يفتحه تطبيق آخر على الهاتف. يبقى تسجيل الدخول عبر موقع آخر داخل التطبيق.</string>
     <string name="incognito_title">التصفح المتخفي</string>
     <string name="incognito_desc">لا يبقى شيء مما يحفظه الموقع بعد الزيارة: تُحذف جلسات تسجيل الدخول وملفات تعريف الارتباط والبيانات المحفوظة وذاكرة التخزين المؤقت عند إغلاق التطبيق.</string>
     <string name="incognito_on_title">تشغيل التصفح المتخفي؟</string>

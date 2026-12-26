@@ -30,7 +30,6 @@ class SecretsBar(val activity: Activity, val kind: Int, text: String, actions: L
             background = GradientDrawable().apply { setColor(container); cornerRadius = dp(20).toFloat() }
             elevation = dp(8).toFloat()
             isClickable = true
-            filterTouchesWhenObscured = true
             setPaddingRelative(dp(16), dp(8), dp(8), dp(8))
             addView(LinearLayout(activity).apply {
                 gravity = Gravity.CENTER_VERTICAL
@@ -75,11 +74,15 @@ class SecretsBar(val activity: Activity, val kind: Int, text: String, actions: L
         val side = dp(12)
         val width = minOf(root.width - root.paddingLeft - root.paddingRight - 2 * side, dp(480)).takeIf { it > 0 } ?: MATCH_PARENT
         root.addView(view, FrameLayout.LayoutParams(width, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { setMargins(side, side, side, side) })
+        Secrets.noOverlays(activity.window, view, true)
         view.alpha = 0f
         view.animate().alpha(1f).setDuration(150).start()
     }
 
-    fun hide() { (view.parent as? ViewGroup)?.removeView(view) }
+    fun hide() {
+        if (isShown) Secrets.noOverlays(activity.window, view, false)
+        (view.parent as? ViewGroup)?.removeView(view)
+    }
 
     companion object { const val SAVE = 1; const val FILL = 2 }
 }

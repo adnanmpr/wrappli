@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Ссылки на другие сайты</string>
-    <string name="links_other_sites_browser">Открывать в браузере</string>
-    <string name="links_other_sites_browser_desc">Нажатая ссылка на другой сайт открывается в браузере, а не в приложении, если её не открывает другое приложение на телефоне. Вход через другой сайт остаётся в приложении.</string>
     <string name="incognito_title">Инкогнито</string>
     <string name="incognito_desc">Ничего из того, что хранит сайт, не остаётся после визита: входы, файлы cookie, сохранённые данные и кеш удаляются при закрытии приложения.</string>
     <string name="incognito_on_title">Включить инкогнито?</string>

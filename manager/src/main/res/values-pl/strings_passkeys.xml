@@ -16,5 +16,6 @@
     <string name="passwords_auto">Autouzupełnianie po załadowaniu strony</string>
     <string name="passwords_auto_desc">Gdy dla strony zapisano jedno konto, prośba o odcisk palca, twarz lub blokadę ekranu otwiera się sama przy formularzu logowania.</string>
     <string name="passwords_note_91">Hasła: aplikacja może sama otworzyć prośbę o odcisk palca, gdy pojawi się formularz logowania, jeśli dla strony zapisano jedno konto (Ustawienia → Hasła i klucze dostępu).</string>
+    <string name="passwords_note_92">Hasła: przyciski działają też wtedy, gdy inna aplikacja wyświetla coś nad ekranem (pływający dymek, przyciemnianie ekranu).</string>
     <string name="secrets_def_note">Każda aplikacja przechowuje własne hasła i klucze dostępu, oddzielnie od innych aplikacji. Aby je zobaczyć, edytować lub wyeksportować, otwórz ustawienia tej aplikacji.</string>
 </resources>

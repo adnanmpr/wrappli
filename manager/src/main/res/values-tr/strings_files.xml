@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Bağlantıları uygulama dışında aç</string>
+    <string name="links_out_none_desc">Bağlantılar uygulamada açılır. Telefondaki başka bir uygulama bağlantıya uygunsa önce size sorulur.</string>
+    <string name="links_out_domains">Diğer alan adları</string>
+    <string name="links_out_domains_desc">Diğer alan adlarına giden bağlantılar uygun uygulamada veya tarayıcıda açılır. Bu sitenin alt alan adları ve başka bir site üzerinden oturum açma uygulamada kalır.</string>
+    <string name="links_out_all">Diğer alan adları ve alt alan adları</string>
+    <string name="links_out_all_desc">Bu sitenin diğer alt alan adlarına giden bağlantılar da uygulama dışında açılır. Yalnızca uygulamanın kendi adresleri içinde kalır.</string>
+    <string name="links_exceptions">İstisnalar</string>
+    <string name="links_exceptions_desc">Her zaman uygulamada veya her zaman dışında açılan adresler.</string>
+    <string name="links_exception_in">Uygulamada</string>
+    <string name="links_exception_out">Uygulama dışında</string>
+    <string name="links_exception_add">İstisna ekle</string>
+    <string name="links_exception_edit">İstisnayı değiştir</string>
+    <string name="links_note_95">Sitenin diğer alt alan adlarına giden bağlantılar da uygulama dışında açılabilir ve adrese göre istisna belirleyebilirsiniz (Ayarlar → Bağlantı işleme).</string>
+    <string name="files_title">Dosya işleme</string>
+    <string name="files_switch">Desteklenen dosyaları aç</string>
+    <string name="files_switch_desc">Uygulama, seçtiğiniz dosya türleri için Android\'in \"Birlikte aç\" listesinde görünür. Özgün dosya değişmez: kaydettikleriniz İndirilenler\'e gider.</string>
+    <string name="files_more">%1$s ve daha fazlası</string>
+    <string name="files_note_96">Dosya işleme: bunu destekleyen sitelerin (Photopea gibi) uygulamaları Android\'in \"Birlikte aç\" listesinde görünebilir (Ayarlar → Dosya işleme). Siz açana kadar kapalıdır.</string>
+    <string name="links_out_none">Kapalı</string>
+</resources>

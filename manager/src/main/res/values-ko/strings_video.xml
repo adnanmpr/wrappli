@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">전체 화면 동영상의 화면 회전</string>
+    <string name="video_turn_video">동영상에 맞춤</string>
+    <string name="video_turn_video_desc">가로 동영상은 가로로 회전하고 세로 동영상은 세로로 유지</string>
+    <string name="video_turn_tilt">휴대전화 방향에 맞춤</string>
+    <string name="video_turn_tilt_desc">자동 회전이 꺼져 있어도 휴대전화를 따라 회전</string>
+    <string name="video_turn_phone">휴대전화 설정에 맞춤</string>
+    <string name="video_turn_phone_desc">Android 자동 회전이 켜져 있을 때만 회전</string>
+    <string name="video_turn_note_93">전체 화면 동영상: 세로 동영상이 닫히지 않고 세로로 유지되며, 화면 회전 방식을 선택할 수 있습니다(설정).</string>
+    <string name="blank_page_note_94">한참 뒤 앱으로 돌아왔을 때 한 가지 색으로 비어 있던 페이지가 이제 자동으로 다시 그려집니다.</string>
+</resources>

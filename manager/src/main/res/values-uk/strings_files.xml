@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Відкривати посилання поза застосунком</string>
+    <string name="links_out_none_desc">Посилання відкриваються в застосунку. Якщо для посилання підходить інший застосунок на телефоні, спершу з\'явиться запитання.</string>
+    <string name="links_out_domains">Інші домени</string>
+    <string name="links_out_domains_desc">Посилання на інші домени відкриваються у відповідному застосунку або в браузері. Піддомени цього сайту та вхід через інший сайт залишаються в застосунку.</string>
+    <string name="links_out_all">Інші домени та піддомени</string>
+    <string name="links_out_all_desc">Посилання на інші піддомени цього сайту теж відкриваються поза застосунком. У ньому залишаються лише його власні адреси.</string>
+    <string name="links_exceptions">Винятки</string>
+    <string name="links_exceptions_desc">Адреси, які завжди відкриваються в застосунку або завжди поза ним.</string>
+    <string name="links_exception_in">У застосунку</string>
+    <string name="links_exception_out">Поза застосунком</string>
+    <string name="links_exception_add">Додати виняток</string>
+    <string name="links_exception_edit">Змінити виняток</string>
+    <string name="links_note_95">Посилання на інші піддомени сайту теж можуть відкриватися поза застосунком, і можна задати винятки за адресами (Налаштування → Обробка посилань).</string>
+    <string name="files_title">Обробка файлів</string>
+    <string name="files_switch">Відкривати підтримувані файли</string>
+    <string name="files_switch_desc">Застосунок з\'являється в списку «Відкрити за допомогою» Android для вибраних типів файлів. Оригінальний файл не змінюється: збережене потрапляє до Завантажень.</string>
+    <string name="files_more">%1$s та інші</string>
+    <string name="files_note_96">Обробка файлів: застосунки сайтів, які це підтримують (наприклад, Photopea), можуть з\'являтися в списку «Відкрити за допомогою» Android (Налаштування → Обробка файлів). Вимкнено, доки ви не ввімкнете.</string>
+    <string name="links_out_none">Вимк.</string>
+</resources>

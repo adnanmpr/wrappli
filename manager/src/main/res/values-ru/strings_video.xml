@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Поворот экрана в полноэкранном видео</string>
+    <string name="video_turn_video">По видео</string>
+    <string name="video_turn_video_desc">Широкое видео поворачивается горизонтально, высокое остаётся вертикальным</string>
+    <string name="video_turn_tilt">По положению телефона</string>
+    <string name="video_turn_tilt_desc">Поворачивается вместе с телефоном, даже если автоповорот выключен</string>
+    <string name="video_turn_phone">По настройке телефона</string>
+    <string name="video_turn_phone_desc">Поворачивается, только если автоповорот Android включён</string>
+    <string name="video_turn_note_93">Полноэкранное видео: вертикальные видео остаются вертикальными, а не закрываются; можно выбрать, как поворачивается экран (Настройки).</string>
+    <string name="blank_page_note_94">Если при возвращении в приложение страница оставалась пустой, одного цвета, теперь она сама отрисовывается заново.</string>
+</resources>

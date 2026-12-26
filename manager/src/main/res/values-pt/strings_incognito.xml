@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Links para outros sites</string>
-    <string name="links_other_sites_browser">Abrir no navegador</string>
-    <string name="links_other_sites_browser_desc">Um link para outro site tocado abre no navegador em vez de no app, a menos que outro app do telefone o abra. O login por outro site continua no app.</string>
     <string name="incognito_title">Modo anônimo</string>
     <string name="incognito_desc">Nada do que o site guarda sobrevive à visita: logins, cookies, dados salvos e o cache são apagados quando o app é fechado.</string>
     <string name="incognito_on_title">Ativar o modo anônimo?</string>

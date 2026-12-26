@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">在應用程式外開啟連結</string>
+    <string name="links_out_none_desc">連結會在應用程式內開啟。如果手機上有其他應用程式適合該連結，會先詢問你。</string>
+    <string name="links_out_domains">其他網域</string>
+    <string name="links_out_domains_desc">其他網域的連結會在適合的應用程式或瀏覽器中開啟。本網站的子網域以及透過其他網站登入仍留在應用程式內。</string>
+    <string name="links_out_all">其他網域和子網域</string>
+    <string name="links_out_all_desc">本網站其他子網域的連結也會在應用程式外開啟。只有應用程式自己的網址留在其中。</string>
+    <string name="links_exceptions">例外</string>
+    <string name="links_exceptions_desc">一律在應用程式內開啟，或一律在應用程式外開啟的網址。</string>
+    <string name="links_exception_in">在應用程式內</string>
+    <string name="links_exception_out">在應用程式外</string>
+    <string name="links_exception_add">新增例外</string>
+    <string name="links_exception_edit">變更例外</string>
+    <string name="links_note_95">網站其他子網域的連結也可以在應用程式外開啟，還可以依網址設定例外（設定 → 連結處理）。</string>
+    <string name="files_title">檔案處理</string>
+    <string name="files_switch">開啟支援的檔案</string>
+    <string name="files_switch_desc">對於你選擇的檔案類型，這個應用程式會出現在 Android 的「開啟方式」中。原始檔案不會變更：儲存的內容會放到「下載」中。</string>
+    <string name="files_more">%1$s 等</string>
+    <string name="files_note_96">檔案處理：支援此功能的網站（如 Photopea）的應用程式可以出現在 Android 的「開啟方式」中（設定 → 檔案處理）。開啟此設定之前為關閉。</string>
+    <string name="links_out_none">關</string>
+</resources>

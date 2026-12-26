@@ -32,7 +32,7 @@ class ApkEngineTest {
 
     private val pkg = PackageNames.forHost("example.com")
     private val config = """{"name":"Example","startUrl":"https://example.com/"}""".toByteArray()
-    private val spec = ShellSpec(pkg, "Example ✓ דוגמה", 7, config, linkHost = "Mail.Example.com", linkSchemes = listOf("tg", "web+music"), extraHosts = listOf("T.me", "telegram.me"))
+    private val spec = ShellSpec(pkg, "Example ✓ דוגמה", 7, config, linkHost = "Mail.Example.com", linkSchemes = listOf("tg", "web+music"), extraHosts = listOf("T.me", "telegram.me"), fileTypes = listOf("image/vnd.adobe.photoshop", "image/*"))
 
     private fun build(name: String = "out.apk"): File =
         File(tmp, name).also { ApkEngine.build(template, spec, key, it) }
@@ -57,6 +57,8 @@ class ApkEngineTest {
         assertTrue("link schemes not set", "tg" in values && "web+music" in values)
         assertEquals("unused scheme places", ApkEngine.SCHEME_SLOTS - 2, values.count { it.startsWith(ApkEngine.SCHEME_PLACEHOLDER) })
         assertTrue("other hosts not set", "t.me" in values && "telegram.me" in values)
+        assertTrue("file types not set", "image/vnd.adobe.photoshop" in values && "image/*" in values)
+        assertEquals("unused file places", ApkEngine.FILE_SLOTS - 2, values.count { it.startsWith(ApkEngine.FILE_PLACEHOLDER) })
         assertFalse("host placeholder left", values.any { it.startsWith(ApkEngine.HOST_PLACEHOLDER) })
     }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Rotasi pada video layar penuh</string>
+    <string name="video_turn_video">Menurut video</string>
+    <string name="video_turn_video_desc">Video lebar menjadi lanskap, video tinggi tetap potret</string>
+    <string name="video_turn_tilt">Menurut cara memegang ponsel</string>
+    <string name="video_turn_tilt_desc">Berputar mengikuti ponsel, juga saat putar otomatis nonaktif</string>
+    <string name="video_turn_phone">Menurut setelan ponsel</string>
+    <string name="video_turn_phone_desc">Berputar hanya jika putar otomatis Android aktif</string>
+    <string name="video_turn_note_93">Video layar penuh: video tinggi tetap potret, tidak lagi tertutup, dan Anda dapat memilih cara layar berputar (Setelan).</string>
+    <string name="blank_page_note_94">Saat kembali ke aplikasi setelah beberapa lama, halaman yang tetap kosong satu warna kini digambar ulang dengan sendirinya.</string>
+</resources>

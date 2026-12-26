@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Mở liên kết bên ngoài ứng dụng</string>
+    <string name="links_out_none_desc">Liên kết mở trong ứng dụng. Nếu một ứng dụng khác trên điện thoại phù hợp với liên kết, bạn sẽ được hỏi trước.</string>
+    <string name="links_out_domains">Tên miền khác</string>
+    <string name="links_out_domains_desc">Liên kết đến tên miền khác mở trong ứng dụng phù hợp hoặc trong trình duyệt. Tên miền phụ của trang này và việc đăng nhập qua trang khác vẫn ở trong ứng dụng.</string>
+    <string name="links_out_all">Tên miền khác và tên miền phụ</string>
+    <string name="links_out_all_desc">Liên kết đến các tên miền phụ khác của trang này cũng mở bên ngoài ứng dụng. Chỉ các địa chỉ của chính ứng dụng ở lại trong đó.</string>
+    <string name="links_exceptions">Ngoại lệ</string>
+    <string name="links_exceptions_desc">Các địa chỉ luôn mở trong ứng dụng, hoặc luôn mở bên ngoài.</string>
+    <string name="links_exception_in">Trong ứng dụng</string>
+    <string name="links_exception_out">Bên ngoài ứng dụng</string>
+    <string name="links_exception_add">Thêm ngoại lệ</string>
+    <string name="links_exception_edit">Thay đổi ngoại lệ</string>
+    <string name="links_note_95">Liên kết đến các tên miền phụ khác của trang cũng có thể mở bên ngoài ứng dụng, và bạn có thể đặt ngoại lệ theo địa chỉ (Cài đặt → Xử lý liên kết).</string>
+    <string name="files_title">Xử lý tệp</string>
+    <string name="files_switch">Mở các tệp được hỗ trợ</string>
+    <string name="files_switch_desc">Ứng dụng xuất hiện trong \"Mở bằng\" của Android cho các loại tệp bạn chọn. Tệp gốc không thay đổi: những gì bạn lưu sẽ vào mục Tải xuống.</string>
+    <string name="files_more">%1$s và các loại khác</string>
+    <string name="files_note_96">Xử lý tệp: ứng dụng của các trang hỗ trợ việc này (như Photopea) có thể xuất hiện trong \"Mở bằng\" của Android (Cài đặt → Xử lý tệp). Tắt cho đến khi bạn bật.</string>
+    <string name="links_out_none">Tắt</string>
+</resources>

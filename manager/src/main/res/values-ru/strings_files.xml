@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Открывать ссылки вне приложения</string>
+    <string name="links_out_none_desc">Ссылки открываются в приложении. Если для ссылки подходит другое приложение на телефоне, сначала появится вопрос.</string>
+    <string name="links_out_domains">Другие домены</string>
+    <string name="links_out_domains_desc">Ссылки на другие домены открываются в подходящем приложении или в браузере. Поддомены этого сайта и вход через другой сайт остаются в приложении.</string>
+    <string name="links_out_all">Другие домены и поддомены</string>
+    <string name="links_out_all_desc">Ссылки на другие поддомены этого сайта тоже открываются вне приложения. В нём остаются только его собственные адреса.</string>
+    <string name="links_exceptions">Исключения</string>
+    <string name="links_exceptions_desc">Адреса, которые всегда открываются в приложении или всегда вне его.</string>
+    <string name="links_exception_in">В приложении</string>
+    <string name="links_exception_out">Вне приложения</string>
+    <string name="links_exception_add">Добавить исключение</string>
+    <string name="links_exception_edit">Изменить исключение</string>
+    <string name="links_note_95">Ссылки на другие поддомены сайта тоже могут открываться вне приложения, и можно задать исключения по адресам (Настройки → Обработка ссылок).</string>
+    <string name="files_title">Обработка файлов</string>
+    <string name="files_switch">Открывать поддерживаемые файлы</string>
+    <string name="files_switch_desc">Приложение появляется в списке «Открыть с помощью» Android для выбранных типов файлов. Исходный файл не меняется: сохранённое попадает в Загрузки.</string>
+    <string name="files_more">%1$s и другие</string>
+    <string name="files_note_96">Обработка файлов: приложения сайтов, которые это поддерживают (например, Photopea), могут появляться в списке «Открыть с помощью» Android (Настройки → Обработка файлов). Выключено, пока вы не включите.</string>
+    <string name="links_out_none">Выкл.</string>
+</resources>

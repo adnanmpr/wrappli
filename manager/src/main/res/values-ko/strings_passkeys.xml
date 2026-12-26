@@ -16,5 +16,6 @@
     <string name="passwords_auto">페이지 로드 시 자동 완성</string>
     <string name="passwords_auto_desc">사이트에 저장된 계정이 하나면 로그인 양식에서 지문, 얼굴 또는 화면 잠금 확인이 자동으로 열립니다.</string>
     <string name="passwords_note_91">비밀번호: 사이트에 저장된 계정이 하나면 로그인 양식이 나타날 때 앱이 지문 확인을 자동으로 열 수 있습니다(설정 → 비밀번호 및 패스키).</string>
+    <string name="passwords_note_92">비밀번호: 다른 앱이 화면 위에 무언가를 표시할 때(플로팅 버블, 화면 어둡게 하기 앱)도 버튼이 작동합니다.</string>
     <string name="secrets_def_note">각 앱은 비밀번호와 패스키를 다른 앱과 따로 보관합니다. 보거나 수정하거나 내보내려면 해당 앱의 설정을 여세요.</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">چرخش صفحه در ویدیوی تمام‌صفحه</string>
+    <string name="video_turn_video">بر اساس ویدیو</string>
+    <string name="video_turn_video_desc">ویدیوی عریض افقی می‌شود و ویدیوی بلند عمودی می‌ماند</string>
+    <string name="video_turn_tilt">بر اساس نحوهٔ گرفتن گوشی</string>
+    <string name="video_turn_tilt_desc">با گوشی می‌چرخد، حتی وقتی چرخش خودکار خاموش است</string>
+    <string name="video_turn_phone">بر اساس تنظیم گوشی</string>
+    <string name="video_turn_phone_desc">فقط وقتی چرخش خودکار Android روشن است می‌چرخد</string>
+    <string name="video_turn_note_93">ویدیوی تمام‌صفحه: ویدیوهای عمودی به‌جای بسته شدن عمودی می‌مانند و می‌توانید نحوهٔ چرخش صفحه را انتخاب کنید (تنظیمات).</string>
+    <string name="blank_page_note_94">هنگام بازگشت به برنامه پس از مدتی، صفحه‌ای که خالی و یک‌رنگ می‌ماند اکنون خودبه‌خود دوباره رسم می‌شود.</string>
+</resources>

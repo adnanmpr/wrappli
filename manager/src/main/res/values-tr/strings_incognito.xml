@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Diğer sitelere bağlantılar</string>
-    <string name="links_other_sites_browser">Tarayıcıda aç</string>
-    <string name="links_other_sites_browser_desc">Dokunulan başka bir siteye bağlantı, telefondaki başka bir uygulama açmadıkça uygulama yerine tarayıcınızda açılır. Başka bir site üzerinden oturum açma uygulamada kalır.</string>
     <string name="incognito_title">Gizli mod</string>
     <string name="incognito_desc">Sitenin sakladığı hiçbir şey ziyaretten sonra kalmaz: uygulama kapatıldığında oturumlar, çerezler, kayıtlı veriler ve önbellek silinir.</string>
     <string name="incognito_on_title">Gizli mod açılsın mı?</string>

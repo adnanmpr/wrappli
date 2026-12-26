@@ -39,8 +39,9 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
      * False: load it as usual. [cancel]: the question was closed without an answer.
      * [toBrowser]: the app's setting "links to other sites open in the browser": where no other
      * app takes the link (or the user stays out of it), the browser opens it instead of this app.
+     * [ownDomain]: the link leaves the app also from an address of the same domain (not from the same host).
      */
-    fun handle(url: Uri, fromHost: String?, stay: () -> Unit, left: () -> Unit = {}, cancel: () -> Unit = {}, toBrowser: Boolean = false): Boolean {
+    fun handle(url: Uri, fromHost: String?, stay: () -> Unit, left: () -> Unit = {}, cancel: () -> Unit = {}, toBrowser: Boolean = false, ownDomain: Boolean = false): Boolean {
         if (url.scheme != "https") return false
         val host = url.host ?: return false
         // A site the user listed in Wrappli, with the app or browser for it, comes before everything else.
@@ -55,7 +56,7 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
             }
             // Its app is gone: as if the site was not listed.
         }
-        if (fromHost != null && sameSite(host, fromHost)) return false
+        if (fromHost != null && (if (ownDomain) sameHost(host, fromHost) else sameSite(host, fromHost))) return false
         // Not taken by another app: here, or in the browser when the app says so.
         val elsewhere = { toBrowser && inBrowser(url, left) }
         val apps = handlers(url).ifEmpty { return elsewhere() }
@@ -260,6 +261,8 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
         return query(url).map { it.activityInfo }
             .filter { it.packageName != own && it.packageName !in browsers }
             .distinctBy { it.packageName }
+            // Wrappli's own app of the site first: it was made for it.
+            .sortedByDescending { SignIn.isSibling(activity, it.packageName) }
             .map { App(it.packageName, it.applicationInfo.loadLabel(pm).toString(), runCatching { it.applicationInfo.loadIcon(pm) }.getOrNull()) }
     }
 
@@ -333,6 +336,12 @@ class OtherApps(private val activity: Activity, private val link: ManagerLink) {
                 .putStringSet(KEY_SIGN_STAY, b.getStringArrayList("signInStay").orEmpty().toSet())
                 .putStringSet(KEY_SIGN_APPS, b.getStringArrayList("signInApps").orEmpty().toSet())
                 .apply()
+        }
+
+        /** The same address, with or without `www.`. */
+        fun sameHost(a: String, b: String): Boolean {
+            fun bare(h: String) = h.lowercase().trimEnd('.').removePrefix("www.")
+            return bare(a) == bare(b)
         }
 
         /** Same site: equal hosts, or one under the other's registrable part (m.example.com, example.com). */

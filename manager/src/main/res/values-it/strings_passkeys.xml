@@ -16,5 +16,6 @@
     <string name="passwords_auto">Compilazione automatica al caricamento della pagina</string>
     <string name="passwords_auto_desc">Se per il sito è salvato un solo account, la richiesta di impronta, volto o blocco schermo si apre da sola nel modulo di accesso.</string>
     <string name="passwords_note_91">Password: l\'app può aprire da sola la richiesta dell\'impronta quando appare un modulo di accesso, se per il sito è salvato un solo account (Impostazioni → Password e passkey).</string>
+    <string name="passwords_note_92">Password: i pulsanti funzionano anche quando un\'altra app mostra qualcosa sopra lo schermo (una bolla mobile, un riduttore di luminosità).</string>
     <string name="secrets_def_note">Ogni app conserva le proprie password e passkey, separate dalle altre app. Per vederle, modificarle o esportarle, apri le impostazioni di quell\'app.</string>
 </resources>

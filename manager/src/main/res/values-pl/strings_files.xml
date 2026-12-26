@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Otwieranie linków poza aplikacją</string>
+    <string name="links_out_none_desc">Linki otwierają się w aplikacji. Jeśli do linku pasuje inna aplikacja w telefonie, najpierw pojawi się pytanie.</string>
+    <string name="links_out_domains">Inne domeny</string>
+    <string name="links_out_domains_desc">Linki do innych domen otwierają się w pasującej aplikacji lub w przeglądarce. Subdomeny tej witryny i logowanie przez inną witrynę pozostają w aplikacji.</string>
+    <string name="links_out_all">Inne domeny i subdomeny</string>
+    <string name="links_out_all_desc">Linki do innych subdomen tej witryny też otwierają się poza aplikacją. Pozostają w niej tylko jej własne adresy.</string>
+    <string name="links_exceptions">Wyjątki</string>
+    <string name="links_exceptions_desc">Adresy, które zawsze otwierają się w aplikacji albo zawsze poza nią.</string>
+    <string name="links_exception_in">W aplikacji</string>
+    <string name="links_exception_out">Poza aplikacją</string>
+    <string name="links_exception_add">Dodaj wyjątek</string>
+    <string name="links_exception_edit">Zmień wyjątek</string>
+    <string name="links_note_95">Linki do innych subdomen witryny też mogą otwierać się poza aplikacją, a dla adresów można ustawić wyjątki (Ustawienia → Obsługa linków).</string>
+    <string name="files_title">Obsługa plików</string>
+    <string name="files_switch">Otwieraj obsługiwane pliki</string>
+    <string name="files_switch_desc">Aplikacja pojawia się w opcji „Otwórz za pomocą” Androida dla wybranych typów plików. Oryginalny plik się nie zmienia: to, co zapiszesz, trafia do Pobranych.</string>
+    <string name="files_more">%1$s i inne</string>
+    <string name="files_note_96">Obsługa plików: aplikacje witryn, które to obsługują (np. Photopea), mogą pojawiać się w opcji „Otwórz za pomocą” Androida (Ustawienia → Obsługa plików). Wyłączone, dopóki tego nie włączysz.</string>
+    <string name="links_out_none">Wył.</string>
+</resources>

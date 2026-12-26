@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Rotazione nei video a schermo intero</string>
+    <string name="video_turn_video">In base al video</string>
+    <string name="video_turn_video_desc">I video larghi passano in orizzontale, quelli alti restano in verticale</string>
+    <string name="video_turn_tilt">In base a come tieni il telefono</string>
+    <string name="video_turn_tilt_desc">Ruota con il telefono, anche se la rotazione automatica è disattivata</string>
+    <string name="video_turn_phone">In base all’impostazione del telefono</string>
+    <string name="video_turn_phone_desc">Ruota solo se la rotazione automatica di Android è attiva</string>
+    <string name="video_turn_note_93">Video a schermo intero: i video verticali restano in verticale invece di chiudersi, e puoi scegliere come ruota lo schermo (Impostazioni).</string>
+    <string name="blank_page_note_94">Tornando nell\'app dopo un po\', una pagina rimasta vuota, di un solo colore, ora viene ridisegnata da sola.</string>
+</resources>

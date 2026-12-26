@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">Open links outside the app</string>
+    <string name="links_out_none_desc">Links open in the app. If another app on the phone fits a link, you are asked first.</string>
+    <string name="links_out_domains">Other domains</string>
+    <string name="links_out_domains_desc">Links to other domains open in the app that fits them, or in the browser. Subdomains of this site and signing in through another site stay in the app.</string>
+    <string name="links_out_all">Other domains and subdomains</string>
+    <string name="links_out_all_desc">Links to this site\'s other subdomains open outside the app too. Only the app\'s own addresses stay in it.</string>
+    <string name="links_exceptions">Exceptions</string>
+    <string name="links_exceptions_desc">Addresses that always open in the app, or always outside it.</string>
+    <string name="links_exception_in">In the app</string>
+    <string name="links_exception_out">Outside the app</string>
+    <string name="links_exception_add">Add an exception</string>
+    <string name="links_exception_edit">Change the exception</string>
+    <string name="links_note_95">Links to other subdomains of the site can open outside the app too, and you can set exceptions by address (Settings → Link handling).</string>
+    <string name="files_title">File handling</string>
+    <string name="files_switch">Open supported files</string>
+    <string name="files_switch_desc">The app appears in Android\'s \"Open with\" for the kinds of files you choose. The original file is not changed: what you save goes to Downloads.</string>
+    <string name="files_more">%1$s and more</string>
+    <string name="files_note_96">File handling: apps of sites that support it (such as Photopea) can appear in Android\'s \"Open with\" (Settings → File handling). Off until you turn it on.</string>
+    <string name="links_out_none">Off</string>
+</resources>

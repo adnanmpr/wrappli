@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">باز کردن پیوندها خارج از برنامه</string>
+    <string name="links_out_none_desc">پیوندها در برنامه باز می‌شوند. اگر برنامهٔ دیگری در تلفن برای پیوندی مناسب باشد، اول از شما پرسیده می‌شود.</string>
+    <string name="links_out_domains">دامنه‌های دیگر</string>
+    <string name="links_out_domains_desc">پیوندهای دامنه‌های دیگر در برنامهٔ مناسب یا در مرورگر باز می‌شوند. زیردامنه‌های این سایت و ورود از طریق سایت دیگر در برنامه می‌مانند.</string>
+    <string name="links_out_all">دامنه‌های دیگر و زیردامنه‌ها</string>
+    <string name="links_out_all_desc">پیوندهای زیردامنه‌های دیگر این سایت هم خارج از برنامه باز می‌شوند. فقط نشانی‌های خود برنامه در آن می‌مانند.</string>
+    <string name="links_exceptions">استثناها</string>
+    <string name="links_exceptions_desc">نشانی‌هایی که همیشه در برنامه یا همیشه خارج از آن باز می‌شوند.</string>
+    <string name="links_exception_in">در برنامه</string>
+    <string name="links_exception_out">خارج از برنامه</string>
+    <string name="links_exception_add">افزودن استثنا</string>
+    <string name="links_exception_edit">تغییر استثنا</string>
+    <string name="links_note_95">پیوندهای زیردامنه‌های دیگر سایت هم می‌توانند خارج از برنامه باز شوند و می‌توانید برای هر نشانی استثنا تعیین کنید (تنظیمات ← مدیریت پیوندها).</string>
+    <string name="files_title">مدیریت فایل‌ها</string>
+    <string name="files_switch">باز کردن فایل‌های پشتیبانی‌شده</string>
+    <string name="files_switch_desc">برنامه برای انواع فایلی که انتخاب می‌کنید در «باز کردن با» در Android نشان داده می‌شود. فایل اصلی تغییر نمی‌کند: آنچه ذخیره کنید به بارگیری‌ها می‌رود.</string>
+    <string name="files_more">%1$s و بیشتر</string>
+    <string name="files_note_96">مدیریت فایل‌ها: برنامه‌های سایت‌هایی که از آن پشتیبانی می‌کنند (مانند Photopea) می‌توانند در «باز کردن با» در Android نشان داده شوند (تنظیمات ← مدیریت فایل‌ها). تا روشنش نکنید خاموش است.</string>
+    <string name="links_out_none">خاموش</string>
+</resources>

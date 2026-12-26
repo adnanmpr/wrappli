@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">リンクをアプリの外で開く</string>
+    <string name="links_out_none_desc">リンクはアプリ内で開きます。スマートフォンの別のアプリがリンクに対応している場合は、先に確認します。</string>
+    <string name="links_out_domains">他のドメイン</string>
+    <string name="links_out_domains_desc">他のドメインへのリンクは、対応するアプリまたはブラウザで開きます。このサイトのサブドメインと、別のサイトを使ったログインはアプリ内のままです。</string>
+    <string name="links_out_all">他のドメインとサブドメイン</string>
+    <string name="links_out_all_desc">このサイトの他のサブドメインへのリンクもアプリの外で開きます。アプリ内に残るのは、アプリ自身のアドレスだけです。</string>
+    <string name="links_exceptions">例外</string>
+    <string name="links_exceptions_desc">常にアプリ内で、または常にアプリの外で開くアドレスです。</string>
+    <string name="links_exception_in">アプリ内</string>
+    <string name="links_exception_out">アプリの外</string>
+    <string name="links_exception_add">例外を追加</string>
+    <string name="links_exception_edit">例外を変更</string>
+    <string name="links_note_95">サイトの他のサブドメインへのリンクもアプリの外で開けるようになり、アドレスごとに例外を設定できます（設定 → リンクの処理）。</string>
+    <string name="files_title">ファイルの処理</string>
+    <string name="files_switch">対応ファイルを開く</string>
+    <string name="files_switch_desc">選んだ種類のファイルで、Android の「アプリで開く」にこのアプリが表示されます。元のファイルは変わりません。保存したものはダウンロードに入ります。</string>
+    <string name="files_more">%1$s など</string>
+    <string name="files_note_96">ファイルの処理: 対応しているサイト（Photopea など）のアプリを、Android の「アプリで開く」に表示できます（設定 → ファイルの処理）。オンにするまではオフです。</string>
+    <string name="links_out_none">オフ</string>
+</resources>

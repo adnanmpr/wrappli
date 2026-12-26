@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">앱 밖에서 링크 열기</string>
+    <string name="links_out_none_desc">링크가 앱에서 열립니다. 휴대전화의 다른 앱이 링크에 맞으면 먼저 묻습니다.</string>
+    <string name="links_out_domains">다른 도메인</string>
+    <string name="links_out_domains_desc">다른 도메인으로 가는 링크는 맞는 앱이나 브라우저에서 열립니다. 이 사이트의 하위 도메인과 다른 사이트를 통한 로그인은 앱에 남습니다.</string>
+    <string name="links_out_all">다른 도메인 및 하위 도메인</string>
+    <string name="links_out_all_desc">이 사이트의 다른 하위 도메인으로 가는 링크도 앱 밖에서 열립니다. 앱 자체의 주소만 앱에 남습니다.</string>
+    <string name="links_exceptions">예외</string>
+    <string name="links_exceptions_desc">항상 앱에서 열거나 항상 앱 밖에서 여는 주소입니다.</string>
+    <string name="links_exception_in">앱에서</string>
+    <string name="links_exception_out">앱 밖에서</string>
+    <string name="links_exception_add">예외 추가</string>
+    <string name="links_exception_edit">예외 변경</string>
+    <string name="links_note_95">사이트의 다른 하위 도메인으로 가는 링크도 앱 밖에서 열 수 있고, 주소별로 예외를 정할 수 있습니다(설정 → 링크 처리).</string>
+    <string name="files_title">파일 처리</string>
+    <string name="files_switch">지원되는 파일 열기</string>
+    <string name="files_switch_desc">선택한 종류의 파일에 대해 Android의 \"연결 프로그램\"에 이 앱이 표시됩니다. 원본 파일은 바뀌지 않으며, 저장한 내용은 다운로드에 저장됩니다.</string>
+    <string name="files_more">%1$s 등</string>
+    <string name="files_note_96">파일 처리: 이 기능을 지원하는 사이트(예: Photopea)의 앱이 Android의 \"연결 프로그램\"에 표시될 수 있습니다(설정 → 파일 처리). 켜기 전에는 꺼져 있습니다.</string>
+    <string name="links_out_none">꺼짐</string>
+</resources>

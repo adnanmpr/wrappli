@@ -16,5 +16,6 @@
     <string name="passwords_auto">Tự động điền khi tải trang</string>
     <string name="passwords_auto_desc">Khi chỉ có một tài khoản được lưu cho trang web, yêu cầu vân tay, khuôn mặt hoặc khóa màn hình sẽ tự mở ở biểu mẫu đăng nhập.</string>
     <string name="passwords_note_91">Mật khẩu: ứng dụng có thể tự mở yêu cầu vân tay khi biểu mẫu đăng nhập xuất hiện, nếu chỉ có một tài khoản được lưu cho trang web (Cài đặt → Mật khẩu và khóa truy cập).</string>
+    <string name="passwords_note_92">Mật khẩu: các nút vẫn hoạt động khi ứng dụng khác hiển thị nội dung trên màn hình (bong bóng nổi, ứng dụng làm tối màn hình).</string>
     <string name="secrets_def_note">Mỗi ứng dụng giữ mật khẩu và khóa truy cập riêng, tách biệt với các ứng dụng khác. Để xem, chỉnh sửa hoặc xuất, hãy mở cài đặt của ứng dụng đó.</string>
 </resources>

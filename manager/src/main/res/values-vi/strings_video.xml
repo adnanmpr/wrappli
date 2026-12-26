@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Xoay màn hình khi xem video toàn màn hình</string>
+    <string name="video_turn_video">Theo video</string>
+    <string name="video_turn_video_desc">Video ngang xoay ngang, video dọc giữ dọc</string>
+    <string name="video_turn_tilt">Theo cách cầm điện thoại</string>
+    <string name="video_turn_tilt_desc">Xoay theo điện thoại, kể cả khi tắt tự động xoay</string>
+    <string name="video_turn_phone">Theo cài đặt điện thoại</string>
+    <string name="video_turn_phone_desc">Chỉ xoay khi bật tự động xoay của Android</string>
+    <string name="video_turn_note_93">Video toàn màn hình: video dọc giữ nguyên chiều dọc thay vì bị đóng, và bạn có thể chọn cách màn hình xoay (Cài đặt).</string>
+    <string name="blank_page_note_94">Khi quay lại ứng dụng sau một lúc, trang bị trống với một màu duy nhất giờ sẽ tự được vẽ lại.</string>
+</resources>

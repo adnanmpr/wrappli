@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Linki do innych witryn</string>
-    <string name="links_other_sites_browser">Otwieraj w przeglądarce</string>
-    <string name="links_other_sites_browser_desc">Kliknięty link do innej witryny otwiera się w przeglądarce, a nie w aplikacji, chyba że otwiera go inna aplikacja na telefonie. Logowanie przez inną witrynę zostaje w aplikacji.</string>
     <string name="incognito_title">Tryb incognito</string>
     <string name="incognito_desc">Nic, co przechowuje witryna, nie zostaje po wizycie: logowania, pliki cookie, zapisane dane i pamięć podręczna są usuwane po zamknięciu aplikacji.</string>
     <string name="incognito_on_title">Włączyć tryb incognito?</string>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Liên kết đến trang khác</string>
-    <string name="links_other_sites_browser">Mở trong trình duyệt</string>
-    <string name="links_other_sites_browser_desc">Liên kết đến trang khác khi chạm sẽ mở trong trình duyệt thay vì trong ứng dụng, trừ khi một ứng dụng khác trên điện thoại mở nó. Đăng nhập qua trang khác vẫn ở trong ứng dụng.</string>
     <string name="incognito_title">Ẩn danh</string>
     <string name="incognito_desc">Không gì trang web lưu còn lại sau lượt truy cập: thông tin đăng nhập, cookie, dữ liệu đã lưu và bộ nhớ đệm bị xóa khi đóng ứng dụng.</string>
     <string name="incognito_on_title">Bật ẩn danh?</string>

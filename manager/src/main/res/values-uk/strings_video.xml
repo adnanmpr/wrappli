@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Поворот екрана в повноекранному відео</string>
+    <string name="video_turn_video">За відео</string>
+    <string name="video_turn_video_desc">Широке відео повертається горизонтально, високе лишається вертикальним</string>
+    <string name="video_turn_tilt">За положенням телефона</string>
+    <string name="video_turn_tilt_desc">Повертається разом із телефоном, навіть якщо автоповорот вимкнено</string>
+    <string name="video_turn_phone">За налаштуванням телефона</string>
+    <string name="video_turn_phone_desc">Повертається, лише якщо автоповорот Android увімкнено</string>
+    <string name="video_turn_note_93">Повноекранне відео: вертикальні відео лишаються вертикальними, а не закриваються; можна вибрати, як повертається екран (Налаштування).</string>
+    <string name="blank_page_note_94">Якщо після повернення до застосунку сторінка залишалася порожньою, одного кольору, тепер вона сама малюється знову.</string>
+</resources>

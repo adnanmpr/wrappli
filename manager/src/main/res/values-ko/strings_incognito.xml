@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">다른 사이트 링크</string>
-    <string name="links_other_sites_browser">브라우저에서 열기</string>
-    <string name="links_other_sites_browser_desc">탭한 다른 사이트 링크가 앱이 아닌 브라우저에서 열립니다. 단, 휴대전화의 다른 앱이 여는 링크는 제외됩니다. 다른 사이트를 통한 로그인은 앱 안에 남습니다.</string>
     <string name="incognito_title">시크릿 모드</string>
     <string name="incognito_desc">사이트가 보관하는 것은 방문 후 남지 않습니다. 앱을 닫으면 로그인, 쿠키, 저장된 데이터, 캐시가 삭제됩니다.</string>
     <string name="incognito_on_title">시크릿 모드를 켤까요?</string>

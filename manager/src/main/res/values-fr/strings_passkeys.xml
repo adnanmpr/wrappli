@@ -16,5 +16,6 @@
     <string name="passwords_auto">Remplissage automatique au chargement de la page</string>
     <string name="passwords_auto_desc">Quand un seul compte est enregistré pour le site, la demande d\'empreinte, de visage ou de verrouillage de l\'écran s\'ouvre d\'elle-même devant le formulaire de connexion.</string>
     <string name="passwords_note_91">Mots de passe : l\'appli peut ouvrir d\'elle-même la demande d\'empreinte devant un formulaire de connexion, si un seul compte est enregistré pour le site (Paramètres → Mots de passe et clés d\'accès).</string>
+    <string name="passwords_note_92">Mots de passe : les boutons fonctionnent aussi quand une autre appli affiche quelque chose par-dessus l\'écran (une bulle flottante, un réducteur de luminosité).</string>
     <string name="secrets_def_note">Chaque appli conserve ses propres mots de passe et clés d\'accès, séparément des autres applis. Pour les voir, les modifier ou les exporter, ouvrez les paramètres de cette appli.</string>
 </resources>

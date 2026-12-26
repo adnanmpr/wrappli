@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">全螢幕影片的螢幕旋轉</string>
+    <string name="video_turn_video">依影片</string>
+    <string name="video_turn_video_desc">寬影片轉為橫向，直式影片維持直向</string>
+    <string name="video_turn_tilt">依手機握持方向</string>
+    <string name="video_turn_tilt_desc">隨手機旋轉，自動旋轉關閉時也一樣</string>
+    <string name="video_turn_phone">依手機設定</string>
+    <string name="video_turn_phone_desc">僅在 Android 自動旋轉開啟時旋轉</string>
+    <string name="video_turn_note_93">全螢幕影片：直式影片維持直向，不再自動關閉；也可以選擇螢幕如何旋轉（設定）。</string>
+    <string name="blank_page_note_94">隔一段時間返回應用程式時，若頁面停留在單色空白狀態，現在會自動重新繪製。</string>
+</resources>

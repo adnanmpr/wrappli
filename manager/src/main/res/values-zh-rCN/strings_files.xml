@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="links_out_title">在应用外打开链接</string>
+    <string name="links_out_none_desc">链接在应用内打开。如果手机上有其他应用适合该链接，会先询问你。</string>
+    <string name="links_out_domains">其他域名</string>
+    <string name="links_out_domains_desc">指向其他域名的链接会在适合的应用或浏览器中打开。本网站的子域名以及通过其他网站登录仍留在应用内。</string>
+    <string name="links_out_all">其他域名和子域名</string>
+    <string name="links_out_all_desc">指向本网站其他子域名的链接也在应用外打开。只有应用自己的地址留在应用内。</string>
+    <string name="links_exceptions">例外</string>
+    <string name="links_exceptions_desc">始终在应用内打开或始终在应用外打开的地址。</string>
+    <string name="links_exception_in">在应用内</string>
+    <string name="links_exception_out">在应用外</string>
+    <string name="links_exception_add">添加例外</string>
+    <string name="links_exception_edit">更改例外</string>
+    <string name="links_note_95">指向网站其他子域名的链接也可以在应用外打开，还可以按地址设置例外（设置 → 链接处理）。</string>
+    <string name="files_title">文件处理</string>
+    <string name="files_switch">打开支持的文件</string>
+    <string name="files_switch_desc">对于你选择的文件类型，此应用会出现在 Android 的“打开方式”中。原文件不会改变：保存的内容会放到“下载”中。</string>
+    <string name="files_more">%1$s 等</string>
+    <string name="files_note_96">文件处理：支持此功能的网站（如 Photopea）的应用可以出现在 Android 的“打开方式”中（设置 → 文件处理）。开启之前为关闭状态。</string>
+    <string name="links_out_none">关</string>
+</resources>

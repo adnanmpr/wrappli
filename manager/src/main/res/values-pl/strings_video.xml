@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Obrót ekranu w filmach pełnoekranowych</string>
+    <string name="video_turn_video">Według filmu</string>
+    <string name="video_turn_video_desc">Szerokie filmy obracają się do poziomu, wysokie zostają w pionie</string>
+    <string name="video_turn_tilt">Według trzymania telefonu</string>
+    <string name="video_turn_tilt_desc">Obraca się z telefonem, także przy wyłączonym autoobracaniu</string>
+    <string name="video_turn_phone">Według ustawienia telefonu</string>
+    <string name="video_turn_phone_desc">Obraca się tylko przy włączonym autoobracaniu Androida</string>
+    <string name="video_turn_note_93">Filmy pełnoekranowe: wysokie filmy zostają w pionie zamiast się zamykać, a Ty wybierasz, jak obraca się ekran (Ustawienia).</string>
+    <string name="blank_page_note_94">Po powrocie do aplikacji po pewnym czasie strona, która pozostawała pusta, w jednym kolorze, jest teraz sama rysowana ponownie.</string>
+</resources>

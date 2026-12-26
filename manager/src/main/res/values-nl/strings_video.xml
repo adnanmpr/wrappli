@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">Draaien bij video op volledig scherm</string>
+    <string name="video_turn_video">Volgens de video</string>
+    <string name="video_turn_video_desc">Brede video’s draaien naar liggend, hoge blijven staand</string>
+    <string name="video_turn_tilt">Volgens hoe je de telefoon houdt</string>
+    <string name="video_turn_tilt_desc">Draait mee met de telefoon, ook als automatisch draaien uit staat</string>
+    <string name="video_turn_phone">Volgens de instelling van de telefoon</string>
+    <string name="video_turn_phone_desc">Draait alleen als automatisch draaien van Android aan staat</string>
+    <string name="video_turn_note_93">Video op volledig scherm: hoge video’s blijven staand in plaats van te sluiten, en je kunt kiezen hoe het scherm draait (Instellingen).</string>
+    <string name="blank_page_note_94">Als een pagina leeg en in één kleur blijft wanneer je na een tijdje terugkeert in de app, wordt die nu vanzelf opnieuw getekend.</string>
+</resources>

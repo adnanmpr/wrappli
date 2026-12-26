@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">קישורים לאתרים אחרים</string>
-    <string name="links_other_sites_browser">פתיחה בדפדפן</string>
-    <string name="links_other_sites_browser_desc">קישור לאתר אחר שמקישים עליו נפתח בדפדפן ולא בתוך האפליקציה, אלא אם אפליקציה אחרת בטלפון פותחת אותו. התחברות דרך אתר אחר נשארת באפליקציה.</string>
     <string name="incognito_title">גלישה בסתר</string>
     <string name="incognito_desc">שום דבר שהאתר שומר לא נשאר אחרי הביקור: ההתחברויות, העוגיות, הנתונים השמורים והמטמון נמחקים כשסוגרים את האפליקציה.</string>
     <string name="incognito_on_title">להפעיל גלישה בסתר?</string>

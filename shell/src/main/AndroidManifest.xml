@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- App lock: the phone's fingerprint / face / screen lock prompt. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Other apps' windows go away while a password is offered or shown. Granted by itself, no question. -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <!-- Only for sites the user allows, one site at a time (SitePermissions); Android asks too. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -230,6 +232,78 @@
                 <data android:host="wrappli-host-5.invalid" />
                 <data android:host="wrappli-host-6.invalid" />
                 <data android:host="wrappli-host-7.invalid" />
+            </intent-filter>
+            <!-- Files the site opens (its manifest's file_handlers), when chosen in Wrappli: the app is offered
+                 in "Open with" for them (FileLaunch). The engine writes the types here; places left over
+                 keep a type no file has. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="wrappli/file-0" />
+                <data android:mimeType="wrappli/file-1" />
+                <data android:mimeType="wrappli/file-2" />
+                <data android:mimeType="wrappli/file-3" />
+                <data android:mimeType="wrappli/file-4" />
+                <data android:mimeType="wrappli/file-5" />
+                <data android:mimeType="wrappli/file-6" />
+                <data android:mimeType="wrappli/file-7" />
+                <data android:mimeType="wrappli/file-8" />
+                <data android:mimeType="wrappli/file-9" />
+                <data android:mimeType="wrappli/file-10" />
+                <data android:mimeType="wrappli/file-11" />
+                <data android:mimeType="wrappli/file-12" />
+                <data android:mimeType="wrappli/file-13" />
+                <data android:mimeType="wrappli/file-14" />
+                <data android:mimeType="wrappli/file-15" />
+                <data android:mimeType="wrappli/file-16" />
+                <data android:mimeType="wrappli/file-17" />
+                <data android:mimeType="wrappli/file-18" />
+                <data android:mimeType="wrappli/file-19" />
+                <data android:mimeType="wrappli/file-20" />
+                <data android:mimeType="wrappli/file-21" />
+                <data android:mimeType="wrappli/file-22" />
+                <data android:mimeType="wrappli/file-23" />
+                <data android:mimeType="wrappli/file-24" />
+                <data android:mimeType="wrappli/file-25" />
+                <data android:mimeType="wrappli/file-26" />
+                <data android:mimeType="wrappli/file-27" />
+                <data android:mimeType="wrappli/file-28" />
+                <data android:mimeType="wrappli/file-29" />
+                <data android:mimeType="wrappli/file-30" />
+                <data android:mimeType="wrappli/file-31" />
+                <data android:mimeType="wrappli/file-32" />
+                <data android:mimeType="wrappli/file-33" />
+                <data android:mimeType="wrappli/file-34" />
+                <data android:mimeType="wrappli/file-35" />
+                <data android:mimeType="wrappli/file-36" />
+                <data android:mimeType="wrappli/file-37" />
+                <data android:mimeType="wrappli/file-38" />
+                <data android:mimeType="wrappli/file-39" />
+                <data android:mimeType="wrappli/file-40" />
+                <data android:mimeType="wrappli/file-41" />
+                <data android:mimeType="wrappli/file-42" />
+                <data android:mimeType="wrappli/file-43" />
+                <data android:mimeType="wrappli/file-44" />
+                <data android:mimeType="wrappli/file-45" />
+                <data android:mimeType="wrappli/file-46" />
+                <data android:mimeType="wrappli/file-47" />
+                <data android:mimeType="wrappli/file-48" />
+                <data android:mimeType="wrappli/file-49" />
+                <data android:mimeType="wrappli/file-50" />
+                <data android:mimeType="wrappli/file-51" />
+                <data android:mimeType="wrappli/file-52" />
+                <data android:mimeType="wrappli/file-53" />
+                <data android:mimeType="wrappli/file-54" />
+                <data android:mimeType="wrappli/file-55" />
+                <data android:mimeType="wrappli/file-56" />
+                <data android:mimeType="wrappli/file-57" />
+                <data android:mimeType="wrappli/file-58" />
+                <data android:mimeType="wrappli/file-59" />
+                <data android:mimeType="wrappli/file-60" />
+                <data android:mimeType="wrappli/file-61" />
+                <data android:mimeType="wrappli/file-62" />
+                <data android:mimeType="wrappli/file-63" />
             </intent-filter>
             <!-- Lets the manager find its apps through <queries> without QUERY_ALL_PACKAGES. -->
             <intent-filter>

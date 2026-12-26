@@ -16,5 +16,6 @@
     <string name="passwords_auto">Beim Laden der Seite automatisch ausfüllen</string>
     <string name="passwords_auto_desc">Ist für die Website ein Konto gespeichert, öffnet sich die Abfrage von Fingerabdruck, Gesicht oder Displaysperre beim Anmeldeformular von selbst.</string>
     <string name="passwords_note_91">Passwörter: Die App kann die Fingerabdruck-Abfrage bei einem Anmeldeformular von selbst öffnen, wenn ein Konto für die Website gespeichert ist (Einstellungen → Passwörter und Passkeys).</string>
+    <string name="passwords_note_92">Passwörter: Die Schaltflächen funktionieren auch, wenn eine andere App etwas über dem Bildschirm anzeigt (eine schwebende Blase, ein Bildschirmdimmer).</string>
     <string name="secrets_def_note">Jede App behält ihre eigenen Passwörter und Passkeys, getrennt von den anderen Apps. Zum Ansehen, Bearbeiten oder Exportieren öffne die Einstellungen der jeweiligen App.</string>
 </resources>

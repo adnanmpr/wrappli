@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">दूसरी साइटों के लिंक</string>
-    <string name="links_other_sites_browser">ब्राउज़र में खोलें</string>
-    <string name="links_other_sites_browser_desc">दूसरी साइट का लिंक टैप करने पर ऐप के बजाय आपके ब्राउज़र में खुलता है, जब तक फ़ोन का कोई दूसरा ऐप उसे न खोले। किसी दूसरी साइट से साइन इन ऐप में ही रहता है।</string>
     <string name="incognito_title">गुप्त मोड</string>
     <string name="incognito_desc">साइट जो कुछ रखती है वह विज़िट के बाद नहीं बचता: ऐप बंद करने पर साइन-इन, कुकी, सहेजा गया डेटा और कैश मिटा दिए जाते हैं।</string>
     <string name="incognito_on_title">गुप्त मोड चालू करें?</string>

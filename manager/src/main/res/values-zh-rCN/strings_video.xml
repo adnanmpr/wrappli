@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_turn">全屏视频的屏幕旋转</string>
+    <string name="video_turn_video">按视频</string>
+    <string name="video_turn_video_desc">宽视频转为横屏，竖视频保持竖屏</string>
+    <string name="video_turn_tilt">按手机握持方向</string>
+    <string name="video_turn_tilt_desc">随手机旋转，自动旋转关闭时也一样</string>
+    <string name="video_turn_phone">按手机设置</string>
+    <string name="video_turn_phone_desc">仅在 Android 自动旋转开启时旋转</string>
+    <string name="video_turn_note_93">全屏视频：竖视频保持竖屏，不再自动退出；还可以选择屏幕如何旋转（设置）。</string>
+    <string name="blank_page_note_94">隔一段时间返回应用时，若页面停留在单色空白状态，现在会自动重新绘制。</string>
+</resources>

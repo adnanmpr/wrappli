@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="links_other_sites_title">Enlaces a otros sitios</string>
-    <string name="links_other_sites_browser">Abrir en el navegador</string>
-    <string name="links_other_sites_browser_desc">Un enlace a otro sitio que tocas se abre en tu navegador en lugar de en la app, salvo que otra app del teléfono lo abra. El inicio de sesión a través de otro sitio sigue en la app.</string>
     <string name="incognito_title">Incógnito</string>
     <string name="incognito_desc">Nada de lo que guarda el sitio sobrevive a la visita: los inicios de sesión, las cookies, los datos guardados y la caché se borran al cerrar la app.</string>
     <string name="incognito_on_title">¿Activar incógnito?</string>

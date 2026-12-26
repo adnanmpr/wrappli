@@ -129,6 +129,8 @@ data class AppRecord(
     val backgroundPlay: Boolean = false,
     /** A full-screen video goes on in a small floating window when the app is left. */
     val pictureInPicture: Boolean = false,
+    /** How the screen turns for a video in full screen, one of [VideoTurn.ALL]. */
+    val videoTurn: String = VideoTurn.VIDEO,
     /** The app covers the whole screen: Android's bars hidden, no header bar, the floating menu button. */
     val fullScreen: Boolean = false,
     /** Google Safe Browsing in the app's pages: warns before dangerous sites, checking addresses with Google. */
@@ -157,6 +159,10 @@ data class AppRecord(
     val clearOnOpen: Boolean = false,
     /** Tapped links to other sites open in the browser (when no other app takes them), not inside the app. */
     val otherSitesBrowser: Boolean = false,
+    /** With [otherSitesBrowser]: other addresses of the site's own domain leave the app as well. */
+    val otherSubdomains: Boolean = false,
+    /** Addresses whose links always open in the app, or always outside it. */
+    val linkExceptions: List<net.wzmn.wrappli.webmanifest.LinkException> = emptyList(),
     /** Nothing the sites keep (cookies, storage, cache) outlives a run of the app. */
     val incognito: Boolean = false,
     /** Sites may keep passkeys in the app itself, behind the phone's fingerprint or screen lock. */
@@ -206,6 +212,10 @@ data class AppRecord(
      * The app opens one as its own only after that host's own file names the app.
      */
     val siteHosts: List<String> = emptyList(),
+    /** Kinds of files the site opens (manifest `file_handlers`), as last read or reported. */
+    val siteFiles: List<net.wzmn.wrappli.webmanifest.FileHandler> = emptyList(),
+    /** Those the user chose for the app to be offered for in "Open with" ([net.wzmn.wrappli.webmanifest.FileHandler.key]); none until chosen. */
+    val openFiles: List<String> = emptyList(),
     /** The hosts written into the installed build's link filter ([filterHosts] at its build); null before this existed. */
     val builtHosts: List<String>? = null,
     /** App links learned from approved addresses ([LinkPattern]): tg://resolve?domain={} ↔ https://t.me/{}. */
@@ -523,7 +533,7 @@ object AppStore {
         "packageName" to r.packageName, "label" to r.label, "startUrl" to r.startUrl, "scope" to r.scope,
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
         "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode,
-        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
+        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "videoTurn" to r.videoTurn, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "otherSubdomains" to r.otherSubdomains, "linkExceptions" to net.wzmn.wrappli.webmanifest.LinkException.toJson(r.linkExceptions), "siteFiles" to net.wzmn.wrappli.webmanifest.FileHandler.toJson(r.siteFiles), "openFiles" to r.openFiles, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
         "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
@@ -558,6 +568,7 @@ object AppStore {
         darkenSites = m["darkenSites"] == true,
         backgroundPlay = m["backgroundPlay"] == true,
         pictureInPicture = m["pictureInPicture"] != false,
+        videoTurn = (m["videoTurn"] as? String)?.takeIf { it in VideoTurn.ALL } ?: VideoTurn.VIDEO,
         fullScreen = m["fullScreen"] == true,
         safeBrowsing = m["safeBrowsing"] == true,
         keepNavigationBar = m["keepNavigationBar"] == true,
@@ -575,6 +586,10 @@ object AppStore {
         tvLinks = m["tvLinks"] != false,
         clearOnOpen = m["clearOnOpen"] == true,
         otherSitesBrowser = m["otherSitesBrowser"] == true,
+        otherSubdomains = m["otherSubdomains"] == true,
+        linkExceptions = net.wzmn.wrappli.webmanifest.LinkException.fromJson(m["linkExceptions"]),
+        siteFiles = net.wzmn.wrappli.webmanifest.FileHandler.fromJson(m["siteFiles"]),
+        openFiles = (m["openFiles"] as? List<*>).orEmpty().filterIsInstance<String>(),
         incognito = m["incognito"] == true,
         passkeys = m["passkeys"] == true,
         passwords = m["passwords"] == true,
@@ -610,6 +625,17 @@ object AppStore {
 }
 
 /** What pulling the page down does in an app. */
+/** How the screen turns for a video in full screen. */
+object VideoTurn {
+    /** Wide videos in landscape, tall ones upright. */
+    const val VIDEO = "video"
+    /** With the phone, also while Android's auto-rotate is off. */
+    const val TILT = "tilt"
+    /** As everywhere on the phone. */
+    const val PHONE = "phone"
+    val ALL = listOf(VIDEO, TILT, PHONE)
+}
+
 /** In full screen, the strip by the camera cut-out: none, or its color. */
 object CameraSpace {
     const val OFF = ""
@@ -644,6 +670,10 @@ val AppRecord.effectivePull: String?
  */
 val AppRecord.filterHosts: List<String>
     get() = (userHosts + siteHosts + extraHosts).distinct().take(net.wzmn.wrappli.apkengine.ApkEngine.HOST_SLOTS)
+
+/** The kinds of files the app opens: those the site takes and the user chose. */
+val AppRecord.fileHandlers: List<net.wzmn.wrappli.webmanifest.FileHandler>
+    get() = siteFiles.filter { it.key in openFiles }
 
 /** The installed build's link filter lacks addresses the app now has (the site's or the user's): a new build is due. */
 val AppRecord.hostsUnbuilt: Boolean

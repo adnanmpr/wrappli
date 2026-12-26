@@ -7,6 +7,7 @@ import java.io.File
 /**
  * Not a test: writes a demo app to look at on a phone, when WRAPPLI_DEMO_OUT is set.
  * Package `net.wzmn.wrappli.demo`, so it never clashes with real apps. Signed with a fresh key, or the one kept at WRAPPLI_DEMO_KEY.
+ * With WRAPPLI_DEMO_HTML (and `"localFile":true` in the config) an app made from that file, `net.wzmn.wrappli.demofile`.
  * With WRAPPLI_DEMO_OUT2 and WRAPPLI_DEMO_CONFIG2 also a second one, `net.wzmn.wrappli.demo2`, with the same key.
  */
 class DemoApk {
@@ -45,6 +46,11 @@ class DemoApk {
             val config2 = System.getenv("WRAPPLI_DEMO_CONFIG2").toByteArray()
             ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demo2", "Demo 2", 1, config2, "example.com"), key, File(out2))
         }
-        ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demo", "Demo", 1, config.toByteArray(), "example.org", cleartext = "\"plainHttp\"" in config), key, File(out))
+        System.getenv("WRAPPLI_DEMO_HTML")?.let { html ->
+            val name = System.getenv("WRAPPLI_DEMO_NAME") ?: "Demo file"
+            ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demofile" + (System.getenv("WRAPPLI_DEMO_SUFFIX") ?: ""), name, 1, config.toByteArray(), "demo.file.wrappli.invalid", assets = mapOf("site/index.html" to File(html).readBytes())), key, File(out))
+            return
+        }
+        ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demo", "Demo", 1, config.toByteArray(), "example.org", fileTypes = System.getenv("WRAPPLI_DEMO_TYPES")?.split(',').orEmpty(), cleartext = "\"plainHttp\"" in config), key, File(out))
     }
 }

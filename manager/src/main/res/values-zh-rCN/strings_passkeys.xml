@@ -16,5 +16,6 @@
     <string name="passwords_auto">页面加载时自动填充</string>
     <string name="passwords_auto_desc">当网站只保存了一个账号时，指纹、面容或屏幕锁定验证会在登录表单处自动打开。</string>
     <string name="passwords_note_91">密码：如果网站只保存了一个账号，登录表单出现时应用可以自动打开指纹验证（设置 → 密码和通行密钥）。</string>
+    <string name="passwords_note_92">密码：当其他应用在屏幕上层显示内容（悬浮气泡、屏幕调暗工具）时，按钮也能正常使用。</string>
     <string name="secrets_def_note">每个应用单独保存自己的密码和通行密钥，与其他应用互不相通。要查看、编辑或导出，请打开该应用的设置。</string>
 </resources>
