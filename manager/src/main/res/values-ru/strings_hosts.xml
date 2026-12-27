@@ -8,9 +8,11 @@
     <string name="hosts_help">Хост вроде cal.example.com или *.example.com для всех адресов под ним.</string>
     <string name="hosts_note_47">Другие адреса: приложение открывает как свои адреса, указанные его сайтом, и добавленные вами в Wrappli (Настройки → Обработка ссылок), в том числе при нажатии в других приложениях.</string>
     <string name="shortcut_note_48">Настройки со значка приложения: нажмите и удерживайте значок приложения и выберите «Настройки».</string>
-    <string name="links_mismatch">Android открывает некоторые адреса не так, как вы выбрали здесь (отмечены красным). Изменить это можно только в настройках Android.</string>
-    <string name="links_open_android">Открыть настройки Android</string>
+    <string name="links_mismatch">Ваш выбор здесь не совпадает с настройкой Android «Открывать по умолчанию».</string>
+    <string name="links_open_android">Открывать по умолчанию</string>
     <string name="links_turn_on_there">Выкл. в Android: включите там</string>
     <string name="links_turn_off_there">Вкл. в Android: выключите там</string>
     <string name="hosts_found">Найден Wrappli</string>
+    <string name="links_opens_in">Открывается в приложении %1$s</string>
+    <string name="links_note_97">Ссылки на адрес сайта открываются в приложении и с www., и без (Настройки → Обработка ссылок).</string>
 </resources>

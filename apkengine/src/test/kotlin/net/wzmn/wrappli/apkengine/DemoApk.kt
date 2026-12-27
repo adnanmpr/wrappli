@@ -51,6 +51,6 @@ class DemoApk {
             ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demofile" + (System.getenv("WRAPPLI_DEMO_SUFFIX") ?: ""), name, 1, config.toByteArray(), "demo.file.wrappli.invalid", assets = mapOf("site/index.html" to File(html).readBytes())), key, File(out))
             return
         }
-        ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demo", "Demo", 1, config.toByteArray(), "example.org", fileTypes = System.getenv("WRAPPLI_DEMO_TYPES")?.split(',').orEmpty(), cleartext = "\"plainHttp\"" in config), key, File(out))
+        ApkEngine.build(template, ShellSpec("net.wzmn.wrappli.demo", "Demo", 1, config.toByteArray(), (System.getenv("WRAPPLI_DEMO_HOST") ?: "example.org"), fileTypes = System.getenv("WRAPPLI_DEMO_TYPES")?.split(',').orEmpty(), cleartext = "\"plainHttp\"" in config), key, File(out))
     }
 }

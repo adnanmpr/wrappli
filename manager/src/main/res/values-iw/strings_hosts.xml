@@ -8,9 +8,11 @@
     <string name="hosts_help">כתובת כמו cal.example.com, או ‎*.example.com לכל הכתובות שתחתיה.</string>
     <string name="hosts_note_47">כתובות נוספות: האפליקציה פותחת כחלק ממנה את הכתובות שהאתר שלה מצהיר עליהן, וגם כתובות שמוסיפים ב־Wrappli (הגדרות ← טיפול בקישורים), גם כשלוחצים עליהן באפליקציות אחרות.</string>
     <string name="shortcut_note_48">הגדרות מהסמל: לחיצה ארוכה על הסמל של האפליקציה ← \"הגדרות\" פותחת את ההגדרות שלה.</string>
-    <string name="links_mismatch">Android לא פותח חלק מהכתובות כמו שבחרת כאן (מסומנות באדום). רק בהגדרות של Android אפשר לשנות את זה.</string>
-    <string name="links_open_android">פתיחת ההגדרות של Android</string>
+    <string name="links_mismatch">הבחירה כאן לא תואמת להגדרה \"פתיחה כברירת מחדל\" של Android.</string>
+    <string name="links_open_android">פתיחה כברירת מחדל</string>
     <string name="links_turn_on_there">כבוי ב-Android: צריך להפעיל שם</string>
     <string name="links_turn_off_there">פועל ב-Android: צריך לכבות שם</string>
     <string name="hosts_found">נמצאה על ידי Wrappli</string>
+    <string name="links_opens_in">נפתח ב-%1$s</string>
+    <string name="links_note_97">קישורים לכתובת האתר נפתחים באפליקציה גם עם www. וגם בלי (הגדרות ← טיפול בקישורים).</string>
 </resources>

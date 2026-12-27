@@ -8,9 +8,11 @@
     <string name="hosts_help">Un host como cal.example.com, o *.example.com para todas las direcciones bajo él.</string>
     <string name="hosts_note_47">Otras direcciones: la app abre como propias las direcciones que indica su sitio y las que añades en Wrappli (Ajustes → Gestión de enlaces), también al tocarlas en otras apps.</string>
     <string name="shortcut_note_48">Ajustes desde el icono: mantén pulsado el icono de la app y elige \"Ajustes\" para abrir sus ajustes.</string>
-    <string name="links_mismatch">Android no abre algunas direcciones como elegiste aquí (marcadas en rojo). Solo se puede cambiar en los ajustes de Android.</string>
-    <string name="links_open_android">Abrir los ajustes de Android</string>
+    <string name="links_mismatch">Lo que elegiste aquí no coincide con el ajuste «Abrir de forma predeterminada» de Android.</string>
+    <string name="links_open_android">Abrir de forma predeterminada</string>
     <string name="links_turn_on_there">Desactivada en Android: actívala allí</string>
     <string name="links_turn_off_there">Activada en Android: desactívala allí</string>
     <string name="hosts_found">Encontrada por Wrappli</string>
+    <string name="links_opens_in">Se abre en %1$s</string>
+    <string name="links_note_97">Los enlaces a la dirección del sitio se abren en la app con y sin www. (Ajustes → Gestión de enlaces).</string>
 </resources>

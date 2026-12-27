@@ -8,9 +8,11 @@
     <string name="hosts_help">Một máy chủ như cal.example.com, hoặc *.example.com cho mọi địa chỉ bên dưới.</string>
     <string name="hosts_note_47">Địa chỉ khác: ứng dụng mở như của chính nó các địa chỉ trang web chỉ định và các địa chỉ bạn thêm trong Wrappli (Cài đặt → Xử lý liên kết), kể cả khi nhấn trong ứng dụng khác.</string>
     <string name="shortcut_note_48">Cài đặt từ biểu tượng ứng dụng: chạm và giữ biểu tượng ứng dụng rồi chọn \"Cài đặt\".</string>
-    <string name="links_mismatch">Android không mở một số địa chỉ theo lựa chọn của bạn ở đây (đánh dấu đỏ). Chỉ cài đặt Android mới thay đổi được.</string>
-    <string name="links_open_android">Mở cài đặt Android</string>
+    <string name="links_mismatch">Lựa chọn của bạn ở đây không khớp với chế độ cài đặt \"Mở theo mặc định\" của Android.</string>
+    <string name="links_open_android">Mở theo mặc định</string>
     <string name="links_turn_on_there">Tắt trong Android: bật ở đó</string>
     <string name="links_turn_off_there">Bật trong Android: tắt ở đó</string>
     <string name="hosts_found">Do Wrappli tìm thấy</string>
+    <string name="links_opens_in">Mở trong %1$s</string>
+    <string name="links_note_97">Liên kết đến địa chỉ trang mở trong ứng dụng dù có hay không có www. (Cài đặt → Xử lý liên kết).</string>
 </resources>

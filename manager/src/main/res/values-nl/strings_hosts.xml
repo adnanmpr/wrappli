@@ -8,9 +8,11 @@
     <string name="hosts_help">Een host zoals cal.example.com, of *.example.com voor alle adressen daaronder.</string>
     <string name="hosts_note_47">Andere adressen: de app opent de adressen die haar site noemt en die je in Wrappli toevoegt (Instellingen → Linkafhandeling) als die van zichzelf, ook als je erop tikt in andere apps.</string>
     <string name="shortcut_note_48">Instellingen via het app-pictogram: houd het pictogram van de app ingedrukt en kies \"Instellingen\".</string>
-    <string name="links_mismatch">Android opent sommige adressen niet zoals je hier koos (rood gemarkeerd). Alleen de Android-instellingen kunnen dat veranderen.</string>
-    <string name="links_open_android">Android-instellingen openen</string>
+    <string name="links_mismatch">Je keuze hier komt niet overeen met de instelling \'Standaard openen\' van Android.</string>
+    <string name="links_open_android">Standaard openen</string>
     <string name="links_turn_on_there">Uit in Android: zet het daar aan</string>
     <string name="links_turn_off_there">Aan in Android: zet het daar uit</string>
     <string name="hosts_found">Gevonden door Wrappli</string>
+    <string name="links_opens_in">Wordt geopend in %1$s</string>
+    <string name="links_note_97">Links naar het adres van de site openen in de app met en zonder www. (Instellingen → Linkafhandeling).</string>
 </resources>

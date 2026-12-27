@@ -228,6 +228,8 @@ data class AppRecord(
     val templateVersion: String? = null,
     /** The last [TemplateNotes] note the installed app was built with; 0 = before notes existed. */
     val notesSeen: Int = 0,
+    /** Icons of the site the user said no to (their address, and the picture's hash): never offered again. The latest few. */
+    val declinedIcons: List<String> = emptyList(),
     /** [Field]s the user set by hand. */
     val overrides: Set<String> = emptySet(),
     val createdAt: Long,
@@ -448,6 +450,26 @@ object AppStore {
     fun pendingIcon(ctx: Context, pkg: String): ByteArray? =
         File(pendingDir(ctx), "$pkg.png").takeIf { it.exists() }?.readBytes()
 
+    private const val MAX_DECLINED = 20
+    private fun iconHash(png: ByteArray) = "sha256:" + java.security.MessageDigest.getInstance("SHA-256").digest(png).take(16).joinToString("") { "%02x".format(it) }
+
+    /** The user said no to this icon before. */
+    fun declined(r: AppRecord, url: String?, png: ByteArray?): Boolean =
+        (url != null && url in r.declinedIcons) || (png != null && iconHash(png) in r.declinedIcons)
+
+    /**
+     * "Ignore" on the site's new details. The site's details are kept as seen, and an icon also in a list of its own:
+     * a site's icons can come and go (the app reports one, Wrappli's daily look for a larger one finds another), and
+     * remembering only the last one brought the other back every day (N12, 2026-12-26).
+     */
+    @Synchronized fun decline(ctx: Context, p: PendingUpdate) {
+        get(ctx, p.packageName)?.let { r ->
+            val icon = if (p.site.iconUrl != r.site.iconUrl) listOfNotNull(p.site.iconUrl, pendingIcon(ctx, p.packageName)?.let(::iconHash)) else emptyList()
+            save(ctx, r.copy(site = p.site, declinedIcons = (r.declinedIcons - icon.toSet() + icon).takeLast(MAX_DECLINED)))
+        }
+        deletePending(ctx, p.packageName)
+    }
+
     @Synchronized fun deletePending(ctx: Context, pkg: String) {
         File(pendingDir(ctx), "$pkg.json").delete()
         File(pendingDir(ctx), "$pkg.png").delete()
@@ -477,7 +499,7 @@ object AppStore {
 
     /** Every file kept about the apps (records, icons, user scripts), by file name: what a backup holds. */
     @Synchronized fun exportFiles(ctx: Context): Map<String, ByteArray> =
-        dir(ctx).listFiles { f -> f.isFile && (f.extension == "json" || f.extension == "png" || f.name.endsWith(SCRIPTS) || AppDefaults.isFile(f.name)) }.orEmpty()
+        dir(ctx).listFiles { f -> f.isFile && (f.extension == "json" || f.extension == "png" || f.extension == "html" || f.name.endsWith(SCRIPTS) || AppDefaults.isFile(f.name)) }.orEmpty()
             .associate { it.name to it.readBytes() }
 
     /**
@@ -497,7 +519,10 @@ object AppStore {
         for (r in records) {
             for (suffix in listOf(".png", ".site.png", SCRIPTS, HTML, HTML_PREVIOUS, HTML_META)) {
                 val f = File(dir(ctx), r.packageName + suffix)
-                files[r.packageName + suffix]?.let { writeAtomic(f, it) } ?: f.delete()
+                val data = files[r.packageName + suffix]
+                if (data != null) writeAtomic(f, data)
+                // Backups made before 0.1.14 name an app's HTML file but do not hold it: the one here stays.
+                else if (!(suffix.endsWith(HTML) && r.packageName + HTML_META in files)) f.delete()
             }
             writeAtomic(File(dir(ctx), "${r.packageName}.json"), Json.write(toJson(r)).toByteArray())
             deletePending(ctx, r.packageName)
@@ -534,7 +559,7 @@ object AppStore {
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
         "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode,
         "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "videoTurn" to r.videoTurn, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "otherSubdomains" to r.otherSubdomains, "linkExceptions" to net.wzmn.wrappli.webmanifest.LinkException.toJson(r.linkExceptions), "siteFiles" to net.wzmn.wrappli.webmanifest.FileHandler.toJson(r.siteFiles), "openFiles" to r.openFiles, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
-        "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
+        "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "declinedIcons" to r.declinedIcons, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
     internal fun fromJson(m: Map<String, Any?>) = AppRecord(
@@ -609,6 +634,7 @@ object AppStore {
         linkHandlers = LinkHandler.fromJson(m["linkHandlers"]),
         // "suggestedHosts": kept for a day of builds that asked first (2026-12-01); now all are in.
         extraHosts = ((m["extraHosts"] as? List<*>).orEmpty() + (m["suggestedHosts"] as? List<*>).orEmpty()).filterIsInstance<String>().distinct(),
+        declinedIcons = (m["declinedIcons"] as? List<*>).orEmpty().filterIsInstance<String>(),
         userHosts = (m["userHosts"] as? List<*>).orEmpty().filterIsInstance<String>(),
         siteHosts = (m["siteHosts"] as? List<*>).orEmpty().filterIsInstance<String>(),
         builtHosts = (m["builtHosts"] as? List<*>)?.filterIsInstance<String>(),
@@ -669,7 +695,7 @@ val AppRecord.effectivePull: String?
  * (`scope_extensions`), then the other addresses found ([AppRecord.extraHosts]), as many as fit.
  */
 val AppRecord.filterHosts: List<String>
-    get() = (userHosts + siteHosts + extraHosts).distinct().take(net.wzmn.wrappli.apkengine.ApkEngine.HOST_SLOTS)
+    get() = (userHosts + listOfNotNull(wwwTwin) + siteHosts + extraHosts).distinct().take(net.wzmn.wrappli.apkengine.ApkEngine.HOST_SLOTS)
 
 /** The kinds of files the app opens: those the site takes and the user chose. */
 val AppRecord.fileHandlers: List<net.wzmn.wrappli.webmanifest.FileHandler>
@@ -694,3 +720,7 @@ val AppRecord.registeredPatterns: List<net.wzmn.wrappli.webmanifest.LinkPattern>
 val AppRecord.linkSchemes: List<String>
     get() = (linkHandlers.map { it.scheme } + registeredPatterns.map { it.scheme }).distinct()
         .take(net.wzmn.wrappli.apkengine.ApkEngine.SCHEME_SLOTS)
+
+/** The app's own address with or without `www.`: registered with it, and shown on one line. */
+val AppRecord.wwwTwin: String?
+    get() = net.wzmn.wrappli.webmanifest.LinkDomains.wwwTwin(runCatching { java.net.URI(startUrl).host }.getOrNull())?.takeIf { it !in userHosts }

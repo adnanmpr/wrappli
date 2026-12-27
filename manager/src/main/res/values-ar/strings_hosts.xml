@@ -8,9 +8,11 @@
     <string name="hosts_help">مضيف مثل cal.example.com، أو ‎*.example.com لكل العناوين تحته.</string>
     <string name="hosts_note_47">عناوين أخرى: يفتح التطبيق كأنها منه العناوين التي يذكرها موقعه، والعناوين التي تضيفها في Wrappli (الإعدادات ← التعامل مع الروابط)، حتى عند النقر عليها في تطبيقات أخرى.</string>
     <string name="shortcut_note_48">الإعدادات من أيقونة التطبيق: المس أيقونة التطبيق مطولًا واختر \"الإعدادات\" لفتح إعداداته.</string>
-    <string name="links_mismatch">لا يفتح Android بعض العناوين كما اخترت هنا (المعلّمة بالأحمر). لا يمكن تغيير ذلك إلا في إعدادات Android.</string>
-    <string name="links_open_android">فتح إعدادات Android</string>
+    <string name="links_mismatch">اختيارك هنا لا يطابق إعداد \"الفتح تلقائيًا\" في Android.</string>
+    <string name="links_open_android">الفتح تلقائيًا</string>
     <string name="links_turn_on_there">متوقف في Android: فعّله هناك</string>
     <string name="links_turn_off_there">مفعّل في Android: أوقفه هناك</string>
     <string name="hosts_found">وجده Wrappli</string>
+    <string name="links_opens_in">يُفتح في %1$s</string>
+    <string name="links_note_97">تُفتح روابط عنوان الموقع في التطبيق مع www. وبدونها (الإعدادات ← التعامل مع الروابط).</string>
 </resources>

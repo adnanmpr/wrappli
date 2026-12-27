@@ -94,4 +94,23 @@ class LinksInTest {
         println("PERF linksIn ${(System.nanoTime() - t) / 1_000_000} ms, ${found.size}")
         org.junit.Assert.assertEquals(old(html).toSet(), found.toSet())
     }
+
+    @Test fun withAndWithoutWww() {
+        assertEquals("www.youtube.com", LinkDomains.wwwTwin("youtube.com"))
+        assertEquals("instagram.com", LinkDomains.wwwTwin("www.Instagram.com"))
+        assertEquals("www.n12.co.il", LinkDomains.wwwTwin("n12.co.il"))
+        assertEquals("n12.co.il", LinkDomains.wwwTwin("www.n12.co.il"))
+        for (h in listOf("mail.google.com", "192.168.1.5", "nas.local", "router", "[fe80::1]", null)) assertEquals(null, LinkDomains.wwwTwin(h))
+    }
+
+    @Test fun guessedFaviconOfAnotherSite() {
+        val own = IconRef("https://rcs.mako.co.il/n12.ico", 0, null, false, IconSource.LINK)
+        val guess = IconRef("https://www.n12.co.il/favicon.ico", 0, null, false, IconSource.FAVICON)
+        val all = listOf(own, guess)
+        assertEquals(true, LinkDomains.isOthersFavicon(guess, all, "https://www.mako.co.il/favicon.ico"))
+        assertEquals(false, LinkDomains.isOthersFavicon(guess, all, "https://static.n12.co.il/favicon.ico"))
+        assertEquals(false, LinkDomains.isOthersFavicon(own, all, "https://www.mako.co.il/x.ico"))
+        // The only picture there is: better than none.
+        assertEquals(false, LinkDomains.isOthersFavicon(guess, listOf(guess), "https://www.mako.co.il/favicon.ico"))
+    }
 }

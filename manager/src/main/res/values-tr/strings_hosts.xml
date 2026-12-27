@@ -8,9 +8,11 @@
     <string name="hosts_help">cal.example.com gibi bir ana makine veya altındaki tüm adresler için *.example.com.</string>
     <string name="hosts_note_47">Diğer adresler: uygulama, sitesinin belirttiği adresleri ve Wrappli\'de eklediklerinizi (Ayarlar → Bağlantı işleme) kendi adresleri gibi açar; başka uygulamalarda dokunulduğunda da.</string>
     <string name="shortcut_note_48">Uygulama simgesinden ayarlar: uygulamanın simgesine basılı tutun ve \"Ayarlar\"ı seçin.</string>
-    <string name="links_mismatch">Android bazı adresleri burada seçtiğiniz gibi açmıyor (kırmızıyla işaretli). Bunu yalnızca Android ayarları değiştirebilir.</string>
-    <string name="links_open_android">Android ayarlarını aç</string>
+    <string name="links_mismatch">Buradaki seçiminiz Android\'in \"Varsayılan olarak aç\" ayarıyla eşleşmiyor.</string>
+    <string name="links_open_android">Varsayılan olarak aç</string>
     <string name="links_turn_on_there">Android\'de kapalı: orada açın</string>
     <string name="links_turn_off_there">Android\'de açık: orada kapatın</string>
     <string name="hosts_found">Wrappli buldu</string>
+    <string name="links_opens_in">%1$s uygulamasında açılıyor</string>
+    <string name="links_note_97">Sitenin adresine giden bağlantılar www. ile de onsuz da uygulamada açılır (Ayarlar → Bağlantı işleme).</string>
 </resources>

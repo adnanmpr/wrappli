@@ -12,7 +12,9 @@ import android.webkit.CookieManager
 import android.webkit.WebSettings
 import android.webkit.WebView
 import net.wzmn.wrappli.webmanifest.IconRasterScript
+import net.wzmn.wrappli.webmanifest.IconRef
 import net.wzmn.wrappli.webmanifest.IconSource
+import net.wzmn.wrappli.webmanifest.LinkDomains
 import net.wzmn.wrappli.webmanifest.Json
 import net.wzmn.wrappli.webmanifest.PageInfo
 import net.wzmn.wrappli.webmanifest.PageMarks
@@ -123,7 +125,7 @@ class MetadataReporter(
                             ?.let { runCatching { WebManifestParser.parse(it.decodeToString(), url, page.url) }.getOrNull() }
                     }
                     // Not the share picture (og:image): larger than a favicon, but a wide banner, not an icon.
-                    for (icon in SiteMetadataResolver.resolve(page, manifest).icons.filter { it.source != IconSource.SHARE_IMAGE }.take(10)) {
+                    for (icon in SiteMetadataResolver.resolve(page, manifest).icons.filter { it.source != IconSource.SHARE_IMAGE }.let { all -> all.take(10).filterNot { othersFavicon(it, all, userAgent) } }) {
                         val png = (if (icon.decodable) fetch(icon.url, userAgent, MAX_ICON_BYTES)?.let(::normalizeIcon) else null)
                             ?: rasterizeInPage(web, icon.url)?.let(::normalizeIcon) ?: continue
                         val side = BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { BitmapFactory.decodeByteArray(png, 0, png.size, it) }.let { minOf(it.outWidth, it.outHeight) }
@@ -170,6 +172,7 @@ class MetadataReporter(
         var iconUrl: String? = null
         var maskable = false
         for (icon in meta.icons.take(MAX_ICON_TRIES)) {
+            if (othersFavicon(icon, meta.icons, userAgent)) continue
             // Android cannot decode SVG, and some icons need the page's own session: then let the
             // WebView draw the icon into a canvas inside the page.
             val native = if (icon.decodable) fetch(icon.url, userAgent, MAX_ICON_BYTES)?.let(::normalizeIcon) else null
@@ -234,6 +237,19 @@ class MetadataReporter(
         }
         done.await(12, TimeUnit.SECONDS)
         return png
+    }
+
+    /** [LinkDomains.isOthersFavicon], asked of the site itself; only for a guessed favicon. */
+    private fun othersFavicon(icon: IconRef, all: List<IconRef>, userAgent: String): Boolean {
+        if (icon.source != IconSource.FAVICON) return false
+        val landed = runCatching {
+            val conn = URL(icon.url).openConnection() as HttpURLConnection
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 15_000
+            conn.setRequestProperty("User-Agent", userAgent)
+            try { conn.responseCode; conn.url.toString() } finally { conn.disconnect() }
+        }.getOrNull()
+        return LinkDomains.isOthersFavicon(icon, all, landed).also { if (it) Log.i(TAG, "icon ${icon.url}: another site's ($landed)") }
     }
 
     /** GET over https with the app's own cookies for that URL, so pages behind a login work. */

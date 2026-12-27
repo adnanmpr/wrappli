@@ -8,9 +8,11 @@
     <string name="hosts_help">cal.example.com जैसा होस्ट, या उसके नीचे के सभी पतों के लिए *.example.com।</string>
     <string name="hosts_note_47">अन्य पते: ऐप अपनी साइट द्वारा बताए गए पते और Wrappli में आपके जोड़े पते (सेटिंग्स → लिंक का संचालन) अपने ही पतों की तरह खोलता है, दूसरे ऐप्स में टैप करने पर भी।</string>
     <string name="shortcut_note_48">ऐप आइकन से सेटिंग्स: ऐप के आइकन को दबाकर रखें और \"सेटिंग\" चुनें।</string>
-    <string name="links_mismatch">Android कुछ पतों को वैसे नहीं खोलता जैसा आपने यहाँ चुना है (लाल में चिह्नित)। इसे केवल Android की सेटिंग में बदला जा सकता है।</string>
-    <string name="links_open_android">Android की सेटिंग खोलें</string>
+    <string name="links_mismatch">यहाँ आपका चुनाव Android की \"डिफ़ॉल्ट रूप से खुले\" सेटिंग से मेल नहीं खाता।</string>
+    <string name="links_open_android">डिफ़ॉल्ट रूप से खुले</string>
     <string name="links_turn_on_there">Android में बंद: वहाँ चालू करें</string>
     <string name="links_turn_off_there">Android में चालू: वहाँ बंद करें</string>
     <string name="hosts_found">Wrappli ने ढूँढा</string>
+    <string name="links_opens_in">%1$s में खुलता है</string>
+    <string name="links_note_97">साइट के पते के लिंक www. के साथ और उसके बिना, दोनों तरह से ऐप में खुलते हैं (सेटिंग → लिंक का संचालन)।</string>
 </resources>

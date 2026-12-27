@@ -2089,13 +2089,19 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 // can change that, so the addresses begin with it, and the way there.
                 val shown = listOfNotNull(android.net.Uri.parse(e.startUrl).host) + fresh.filterHosts
                 val differs = choices >= 0 && installed && states != null && shown.any { LinkChoices.mismatch(ctx, fresh, states, it) != null }
+                // Wanted here, but another app holds it: named on its row, and turned off there first.
+                val holders = remember(states, choices, shown) {
+                    if (!installed || states == null) emptyMap() else shown.filter { LinkChoices.mismatch(ctx, fresh, states, it) == true }
+                        .mapNotNull { h -> LinkApproval.holder(ctx, r.packageName, h)?.let { h to it } }.toMap()
+                }
                 val choice = if (installed && states != null) LinkChoiceUi(
+                    holder = { h -> holders[h] },
                     wants = { h -> choices >= 0 && LinkChoices.wants(ctx, fresh, h) },
                     mismatch = { h -> if (choices >= 0) LinkChoices.mismatch(ctx, fresh, states, h) else null },
                     set = { h, v -> LinkChoices.set(ctx, r.packageName, h, v); choices++ },
                 ) else null
                 OtherSitesRow(e, gate, changed)
-                OpeningLinks(e, android.net.Uri.parse(e.startUrl).host, states, fresh.registeredPatterns, choice, toAndroid = if (differs) ({ c.openLinkSettings(r.packageName) }) else null) {}
+                OpeningLinks(e, android.net.Uri.parse(e.startUrl).host, states, fresh.registeredPatterns, choice, toAndroid = if (differs) ({ c.openLinkSettings(holders.values.firstOrNull()?.pkg ?: r.packageName) }) else null) {}
                 if (installed) {
                     if (!differs) OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { c.openLinkSettings(r.packageName) }) { Text(stringResource(R.string.main_turn_on_off_android)) }
                     val unbuilt = !dirty && fresh.hostsUnbuilt
@@ -2836,6 +2842,8 @@ private fun LinkStateText(state: LinkApproval.State?) {
 /** The user's choice per address, where Android tells its own setting (an installed app). */
 private class LinkChoiceUi(
     val wants: (String) -> Boolean,
+    /** The other app Android opens the address in, when that is why it is not opened here. */
+    val holder: (String) -> LinkApproval.Holder?,
     /** null: Android agrees; true: wanted but off there; false: not wanted but on there. */
     val mismatch: (String) -> Boolean?,
     val set: (String, Boolean) -> Unit,
@@ -2859,9 +2867,10 @@ private fun OpeningLinks(
             Button(modifier = Modifier.fillMaxWidth(), onClick = toAndroid) { Text(stringResource(R.string.links_open_android)) }
         }
     }
-    for (h in listOfNotNull(host)) AddressRow(h, null, states, choice)
-    for (h in s.siteHosts.filter { it !in s.userHosts }) AddressRow(h, stringResource(R.string.hosts_from_site), states, choice)
-    for (h in s.extraHosts.filter { it !in s.userHosts && it !in s.siteHosts }) AddressRow(h, stringResource(R.string.hosts_found), states, choice)
+    val twin = net.wzmn.wrappli.webmanifest.LinkDomains.wwwTwin(host)?.takeIf { it !in s.userHosts }
+    for (h in listOfNotNull(host)) AddressRow(h, null, states, choice, twin)
+    for (h in s.siteHosts.filter { it !in s.userHosts && it != twin }) AddressRow(h, stringResource(R.string.hosts_from_site), states, choice)
+    for (h in s.extraHosts.filter { it !in s.userHosts && it !in s.siteHosts && it != twin }) AddressRow(h, stringResource(R.string.hosts_found), states, choice)
     UserHosts(s.userHosts, states, choice) { s.userHosts = it; onChange() }
     LinkTypes(s.linkHandlers, host, patterns) { s.linkHandlers = it; onChange() }
 }
@@ -3029,7 +3038,10 @@ private fun IncognitoRow(s: AppSettingsState, ask: Boolean, changed: () -> Unit)
 
 /** One address: where it comes from, what Android does with its links, the user's switch, and ✕ for the user's own. */
 @Composable
-private fun AddressRow(h: String, from: String?, states: Map<String, LinkApproval.State>?, choice: LinkChoiceUi?, onRemove: (() -> Unit)? = null) {
+private fun AddressRow(h: String, from: String?, states: Map<String, LinkApproval.State>?, choice: LinkChoiceUi?,
+    /** The same address with or without `www.`, on the same line. */
+    twin: String? = null, onRemove: (() -> Unit)? = null) {
+    val both = listOfNotNull(h, twin)
     Row(verticalAlignment = Alignment.CenterVertically) {
         // The switch first, in the same place on every row (its room is kept when it is missing).
         if (choice != null) {
@@ -3042,10 +3054,10 @@ private fun AddressRow(h: String, from: String?, states: Map<String, LinkApprova
         }
         Column(Modifier.weight(1f).padding(end = 8.dp)) {
             // An address reads left to right also in a right-to-left language ("*.int.example.net").
-            Text("\u2066$h\u2069", style = MaterialTheme.typography.bodyLarge)
+            Text("\u2066${both.joinToString()}\u2069", style = MaterialTheme.typography.bodyLarge)
             from?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            when (choice?.mismatch?.invoke(h)) {
-                true -> Text(stringResource(R.string.links_turn_on_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            when (both.firstNotNullOfOrNull { choice?.mismatch?.invoke(it) }) {
+                true -> Text(both.firstNotNullOfOrNull { choice?.holder?.invoke(it) }?.let { stringResource(R.string.links_opens_in, it.label) } ?: stringResource(R.string.links_turn_on_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 false -> Text(stringResource(R.string.links_turn_off_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 null -> LinkStateText(LinkApproval.of(states, h))
             }

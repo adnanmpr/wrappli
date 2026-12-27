@@ -161,6 +161,30 @@ object LinkDomains {
 
     private fun hostOf(site: String): String? = runCatching { URI(site).host?.lowercase()?.trimEnd('.') }.getOrNull()
 
+    /**
+     * The same site's address with or without `www.`: "example.com" ↔ "www.example.com"; null where there is none to
+     * expect (a subdomain without it, an IP address, a name of the home network).
+     */
+    fun wwwTwin(host: String?): String? {
+        val h = host?.lowercase()?.trimEnd('.') ?: return null
+        if ('.' !in h || ':' in h || h.last().isDigit() || LOCAL.any { h.endsWith(it) }) return null
+        if (h.startsWith("www.")) return h.removePrefix("www.").takeIf { '.' in it }
+        return if (registrable(h) == h) "www.$h" else null
+    }
+
+    private val LOCAL = listOf(".local", ".lan", ".home", ".internal", ".invalid", ".arpa", ".localhost")
+
+    /**
+     * A site's `/favicon.ico` that nobody named, only guessed, sends to another site's ([landed]): that one's logo, not
+     * this site's (www.n12.co.il's leads to mako.co.il's, 2026-12-26). Only where the page names icons of its own.
+     */
+    fun isOthersFavicon(icon: IconRef, all: List<IconRef>, landed: String?): Boolean {
+        if (icon.source != IconSource.FAVICON || landed == null) return false
+        if (all.none { it.source != IconSource.FAVICON && it.source != IconSource.SHARE_IMAGE }) return false
+        val from = hostOf(icon.url) ?: return false
+        return registrable(hostOf(landed) ?: return false) != registrable(from)
+    }
+
     /** The last two labels, or three for a two-letter country code under a short second level (co.il, co.uk). */
     fun registrable(host: String): String {
         val l = host.lowercase().trimEnd('.').split('.')

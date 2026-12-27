@@ -931,8 +931,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
 
     fun dismissPending(row: PendingRow) {
         scope.launch(Dispatchers.IO) {
-            AppStore.save(ctx, row.record.copy(site = row.update.site))
-            AppStore.deletePending(ctx, row.update.packageName)
+            AppStore.decline(ctx, row.update)
             withContext(Dispatchers.Main) { refresh() }
         }
     }

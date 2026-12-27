@@ -43,6 +43,12 @@ object SiteFetcher {
     private const val MAX_MANIFEST = 256 * 1024
     private const val MAX_ICON = 2 * 1024 * 1024
 
+    /** Where a site's own files were sent on to another address: asked → landed ([othersFavicon]). */
+    private val landings = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private fun othersFavicon(icon: net.wzmn.wrappli.webmanifest.IconRef, all: List<net.wzmn.wrappli.webmanifest.IconRef>) =
+        LinkDomains.isOthersFavicon(icon, all, landings[icon.url]).also { if (it) Log.i("Wrappli", "icon ${icon.url}: another site's (${landings[icon.url]})") }
+
     /** How the page, the manifest and the icons are fetched: plainly, or by a hidden WebView. */
     private class Source(
         val page: suspend () -> Pair<String, ByteArray>?,
@@ -199,6 +205,7 @@ object SiteFetcher {
             if (!icon.decodable || icon.source == net.wzmn.wrappli.webmanifest.IconSource.SHARE_IMAGE) continue
             val png = desktop.file(icon.url, MAX_ICON, false)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
             Log.i("Wrappli", "larger icon? ${icon.url}: ${iconSide(png)} px (more than $than wanted)")
+            if (othersFavicon(icon, read.meta.icons)) continue
             if (png != null && iconShaped(png) && iconSide(png) > than) return LargerIcon(icon.url, png, icon.maskable)
         }
         return null
@@ -222,7 +229,7 @@ object SiteFetcher {
                 async {
                     val png = source.file(icon.url, MAX_ICON, false)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
                     Log.i("Wrappli", "icon ${icon.url}: ${if (png != null) "${iconSide(png)} px" else "failed"}")
-                    png?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
+                    png?.takeUnless { othersFavicon(icon, meta.icons) }?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
                 }
             }.mapNotNull { it.await() }
         }
@@ -408,6 +415,7 @@ object SiteFetcher {
                 Log.i("Wrappli", "GET $url: HTTP $code after ${android.os.SystemClock.elapsedRealtime() - t0} ms")
                 if (code !in 200..299) { Log.w("Wrappli", "GET $url: HTTP $code"); return null }
                 if (!conn.url.protocol.equals("https", true)) return null
+                if (url.endsWith("/favicon.ico")) landings[url] = conn.url.toString()
                 val out = ByteArrayOutputStream()
                 val buf = ByteArray(16 * 1024)
                 conn.inputStream.use { input ->

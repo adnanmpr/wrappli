@@ -8,9 +8,11 @@
     <string name="hosts_help">cal.example.com のようなホスト、またはその下のすべてのアドレスには *.example.com。</string>
     <string name="hosts_note_47">その他のアドレス: アプリは、サイトが指定するアドレスと Wrappli で追加したアドレス(設定 → リンクの処理)を自分のものとして開きます。他のアプリでタップした場合も同様です。</string>
     <string name="shortcut_note_48">アプリアイコンから設定: アプリのアイコンを長押しして「設定」を選ぶと、設定が開きます。</string>
-    <string name="links_mismatch">一部のアドレスは、ここで選んだとおりに Android で開かれません（赤で表示）。変更できるのは Android の設定だけです。</string>
-    <string name="links_open_android">Android の設定を開く</string>
+    <string name="links_mismatch">ここでの選択が、Android の「デフォルトで開く」の設定と一致していません。</string>
+    <string name="links_open_android">デフォルトで開く</string>
     <string name="links_turn_on_there">Android でオフ: そこでオンに</string>
     <string name="links_turn_off_there">Android でオン: そこでオフに</string>
     <string name="hosts_found">Wrappli が見つけた</string>
+    <string name="links_opens_in">%1$s で開きます</string>
+    <string name="links_note_97">サイトのアドレスへのリンクは、www. の有無にかかわらずアプリで開きます（設定 → リンクの処理）。</string>
 </resources>

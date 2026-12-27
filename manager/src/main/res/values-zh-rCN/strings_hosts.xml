@@ -8,9 +8,11 @@
     <string name="hosts_help">主机，如 cal.example.com；或用 *.example.com 表示其下所有地址。</string>
     <string name="hosts_note_47">其他地址：应用会把网站指定的地址和你在 Wrappli 中添加的地址（设置 → 链接处理）当作自己的来打开，在其他应用中点按时也是如此。</string>
     <string name="shortcut_note_48">从应用图标进入设置：长按应用图标，选择“设置”即可打开其设置。</string>
-    <string name="links_mismatch">Android 打开某些地址的方式与你在此处的选择不同（红色标出）。只能在 Android 设置中更改。</string>
-    <string name="links_open_android">打开 Android 设置</string>
+    <string name="links_mismatch">你在此处的选择与 Android 的“默认打开”设置不一致。</string>
+    <string name="links_open_android">默认打开</string>
     <string name="links_turn_on_there">Android 中已关闭：请在那里开启</string>
     <string name="links_turn_off_there">Android 中已开启：请在那里关闭</string>
     <string name="hosts_found">由 Wrappli 找到</string>
+    <string name="links_opens_in">在 %1$s 中打开</string>
+    <string name="links_note_97">指向网站地址的链接无论是否带 www. 都会在应用中打开（设置 → 链接处理）。</string>
 </resources>

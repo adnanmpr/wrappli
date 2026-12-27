@@ -8,9 +8,11 @@
     <string name="hosts_help">میزبانی مانند cal.example.com، یا ‎*.example.com برای همهٔ نشانی‌های زیر آن.</string>
     <string name="hosts_note_47">نشانی‌های دیگر: برنامه نشانی‌هایی را که سایتش اعلام می‌کند و نشانی‌هایی را که در Wrappli می‌افزایید (تنظیمات ← مدیریت پیوندها) مانند نشانی‌های خودش باز می‌کند، حتی وقتی در برنامه‌های دیگر لمس شوند.</string>
     <string name="shortcut_note_48">تنظیمات از نماد برنامه: نماد برنامه را لمس کنید و نگه دارید و «تنظیمات» را انتخاب کنید.</string>
-    <string name="links_mismatch">Android برخی نشانی‌ها را آن‌طور که اینجا انتخاب کرده‌اید باز نمی‌کند (با رنگ قرمز). فقط در تنظیمات Android می‌توان آن را تغییر داد.</string>
-    <string name="links_open_android">باز کردن تنظیمات Android</string>
+    <string name="links_mismatch">انتخاب شما در اینجا با تنظیم «باز کردن به‌طور پیش‌فرض» در Android مطابقت ندارد.</string>
+    <string name="links_open_android">باز کردن به‌طور پیش‌فرض</string>
     <string name="links_turn_on_there">در Android خاموش است: آنجا روشنش کنید</string>
     <string name="links_turn_off_there">در Android روشن است: آنجا خاموشش کنید</string>
     <string name="hosts_found">یافته‌شده توسط Wrappli</string>
+    <string name="links_opens_in">در %1$s باز می‌شود</string>
+    <string name="links_note_97">پیوندهای نشانی سایت با www. و بدون آن در برنامه باز می‌شوند (تنظیمات ← مدیریت پیوندها).</string>
 </resources>

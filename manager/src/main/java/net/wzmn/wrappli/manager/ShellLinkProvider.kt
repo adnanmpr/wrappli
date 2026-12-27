@@ -258,8 +258,7 @@ class ShellLinkProvider : ContentProvider() {
     /** The user said no to the site's new details: remember them, so they are not offered again. */
     private fun ignore(ctx: Context, record: AppRecord): Bundle {
         AppStore.pending(ctx).firstOrNull { it.packageName == record.packageName }?.let { p ->
-            AppStore.save(ctx, record.copy(site = p.site))
-            AppStore.deletePending(ctx, p.packageName)
+            AppStore.decline(ctx, p)
         }
         return Bundle()
     }
@@ -286,6 +285,7 @@ class ShellLinkProvider : ContentProvider() {
         var icon = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)?.takeIf(SiteFetcher::iconShaped)
         var iconUrl = extras.getString("iconUrl")?.takeIf { icon != null }
         SiteReports.publish(SiteReports.Report(caller, meta, icon, iconUrl, extras.getBoolean("iconMaskable")))
+        if (AppStore.declined(record, iconUrl, icon)) { icon = null; iconUrl = null }
         val side = SiteFetcher.iconSide(icon)
         val kept = SiteFetcher.iconSide(AppStore.siteIcon(ctx, caller))
         // A larger one taken from the site's full site before stays: the app's small one is no news.
@@ -383,7 +383,7 @@ object LargerIcons {
     private fun offer(ctx: Context, pkg: String, found: SiteFetcher.LargerIcon) {
         val r = AppStore.get(ctx, pkg) ?: return
         // An icon the user chose stays: the site's are not offered in its place.
-        if (found.url == r.site.iconUrl || Field.ICON in r.overrides) return
+        if (found.url == r.site.iconUrl || Field.ICON in r.overrides || AppStore.declined(r, found.url, found.png)) return
         val reported = r.site.copy(iconUrl = found.url)
         if (siteChanges(ctx, r, reported, AppStore.sameAsSiteIcon(ctx, pkg, found.png)).isNotEmpty()) AppStore.savePending(ctx, PendingUpdate(pkg, reported, found.maskable), found.png)
         else AppStore.save(ctx, r.copy(site = reported), siteIconPng = found.png)

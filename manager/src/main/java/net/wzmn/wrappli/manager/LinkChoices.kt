@@ -19,7 +19,12 @@ object LinkChoices {
     private fun byDefault(r: AppRecord, host: String): Boolean =
         host.equals(android.net.Uri.parse(r.startUrl).host, true) || r.userHosts.any { it.equals(host, true) }
 
-    fun wants(ctx: Context, r: AppRecord, host: String): Boolean {
+    /** The app's own address with and without `www.` is one choice, kept under the address itself. */
+    private fun asOne(r: AppRecord, host: String): String =
+        if (host.equals(r.wwwTwin, true)) android.net.Uri.parse(r.startUrl).host ?: host else host
+
+    fun wants(ctx: Context, r: AppRecord, host0: String): Boolean {
+        val host = asOne(r, host0)
         val p = prefs(ctx)
         val k = choiceKey(r.packageName, host)
         return if (p.contains(k)) p.getBoolean(k, false) else byDefault(r, host)
@@ -42,8 +47,10 @@ object LinkChoices {
         for ((host, state) in states) {
             if (state == LinkApproval.State.NOT_IN_APP) continue
             val on = state == LinkApproval.State.ON
+            // One of the two addresses turned off while the other is on: still wanted.
+            if (!on && states.any { (h, v) -> h != host && v == LinkApproval.State.ON && asOne(r, h) == asOne(r, host) }) continue
             if (on != (host in before) && wants(ctx, r, host) != on) {
-                e.putBoolean(choiceKey(r.packageName, host), on)
+                e.putBoolean(choiceKey(r.packageName, asOne(r, host)), on)
                 changed = true
             }
         }

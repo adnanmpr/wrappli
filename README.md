@@ -10,7 +10,7 @@ computer, no server, no account.
 
 ## Screenshots
 
-<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="140" alt="Your apps"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_new_app.png" width="140" alt="New app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_app_menu.png" width="140" alt="An app and its menu"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_edit.png" width="140" alt="Edit an app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_icon_color.png" width="140" alt="Choosing the icon's background"></p>
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="140" alt="Your apps"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_new_app.png" width="140" alt="New app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_app_menu.png" width="140" alt="An app and its menu"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_edit.png" width="140" alt="The settings of an app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_icon_color.png" width="140" alt="Choosing the icon"></p>
 
 ## Why separate apps
 
@@ -25,35 +25,62 @@ home-screen shortcut:
 
 ## Features
 
+**Making apps**
+
 - **Quick setup**: share a link, or type an address or a site's name, and the name, icon and colors are filled in
 - **HTML files**: make an app from an HTML file on your phone
 - **Multiple accounts**: each app has its own sign-ins and storage, and you can make copies of an app
-- **VPN friendly**: VPN and firewall apps that work per app, such as RethinkDNS, can treat each site separately
-- **Icon editor**: your own picture, background, size, shape and color
+- **Icon editor**: one of the site's icons or your own picture, with background, size, shape and color
+- **Default settings**: what new apps start with, also for the apps you already have
+- **Sharing**: send an app with its settings as a link
+- **Updates**: update all your apps at once and stay signed in
+- **Backup**: save your apps and their settings in a password-protected file
+- **Home screen widget**: your apps, the most used first
+
+**Reading and browsing**
+
 - **Layout**: a header bar, a floating menu button or no menu at all, with or without the system bars
 - **Dark mode**: for each app, also on sites that don't have one
 - **Reader view**: only the article's text and pictures
 - **Zoom and text size**: pinch to zoom works on every site
 - **Find in page**: search for words on the page you're reading
-- **Ad blocking**: blocks ads and trackers, with the filter lists you choose
+- **Print**: print a page or save it as a PDF
+- **Downloads and uploads**: save files, pictures and videos, and send files to sites
+- **Desktop site**: see the version made for computers
+- **Auto refresh**: reloads the page at the interval you set
+- **Offline use (experimental)**: pages you visited can open without a connection
+
+**Ad blocking and add-ons**
+
+- **Ad blocking**: blocks ads, trackers and "get our app" banners, with the filter lists you choose
 - **User scripts**: add them from Greasy Fork, a link or a file
 - **Extensions (experimental)**: Chrome and Firefox extensions, such as uBlock Origin, added once and turned on in the apps you choose
+
+**Video, sound and notifications**
+
 - **Push notifications**: from sites that offer them, also while the app is closed
 - **Background playback**: sound keeps playing with the screen off, with lock screen controls
-- **Picture-in-picture**: full-screen video continues in a small floating window
-- **Link handling**: links to a site open in its app, and links to other sites can open in their own apps
-- **Offline use (experimental)**: pages you visited can open without a connection
-- **Auto refresh**: reloads the page at the interval you set
+- **Picture-in-picture**: a video you're watching continues in a small floating window
+- **Full-screen video**: turns with the video's shape, or as you hold the phone (from 0.1.14)
+
+**Links and files**
+
+- **Link handling**: links to a site open in its app, and links to other sites can open in their own apps or in the browser, with exceptions you set (exceptions from 0.1.14)
+- **File handling**: apps of sites that open files, such as Photopea, can appear in Android's "Open with" (from 0.1.14)
+
+**Privacy and security**
+
+- **VPN friendly**: VPN and firewall apps that work per app, such as RethinkDNS, can treat each site separately
 - **Passwords and passkeys**: each app can save and fill its own, encrypted on your phone (off until you turn it on)
 - **App lock**: opens with your fingerprint, face or screen lock
 - **Incognito**: an app can forget everything each time it closes
 - **Site permissions**: allow the camera, microphone and location for each site
 - **Secure connections**: unencrypted pages are blocked, with exceptions for devices at home
-- **Sharing**: send an app with its settings as a link
-- **Updates**: update all your apps at once and stay signed in
-- **Backup**: save your apps and their settings in a password-protected file
+
+**Devices and languages**
+
 - **Android TV (beta)**: use Wrappli and its apps with the remote, jumping between links or moving a pointer
-- **Languages**: 20, and each app can have its own
+- **Languages**: 21, and each app can have its own
 
 ## What these apps are not
 
@@ -74,24 +101,28 @@ They are WebView apps, not full Progressive Web Apps:
 All your apps are signed on the phone with one key that Wrappli creates. Android only accepts an
 update signed with the same key. **If the key is lost (Wrappli uninstalled, phone reset without a
 backup), your apps can never be updated again**: only removed and created anew, losing their
-data. So make a backup: Wrappli's menu → **Backup…** saves the key and the settings of all your
+data. So make a backup: Wrappli's **Settings** (the gear) → **Backup…** saves the key and the settings of all your
 apps in one password-protected file; **Restore…** on a new phone brings them back and installs the
-apps again. Android's own backup works too, when it is end-to-end encrypted (Seedvault). Sign-ins and site data stay inside each app and are not in the backup.
+apps again. Android's own backup works too, when it is end-to-end encrypted (Seedvault). Sign-ins, saved
+passwords and passkeys, and site data stay inside each app and are not in the backup, and neither are
+extensions.
 
 ## Install
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/arikw/wrappli"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
-<a href="https://orionstore.pages.dev/"><img src="https://img.shields.io/badge/Get_it_on-Orion_Store-7478F8?style=for-the-badge&labelColor=3F40C0" alt="Get it on Orion Store" height="54"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/arikw/wrappli"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54" align="middle"></a>
+<a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=wrappli"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="38" align="middle"></a>
 
 - **Obtainium**: tap the button on your phone, or add `https://github.com/arikw/wrappli` in
   Obtainium; it installs and updates Wrappli from the releases here.
-- **Orion Store**: an open-source app store that installs from GitHub releases; Wrappli is listed there.
+- **Orion Store**: if you have this open-source app store on your phone, the button opens Wrappli in it.
+- **APK**: download [`wrappli.apk`](https://github.com/arikw/wrappli/releases/latest/download/wrappli.apk) from the latest release.
 - **F-Droid**: planned.
 
 Android 10 or later, on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
-the sites you ask it to read, and once a day to GitHub to see if there is a new Wrappli version (it
-sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's menu or settings). Installed with
-Obtainium or an app store, this check starts off.
+the sites you ask it to read, to what you turn on yourself (filter lists, extensions, notifications), to
+Wikidata when you look for a site by its name, and once a day to GitHub to see if there is a new Wrappli version (it
+sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's settings). Installed with
+Obtainium or a store such as F-Droid's, this check starts off.
 
 ### The APK is built from this code
 
