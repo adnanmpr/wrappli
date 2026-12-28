@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">और आइकन खोजें</string>
+    <string name="iconsearch_label">साइट या ब्रांड का नाम</string>
+    <string name="iconsearch_none">इस नाम का कोई आइकन नहीं मिला।</string>
+    <string name="iconsearch_failed">आइकन संग्रहों तक नहीं पहुँचा जा सका। कनेक्शन जाँचें और फिर कोशिश करें।</string>
+</resources>

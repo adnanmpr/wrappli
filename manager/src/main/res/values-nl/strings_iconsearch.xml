@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Meer pictogrammen zoeken</string>
+    <string name="iconsearch_label">Naam van een site of merk</string>
+    <string name="iconsearch_none">Geen pictogrammen gevonden voor deze naam.</string>
+    <string name="iconsearch_failed">De pictogramverzamelingen zijn niet bereikbaar. Controleer de verbinding en probeer het opnieuw.</string>
+</resources>

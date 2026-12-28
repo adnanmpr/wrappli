@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">預設</string>
+    <string name="themed_themed">極簡</string>
+    <string name="themed_unclear">以單色顯示不夠清楚</string>
+    <string name="themed_note_98">應用程式圖示可以使用桌布顏色：在應用程式設定的圖示頁面。</string>
+    <string name="away_note_99">應用程式不在畫面上時中斷載入的頁面，會在你返回時重新載入，而不再顯示錯誤。</string>
+    <string name="video_note_100">離開全螢幕影片後，會回到頁面中原本的位置，而不是頁面頂端。</string>
+    <string name="video_note_101">全螢幕影片旋轉畫面時更流暢，過程中畫面不再被截斷或跑到錯誤的位置。</string>
+    <string name="style_title">樣式</string>
+    <string name="style_colors">顏色</string>
+    <string name="style_phone_colors">手機的顏色</string>
+    <string name="style_logo_color">標誌顏色</string>
+    <string name="style_default_desc">圖示本身的顏色。在主畫面上會依照手機的圖示樣式。</string>
+    <string name="style_minimal_desc">標誌一律為單一顏色。</string>
+    <string name="style_custom_note">如果手機的圖示樣式為極簡，主畫面會顯示手機的顏色。</string>
+    <string name="style_shades">深淺層次</string>
+</resources>

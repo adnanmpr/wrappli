@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">搜索更多图标</string>
+    <string name="iconsearch_label">网站或品牌名称</string>
+    <string name="iconsearch_none">没有找到该名称的图标。</string>
+    <string name="iconsearch_failed">无法连接图标库。请检查网络后重试。</string>
+</resources>

@@ -34,6 +34,7 @@ class UpdateActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LanguageSetting.direct(this)
         ThemeSetting.load(applicationContext)
         val pkg = intent.getStringExtra(EXTRA_PKG)
         val record = pkg?.let { AppStore.get(this, it) }

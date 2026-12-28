@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">По умолчанию</string>
+    <string name="themed_themed">Минималистичный</string>
+    <string name="themed_unclear">Неразборчиво в одном цвете</string>
+    <string name="themed_note_98">Значок приложения может быть в цветах обоев: в настройках приложения, на экране значка.</string>
+    <string name="away_note_99">Страница, загрузка которой прервалась, пока приложения не было на экране, при возвращении загружается заново, а не показывает ошибку.</string>
+    <string name="video_note_100">После выхода из полноэкранного видео вы возвращаетесь к тому же месту страницы, а не к её началу.</string>
+    <string name="video_note_101">При повороте экрана в полноэкранном видео изображение больше не обрезается и не появляется не на своём месте.</string>
+    <string name="style_title">Стиль</string>
+    <string name="style_colors">Цвета</string>
+    <string name="style_phone_colors">Цвета телефона</string>
+    <string name="style_logo_color">Цвет логотипа</string>
+    <string name="style_default_desc">Собственные цвета значка. На главном экране он следует стилю значков телефона.</string>
+    <string name="style_minimal_desc">Логотип всегда в одном цвете.</string>
+    <string name="style_custom_note">Если стиль значков телефона минималистичный, на главном экране будут цвета телефона.</string>
+    <string name="style_shades">Оттенки</string>
+</resources>

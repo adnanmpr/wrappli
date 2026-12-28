@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">डिफ़ॉल्ट</string>
+    <string name="themed_themed">मिनिमल</string>
+    <string name="themed_unclear">एक रंग में साफ़ नहीं</string>
+    <string name="themed_note_98">ऐप का आइकॉन वॉलपेपर के रंगों में हो सकता है: ऐप की सेटिंग में, आइकॉन पर।</string>
+    <string name="away_note_99">ऐप स्क्रीन पर न होने के दौरान जिस पेज का लोड होना रुक गया, वह लौटने पर फिर से लोड होता है, त्रुटि नहीं दिखाता।</string>
+    <string name="video_note_100">फ़ुल स्क्रीन वीडियो से बाहर आने पर आप पेज में उसी जगह लौटते हैं जहाँ थे, सबसे ऊपर नहीं।</string>
+    <string name="video_note_101">फ़ुल स्क्रीन वीडियो में स्क्रीन घूमते समय तस्वीर अब कटी हुई या ग़लत जगह पर नहीं दिखती।</string>
+    <string name="style_title">शैली</string>
+    <string name="style_colors">रंग</string>
+    <string name="style_phone_colors">फ़ोन के रंग</string>
+    <string name="style_logo_color">लोगो का रंग</string>
+    <string name="style_default_desc">आइकन के अपने रंग। होम स्क्रीन पर यह फ़ोन की आइकन शैली के अनुसार रहता है।</string>
+    <string name="style_minimal_desc">लोगो हमेशा एक रंग में।</string>
+    <string name="style_custom_note">अगर फ़ोन की आइकन शैली मिनिमल है, तो होम स्क्रीन पर फ़ोन के रंग दिखते हैं।</string>
+    <string name="style_shades">रंग के शेड</string>
+</resources>

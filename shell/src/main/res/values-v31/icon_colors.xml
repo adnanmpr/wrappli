@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As Android's launcher colors themed icons. -->
+<resources>
+    <color name="icon_plate">@android:color/system_accent1_100</color>
+    <color name="icon_ink">@android:color/system_accent1_700</color>
+</resources>

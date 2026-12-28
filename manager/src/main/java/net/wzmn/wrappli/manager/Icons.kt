@@ -71,13 +71,13 @@ object Icons {
      * small inside a wide margin of their own; a larger scale makes it bigger.
      */
     fun launcherIcon(iconPng: ByteArray, maskable: Boolean, backgroundColor: Int?, shape: String = IconShape.FULL, userBackground: Boolean = true, scale: Float = 1f, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL): LauncherIcon? {
-        // Nothing chosen by the user (background, size, shape, cutout, color): the picture is laid out by [IconRules].
+        // No background chosen and none cut out: the picture is laid out by [IconRules], on its own background,
+        // whatever its size, shape and color overlay.
         // Not for a picture really made for Android (it fills the icon as it is).
-        if (!userBackground && scale == 1f && shape == IconShape.FULL && tint == null &&
-            IconCutout.effective(cutout, false) == IconCutout.NONE && !(maskable && IconRules.reallyMaskable(iconPng))
-        ) {
-            val one = IconRules.layer(iconPng, LAYER) ?: return null
-            return LauncherIcon(png(Bitmap.createBitmap(LAYER, LAYER, Bitmap.Config.ARGB_8888)), png(one))
+        if (!userBackground && IconCutout.effective(cutout, false) == IconCutout.NONE && !(maskable && IconRules.reallyMaskable(iconPng))) {
+            val picture = if (tint == null) iconPng else png(tinted(BitmapFactory.decodeByteArray(iconPng, 0, iconPng.size) ?: return null, tint or 0xff000000.toInt(), tintMode))
+            val one = IconRules.layer(picture, LAYER, scale.coerceIn(MIN_SCALE, MAX_SCALE)) ?: return null
+            return LauncherIcon(png(Bitmap.createBitmap(LAYER, LAYER, Bitmap.Config.ARGB_8888)), png(shaped(one, shape)))
         }
         val decoded = BitmapFactory.decodeByteArray(iconPng, 0, iconPng.size) ?: return null
         // A background the user chose replaces the one drawn inside the image itself (a solid
@@ -94,18 +94,9 @@ object Icons {
         val k = scale.coerceIn(MIN_SCALE, MAX_SCALE)
         val c = LAYER / 2f
 
-        // The plate: where the icon lives, and its outline.
-        val plateSide = when (shape) { IconShape.ROUNDED -> ROUNDED_SIDE; else -> VISIBLE }.toFloat()
-        val plate = RectF(c - plateSide / 2, c - plateSide / 2, c + plateSide / 2, c + plateSide / 2)
-        val outline = Path().apply {
-            when (shape) {
-                IconShape.CIRCLE -> addCircle(c, c, plateSide / 2, Path.Direction.CW)
-                IconShape.ROUNDED -> addRoundRect(plate, plateSide * ROUNDED_CORNER, plateSide * ROUNDED_CORNER, Path.Direction.CW)
-                else -> addRect(0f, 0f, LAYER.toFloat(), LAYER.toFloat(), Path.Direction.CW)
-            }
-        }
+        val plateSide = plateSide(shape)
         val bgCanvas = Canvas(bg)
-        bgCanvas.clipPath(outline)
+        bgCanvas.clipPath(outline(shape))
         if (!CssColor.isTransparent(color)) bgCanvas.drawColor(color)
         if (maskable) {
             val half = plateSide * k / 2
@@ -120,14 +111,42 @@ object Icons {
         return LauncherIcon(png(fg), png(bg))
     }
 
+    /** The plate's side: where the icon lives. */
+    private fun plateSide(shape: String): Float = (if (shape == IconShape.ROUNDED) ROUNDED_SIDE else VISIBLE).toFloat()
+
+    /** The plate's outline. */
+    private fun outline(shape: String): Path {
+        val c = LAYER / 2f
+        val side = plateSide(shape)
+        return Path().apply {
+            when (shape) {
+                IconShape.CIRCLE -> addCircle(c, c, side / 2, Path.Direction.CW)
+                IconShape.ROUNDED -> addRoundRect(RectF(c - side / 2, c - side / 2, c + side / 2, c + side / 2), side * ROUNDED_CORNER, side * ROUNDED_CORNER, Path.Direction.CW)
+                else -> addRect(0f, 0f, LAYER.toFloat(), LAYER.toFloat(), Path.Direction.CW)
+            }
+        }
+    }
+
+    /** A whole layer cut to [shape], what it shows made to fit the plate. */
+    private fun shaped(layer: Bitmap, shape: String): Bitmap {
+        if (shape != IconShape.CIRCLE && shape != IconShape.ROUNDED) return layer
+        val out = Bitmap.createBitmap(LAYER, LAYER, Bitmap.Config.ARGB_8888)
+        val c = LAYER / 2f
+        val half = c * plateSide(shape) / VISIBLE
+        val canvas = Canvas(out)
+        canvas.clipPath(outline(shape))
+        canvas.drawBitmap(layer, null, RectF(c - half, c - half, c + half, c + half), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        return out
+    }
+
     /**
      * For the color picker: the plate (where the background color shows, white, to be tinted)
      * and the image over it, both as [preview] draws them. The image is prepared as for a
      * background the user picks (its own solid frame removed), so any tint is what the launcher
-     * will show.
+     * will show. [own]: no background was picked (another color is); the icon on its own one, [automatic] if it has none.
      */
-    fun pickerLayers(iconPng: ByteArray, maskable: Boolean, shape: String, scale: Float, px: Int = 192, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL): PickerLayers? {
-        val image = launcherIcon(iconPng, maskable, CssColor.TRANSPARENT, shape, userBackground = true, scale = scale, cutout = cutout, tint = tint, tintMode = tintMode) ?: return null
+    fun pickerLayers(iconPng: ByteArray, maskable: Boolean, shape: String, scale: Float, px: Int = 192, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL, own: Boolean = false, automatic: Int? = null): PickerLayers? {
+        val image = launcherIcon(iconPng, maskable, if (own) automatic else CssColor.TRANSPARENT, shape, userBackground = !own, scale = scale, cutout = cutout, tint = tint, tintMode = tintMode) ?: return null
         val blank = png(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888))
         val plate = launcherIcon(blank, false, 0xffffffff.toInt(), shape, userBackground = false) ?: return null
         return PickerLayers(preview(plate, px), preview(image, px))
@@ -283,6 +302,11 @@ object Icons {
         IconTintMode.kept(mode)?.let { return tintedBut(b, color, it) }
         val out = Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
+        if (android.os.Build.VERSION.SDK_INT < 29) {
+            blendMode(mode)?.let { return blended(b, color, it) }
+            canvas.drawBitmap(b, 0f, 0f, Paint().apply { colorFilter = android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN) })
+            return out
+        }
         val blend = when (mode) {
             IconTintMode.MULTIPLY -> android.graphics.BlendMode.MULTIPLY
             IconTintMode.SCREEN -> android.graphics.BlendMode.SCREEN
@@ -299,6 +323,38 @@ object Icons {
         canvas.drawBitmap(b, 0f, 0f, Paint().apply { colorFilter = android.graphics.BlendModeColorFilter(color, blend) })
         canvas.drawBitmap(b, 0f, 0f, Paint().apply { xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_IN) })
         return out
+    }
+
+    /** Android 9 has no "Color" blend, and its others are drawn the older way: [tinted]'s modes, pixel by pixel. */
+    private fun blendMode(mode: String): ((FloatArray, FloatArray) -> FloatArray)? {
+        fun each(f: (Float, Float) -> Float) = { p: FloatArray, c: FloatArray -> FloatArray(3) { f(p[it], c[it]) } }
+        fun lum(v: FloatArray) = .3f * v[0] + .59f * v[1] + .11f * v[2]
+        return when (mode) {
+            IconTintMode.MULTIPLY -> each { p, c -> p * c }
+            IconTintMode.SCREEN -> each { p, c -> p + c - p * c }
+            IconTintMode.OVERLAY -> each { p, c -> if (p <= .5f) 2 * p * c else 1 - 2 * (1 - p) * (1 - c) }
+            // The color with the picture's own lightness, brought back into range as the W3C's compositing rules do.
+            IconTintMode.COLOR -> { p, c ->
+                val l = lum(p); val v = FloatArray(3) { c[it] + l - lum(c) }
+                val lo = v.min(); val hi = v.max()
+                if (lo < 0) for (i in 0..2) v[i] = l + (v[i] - l) * l / (l - lo)
+                if (hi > 1) for (i in 0..2) v[i] = l + (v[i] - l) * (1 - l) / (hi - l)
+                v
+            }
+            else -> null
+        }
+    }
+
+    private fun blended(b: Bitmap, color: Int, f: (FloatArray, FloatArray) -> FloatArray): Bitmap {
+        fun parts(p: Int) = floatArrayOf((p shr 16 and 255) / 255f, (p shr 8 and 255) / 255f, (p and 255) / 255f)
+        val w = b.width; val h = b.height
+        val px = IntArray(w * h).also { b.getPixels(it, 0, w, 0, 0, w, h) }
+        val c = parts(color)
+        for (i in px.indices) if (px[i] ushr 24 != 0) {
+            val v = f(parts(px[i]), c)
+            px[i] = (px[i] and 0xff000000.toInt()) or v.fold(0) { a, x -> (a shl 8) or Math.round(x.coerceIn(0f, 1f) * 255) }
+        }
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     }
 
     /**

@@ -110,6 +110,13 @@ data class AppRecord(
     val iconTint: Int? = null,
     /** [IconTintMode]. */
     val iconTintMode: String = IconTintMode.FILL,
+    /** The icon is always its logo in the wallpaper's colors ([ThemedIcon]); false = its own colors, and the wallpaper's only where the launcher paints all icons so. */
+    val iconWallpaper: Boolean = false,
+    /** With [iconWallpaper]: the user's own colors for it, the plate's and the logo's; both null = the wallpaper's. */
+    val iconPlate: Int? = null,
+    val iconInk: Int? = null,
+    /** With [iconWallpaper]: one even color, with no shades of it. */
+    val iconFlat: Boolean = false,
     /** Where the app shows its page menu (copy link, share…): [MenuStyle]. */
     val menuStyle: String = MenuStyle.HEADER,
     /** Show the site as on a computer: desktop user agent, wide page. */
@@ -236,10 +243,17 @@ data class AppRecord(
     val updatedAt: Long,
 )
 
+/** How the icon in one color is painted; null = the icon's own colors. */
+val AppRecord.minimalLook: MinimalLook? get() = if (iconWallpaper) MinimalLook(iconPlate, iconInk, iconFlat) else null
+
+/** The user chose the icon or changed how it looks (its background, size, shape, colors…): the site's icons are never offered instead. */
+val AppRecord.iconIsUsers: Boolean get() = Field.ICON in overrides || iconBackground != null || iconShape != IconShape.FULL || iconScale != 1f ||
+    iconCutout != IconCutout.UNSET || iconTint != null || iconWallpaper
+
 /** The site's background color changed where it is seen: behind the icon, or as the app color. */
 fun backgroundShows(r: AppRecord, s: SiteSnapshot): Boolean =
     s.backgroundColor != null && s.backgroundColor != r.backgroundColor &&
-        (r.iconBackground == null || (r.themeColor == null && Field.COLOR !in r.overrides))
+        (!r.iconIsUsers || (r.themeColor == null && Field.COLOR !in r.overrides))
 
 /**
  * What a site report would change in the app, in words; empty = nothing visible (then it is
@@ -253,7 +267,7 @@ fun backgroundShows(r: AppRecord, s: SiteSnapshot): Boolean =
 fun siteChanges(ctx: android.content.Context, r: AppRecord, s: SiteSnapshot, sameIcon: Boolean = false): List<String> = buildList {
     val o = r.overrides
     if (s.label != null && s.label != r.label && !justHost(s.label, r) && Field.LABEL !in o) add(ctx.getString(R.string.core_change_name, s.label))
-    if (!sameIcon && s.iconUrl != r.site.iconUrl && Field.ICON !in o) add(ctx.getString(R.string.core_change_icon))
+    if (!sameIcon && s.iconUrl != r.site.iconUrl && !r.iconIsUsers) add(ctx.getString(R.string.core_change_icon))
     if (s.themeColor != null && s.themeColor != r.themeColor && Field.COLOR !in o) add(ctx.getString(R.string.core_change_color, CssColor.toHex(s.themeColor)))
     else if (backgroundShows(r, s)) add(ctx.getString(R.string.core_change_background, CssColor.toHex(s.backgroundColor!!)))
 }
@@ -554,15 +568,31 @@ object AppStore {
         )
     }
 
+    /** Which choices about the icon keep the background [IconRules] gives it: none when missing, [SIZING_SIZE], or [SIZING_ALL]. */
+    internal const val SIZING = "iconSizing"
+    /** Only the size. */
+    internal const val SIZING_SIZE = "rule"
+    /** The size, the shape and the color overlay. */
+    internal const val SIZING_ALL = "all"
+
+    /** Before, another size, a shape or a color overlay put the picture on a plain plate, and was chosen for that look: such an app keeps it. */
+    private fun keepOldSizing(r: AppRecord, sizing: Any?): AppRecord {
+        val plain = r.iconShape != IconShape.FULL || r.iconTint != null || (r.iconScale != 1f && sizing != SIZING_SIZE)
+        if (sizing == SIZING_ALL || !plain || r.iconMaskable || r.iconBackground != null || IconCutout.effective(r.iconCutout, false) != IconCutout.NONE) return r
+        return r.copy(iconBackground = r.effectiveIconBackground ?: 0xffffffff.toInt(), iconCutout = IconCutout.NONE)
+    }
+
+    internal fun fromJson(m: Map<String, Any?>): AppRecord = keepOldSizing(parsed(m), m[SIZING])
+
     internal fun toJson(r: AppRecord) = mapOf(
         "packageName" to r.packageName, "label" to r.label, "startUrl" to r.startUrl, "scope" to r.scope,
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
-        "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode,
+        "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, SIZING to SIZING_ALL, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode, "iconWallpaper" to r.iconWallpaper, "iconPlate" to color(r.iconPlate), "iconInk" to color(r.iconInk), "iconFlat" to r.iconFlat,
         "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "videoTurn" to r.videoTurn, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "otherSubdomains" to r.otherSubdomains, "linkExceptions" to net.wzmn.wrappli.webmanifest.LinkException.toJson(r.linkExceptions), "siteFiles" to net.wzmn.wrappli.webmanifest.FileHandler.toJson(r.siteFiles), "openFiles" to r.openFiles, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
         "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "declinedIcons" to r.declinedIcons, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
-    internal fun fromJson(m: Map<String, Any?>) = AppRecord(
+    private fun parsed(m: Map<String, Any?>) = AppRecord(
         packageName = m["packageName"] as String,
         label = m["label"] as String,
         startUrl = m["startUrl"] as String,
@@ -578,6 +608,10 @@ object AppStore {
         iconFromFile = m["iconFromFile"] as? Boolean,
         iconTint = CssColor.parse(m["iconTint"] as? String),
         iconTintMode = m["iconTintMode"] as? String ?: IconTintMode.FILL,
+        iconWallpaper = m["iconWallpaper"] == true,
+        iconPlate = CssColor.parse(m["iconPlate"] as? String),
+        iconInk = CssColor.parse(m["iconInk"] as? String),
+        iconFlat = m["iconFlat"] == true,
         // "button" was a floating button, since removed: those apps get the header.
         menuStyle = when {
             m["menuStyle"] in listOf(MenuStyle.NONE, MenuStyle.TAB_TOP, MenuStyle.TAB_BOTTOM) -> m["menuStyle"] as String
@@ -721,6 +755,6 @@ val AppRecord.linkSchemes: List<String>
     get() = (linkHandlers.map { it.scheme } + registeredPatterns.map { it.scheme }).distinct()
         .take(net.wzmn.wrappli.apkengine.ApkEngine.SCHEME_SLOTS)
 
-/** The app's own address with or without `www.`: registered with it, and shown on one line. */
+/** The app's own address with or without `www.`: registered with it. */
 val AppRecord.wwwTwin: String?
     get() = net.wzmn.wrappli.webmanifest.LinkDomains.wwwTwin(runCatching { java.net.URI(startUrl).host }.getOrNull())?.takeIf { it !in userHosts }

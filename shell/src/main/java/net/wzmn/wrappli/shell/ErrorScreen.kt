@@ -8,6 +8,7 @@ import android.graphics.drawable.GradientDrawable
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.Uri
+import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -80,6 +81,59 @@ class ErrorScreen(
     var title: String? = null
         private set
 
+    /** The app is in front ([onResume] to [onPause]). */
+    private var front = false
+    private var cameBackAt = 0L
+    private var beenAway = false
+    private var retriedAt = 0L
+    /** The load failed while the app was out of sight: it is tried again on the way back. */
+    private var forReturn = false
+
+    fun onPause() { front = false; beenAway = true }
+
+    fun onResume() {
+        front = true
+        if (beenAway) cameBackAt = SystemClock.elapsedRealtime()
+        if (forReturn) retryQuietly()
+    }
+
+    /**
+     * Android cuts the network of an app that leaves the screen (with the battery saver on, at once), and a page still
+     * loading then fails: with the settings opened from the icon's long press the app starts under them, and the user
+     * came back to an error. No failure to show: the page loads again when the app is back in front.
+     */
+    private fun failedAway(url: Uri): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        // The failure may be told only after the return.
+        val late = front && cameBackAt != 0L && now - cameBackAt < 15_000 && now - retriedAt > 30_000
+        if (front && !late) return false
+        showWaiting(url)
+        if (front) retryQuietly() else forReturn = true
+        return true
+    }
+
+    private fun retryQuietly() {
+        forReturn = false
+        retriedAt = SystemClock.elapsedRealtime()
+        // A moment for Android to give the network back.
+        box.postDelayed({ if (isShown && !activity.isDestroyed) again(retry) }, 300)
+    }
+
+    /** In place of the engine's error page until the page loads again: only that something is on its way. */
+    private fun showWaiting(url: Uri) {
+        hide()
+        val dark = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val v = FrameLayout(activity).apply {
+            setBackgroundColor(if (dark) Color.rgb(18, 18, 18) else Color.WHITE)
+            isClickable = true
+            addView(android.widget.ProgressBar(activity), FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        }
+        box.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        view = v
+        title = url.host
+        titleChanged(title)
+    }
+
     /** A new address starts loading: what was recorded for another one is forgotten. */
     fun onPageStarted(url: String?) {
         if (url != failedUrl) failedUrl = null
@@ -114,6 +168,7 @@ class ErrorScreen(
             d.contains("REFUSED") || d.contains("CONNECTION_RESET") || d.contains("CONNECTION_CLOSED") -> Kind.REFUSED
             else -> Kind.OTHER
         }
+        if (kind != Kind.NOT_SAVED && failedAway(url)) return
         show(kind, url, d.ifEmpty { "error" })
     }
 
@@ -254,6 +309,7 @@ class ErrorScreen(
     fun hide() {
         waiting?.let { cb -> runCatching { activity.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(cb) } }
         waiting = null
+        forReturn = false
         view?.let { box.removeView(it) }
         view = null
         title = null

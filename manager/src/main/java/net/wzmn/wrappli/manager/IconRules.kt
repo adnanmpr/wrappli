@@ -29,9 +29,37 @@ object IconRules {
     class Choice(val url: String, val png: ByteArray, val maskable: Boolean, val kind: Kind) {
         val side: Int = SiteFetcher.iconSide(png)
         val score: Int by lazy { score(this) }
+
+        /** The icon it makes, as a home screen shows it, small; null when it makes none. */
+        internal val look: IntArray? by lazy {
+            runCatching {
+                Icons.launcherIcon(png, maskable, null, IconShape.FULL, userBackground = false)?.let { Icons.preview(it, LOOK) }
+                    ?.let { b -> IntArray(LOOK * LOOK).also { b.getPixels(it, 0, LOOK, 0, 0, LOOK, LOOK) } }
+            }.getOrNull()
+        }
     }
 
-    enum class Kind { MANIFEST, APPLE, LINK, SHARE }
+    private const val LOOK = 48
+
+    /** The same icon in several sizes is one choice: the sharpest of them, where the best of them stood. */
+    fun merged(all: List<Choice>): List<Choice> {
+        val groups = ArrayList<ArrayList<Choice>>()
+        for (c in all.sortedByDescending { it.score }) {
+            groups.firstOrNull { g -> sameLook(g[0].look, c.look) }?.add(c) ?: groups.add(arrayListOf(c))
+        }
+        return groups.map { g -> g.maxBy { it.side } }
+    }
+
+    /** Alike but for the blur of another size; a small part that differs (a badge) makes another icon. */
+    internal fun sameLook(a: IntArray?, b: IntArray?): Boolean {
+        if (a == null || b == null || a.size != b.size) return false
+        var diff = 0L
+        for (i in a.indices) diff += dist(a[i], b[i])
+        return diff < a.size * 8L
+    }
+
+    /** [MONO]: a one-color silhouette, only for the user to choose. */
+    enum class Kind { MANIFEST, APPLE, LINK, SHARE, MONO }
 
     private const val A = 256
 
@@ -61,14 +89,14 @@ object IconRules {
     }
 
     /**
-     * Higher is better; below 0 not a square picture at all. A picture really made for Android first; then, from 128
+     * Higher is better; below 0 not a square picture at all, or one never taken by itself. A picture really made for Android first; then, from 128
      * pixels, the site's manifest, Apple's icon and a share picture, opaque squares before others; under 128, the largest.
      */
     fun score(c: Choice): Int {
-        if (!isSquare(c.png)) return -1
+        if (c.kind == Kind.MONO || !isSquare(c.png)) return -1
         val s = c.side
         if (c.maskable && reallyMaskable(c.png)) return 100_000 + s
-        val k = when (c.kind) { Kind.MANIFEST -> 3; Kind.APPLE -> 2; Kind.LINK -> 1; Kind.SHARE -> 0 }
+        val k = when (c.kind) { Kind.MANIFEST -> 3; Kind.APPLE -> 2; Kind.LINK -> 1; else -> 0 }
         if (s < SiteFetcher.SMALL_ICON) return s * 10 + k
         val opaque = pixels(c.png)?.p?.all { (it ushr 24) > 250 } == true
         return 20_000 + k * 1000 + (if (opaque) 500 else 0) + min(s, 499)
@@ -160,9 +188,9 @@ object IconRules {
 
     /**
      * The whole icon on one layer of [layer] pixels (Android's 108 dp, of which the middle 72 show), by the rule above.
-     * Null when the picture cannot be read.
+     * [size]: the picture larger or smaller than the rule makes it, on the same background. Null when the picture cannot be read.
      */
-    fun layer(png: ByteArray, layer: Int): Bitmap? {
+    fun layer(png: ByteArray, layer: Int, size: Float = 1f): Bitmap? {
         val src = BitmapFactory.decodeByteArray(png, 0, png.size) ?: return null
         val px = pixels(png) ?: return null
         val s = shape(px)
@@ -177,7 +205,7 @@ object IconRules {
                 c.drawColor(plateFor(px))
                 val bw = (s.x1 - s.x0).toFloat(); val bh = (s.y1 - s.y0).toFloat()
                 // Inside the round part Android never cuts (66 of 72 dp), with room around it.
-                val k = vis * .62f / max(bw, bh)
+                val k = vis * .62f / max(bw, bh) * size
                 val w = bw * k; val h = bh * k
                 c.drawBitmap(src, android.graphics.Rect((s.x0 * fx).toInt(), (s.y0 * fy).toInt(), (s.x1 * fx).toInt(), (s.y1 * fy).toInt()),
                     RectF(layer / 2f - w / 2, layer / 2f - h / 2, layer / 2f + w / 2, layer / 2f + h / 2), paint)
@@ -197,6 +225,7 @@ object IconRules {
                         if (r > vis / 2 * .98f) k *= vis / 2 * .98f / r
                     }
                 }
+                k *= size
                 val holes = if (s.outline == Outline.FULL) null else holes(px, s)
                 val cx = (s.x0 + s.x1) / 2f; val cy = (s.y0 + s.y1) / 2f
                 val dst = RectF(layer / 2f - cx * k, layer / 2f - cy * k, layer / 2f + (A - cx) * k, layer / 2f + (A - cy) * k)

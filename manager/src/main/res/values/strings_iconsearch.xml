@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Search for more icons</string>
+    <string name="iconsearch_label">Name of a site or brand</string>
+    <string name="iconsearch_none">No icons found for this name.</string>
+    <string name="iconsearch_failed">The icon collections could not be reached. Check the connection and try again.</string>
+</resources>

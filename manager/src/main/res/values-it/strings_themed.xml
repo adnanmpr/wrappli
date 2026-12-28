@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Predefinito</string>
+    <string name="themed_themed">Minimalista</string>
+    <string name="themed_unclear">Poco chiara in un solo colore</string>
+    <string name="themed_note_98">L’icona dell’app può avere i colori dello sfondo: nelle impostazioni dell’app, all’icona.</string>
+    <string name="away_note_99">Una pagina il cui caricamento si è interrotto mentre l’app non era sullo schermo si ricarica al ritorno, invece di mostrare un errore.</string>
+    <string name="video_note_100">Uscendo da un video a schermo intero si torna al punto della pagina in cui si era, non all’inizio.</string>
+    <string name="video_note_101">Quando lo schermo ruota in un video a schermo intero, l’immagine non appare più tagliata o fuori posto.</string>
+    <string name="style_title">Stile</string>
+    <string name="style_colors">Colori</string>
+    <string name="style_phone_colors">Colori del telefono</string>
+    <string name="style_logo_color">Colore del logo</string>
+    <string name="style_default_desc">I colori propri dell\'icona. Nella schermata Home segue lo stile delle icone del telefono.</string>
+    <string name="style_minimal_desc">Il logo in un solo colore, sempre.</string>
+    <string name="style_custom_note">Se lo stile delle icone del telefono è minimalista, la schermata Home mostra i colori del telefono.</string>
+    <string name="style_shades">Sfumature</string>
+</resources>

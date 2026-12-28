@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">البحث عن المزيد من الأيقونات</string>
+    <string name="iconsearch_label">اسم موقع أو علامة تجارية</string>
+    <string name="iconsearch_none">لم يتم العثور على أيقونات بهذا الاسم.</string>
+    <string name="iconsearch_failed">تعذّر الوصول إلى مجموعات الأيقونات. تحقق من الاتصال وحاول مرة أخرى.</string>
+</resources>

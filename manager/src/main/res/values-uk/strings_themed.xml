@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">За умовчанням</string>
+    <string name="themed_themed">Мінімалістичний</string>
+    <string name="themed_unclear">Нерозбірливо в одному кольорі</string>
+    <string name="themed_note_98">Значок застосунку може бути в кольорах шпалер: у налаштуваннях застосунку, на екрані значка.</string>
+    <string name="away_note_99">Сторінка, завантаження якої перервалося, поки застосунку не було на екрані, після повернення завантажується знову, а не показує помилку.</string>
+    <string name="video_note_100">Після виходу з повноекранного відео ви повертаєтеся до того самого місця сторінки, а не на її початок.</string>
+    <string name="video_note_101">Під час повороту екрана у повноекранному відео зображення більше не обрізається й не з’являється не на своєму місці.</string>
+    <string name="style_title">Стиль</string>
+    <string name="style_colors">Кольори</string>
+    <string name="style_phone_colors">Кольори телефона</string>
+    <string name="style_logo_color">Колір логотипа</string>
+    <string name="style_default_desc">Власні кольори значка. На головному екрані він відповідає стилю значків телефона.</string>
+    <string name="style_minimal_desc">Логотип завжди в одному кольорі.</string>
+    <string name="style_custom_note">Якщо стиль значків телефона мінімалістичний, на головному екрані будуть кольори телефона.</string>
+    <string name="style_shades">Відтінки</string>
+</resources>

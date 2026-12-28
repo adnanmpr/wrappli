@@ -13,6 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -55,6 +57,7 @@ class AppSettingsActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LanguageSetting.direct(this)
         enableEdgeToEdge()
         ThemeSetting.load(applicationContext)
         val pkg = intent.getStringExtra(EXTRA_PKG)
@@ -89,14 +92,16 @@ class AppSettingsActivity : ComponentActivity() {
                         }
                     }
                     val e = controller.edit
+                    // Back while the app is being installed: wait for it here, or the install would stop with this screen.
+                    var leaving by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
                     val motion = androidx.compose.runtime.remember { Motion.on() }
                     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
                     // Wrappli's ad blocking over the settings (from Privacy): the same slide as between the settings' pages.
                     androidx.compose.animation.AnimatedContent(AdBlockNav.open, transitionSpec = { sharedAxis(targetState, motion, rtl) }, label = "adBlock") { adBlock ->
                     if (adBlock) {
                         AdBlockScreen { if (fromAdBlock) finish() else AdBlockNav.open = false }
-                    } else if (e != null) {
-                        EditScreen(controller, e, openOn = intent.getStringExtra(EXTRA_PAGE), onBack = ::finish, onOpenWrappli = {
+                    } else if (e != null && !leaving) {
+                        EditScreen(controller, e, openOn = intent.getStringExtra(EXTRA_PAGE), onBack = { if (controller.locked(pkg)) leaving = true else finish() }, onOpenWrappli = {
                             startActivity(android.content.Intent(this@AppSettingsActivity, MainActivity::class.java)
                                 .setAction(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_LAUNCHER)
                                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -104,12 +109,16 @@ class AppSettingsActivity : ComponentActivity() {
                         })
                     } else if (controller.busy) {
                         // Saved what needs the app built again: wait for the install, then the app opens.
+                        androidx.activity.compose.BackHandler { }
                         Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
                             CircularProgressIndicator()
                             Text(controller.message)
                         }
                     } else {
-                        LaunchedEffect(Unit) { finish() }
+                        LaunchedEffect(Unit) {
+                            if (leaving) controller.lastError?.let { android.widget.Toast.makeText(ctx, it, android.widget.Toast.LENGTH_LONG).show() }
+                            finish()
+                        }
                     }
                     }
                 }

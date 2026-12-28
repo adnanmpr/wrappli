@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">デフォルト</string>
+    <string name="themed_themed">ミニマル</string>
+    <string name="themed_unclear">1 色でははっきりしません</string>
+    <string name="themed_note_98">アプリのアイコンを壁紙の色にできます（アプリの設定のアイコン画面）。</string>
+    <string name="away_note_99">アプリが画面に表示されていない間に読み込みが途切れたページは、戻ったときにエラーを表示せず再読み込みされます。</string>
+    <string name="video_note_100">全画面の動画を閉じると、ページの先頭ではなく、元の位置に戻ります。</string>
+    <string name="video_note_101">全画面の動画で画面が回転するとき、映像が途切れたり、違う場所に表示されたりしなくなりました。</string>
+    <string name="style_title">スタイル</string>
+    <string name="style_colors">色</string>
+    <string name="style_phone_colors">スマートフォンの色</string>
+    <string name="style_logo_color">ロゴの色</string>
+    <string name="style_default_desc">アイコン本来の色です。ホーム画面ではスマートフォンのアイコンスタイルに従います。</string>
+    <string name="style_minimal_desc">ロゴを常に 1 色で表示します。</string>
+    <string name="style_custom_note">スマートフォンのアイコンスタイルがミニマルの場合、ホーム画面にはスマートフォンの色が表示されます。</string>
+    <string name="style_shades">濃淡</string>
+</resources>

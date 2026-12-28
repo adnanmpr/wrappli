@@ -2,7 +2,9 @@ package net.wzmn.wrappli.shell
 
 import android.app.Activity
 import android.content.ContentValues
+import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
@@ -15,7 +17,9 @@ import android.webkit.WebMessagePort
 import android.webkit.WebView
 import android.widget.Toast
 import net.wzmn.wrappli.webmanifest.Json
+import java.io.File
 import java.io.InputStream
+import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.concurrent.thread
@@ -26,7 +30,7 @@ import kotlin.concurrent.thread
  * The app downloads them itself, not through Android's DownloadManager: that runs in a system
  * process of its own, which does not go through this app's VPN tunnel (RethinkDNS routes per
  * app) and has none of its sign-ins. Here the request carries the app's cookies and leaves
- * through its own network. Saved through MediaStore (Android 10+), so no storage permission.
+ * through its own network. Saved through MediaStore, so no storage permission (Android 9 needs it: [Android9]).
  *
  * The WebView hands over only an address. Two kinds need the page's help ([DownloadHooks]):
  * - `blob:` (a file the page made itself) is valid only inside that page: the page reads it and
@@ -41,6 +45,13 @@ class Downloads(private val activity: Activity) {
 
     fun start(web: WebView, url: String, userAgent: String?, contentDisposition: String?, mimeType: String?) {
         val guessed = URLUtil.guessFileName(url, contentDisposition, mimeType)
+        if (!Android9.mayStore(activity)) {
+            Android9.askToStore(activity) { yes ->
+                if (yes == true) start(web, url, userAgent, contentDisposition, mimeType)
+                else if (yes == false) toast(activity.getString(R.string.download_failed, guessed))
+            }
+            return
+        }
         when {
             url.startsWith("data:", ignoreCase = true) -> thread(name = "wrappli-download") { saveData(url, guessed, mimeType) }
             url.startsWith("blob:", ignoreCase = true) -> fromBlob(web, url, mimeType)
@@ -184,44 +195,58 @@ class Downloads(private val activity: Activity) {
     private inner class PendingFile(val name: String, private val type: String?) {
         @Volatile var failed = false
         private var item: Uri? = null
-        private var out: java.io.OutputStream? = null
+        /** Android 9: the file itself, under a passing name. */
+        private var part: File? = null
+        private var out: OutputStream? = null
 
-        fun open() {
-            val resolver = activity.contentResolver
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, name)
-                type?.let { put(MediaStore.Downloads.MIME_TYPE, it) }
-                put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                put(MediaStore.Downloads.IS_PENDING, 1)
+        fun open(): OutputStream {
+            val to = if (Build.VERSION.SDK_INT >= 29) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, name)
+                    type?.let { put(MediaStore.Downloads.MIME_TYPE, it) }
+                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                    put(MediaStore.Downloads.IS_PENDING, 1)
+                }
+                val i = activity.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: throw Exception("no Downloads")
+                item = i
+                activity.contentResolver.openOutputStream(i)!!
+            } else {
+                val f = File(folder().apply { mkdirs() }, ".wrappli-" + java.util.UUID.randomUUID())
+                part = f
+                f.outputStream()
             }
-            item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: throw Exception("no Downloads")
-            out = resolver.openOutputStream(item!!)
+            out = to
+            return to
         }
         fun write(b: ByteArray) { out!!.write(b) }
         fun finish() {
             out!!.close()
-            activity.contentResolver.update(item!!, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+            item?.let { i -> activity.contentResolver.update(i, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null) }
+            part?.let { p ->
+                // "name (1).pdf" next to one of the same name, as Android 10 does by itself.
+                val dot = name.lastIndexOf('.').takeIf { it > 0 } ?: name.length
+                val to = generateSequence(0) { it + 1 }.map { File(folder(), if (it == 0) name else name.take(dot) + " ($it)" + name.drop(dot)) }.first { !it.exists() }
+                if (!p.renameTo(to)) throw Exception("not renamed")
+                MediaScannerConnection.scanFile(activity.applicationContext, arrayOf(to.path), arrayOf(type), null)
+            }
         }
         fun abandon() {
             runCatching { out?.close() }
             item?.let { runCatching { activity.contentResolver.delete(it, null, null) } }
+            part?.delete()
         }
+
+        @Suppress("DEPRECATION") // the only way before Android 10
+        private fun folder() = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
     }
 
     private fun save(input: InputStream, name: String, mimeType: String?) {
-        val resolver = activity.contentResolver
-        val values = ContentValues().apply {
-            put(MediaStore.Downloads.DISPLAY_NAME, name)
-            mimeType?.let { put(MediaStore.Downloads.MIME_TYPE, it) }
-            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-            put(MediaStore.Downloads.IS_PENDING, 1)
-        }
-        val item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: throw Exception("no Downloads")
+        val f = PendingFile(name, mimeType)
         try {
-            resolver.openOutputStream(item)!!.use { out -> input.copyTo(out) }
-            resolver.update(item, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+            input.copyTo(f.open())
+            f.finish()
         } catch (e: Exception) {
-            resolver.delete(item, null, null)
+            f.abandon()
             throw e
         }
         toast(activity.getString(R.string.download_done, name))

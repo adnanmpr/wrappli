@@ -5,9 +5,11 @@ import java.net.URI
 /** A `<link>` element as the page has it, before interpretation. URLs are already absolute. */
 data class RawLink(val href: String, val rel: String, val sizes: String = "", val type: String = "")
 
-/** Where an icon came from. Earlier means more trusted for a launcher icon. */
-/** Where a site's picture was named. [SHARE_IMAGE]: the page's `og:image` (a link preview), sometimes a square logo. */
-enum class IconSource { MANIFEST, APPLE_TOUCH, LINK, FAVICON, SHARE_IMAGE }
+/**
+ * Where a site's picture was named. Earlier means more trusted for a launcher icon. [SHARE_IMAGE]: the page's `og:image`
+ * (a link preview), sometimes a square logo. [MONOCHROME]: a one-color silhouette of the manifest.
+ */
+enum class IconSource { MANIFEST, APPLE_TOUCH, LINK, FAVICON, SHARE_IMAGE, MONOCHROME }
 
 data class IconRef(
     val url: String,
@@ -117,6 +119,8 @@ data class WebManifest(
     val scopeExtensions: List<String> = emptyList(),
     /** Kinds of files the site opens (`file_handlers`). */
     val fileHandlers: List<FileHandler> = emptyList(),
+    /** Icons made only as a one-color silhouette (`"purpose": "monochrome"`): never taken by themselves, only offered. */
+    val monochrome: List<IconRef> = emptyList(),
 )
 
 /** The final answer for one site: everything needed to build its app. */
@@ -137,6 +141,8 @@ data class SiteMetadata(
     val scopeHosts: List<String> = emptyList(),
     /** Kinds of files the site opens (manifest `file_handlers`); null from an app that does not report them. */
     val fileHandlers: List<FileHandler>? = null,
+    /** One-color silhouettes ([IconSource.MONOCHROME]), for the user to choose; not among [icons]. */
+    val monochrome: List<IconRef> = emptyList(),
 ) {
     fun toJson(): Map<String, Any?> = mapOf(
         "label" to label, "startUrl" to startUrl, "scope" to scope, "display" to display,
@@ -144,8 +150,10 @@ data class SiteMetadata(
         "hasManifest" to hasManifest, "scopeHosts" to scopeHosts,
         "fileHandlers" to fileHandlers?.let(FileHandler::toJson),
         // Every picture the site names (addresses only), for "Icons from the site".
-        "icons" to icons.take(24).map { mapOf("url" to it.url, "size" to it.size, "maskable" to it.maskable, "source" to it.source.name) },
+        "icons" to iconsJson(icons.take(24)), "monochrome" to iconsJson(monochrome.take(4)),
     )
+
+    private fun iconsJson(l: List<IconRef>) = l.map { mapOf("url" to it.url, "size" to it.size, "maskable" to it.maskable, "source" to it.source.name) }
 
     companion object {
         /** Reads what [toJson] wrote. The chosen icon travels as image bytes; [icons] are the addresses of all of them. */
@@ -156,16 +164,19 @@ data class SiteMetadata(
             display = m["display"] as? String ?: "standalone",
             themeColor = CssColor.parse(m["themeColor"] as? String),
             backgroundColor = CssColor.parse(m["backgroundColor"] as? String),
-            icons = (m["icons"] as? List<*>).orEmpty().take(24).mapNotNull { i ->
-                val o = i as? Map<*, *> ?: return@mapNotNull null
-                val url = (o["url"] as? String)?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
-                IconRef(url, (o["size"] as? Number)?.toInt() ?: 0, null, o["maskable"] == true,
-                    runCatching { IconSource.valueOf(o["source"] as? String ?: "") }.getOrDefault(IconSource.LINK))
-            },
+            icons = iconRefs(m["icons"], 24),
+            monochrome = iconRefs(m["monochrome"], 4).map { it.copy(source = IconSource.MONOCHROME, maskable = false) },
             hasManifest = m["hasManifest"] == true,
             scopeHosts = (m["scopeHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(HostPatterns::normalize).distinct().take(HostPatterns.MAX),
             fileHandlers = m["fileHandlers"]?.let(FileHandler::fromJson),
         )
+
+        private fun iconRefs(v: Any?, max: Int): List<IconRef> = (v as? List<*>).orEmpty().take(max).mapNotNull { i ->
+            val o = i as? Map<*, *> ?: return@mapNotNull null
+            val url = (o["url"] as? String)?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
+            IconRef(url, (o["size"] as? Number)?.toInt() ?: 0, null, o["maskable"] == true,
+                runCatching { IconSource.valueOf(o["source"] as? String ?: "") }.getOrDefault(IconSource.LINK))
+        }
     }
 }
 

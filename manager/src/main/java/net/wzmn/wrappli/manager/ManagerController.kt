@@ -104,6 +104,10 @@ interface AppSettingsState {
     var openFiles: List<String>
 }
 
+/** The icon as themed icons show it ([ThemedIcon]); [clear]: its logo is recognized that way. */
+/** [plate], [ink]: the icon's own colors, around the logo and the logo's main one. */
+class ThemedPreview(val picture: Bitmap, val clear: Boolean, val plate: Int, val ink: Int)
+
 /** "Icons from the site": the pictures found, while they are looked for. */
 class SiteIconChoices {
     var list by mutableStateOf<List<IconRules.Choice>>(emptyList())
@@ -116,6 +120,10 @@ class Draft(val inputUrl: String) : AppSettingsState {
     /** The icon Wrappli took from the site, kept apart from one the user picked in its place ([siteIcons]). */
     var siteIconPng: ByteArray? = null
     var siteIconUrl: String? = null
+    /** An icon the user took from elsewhere ([IconSearch]), not the site's; the icon while it is [iconPng]. */
+    var pickedIcon: ByteArray? = null
+    /** One of the site's icons the user tapped, the very one already in use included: their choice from then on. */
+    var sitePicked: ByteArray? = null
     /** Filled in the background after the site was read. */
     override var extraHosts by mutableStateOf<List<String>>(emptyList())
     override var userHosts by mutableStateOf<List<String>>(emptyList())
@@ -168,6 +176,11 @@ class Draft(val inputUrl: String) : AppSettingsState {
     var iconCutout by mutableStateOf(IconCutout.UNSET)
     var iconTintHex by mutableStateOf("")
     var iconTintMode by mutableStateOf(IconTintMode.FILL)
+    var iconWallpaper by mutableStateOf(false)
+    val minimal = MinimalColors()
+    var themed by mutableStateOf<ThemedPreview?>(null)
+    /** The icon chosen: its own colors or the wallpaper's. */
+    val shownIcon get() = themed?.picture?.takeIf { iconWallpaper } ?: preview
     var menuStyle by mutableStateOf(MenuStyle.HEADER)
     override var desktop by mutableStateOf(false)
     override var linkHandlers by mutableStateOf<List<LinkHandler>>(emptyList())
@@ -223,6 +236,9 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     var record by mutableStateOf(record0)
     /** The settings page last shown ([EditScreen]), so a screen opened from it returns there. */
     var settingsPage: String? = null
+    /** What "Save" had before it, while the app is being installed with it: put back when that fails. */
+    class Unsaved(val record: AppRecord, val iconChanged: Boolean, val reset: Set<String>, val newSiteIcon: ByteArray?, val askApp: Boolean)
+    var installing: Unsaved? = null
     val isNewCopy: Boolean get() = copiedFrom != null
     var label by mutableStateOf(record.label)
     var startUrl by mutableStateOf(record.startUrl)
@@ -236,6 +252,11 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     var iconCutout by mutableStateOf(record.iconCutout)
     var iconTintHex by mutableStateOf(record.iconTint?.let(CssColor::toHex).orEmpty())
     var iconTintMode by mutableStateOf(record.iconTintMode)
+    var iconWallpaper by mutableStateOf(record.iconWallpaper)
+    val minimal = MinimalColors().also { it.take(record) }
+    var themed by mutableStateOf<ThemedPreview?>(null)
+    /** The icon chosen: its own colors or the wallpaper's. */
+    val shownIcon get() = themed?.picture?.takeIf { iconWallpaper } ?: preview
     var menuStyle by mutableStateOf(record.menuStyle)
     override var desktop by mutableStateOf(record.desktop)
     override var plainHttp by mutableStateOf(record.plainHttp)
@@ -493,7 +514,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             val (a, p) = withContext(Dispatchers.IO) {
                 val records = AppStore.all(ctx)
                 AppsWidget.refresh(ctx)
-                val rows = AppOrder.sort(ctx, records) { it.packageName }.map { r -> AppRow(r, isInstalled(r.packageName), iconPreview(AppStore.icon(ctx, r.packageName), r.iconMaskable, r.effectiveIconBackground, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode)) }
+                val rows = AppOrder.sort(ctx, records) { it.packageName }.map { r -> AppRow(r, isInstalled(r.packageName), iconPreview(AppStore.icon(ctx, r.packageName), r.iconMaskable, r.effectiveIconBackground, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode, r.minimalLook)) }
                 val byPkg = records.associateBy { it.packageName }
                 // An app removed from the phone has nothing to update: its card waits until it is back.
                 val installedPkgs = rows.filter { it.installed }.map { it.record.packageName }.toSet()
@@ -506,7 +527,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                         AppStore.deletePending(ctx, u.packageName)
                         return@mapNotNull null
                     }
-                    PendingRow(u, r, iconPreview(AppStore.pendingIcon(ctx, u.packageName) ?: AppStore.icon(ctx, u.packageName), u.iconMaskable, r.iconBackground ?: u.site.backgroundColor, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode), changes)
+                    PendingRow(u, r, iconPreview(AppStore.pendingIcon(ctx, u.packageName) ?: AppStore.icon(ctx, u.packageName), u.iconMaskable, r.iconBackground ?: u.site.backgroundColor, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode, r.minimalLook), changes)
                 }
                 val current = AppFactory.templateVersion(ctx)
                 Triple(rows, pend, rows.filter {
@@ -541,8 +562,18 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     }
 
     /** As the launcher will show it; without an icon, the template's own (what the app gets then). */
-    private fun iconPreview(png: ByteArray?, maskable: Boolean, bg: Int?, shape: String = IconShape.FULL, userBackground: Boolean = true, scale: Float = 1f, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL): Bitmap? =
-        (png?.let { Icons.launcherIcon(it, maskable, bg, shape, userBackground, scale, cutout, tint, tintMode) } ?: AppFactory.placeholderIcon(ctx))?.let { Icons.preview(it) }
+    private fun iconPreview(png: ByteArray?, maskable: Boolean, bg: Int?, shape: String = IconShape.FULL, userBackground: Boolean = true, scale: Float = 1f, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL, look: MinimalLook? = null): Bitmap? =
+        iconLayers(png, maskable, bg, shape, userBackground, scale, cutout, tint, tintMode)?.let { ThemedIcon.shown(ctx, it, look) }?.let { Icons.preview(it) }
+
+    private fun iconLayers(png: ByteArray?, maskable: Boolean, bg: Int?, shape: String, userBackground: Boolean, scale: Float, cutout: String, tint: Int?, tintMode: String) =
+        png?.let { Icons.launcherIcon(it, maskable, bg, shape, userBackground, scale, cutout, tint, tintMode) } ?: AppFactory.placeholderIcon(ctx)
+
+    /** [layers] in the wallpaper's colors; null where this Android has no themed icons, or there is no logo to draw. */
+    fun themedPreview(layers: net.wzmn.wrappli.apkengine.LauncherIcon?, px: Int = 192, look: MinimalLook? = null): ThemedPreview? {
+        if (layers == null || !ThemedIcon.supported) return null
+        val shape = runCatching { ThemedIcon.of(layers, look?.flat == true) }.onFailure { android.util.Log.w("Wrappli", "themed icon: $it") }.getOrNull() ?: return null
+        return ThemedIcon.preview(ctx, shape, px, look)?.let { ThemedPreview(it, shape.clear, shape.plate, shape.ink) }
+    }
 
     // ---- a shared link ----
 
@@ -572,7 +603,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 SiteFetcher.sameSite(u.host, host) -> u.buildUpon().authority(host).build()
                 else -> return@mapNotNull null
             }
-            AppRow(r, true, iconPreview(AppStore.icon(ctx, r.packageName), r.iconMaskable, r.effectiveIconBackground, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode)) to target
+            AppRow(r, true, iconPreview(AppStore.icon(ctx, r.packageName), r.iconMaskable, r.effectiveIconBackground, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode, r.minimalLook)) to target
         }
     }
 
@@ -608,7 +639,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                     val name = cr.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
                         if (c.moveToFirst()) c.getString(0) else null
                     } ?: uri.lastPathSegment ?: "page.html"
-                    val bytes = cr.openInputStream(uri)!!.use { it.readNBytes(LocalFiles.MAX_BYTES + 1) }
+                    val bytes = cr.openInputStream(uri)!!.use { net.wzmn.wrappli.webmanifest.LinkDomains.readAtMost(it, LocalFiles.MAX_BYTES + 1) }
                     name to bytes
                 }.getOrNull()
             }
@@ -775,7 +806,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val cut = d.iconCutout
         val tint = CssColor.parse(d.iconTintHex)
         val tintMode = d.iconTintMode
-        scope.launch { d.preview = withContext(Dispatchers.Default) { iconPreview(png, maskable, bg, shape, d.iconBgHex.isNotEmpty(), k, cut, tint, tintMode) } }
+        scope.launch {
+            val layers = withContext(Dispatchers.Default) { iconLayers(png, maskable, bg, shape, d.iconBgHex.isNotEmpty(), k, cut, tint, tintMode) }
+            d.preview = layers?.let { withContext(Dispatchers.Default) { Icons.preview(it) } }
+            d.themed = withContext(Dispatchers.Default) { themedPreview(layers, look = d.minimal.look) }
+        }
     }
 
     fun createFromDraft() {
@@ -809,13 +844,14 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val copyNumber = Regex("""\.c(\d+)$""").find(pkg)?.groupValues?.get(1)
         // Only apps on the phone count (an install that failed leaves its record).
         val label = if (copyNumber != null && AppStore.all(ctx).any { it.label == label0 && isInstalled(it.packageName) && !othersApp(it.packageName) }) "$label0 $copyNumber" else label0
+        val ownIcon = d.pickedIcon != null && d.iconPng === d.pickedIcon
         val overrides = buildSet {
             if (label != (d.siteLabel ?: start.host!!.removePrefix("www."))) add(Field.LABEL)
             if (d.siteStart != null && start.toString() != d.siteStart) add(Field.START)
             if (d.fetchError == null && theme != d.siteTheme) add(Field.COLOR)
             // Another of the site's pictures, picked by the user: theirs. The site's own (seen and turned down) is
             // then never offered as a "new icon".
-            if (d.siteIconPng != null && d.iconPng != null && !d.iconPng.contentEquals(d.siteIconPng)) add(Field.ICON)
+            if (ownIcon || d.sitePicked != null && d.iconPng === d.sitePicked || d.siteIconPng != null && d.iconPng != null && !d.iconPng.contentEquals(d.siteIconPng)) add(Field.ICON)
         }
         val siteIconUrl = if (Field.ICON in overrides) d.siteIconUrl else d.iconUrl
         val record = AppRecord(
@@ -827,12 +863,17 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             themeColor = theme,
             backgroundColor = d.backgroundColor,
             iconMaskable = d.iconMaskable,
+            iconFromFile = if (ownIcon) true else null,
             iconBackground = CssColor.parse(d.iconBgHex),
             iconShape = d.iconShape,
             iconScale = d.iconScale,
             iconCutout = d.iconCutout,
             iconTint = CssColor.parse(d.iconTintHex),
             iconTintMode = d.iconTintMode,
+            iconWallpaper = d.iconWallpaper,
+            iconPlate = d.minimal.plate,
+            iconInk = d.minimal.ink,
+            iconFlat = d.minimal.flat,
             menuStyle = d.menuStyle,
             desktop = d.desktop,
             linkHandlers = d.linkHandlers,
@@ -898,7 +939,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             updatedAt = now,
         )
         draft = null
-        creating = Creating(pkg, label, d.preview)
+        creating = Creating(pkg, label, d.shownIcon)
         unopened(pkg, true)
         if (d.addScripts) d.scripts.forEach { userScripts.add(pkg, it) }
         runCatching { AppDefaults.extensionsFor(ctx).forEach { ExtensionStore.setOn(ctx, pkg, it, true) } }
@@ -914,11 +955,12 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val r = row.record
         val o = r.overrides
         val siteIcon = AppStore.pendingIcon(ctx, u.packageName)
-        val newIcon = siteIcon.takeIf { Field.ICON !in o }
+        val newIcon = siteIcon.takeIf { !r.iconIsUsers }
         val record = r.copy(
             label = if (Field.LABEL in o) r.label else u.site.label ?: r.label,
             themeColor = if (Field.COLOR in o) r.themeColor else u.site.themeColor ?: r.themeColor,
-            backgroundColor = u.site.backgroundColor ?: r.backgroundColor,
+            // It is also behind the icon: the user's own icon stays as it is, unless the color is the app's too.
+            backgroundColor = if (r.iconIsUsers && !backgroundShows(r, u.site)) r.backgroundColor else u.site.backgroundColor ?: r.backgroundColor,
             iconMaskable = if (newIcon != null) u.iconMaskable else r.iconMaskable,
             versionCode = r.versionCode + 1,
             needsMetadata = false,
@@ -998,7 +1040,11 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         val cut = e.iconCutout
         val tint = CssColor.parse(e.iconTintHex)
         val tintMode = e.iconTintMode
-        scope.launch { e.preview = withContext(Dispatchers.Default) { iconPreview(png, maskable, bg, shape, e.iconBgHex.isNotEmpty(), k, cut, tint, tintMode) } }
+        scope.launch {
+            val layers = withContext(Dispatchers.Default) { iconLayers(png, maskable, bg, shape, e.iconBgHex.isNotEmpty(), k, cut, tint, tintMode) }
+            e.preview = layers?.let { withContext(Dispatchers.Default) { Icons.preview(it) } }
+            e.themed = withContext(Dispatchers.Default) { themedPreview(layers, look = e.minimal.look) }
+        }
     }
 
     /** An image the user picked; any format Android decodes. */
@@ -1052,11 +1098,18 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         if (into.asked) return
         into.asked = true
         into.looking = true
+        var all = emptyList<IconRules.Choice>()
+        suspend fun add(found: List<IconRules.Choice>) {
+            val now = (all + found).distinctBy { java.util.Arrays.hashCode(it.png) }
+            all = now
+            val shown = withContext(Dispatchers.Default) { IconRules.merged(now) }
+            if (all === now) into.list = shown
+        }
         scope.launch {
             val found = runCatching {
-                SiteFetcher.iconChoices(ctx, url, pkg?.let { withContext(Dispatchers.IO) { AppStore.iconRefs(ctx, it) } }.orEmpty())
+                SiteFetcher.iconChoices(ctx, url, pkg?.let { withContext(Dispatchers.IO) { AppStore.iconRefs(ctx, it) } }.orEmpty()) { first -> scope.launch { add(first) } }
             }.onFailure { android.util.Log.w("Wrappli", "site icons: $it") }.getOrDefault(emptyList())
-            into.list = (into.list + found).distinctBy { java.util.Arrays.hashCode(it.png) }.sortedByDescending { it.score }
+            add(found)
             into.looking = false
         }
     }
@@ -1074,6 +1127,24 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         d.iconPng = c.png
         d.iconUrl = c.url
         d.iconMaskable = c.maskable
+        d.sitePicked = c.png
+        updateDraftPreview(d)
+    }
+
+    /** An icon from [IconSearch]: the user's own, like a picture from the phone. */
+    fun pickFoundIcon(e: EditState, png: ByteArray) {
+        e.iconPng = png
+        e.pickedIcon = png
+        e.iconMaskable = false
+        e.iconChanged = true
+        e.reset = e.reset - Field.ICON
+        updateEditPreview(e)
+    }
+
+    fun pickFoundIcon(d: Draft, png: ByteArray) {
+        d.iconPng = png
+        d.pickedIcon = png
+        d.iconMaskable = false
         updateDraftPreview(d)
     }
 
@@ -1175,6 +1246,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     }
     /** After a save: the form shows [saved] as the app's state, with nothing left to save. */
     private fun settled(e: EditState, saved: AppRecord) {
+        e.installing = null
         e.record = saved
         e.label = saved.label
         e.startUrl = saved.startUrl
@@ -1200,6 +1272,8 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         e.iconCutout = r.iconCutout
         e.iconTintHex = r.iconTint?.let(CssColor::toHex).orEmpty()
         e.iconTintMode = r.iconTintMode
+        e.iconWallpaper = r.iconWallpaper
+        e.minimal.take(r)
         e.linkHandlers = r.linkHandlers
         e.plainHttp = r.plainHttp
         e.reset = e.reset.filter { it == Field.COLOR }.toSet()
@@ -1230,6 +1304,10 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         e.iconCutout = IconCutout.UNSET
         e.iconTintHex = ""
         e.iconTintMode = IconTintMode.FILL
+        e.iconShape = IconShape.FULL
+        e.iconWallpaper = false
+        e.minimal.custom = false
+        e.minimal.flat = false
         e.reset = setOf(Field.LABEL, Field.COLOR, Field.ICON)
         updateEditPreview(e)
     }
@@ -1271,6 +1349,10 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             },
             iconTint = CssColor.parse(e.iconTintHex),
             iconTintMode = e.iconTintMode,
+            iconWallpaper = e.iconWallpaper,
+            iconPlate = e.minimal.plate,
+            iconInk = e.minimal.ink,
+            iconFlat = e.minimal.flat,
             menuStyle = e.menuStyle,
             desktop = e.desktop,
             plainHttp = e.plainHttp,
@@ -1338,6 +1420,12 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         if ("notifications" in record.blockedPermissions) MozillaPush.forgetApp(ctx, record.packageName)
         val siteIcon = e.newSiteIcon ?: e.copiedFrom?.let { AppStore.siteIcon(ctx, it) }
         if (rebuild) {
+            // Saved from now on: Back during the install asks about nothing. It counts as unsaved again if the install fails.
+            if (!e.isNewCopy) {
+                val was = EditState.Unsaved(r, e.iconChanged, e.reset, e.newSiteIcon, e.askApp)
+                settled(e, record)
+                e.installing = was
+            }
             buildAndInstall(record, e.iconPng, siteIconPng = siteIcon)
             return
         }
@@ -1369,7 +1457,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
         if (!Uri.parse(record.startUrl).host.equals(Uri.parse(r.startUrl).host, ignoreCase = true)) return true
         if (record.iconMaskable != r.iconMaskable || record.iconBackground != r.iconBackground || record.iconShape != r.iconShape ||
             record.iconScale != r.iconScale || record.iconCutout != r.iconCutout || record.iconTint != r.iconTint ||
-            record.iconTintMode != r.iconTintMode
+            record.iconTintMode != r.iconTintMode || record.minimalLook != r.minimalLook
         ) return true
         // The launcher icon is drawn from the site's background color when the user chose none.
         if (r.iconBackground == null && record.backgroundColor != r.backgroundColor) return true
@@ -1504,6 +1592,14 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
     private val before = mutableMapOf<String, AppRecord>()
 
     private fun rebuildFailed(pkg: String?) {
+        edit?.takeIf { it.record.packageName == pkg }?.let { e -> e.installing?.let { was ->
+            e.record = was.record
+            e.iconChanged = was.iconChanged
+            e.reset = was.reset
+            e.newSiteIcon = was.newSiteIcon
+            e.askApp = was.askApp
+            e.installing = null
+        } }
         val was = before.remove(pkg ?: return) ?: return
         val now = AppStore.get(ctx, pkg) ?: return
         val back = now.copy(versionCode = was.versionCode, templateVersion = was.templateVersion, notesSeen = was.notesSeen, builtHosts = was.builtHosts)
@@ -1600,7 +1696,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                 runCatching {
                     val name = ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
                         ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: r.localFile
-                    name to ctx.contentResolver.openInputStream(uri)!!.use { it.readNBytes(LocalFiles.MAX_BYTES + 1) }
+                    name to ctx.contentResolver.openInputStream(uri)!!.use { net.wzmn.wrappli.webmanifest.LinkDomains.readAtMost(it, LocalFiles.MAX_BYTES + 1) }
                 }.getOrNull()
             }
             val (name, bytes) = read ?: run { message = ctx.getString(R.string.file_unreadable); return@launch }
@@ -1746,7 +1842,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
                     // A small icon: the daily look for a larger one starts now, not when the app is first opened
                     // (it asks the app too, which may reach the site where Wrappli cannot). Not during "Update all".
                     val side = SiteFetcher.iconSide(AppStore.siteIcon(ctx, pkg))
-                    if (updateTotal == 0 && side in 1 until SiteFetcher.SMALL_ICON && Field.ICON !in r.overrides) LargerIcons.lookLater(ctx, pkg, r.startUrl, side)
+                    if (updateTotal == 0 && side in 1 until SiteFetcher.SMALL_ICON && !r.iconIsUsers) LargerIcons.lookLater(ctx, pkg, r.startUrl, side)
                 }
                 if (pkg != null && e.uninstalled) HomeScreen.disable(ctx, pkg)
                 if (e.uninstalled) {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">搜尋更多圖示</string>
+    <string name="iconsearch_label">網站或品牌名稱</string>
+    <string name="iconsearch_none">找不到此名稱的圖示。</string>
+    <string name="iconsearch_failed">無法連線到圖示庫。請檢查網路後再試一次。</string>
+</resources>

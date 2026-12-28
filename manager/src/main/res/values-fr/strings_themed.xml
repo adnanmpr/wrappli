@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Par défaut</string>
+    <string name="themed_themed">Minimaliste</string>
+    <string name="themed_unclear">Peu net en une seule couleur</string>
+    <string name="themed_note_98">L’icône de l’application peut prendre les couleurs du fond d’écran : dans les paramètres de l’application, à l’icône.</string>
+    <string name="away_note_99">Une page dont le chargement a été coupé pendant que l’application n’était pas à l’écran se recharge à votre retour, au lieu d’afficher une erreur.</string>
+    <string name="video_note_100">En quittant une vidéo en plein écran, vous revenez à l’endroit de la page où vous étiez, et non en haut.</string>
+    <string name="video_note_101">Quand l’écran pivote pendant une vidéo en plein écran, l’image n’apparaît plus coupée ni mal placée.</string>
+    <string name="style_title">Style</string>
+    <string name="style_colors">Couleurs</string>
+    <string name="style_phone_colors">Couleurs du téléphone</string>
+    <string name="style_logo_color">Couleur du logo</string>
+    <string name="style_default_desc">Les couleurs propres à l\'icône. Sur l\'écran d\'accueil, elle suit le style d\'icônes du téléphone.</string>
+    <string name="style_minimal_desc">Le logo en une seule couleur, toujours.</string>
+    <string name="style_custom_note">Si le style d\'icônes du téléphone est minimaliste, l\'écran d\'accueil affiche les couleurs du téléphone.</string>
+    <string name="style_shades">Nuances</string>
+</resources>

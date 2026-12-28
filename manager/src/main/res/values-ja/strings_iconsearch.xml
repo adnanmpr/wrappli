@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">ほかのアイコンを検索</string>
+    <string name="iconsearch_label">サイトまたはブランドの名前</string>
+    <string name="iconsearch_none">この名前のアイコンは見つかりませんでした。</string>
+    <string name="iconsearch_failed">アイコン集に接続できませんでした。接続を確認して、もう一度お試しください。</string>
+</resources>

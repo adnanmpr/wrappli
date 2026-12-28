@@ -325,7 +325,7 @@ internal fun ReadingScreen(c: ManagerController, d: Draft) {
                             cameraDistance = 12f * density
                         },
                     ) {
-                        if (back) AppIcon(d.preview, 120)
+                        if (back) AppIcon(d.shownIcon, 120)
                         else Image(own.asImageBitmap(), contentDescription = null, modifier = Modifier.size(120.dp).clip(CircleShape))
                     }
                 }

@@ -49,6 +49,22 @@ object SiteFetcher {
     private fun othersFavicon(icon: net.wzmn.wrappli.webmanifest.IconRef, all: List<net.wzmn.wrappli.webmanifest.IconRef>) =
         LinkDomains.isOthersFavicon(icon, all, landings[icon.url]).also { if (it) Log.i("Wrappli", "icon ${icon.url}: another site's (${landings[icon.url]})") }
 
+    /** Where phones look for a site's icon when its page names none: often there, and larger than the ones named (rotter.net). */
+    private const val TOUCH_ICON = "/apple-touch-icon.png"
+
+    /** The icon at [TOUCH_ICON] of the site whose page is [page], unless [named] already; read by [read]. */
+    private suspend fun touchIcon(page: String?, named: Collection<String>, read: suspend (String) -> ByteArray?): IconRules.Choice? {
+        val u = page?.let(android.net.Uri::parse) ?: return null
+        val url = "${u.scheme}://${u.encodedAuthority ?: return null}$TOUCH_ICON"
+        if (url in named) return null
+        val png = read(url)?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
+        // Sent on to another site: that one's logo.
+        val landed = landings[url]?.let { android.net.Uri.parse(it).host } ?: u.host
+        Log.i("Wrappli", "icon $url: ${iconSide(png)} px, from $landed")
+        if (png == null || LinkDomains.registrable(landed.orEmpty()) != LinkDomains.registrable(u.host.orEmpty())) return null
+        return IconRules.Choice(url, png, false, IconRules.Kind.APPLE)
+    }
+
     /** How the page, the manifest and the icons are fetched: plainly, or by a hidden WebView. */
     private class Source(
         val page: suspend () -> Pair<String, ByteArray>?,
@@ -118,33 +134,49 @@ object SiteFetcher {
         net.wzmn.wrappli.webmanifest.IconSource.MANIFEST -> IconRules.Kind.MANIFEST
         net.wzmn.wrappli.webmanifest.IconSource.APPLE_TOUCH -> IconRules.Kind.APPLE
         net.wzmn.wrappli.webmanifest.IconSource.SHARE_IMAGE -> IconRules.Kind.SHARE
+        net.wzmn.wrappli.webmanifest.IconSource.MONOCHROME -> IconRules.Kind.MONO
         else -> IconRules.Kind.LINK
     }
 
     /**
      * The site's pictures as Wrappli sees them, as a phone and as a computer (for "Icons from the site"), plus [also]
-     * (addresses the app reported, seen signed in). Each read once; those that cannot be read are left out.
+     * (addresses the app reported, seen signed in). Each read once; those that cannot be read are left out. [onFirst] gets
+     * the pictures Android reads itself, before the SVG ones, which a hidden WebView draws one after another.
      */
-    suspend fun iconChoices(context: Context, url: String, also: List<net.wzmn.wrappli.webmanifest.IconRef> = emptyList()): List<IconRules.Choice> {
+    suspend fun iconChoices(context: Context, url: String, also: List<net.wzmn.wrappli.webmanifest.IconRef> = emptyList(), onFirst: (List<IconRules.Choice>) -> Unit = {}): List<IconRules.Choice> {
         val engine = WebSettings.getDefaultUserAgent(context)
         val refs = LinkedHashMap<String, net.wzmn.wrappli.webmanifest.IconRef>()
+        val pages = LinkedHashSet<String>()
         also.forEach { refs[it.url] = it }
         for (ua in listOf(net.wzmn.wrappli.webmanifest.UserAgents.chromeLike(engine), net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(engine))) {
+            var landed: String? = null
             val source = Source(
-                page = { withContext(Dispatchers.IO) { runCatching { get(context, url, ua, MAX_HTML, page = true) }.getOrNull() } },
+                page = { withContext(Dispatchers.IO) { runCatching { get(context, url, ua, MAX_HTML, page = true) }.getOrNull() }?.also { landed = it.first } },
                 file = { u, max, manifest -> withContext(Dispatchers.IO) { runCatching { get(context, u, ua, max, manifest = manifest)?.second }.getOrNull() } },
             )
-            runCatching { readSite(context, url, source) }.getOrNull()?.takeIf { !it.away && !it.blocked }?.meta?.icons?.forEach { refs.putIfAbsent(it.url, it) }
+            runCatching { readSite(context, url, source) }.getOrNull()?.takeIf { !it.away && !it.blocked }?.meta?.let { m -> landed?.let(pages::add); m.icons + m.monochrome }?.forEach { refs.putIfAbsent(it.url, it) }
         }
         val ua = net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(engine)
-        return kotlinx.coroutines.coroutineScope {
-            refs.values.filter { it.decodable }.take(16).map { icon ->
+        fun mono(i: net.wzmn.wrappli.webmanifest.IconRef) = i.source == net.wzmn.wrappli.webmanifest.IconSource.MONOCHROME
+        val (plain, svg) = refs.values.partition { it.decodable }
+        val first = kotlinx.coroutines.coroutineScope {
+            (plain.filterNot(::mono).take(16) + plain.filter(::mono).take(2)).map { icon ->
                 async(Dispatchers.IO) {
                     runCatching { get(context, icon.url, ua, MAX_ICON)?.second }.getOrNull()?.let(Icons::normalize)
                         ?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
                 }
             }.mapNotNull { it.await() }
         }
+        // Also when the page itself was refused (a bot check: rotter.net): the picture often is not.
+        val touch = (pages + url).distinctBy { android.net.Uri.parse(it).encodedAuthority }.mapNotNull { p ->
+            touchIcon(p, refs.keys) { u -> withContext(Dispatchers.IO) { runCatching { get(context, u, ua, MAX_ICON)?.second }.getOrNull() } }
+        }
+        if (svg.isNotEmpty()) onFirst(first + touch)
+        val drawn = (svg.filterNot(::mono).take(3) + svg.filter(::mono).take(1)).mapNotNull { icon ->
+            runCatching { WebIconRasterizer.rasterize(context, icon.url) }.getOrNull()?.let { withContext(Dispatchers.Default) { Icons.normalize(it) } }
+                ?.let { IconRules.Choice(icon.url, it, icon.maskable, kindOf(icon.source)) }
+        }
+        return (first + touch + drawn)
             // The same picture at two addresses once; the best first.
             .distinctBy { java.util.Arrays.hashCode(it.png) }
             .sortedByDescending { it.score }
@@ -184,7 +216,9 @@ object SiteFetcher {
         val engine = WebSettings.getDefaultUserAgent(context)
         // Asked for by the user: also the icons further down the phone page's list, past the first one taken.
         return largerIcon(context, url, than, net.wzmn.wrappli.webmanifest.UserAgents.desktopLike(engine))
-            ?: if (alsoPhone) largerIcon(context, url, than, net.wzmn.wrappli.webmanifest.UserAgents.chromeLike(engine)) else null
+            ?: (if (alsoPhone) largerIcon(context, url, than, net.wzmn.wrappli.webmanifest.UserAgents.chromeLike(engine)) else null)
+            // The page refused Wrappli (a bot check), which the picture itself may not.
+            ?: touchIcon(url, emptyList()) { file(context, it, MAX_ICON) }?.takeIf { iconShaped(it.png) && iconSide(it.png) > than }?.let { LargerIcon(it.url, it.png, false) }
     }
 
     private suspend fun largerIcon(context: Context, url: String, than: Int, ua: String): LargerIcon? {
@@ -208,7 +242,13 @@ object SiteFetcher {
             if (othersFavicon(icon, read.meta.icons)) continue
             if (png != null && iconShaped(png) && iconSide(png) > than) return LargerIcon(icon.url, png, icon.maskable)
         }
-        return null
+        return touchIcon(landed, read.meta.icons.map { it.url }) { desktop.file(it, MAX_ICON, false) }
+            ?.takeIf { iconShaped(it.png) && iconSide(it.png) > than }?.let { LargerIcon(it.url, it.png, false) }
+    }
+
+    /** The file at [url], at most [max] bytes, asked for as the phone's browser would; null when it cannot be had. */
+    suspend fun file(context: Context, url: String, max: Int): ByteArray? = withContext(Dispatchers.IO) {
+        runCatching { get(context, url, net.wzmn.wrappli.webmanifest.UserAgents.chromeLike(WebSettings.getDefaultUserAgent(context)), max)?.second }.getOrNull()
     }
 
     /** The picture at [url] as an app's icon, or null when it cannot be had. */
@@ -415,7 +455,7 @@ object SiteFetcher {
                 Log.i("Wrappli", "GET $url: HTTP $code after ${android.os.SystemClock.elapsedRealtime() - t0} ms")
                 if (code !in 200..299) { Log.w("Wrappli", "GET $url: HTTP $code"); return null }
                 if (!conn.url.protocol.equals("https", true)) return null
-                if (url.endsWith("/favicon.ico")) landings[url] = conn.url.toString()
+                if (url.endsWith("/favicon.ico") || url.endsWith(TOUCH_ICON)) landings[url] = conn.url.toString()
                 val out = ByteArrayOutputStream()
                 val buf = ByteArray(16 * 1024)
                 conn.inputStream.use { input ->

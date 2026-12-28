@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Standard</string>
+    <string name="themed_themed">Minimalistisch</string>
+    <string name="themed_unclear">In einer Farbe nicht klar erkennbar</string>
+    <string name="themed_note_98">Das App-Symbol kann die Farben des Hintergrundbilds haben: in den Einstellungen der App, beim Symbol.</string>
+    <string name="away_note_99">Eine Seite, deren Laden abbrach, während die App nicht auf dem Bildschirm war, lädt bei der Rückkehr neu, statt einen Fehler zu zeigen.</string>
+    <string name="video_note_100">Nach einem Video im Vollbild landest du wieder an derselben Stelle der Seite, nicht mehr am Anfang.</string>
+    <string name="video_note_101">Dreht sich der Bildschirm bei einem Vollbildvideo, ist das Bild nicht mehr abgeschnitten oder an der falschen Stelle.</string>
+    <string name="style_title">Stil</string>
+    <string name="style_colors">Farben</string>
+    <string name="style_phone_colors">Farben des Telefons</string>
+    <string name="style_logo_color">Logofarbe</string>
+    <string name="style_default_desc">Die eigenen Farben des Symbols. Auf dem Startbildschirm folgt es dem Symbolstil des Telefons.</string>
+    <string name="style_minimal_desc">Das Logo immer in einer Farbe.</string>
+    <string name="style_custom_note">Ist der Symbolstil des Telefons minimalistisch, zeigt der Startbildschirm die Farben des Telefons.</string>
+    <string name="style_shades">Farbabstufungen</string>
+</resources>

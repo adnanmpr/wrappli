@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Mặc định</string>
+    <string name="themed_themed">Tối giản</string>
+    <string name="themed_unclear">Không rõ khi chỉ có một màu</string>
+    <string name="themed_note_98">Biểu tượng ứng dụng có thể theo màu hình nền: trong cài đặt của ứng dụng, ở mục biểu tượng.</string>
+    <string name="away_note_99">Trang bị ngắt tải khi ứng dụng không ở trên màn hình sẽ tải lại khi bạn quay lại, thay vì báo lỗi.</string>
+    <string name="video_note_100">Khi thoát video toàn màn hình, bạn trở lại đúng vị trí đang xem trên trang, không phải đầu trang.</string>
+    <string name="video_note_101">Khi màn hình xoay trong video toàn màn hình, hình ảnh không còn bị cắt hoặc hiện sai vị trí.</string>
+    <string name="style_title">Kiểu</string>
+    <string name="style_colors">Màu sắc</string>
+    <string name="style_phone_colors">Màu của điện thoại</string>
+    <string name="style_logo_color">Màu logo</string>
+    <string name="style_default_desc">Màu gốc của biểu tượng. Trên màn hình chính, biểu tượng theo kiểu biểu tượng của điện thoại.</string>
+    <string name="style_minimal_desc">Logo luôn chỉ có một màu.</string>
+    <string name="style_custom_note">Nếu kiểu biểu tượng của điện thoại là tối giản, màn hình chính sẽ dùng màu của điện thoại.</string>
+    <string name="style_shades">Sắc độ</string>
+</resources>

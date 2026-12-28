@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Handler
+import android.os.Build
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
@@ -109,7 +110,7 @@ class SaverRefreshService : Service() {
         )
         val n = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_listening)
             .setContentTitle(getString(R.string.refresh_auto)).setShowWhen(false).build()
-        startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        if (Build.VERSION.SDK_INT >= 29) startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(2, n)
         return START_NOT_STICKY
     }
 

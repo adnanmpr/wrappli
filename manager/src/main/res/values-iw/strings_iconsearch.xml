@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">חיפוש אייקונים נוספים</string>
+    <string name="iconsearch_label">שם של אתר או מותג</string>
+    <string name="iconsearch_none">לא נמצאו אייקונים בשם הזה.</string>
+    <string name="iconsearch_failed">לא הצלחנו להגיע למאגרי האייקונים. כדאי לבדוק את החיבור ולנסות שוב.</string>
+</resources>

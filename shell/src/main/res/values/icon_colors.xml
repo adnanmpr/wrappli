@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon in the wallpaper's colors, where Android has none (before 12). -->
+<resources>
+    <color name="icon_plate">#c5e7fa</color>
+    <color name="icon_ink">#0b4f6c</color>
+</resources>

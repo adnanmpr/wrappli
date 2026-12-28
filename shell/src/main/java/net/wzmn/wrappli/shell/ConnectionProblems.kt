@@ -114,7 +114,8 @@ class ConnectionProblems(
     private val prefs = activity.getSharedPreferences("wrappli", Activity.MODE_PRIVATE)
 
     private fun fingerprint(error: SslError): String? = try {
-        val der = error.certificate.x509Certificate?.encoded ?: return null
+        val der = (if (android.os.Build.VERSION.SDK_INT >= 29) error.certificate.x509Certificate?.encoded
+            else android.net.http.SslCertificate.saveState(error.certificate)?.getByteArray("x509-certificate")) ?: return null
         java.security.MessageDigest.getInstance("SHA-256").digest(der).joinToString("") { "%02x".format(it) }
     } catch (_: Exception) {
         null

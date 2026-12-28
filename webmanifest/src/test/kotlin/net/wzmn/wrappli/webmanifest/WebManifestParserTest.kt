@@ -58,10 +58,12 @@ class WebManifestParserTest {
         assertTrue(m.icons.isEmpty())
     }
 
-    @Test fun monochromeOnlyIconsAreSkipped() {
-        val m = parse("""{"icons":[{"src":"a.png","purpose":"monochrome"},{"src":"b.png"}]}""")
-        assertEquals(listOf("https://mail.example.com/static/b.png"), m.icons.map { it.url })
+    @Test fun monochromeOnlyIconsAreKeptApart() {
+        val m = parse("""{"icons":[{"src":"a.png","purpose":"monochrome"},{"src":"b.png"},{"src":"c.png","purpose":"any monochrome"}]}""")
+        assertEquals(listOf("https://mail.example.com/static/b.png", "https://mail.example.com/static/c.png"), m.icons.map { it.url })
         assertFalse(m.icons[0].maskable)
+        assertEquals(listOf("https://mail.example.com/static/a.png"), m.monochrome.map { it.url })
+        assertEquals(IconSource.MONOCHROME, m.monochrome[0].source)
     }
 
     @Test(expected = JsonException::class) fun notJson() { parse("<html>") }

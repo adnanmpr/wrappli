@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">默认</string>
+    <string name="themed_themed">极简</string>
+    <string name="themed_unclear">单色显示不够清晰</string>
+    <string name="themed_note_98">应用图标可以使用壁纸颜色：在应用设置的图标页面。</string>
+    <string name="away_note_99">应用不在屏幕上时中断加载的页面，会在您返回时重新加载，而不再显示错误。</string>
+    <string name="video_note_100">退出全屏视频后，会回到页面中原来的位置，而不是页面顶部。</string>
+    <string name="video_note_101">全屏视频旋转屏幕时更流畅，过程中画面不再被截断或跑到错误的位置。</string>
+    <string name="style_title">样式</string>
+    <string name="style_colors">颜色</string>
+    <string name="style_phone_colors">手机的颜色</string>
+    <string name="style_logo_color">徽标颜色</string>
+    <string name="style_default_desc">图标本身的颜色。在主屏幕上跟随手机的图标样式。</string>
+    <string name="style_minimal_desc">徽标始终为单一颜色。</string>
+    <string name="style_custom_note">如果手机的图标样式为极简，主屏幕会显示手机的颜色。</string>
+    <string name="style_shades">深浅层次</string>
+</resources>

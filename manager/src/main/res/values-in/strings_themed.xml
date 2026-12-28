@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Default</string>
+    <string name="themed_themed">Minimalis</string>
+    <string name="themed_unclear">Tidak jelas dalam satu warna</string>
+    <string name="themed_note_98">Ikon aplikasi bisa memakai warna wallpaper: di setelan aplikasi, pada ikon.</string>
+    <string name="away_note_99">Halaman yang pemuatannya terputus saat aplikasi tidak di layar dimuat ulang ketika Anda kembali, alih-alih menampilkan kesalahan.</string>
+    <string name="video_note_100">Keluar dari video layar penuh mengembalikan Anda ke posisi semula di halaman, bukan ke bagian atas.</string>
+    <string name="video_note_101">Saat layar berputar pada video layar penuh, gambar tidak lagi terpotong atau muncul di tempat yang salah.</string>
+    <string name="style_title">Gaya</string>
+    <string name="style_colors">Warna</string>
+    <string name="style_phone_colors">Warna ponsel</string>
+    <string name="style_logo_color">Warna logo</string>
+    <string name="style_default_desc">Warna asli ikon. Di layar utama mengikuti gaya ikon ponsel.</string>
+    <string name="style_minimal_desc">Logo selalu dalam satu warna.</string>
+    <string name="style_custom_note">Jika gaya ikon ponsel minimalis, layar utama menampilkan warna ponsel.</string>
+    <string name="style_shades">Gradasi warna</string>
+</resources>

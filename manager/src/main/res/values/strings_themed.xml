@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Default</string>
+    <string name="themed_themed">Minimal</string>
+    <string name="themed_unclear">Not clear in one color</string>
+    <string name="themed_note_98">An app\'s icon can be in the wallpaper\'s colors: Settings → App details → Icon.</string>
+    <string name="away_note_99">A page whose loading was cut off while the app was not on the screen loads again when you come back, instead of showing an error.</string>
+    <string name="video_note_100">Leaving a full-screen video returns you to the place in the page where you were, not to its top.</string>
+    <string name="video_note_101">Turning the screen under a full-screen video is clean: no cut or misplaced picture on the way.</string>
+    <string name="style_title">Style</string>
+    <string name="style_colors">Colors</string>
+    <string name="style_phone_colors">Phone colors</string>
+    <string name="style_logo_color">Logo color</string>
+    <string name="style_default_desc">The icon\'s own colors. On the home screen it follows the phone\'s icon style.</string>
+    <string name="style_minimal_desc">The logo in one color, always.</string>
+    <string name="style_custom_note">If the phone\'s icon style is Minimal, the home screen shows the phone\'s colors instead.</string>
+    <string name="style_shades">Shades</string>
+</resources>

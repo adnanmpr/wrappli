@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Cari ikon lainnya</string>
+    <string name="iconsearch_label">Nama situs atau merek</string>
+    <string name="iconsearch_none">Tidak ada ikon dengan nama ini.</string>
+    <string name="iconsearch_failed">Koleksi ikon tidak dapat dijangkau. Periksa koneksi dan coba lagi.</string>
+</resources>

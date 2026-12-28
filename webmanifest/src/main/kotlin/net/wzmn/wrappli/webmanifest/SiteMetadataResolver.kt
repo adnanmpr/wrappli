@@ -21,6 +21,7 @@ object SiteMetadataResolver {
             themeColor = manifest?.themeColor ?: CssColor.parse(page.themeColor),
             backgroundColor = manifest?.backgroundColor,
             icons = rankIcons(manifest?.icons.orEmpty() + pageIcons(page)),
+            monochrome = manifest?.monochrome.orEmpty().sortedByDescending { it.size }.distinctBy { it.url },
             hasManifest = manifest != null,
             linkHandlers = manifest?.protocolHandlers.orEmpty(),
             scopeHosts = manifest?.scopeExtensions.orEmpty(),

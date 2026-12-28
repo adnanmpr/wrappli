@@ -59,6 +59,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -119,10 +120,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -151,6 +154,7 @@ class MainActivity : ComponentActivity() {
         /** The notification about a new Wrappli: open its screen. */
         const val ACTION_UPDATES = "net.wzmn.wrappli.action.UPDATES"
         private const val KEY_SETTINGS = "showSettings"
+        private const val KEY_OPEN = "intentOpen"
     }
 
     private lateinit var controller: ManagerController
@@ -162,6 +166,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LanguageSetting.direct(this)
         enableEdgeToEdge()
         ThemeSetting.load(applicationContext)
         controller = ManagerController.forMainScreen(applicationContext)
@@ -169,7 +174,8 @@ class MainActivity : ComponentActivity() {
         runCatching { SelfUpdate.schedule(applicationContext); SelfUpdate.load(applicationContext) }
         // Made again (a new language, chosen in these very settings): stay in them.
         controller.showSettings = savedInstanceState?.getBoolean(KEY_SETTINGS) == true
-        handleShare(intent)
+        // Made again: what was shared is taken again only if it was still open, not after it was dealt with.
+        if (savedInstanceState == null || (savedInstanceState.getBoolean(KEY_OPEN) && !intentOpen())) handleShare(intent)
         // Android's opening screen stays until the list of apps is read (a fraction of a second), so the home screen
         // never shows the empty screen first. At most 1.5 s, should reading stall.
         val since = android.os.SystemClock.uptimeMillis()
@@ -300,6 +306,13 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_SETTINGS, controller.showSettings)
+        outState.putBoolean(KEY_OPEN, intentOpen())
+    }
+
+    /** Something that an intent opens ([handleShare]) is on the screen. */
+    private fun intentOpen() = controller.run {
+        draft != null || edit != null || sharedLink != null || showNotifications || showUpdates || showExtensions ||
+            userScripts.offer != null || extensions.offer != null
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -1208,10 +1221,11 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
         }
         return
     }
-    if (iconScreen && d.iconPng != null) {
-        IconScreen(d.preview, onBack = { iconScreen = false }) {
+    if (iconScreen) {
+        IconScreen(d.preview, d.themed, d.iconWallpaper, { d.iconWallpaper = it }, d.minimal, d.iconPng, { c.updateDraftPreview(d) }, onBack = { iconScreen = false }) {
             LaunchedEffect(Unit) { c.loadSiteIcons(d.siteIcons, d.startUrl, null) }
-            SiteIconRow(d.siteIcons, d.iconPng) { c.pickSiteIcon(d, it) }
+            SiteIconRow(d.siteIcons, d.iconPng, badges(c, d.iconWallpaper, d.minimal.look)) { c.pickSiteIcon(d, it) }
+            IconSearchPart(d.label, d.startUrl, d.iconPng, badges(c, d.iconWallpaper, d.minimal.look)) { c.pickFoundIcon(d, it) }
             // As in an app's icon screen: a small icon is blurred on large screens; the site may have a sharper one.
             if (d.iconIsSmall || d.searchingIcon) OutlinedButton(onClick = { c.findLargerIcon(d) }, enabled = !d.searchingIcon, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text(stringResource(if (d.searchingIcon) R.string.main_larger_icon_searching else R.string.main_larger_icon))
@@ -1220,7 +1234,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
             val siteColors = listOfNotNull(d.siteTheme, d.backgroundColor)
             val logo = remember(d.iconPng) { d.iconPng?.let(Icons::logoColors).orEmpty() }
             val ruleBg = remember(d.iconPng, d.iconMaskable) { d.iconPng?.takeIf { !d.iconMaskable }?.let { runCatching { IconRules.background(it) }.getOrNull() } }
-            ColorField(stringResource(R.string.main_icon_background), d.iconBgHex.ifEmpty { CssColor.toHex(ruleBg ?: d.backgroundColor ?: Icons.DEFAULT_BACKGROUND) },
+            if (!d.iconWallpaper) ColorField(stringResource(R.string.main_icon_background), d.iconBgHex.ifEmpty { CssColor.toHex(ruleBg ?: d.backgroundColor ?: Icons.DEFAULT_BACKGROUND) },
                 { d.iconBgHex = it; c.updateDraftPreview(d) }, siteColors, logoColors = logo,
                 icon = iconOnColor(d.iconPng, d.iconMaskable, d.iconShape, d.iconScale, d.backgroundColor, d.iconCutout, CssColor.parse(d.iconTintHex), d.iconTintMode))
             IconSizeSlider(d.iconScale, { d.iconScale = it }) { c.updateDraftPreview(d) }
@@ -1229,7 +1243,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
             val imageColors by produceState(emptyList<Int>(), d.iconPng, d.iconCutout, d.iconBgHex.isNotEmpty()) {
                 value = d.iconPng?.let { png -> withContext(Dispatchers.Default) { Icons.imageColors(png, d.iconCutout, d.iconBgHex.isNotEmpty()) } }.orEmpty()
             }
-            IconTintField(d.iconTintHex, d.iconTintMode, logo, imageColors, { t, m -> iconOnColor(d.iconPng, d.iconMaskable, d.iconShape, d.iconScale, CssColor.parse(d.iconBgHex) ?: d.backgroundColor, d.iconCutout, t, m) }, { d.iconTintMode = it; c.updateDraftPreview(d) }) { d.iconTintHex = it; c.updateDraftPreview(d) }
+            if (!d.iconWallpaper) IconTintField(d.iconTintHex, d.iconTintMode, logo, imageColors, { t, m -> iconOnColor(d.iconPng, d.iconMaskable, d.iconShape, d.iconScale, CssColor.parse(d.iconBgHex) ?: d.backgroundColor, d.iconCutout, t, m, own = CssColor.parse(d.iconBgHex) == null) }, { d.iconTintMode = it; c.updateDraftPreview(d) }) { d.iconTintHex = it; c.updateDraftPreview(d) }
         }
         return
     }
@@ -1273,7 +1287,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
                     )
                 }
             }
-            IconAndName(d.preview, d.label, { d.label = it }, onIconClick = if (d.iconPng != null) ({ iconScreen = true }) else null)
+            IconAndName(d.shownIcon, d.label, { d.label = it }, onIconClick = { iconScreen = true })
             // An app made from a file has no address to edit: its file instead.
             if (d.htmlBytes != null) NavRow(stringResource(R.string.file_title), d.htmlName.orEmpty()) {}
             else OutlinedTextField(
@@ -1286,8 +1300,8 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
             val logo = remember(d.iconPng) { d.iconPng?.let(Icons::logoColors).orEmpty() }
             // Without its own color the app shows the background color there; show what the user sees.
             ColorField(stringResource(R.string.main_app_color), d.themeHex.ifEmpty { d.backgroundColor?.let(CssColor::toHex).orEmpty() }, { d.themeHex = it }, siteColors, logoColors = logo)
-            if (d.iconPng != null) IconRow(d.preview) { iconScreen = true }
-            if (d.siteFiles.isNotEmpty()) SwitchRow(stringResource(R.string.files_switch), fileKinds(d.siteFiles), d.openFiles.isNotEmpty()) { d.openFiles = if (it) d.siteFiles.map { h -> h.key } else emptyList() }
+            IconRow(d.shownIcon) { iconScreen = true }
+            if (d.siteFiles.isNotEmpty()) FileKindsRow(d.siteFiles, d.openFiles) { d.openFiles = it }
             // Everything else, folded away so a new app is not a wall of settings: the same groups
             // as the app's settings, as starting values.
             Row(
@@ -2021,12 +2035,13 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
     androidx.compose.animation.AnimatedContent(page, transitionSpec = { sharedAxis(settingsDepth(targetState) >= settingsDepth(initialState), motion, rtl) }, label = "settingsPages") { shown ->
     when (shown) {
         SettingsPage.ICON -> {
-            IconScreen(e.preview, onBack = { page = SettingsPage.DETAILS }, actions = {
+            IconScreen(e.preview, e.themed, e.iconWallpaper, { e.iconWallpaper = it }, e.minimal, e.iconPng, { c.updateEditPreview(e) }, onBack = { page = SettingsPage.DETAILS }, actions = {
                 OutlinedButton(onClick = pickIcon) { Text(stringResource(R.string.main_choose_image)) }
                 if (e.iconIsOwn) OutlinedButton(onClick = { c.resetIcon(e) }) { Text(stringResource(R.string.main_site_icon)) }
             }) {
                 LaunchedEffect(Unit) { c.loadSiteIcons(e.siteIcons, e.startUrl, e.record.packageName.takeIf { e.copiedFrom == null }) }
-                SiteIconRow(e.siteIcons, e.iconPng) { c.pickSiteIcon(e, it) }
+                SiteIconRow(e.siteIcons, e.iconPng, badges(c, e.iconWallpaper, e.minimal.look)) { c.pickSiteIcon(e, it) }
+                IconSearchPart(e.label, e.startUrl, e.iconPng, badges(c, e.iconWallpaper, e.minimal.look)) { c.pickFoundIcon(e, it) }
                 // A small icon is blurred on large screens: the site may have a sharper one.
                 if (e.iconIsSmall || e.searchingIcon) OutlinedButton(onClick = { c.findLargerIcon(e) }, enabled = !e.searchingIcon, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                     Text(stringResource(if (e.searchingIcon) R.string.main_larger_icon_searching else R.string.main_larger_icon))
@@ -2035,7 +2050,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 val logo = remember(e.iconPng) { e.iconPng?.let(Icons::logoColors).orEmpty() }
                 // Show the color actually drawn behind the icon, default included.
                 val ruleBg = remember(e.iconPng, e.iconMaskable) { e.iconPng?.takeIf { !e.iconMaskable }?.let { runCatching { IconRules.background(it) }.getOrNull() } }
-                ColorField(stringResource(R.string.main_icon_background), e.iconBgHex.ifEmpty { CssColor.toHex(ruleBg ?: e.siteBackground ?: Icons.DEFAULT_BACKGROUND) },
+                if (!e.iconWallpaper) ColorField(stringResource(R.string.main_icon_background), e.iconBgHex.ifEmpty { CssColor.toHex(ruleBg ?: e.siteBackground ?: Icons.DEFAULT_BACKGROUND) },
                     { e.iconBgHex = it; c.updateEditPreview(e) }, siteColors, logoColors = logo,
                     onReset = if (e.iconBgIsOwn) ({ c.resetIconBackground(e) }) else null,
                     icon = iconOnColor(e.iconPng, e.iconMaskable, e.iconShape, e.iconScale, e.siteBackground, e.iconCutout, CssColor.parse(e.iconTintHex), e.iconTintMode))
@@ -2045,7 +2060,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                 val imageColors by produceState(emptyList<Int>(), e.iconPng, e.iconCutout, e.iconBgHex.isNotEmpty()) {
                     value = e.iconPng?.let { png -> withContext(Dispatchers.Default) { Icons.imageColors(png, e.iconCutout, e.iconBgHex.isNotEmpty()) } }.orEmpty()
                 }
-                IconTintField(e.iconTintHex, e.iconTintMode, logo, imageColors, { t, m -> iconOnColor(e.iconPng, e.iconMaskable, e.iconShape, e.iconScale, CssColor.parse(e.iconBgHex) ?: e.siteBackground, e.iconCutout, t, m) }, { e.iconTintMode = it; c.updateEditPreview(e) }) { e.iconTintHex = it; c.updateEditPreview(e) }
+                if (!e.iconWallpaper) IconTintField(e.iconTintHex, e.iconTintMode, logo, imageColors, { t, m -> iconOnColor(e.iconPng, e.iconMaskable, e.iconShape, e.iconScale, CssColor.parse(e.iconBgHex) ?: e.siteBackground, e.iconCutout, t, m, own = CssColor.parse(e.iconBgHex) == null) }, { e.iconTintMode = it; c.updateEditPreview(e) }) { e.iconTintHex = it; c.updateEditPreview(e) }
             }
         }
         SettingsPage.OPEN_LINKS -> {
@@ -2140,7 +2155,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
             // is built and installed again when needed (data and sign-ins kept).
             val dirty = e.label.trim() != r.label || e.startUrl.trim() != r.startUrl || e.iconChanged || e.iconMaskable != r.iconMaskable ||
                 CssColor.parse(e.iconBgHex) != r.iconBackground || e.iconShape != r.iconShape || e.iconScale != r.iconScale ||
-                e.iconCutout != r.iconCutout || CssColor.parse(e.iconTintHex) != r.iconTint || e.iconTintMode != r.iconTintMode ||
+                e.iconCutout != r.iconCutout || CssColor.parse(e.iconTintHex) != r.iconTint || e.iconTintMode != r.iconTintMode || e.iconWallpaper != r.iconWallpaper || (e.iconWallpaper && e.minimal.look != r.minimalLook) ||
                 e.linkHandlers != r.linkHandlers || e.plainHttp != r.plainHttp || (e.reset - Field.COLOR).isNotEmpty() ||
                 e.askApp || e.newSiteIcon != null || e.site != r.site
             var confirmOrigin by remember { mutableStateOf(false) }
@@ -2162,7 +2177,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
             ) {
                 c.messageFor(r.packageName).let { if (it.isNotEmpty()) Text(it, style = MaterialTheme.typography.bodyMedium) }
                 IconAndName(
-                    e.preview, e.label, { e.label = it; e.reset -= Field.LABEL }, onIconClick = { page = SettingsPage.ICON },
+                    e.shownIcon, e.label, { e.label = it; e.reset -= Field.LABEL }, onIconClick = { page = SettingsPage.ICON },
                     onLabelReset = if (e.labelIsOwn) ({ c.resetLabel(e) }) else null,
                     onIconReset = if (e.iconIsOwn) ({ c.resetIcon(e) }) else null,
                 )
@@ -2175,7 +2190,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                         { Text(stringResource(R.string.main_another_site_hint)) }
                     } else null,
                 )
-                IconRow(e.preview) { page = SettingsPage.ICON }
+                IconRow(e.shownIcon) { page = SettingsPage.ICON }
             }
             if (confirmOrigin) {
                 AlertDialog(
@@ -2209,7 +2224,7 @@ internal fun EditScreen(c: ManagerController, e: EditState, onBack: () -> Unit, 
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        AppIcon(e.preview, 56)
+                        AppIcon(e.shownIcon, 56)
                         Column(Modifier.weight(1f)) {
                             Text(if (e.isNewCopy) e.label else r.label, style = MaterialTheme.typography.titleLarge)
                             Text(r.localFile ?: android.net.Uri.parse(r.startUrl).host.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -2441,25 +2456,102 @@ private fun IconRow(preview: android.graphics.Bitmap?, onClick: () -> Unit) {
     }
 }
 
-/** Everything about the app's icon, on its own screen, with a large preview that follows each change. */
+/**
+ * Everything about the app's icon, on its own screen. One large preview, which only shows; what changes it is under it,
+ * the style (its own colors, or one color) first.
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun IconScreen(
-    preview: android.graphics.Bitmap?, onBack: () -> Unit,
+    preview: android.graphics.Bitmap?, themed: ThemedPreview?, wallpaper: Boolean, onWallpaper: (Boolean) -> Unit,
+    minimal: MinimalColors, png: ByteArray?, onColors: () -> Unit, onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     controls: @Composable ColumnScope.() -> Unit,
 ) {
     BackHandler(onBack = onBack)
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         TopBar(stringResource(R.string.main_icon), onBack)
+        // Always in sight: what is changed further down the page is seen as it changes.
+        Box(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 12.dp).clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer).padding(vertical = 20.dp),
+            contentAlignment = Alignment.Center,
+        ) { AppIcon(themed?.picture?.takeIf { wallpaper } ?: preview, 112) }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) { AppIcon(preview, 120) }
+            // With no logo to paint in one color, no style to choose; but once shown it stays, so that nothing on the screen
+            // moves while the size is being dragged.
+            var both by remember { mutableStateOf(false) }
+            if (themed != null) both = true
+            if (both) {
+                SectionLabel(stringResource(R.string.style_title))
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    for ((i, v) in listOf(false, true).withIndex()) SegmentedButton(
+                        selected = wallpaper == v, onClick = { onWallpaper(v) }, shape = SegmentedButtonDefaults.itemShape(i, 2),
+                    ) { Text(stringResource(if (v) R.string.themed_themed else R.string.themed_regular), maxLines = 1) }
+                }
+                Text(stringResource(if (wallpaper && themed?.clear != true) R.string.themed_unclear else if (wallpaper) R.string.style_minimal_desc else R.string.style_default_desc),
+                    style = MaterialTheme.typography.bodySmall, color = dim)
+                if (wallpaper) MinimalColorRows(minimal, themed, png, onColors)
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), content = actions)
             controls()
             Spacer(Modifier.height(24.dp))
         }
+    }
+}
+
+/** The icon in one color: the phone's colors, or the user's own two. */
+@Composable
+private fun MinimalColorRows(m: MinimalColors, themed: ThemedPreview?, png: ByteArray?, onColors: () -> Unit) {
+    val ctx = LocalContext.current
+    val logo = remember(png) { png?.let(Icons::logoColors).orEmpty() }
+    SectionLabel(stringResource(R.string.style_colors))
+    Column(Modifier.selectableGroup()) {
+        for (custom in listOf(false, true)) Row(
+            Modifier.fillMaxWidth().wideRow().selectable(selected = m.custom == custom, role = androidx.compose.ui.semantics.Role.RadioButton) {
+                if (custom && (CssColor.parse(m.plateHex) == null || CssColor.parse(m.inkHex) == null)) {
+                    // To begin with: the icon's own colors as they are in it, the one around the logo and the logo's.
+                    val (plate, ink) = themed?.let { it.plate to it.ink } ?: ThemedIcon.colors(ctx)
+                    m.plateHex = CssColor.toHex(plate)
+                    m.inkHex = CssColor.toHex(ink)
+                }
+                m.custom = custom
+                onColors()
+            }.padding(horizontal = ROW_INSET).heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RadioButton(selected = m.custom == custom, onClick = null)
+            Text(stringResource(if (custom) R.string.main_ua_label_custom else R.string.style_phone_colors), Modifier.weight(1f).padding(start = 16.dp), style = MaterialTheme.typography.bodyLarge)
+            if (!custom) ThemedIcon.colors(ctx).toList().forEach { v ->
+                Box(Modifier.padding(start = 6.dp).size(24.dp).clip(CircleShape).background(Color(v)).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
+            }
+        }
+    }
+    if (m.custom) {
+        ColorField(stringResource(R.string.main_icon_background), m.plateHex, { m.plateHex = it; onColors() }, logoColors = logo)
+        ColorField(stringResource(R.string.style_logo_color), m.inkHex, { m.inkHex = it; onColors() }, logoColors = logo)
+        Text(stringResource(R.string.style_custom_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    SwitchRow(stringResource(R.string.style_shades), null, !m.flat) { m.flat = !it; onColors() }
+}
+
+/** What draws the small themed icon on the corner of each icon offered; only while the app's icon is in the wallpaper's colors. */
+private fun badges(c: ManagerController, wallpaper: Boolean, look: MinimalLook): ((net.wzmn.wrappli.apkengine.LauncherIcon) -> android.graphics.Bitmap?)? =
+    if (!wallpaper || !ThemedIcon.supported) null else { l -> c.themedPreview(l, 96, look)?.takeIf { it.clear }?.picture }
+
+/** An icon offered, with how it looks as a themed icon in its corner, when it has a clear one. */
+@Composable
+internal fun OfferedIcon(preview: android.graphics.Bitmap?, badge: android.graphics.Bitmap?) {
+    Box {
+        AppIcon(preview, 56)
+        if (badge != null) Box(
+            Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                .background(MaterialTheme.colorScheme.surface).padding(2.dp),
+        ) { AppIcon(badge, 26) }
     }
 }
 
@@ -2481,36 +2573,41 @@ internal fun InstallPermissionDialog(c: ManagerController) {
 
 /**
  * "Icons from the site": each picture the site offers, drawn as the icon it would make, with its size; the one in use is
- * marked. Shown only when there is a choice (more than one picture), or while they are looked for.
+ * marked. Shown only when there is a choice, or while they are looked for.
  */
 @Composable
-private fun SiteIconRow(choices: SiteIconChoices, current: ByteArray?, onPick: (IconRules.Choice) -> Unit) {
+private fun SiteIconRow(choices: SiteIconChoices, current: ByteArray?, badge: ((net.wzmn.wrappli.apkengine.LauncherIcon) -> android.graphics.Bitmap?)?, onPick: (IconRules.Choice) -> Unit) {
     val list = choices.list
-    if (list.size < 2 && !choices.looking) return
-    SectionLabel(stringResource(R.string.main_site_icons))
+    // Nothing to choose: no picture, or only the one in use.
+    if (!choices.looking && (list.isEmpty() || list.size == 1 && current?.contentEquals(list[0].png) == true)) return
+    // The spinner stands next to the words, always in sight: at the end of the row it was scrolled out of the screen.
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionLabel(stringResource(R.string.main_site_icons))
+        if (choices.looking && list.isNotEmpty()) CircularProgressIndicator(Modifier.padding(top = 8.dp).size(16.dp), strokeWidth = 2.dp)
+    }
     if (list.isEmpty()) {
-        Text(stringResource(R.string.main_site_icons_looking), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+            Text(stringResource(R.string.main_site_icons_looking), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         return
     }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         for (ch in list) {
-            val preview by produceState<android.graphics.Bitmap?>(null, ch) {
-                value = withContext(Dispatchers.Default) {
-                    runCatching { Icons.launcherIcon(ch.png, ch.maskable, null, IconShape.FULL, userBackground = false)?.let { Icons.preview(it, 144) } }.getOrNull()
-                }
+            val layers by produceState<net.wzmn.wrappli.apkengine.LauncherIcon?>(null, ch) {
+                value = withContext(Dispatchers.Default) { runCatching { Icons.launcherIcon(ch.png, ch.maskable, null, IconShape.FULL, userBackground = false) }.getOrNull() }
             }
+            val preview by produceState<android.graphics.Bitmap?>(null, layers) { value = layers?.let { withContext(Dispatchers.Default) { Icons.preview(it, 144) } } }
+            val small by produceState<android.graphics.Bitmap?>(null, layers, badge != null) { value = layers?.let { l -> badge?.let { withContext(Dispatchers.Default) { it(l) } } } }
             val on = current != null && current.contentEquals(ch.png)
             Column(
                 Modifier.clip(RoundedCornerShape(12.dp)).clickable { onPick(ch) }
                     .then(if (on) Modifier.background(MaterialTheme.colorScheme.secondaryContainer) else Modifier).padding(6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                AppIcon(preview, 56)
-                Text("${ch.side} px", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OfferedIcon(preview, small)
+                Text("${ch.side} px", modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        }
-        if (choices.looking) Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
-            androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
         }
     }
 }
@@ -2646,9 +2743,9 @@ internal fun SwitchRow(label: String, supporting: String?, checked: Boolean, onC
  */
 /** The icon prepared for the color picker; follows the form's icon, shape and size. */
 @Composable
-private fun iconOnColor(png: ByteArray?, maskable: Boolean, shape: String, scale: Float, automatic: Int?, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL): IconOnColor? {
-    val layers by produceState<Icons.PickerLayers?>(null, png, maskable, shape, scale, cutout, tint, tintMode) {
-        value = png?.let { withContext(Dispatchers.Default) { Icons.pickerLayers(it, maskable, shape, scale, cutout = cutout, tint = tint, tintMode = tintMode) } }
+private fun iconOnColor(png: ByteArray?, maskable: Boolean, shape: String, scale: Float, automatic: Int?, cutout: String = IconCutout.UNSET, tint: Int? = null, tintMode: String = IconTintMode.FILL, own: Boolean = false): IconOnColor? {
+    val layers by produceState<Icons.PickerLayers?>(null, png, maskable, shape, scale, cutout, tint, tintMode, own, automatic) {
+        value = png?.let { withContext(Dispatchers.Default) { Icons.pickerLayers(it, maskable, shape, scale, cutout = cutout, tint = tint, tintMode = tintMode, own = own, automatic = automatic) } }
     }
     val l = layers ?: return null
     return remember(l, automatic) { IconOnColor(l.plate.asImageBitmap(), l.image.asImageBitmap(), automatic ?: Icons.DEFAULT_BACKGROUND) }
@@ -2868,7 +2965,8 @@ private fun OpeningLinks(
         }
     }
     val twin = net.wzmn.wrappli.webmanifest.LinkDomains.wwwTwin(host)?.takeIf { it !in s.userHosts }
-    for (h in listOfNotNull(host)) AddressRow(h, null, states, choice, twin)
+    // With and without `www.` each on its own line: Android turns each on and off by itself.
+    for (h in listOfNotNull(host, twin)) AddressRow(h, null, states, choice)
     for (h in s.siteHosts.filter { it !in s.userHosts && it != twin }) AddressRow(h, stringResource(R.string.hosts_from_site), states, choice)
     for (h in s.extraHosts.filter { it !in s.userHosts && it !in s.siteHosts && it != twin }) AddressRow(h, stringResource(R.string.hosts_found), states, choice)
     UserHosts(s.userHosts, states, choice) { s.userHosts = it; onChange() }
@@ -2982,6 +3080,63 @@ private fun filesSummary(s: AppSettingsState): String {
     return if (on.isEmpty()) stringResource(R.string.def_off) else fileKinds(on)
 }
 
+/**
+ * The new-app form's line for the files the site opens: its name opens the list to choose from, and only
+ * the switch turns it on and off. Turned on with nothing chosen yet, it asks which.
+ */
+@Composable
+private fun FileKindsRow(kinds: List<net.wzmn.wrappli.webmanifest.FileHandler>, chosen: List<String>, onChange: (List<String>) -> Unit) {
+    // Kept while the switch is off, so that turning it on again brings the same choice back.
+    var last by remember(kinds) { mutableStateOf(chosen) }
+    var choosing by remember { mutableStateOf(false) }
+    val on = kinds.filter { it.key in chosen }
+    Row(
+        Modifier.fillMaxWidth().wideRow().clickable { choosing = true }.padding(horizontal = ROW_INSET).padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 16.dp)) {
+            Text(stringResource(R.string.files_switch), style = MaterialTheme.typography.bodyLarge)
+            Text(fileKinds(on.ifEmpty { kinds }), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        SplitSwitch(on.isNotEmpty()) { if (!it) onChange(emptyList()) else if (last.isEmpty()) choosing = true else onChange(last) }
+    }
+    if (!choosing) return
+    var picked by remember { mutableStateOf(last.toSet()) }
+    AlertDialog(
+        onDismissRequest = { choosing = false },
+        title = { Text(stringResource(R.string.files_switch)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                val all = kinds.all { it.key in picked }
+                if (kinds.size > 1) {
+                    CheckRow(stringResource(android.R.string.selectAll), all) { picked = if (it) kinds.map { h -> h.key }.toSet() else emptySet() }
+                    androidx.compose.material3.HorizontalDivider()
+                }
+                for (h in kinds) CheckRow("\u2066${fileLabel(h)}\u2069", h.key in picked) { picked = if (it) picked + h.key else picked - h.key }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                last = kinds.map { it.key }.filter { it in picked }
+                onChange(last)
+                choosing = false
+            }) { Text(stringResource(android.R.string.ok)) }
+        },
+        dismissButton = { TextButton(onClick = { choosing = false }) { Text(stringResource(android.R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun CheckRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().toggleable(checked, role = androidx.compose.ui.semantics.Role.Checkbox, onValueChange = onChange).heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(label, Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
 /** One switch for all the kinds of files the site opens, then a box for each. Off until the user turns it on. */
 @Composable
 private fun OpenFiles(s: AppSettingsState) {
@@ -3038,10 +3193,7 @@ private fun IncognitoRow(s: AppSettingsState, ask: Boolean, changed: () -> Unit)
 
 /** One address: where it comes from, what Android does with its links, the user's switch, and ✕ for the user's own. */
 @Composable
-private fun AddressRow(h: String, from: String?, states: Map<String, LinkApproval.State>?, choice: LinkChoiceUi?,
-    /** The same address with or without `www.`, on the same line. */
-    twin: String? = null, onRemove: (() -> Unit)? = null) {
-    val both = listOfNotNull(h, twin)
+private fun AddressRow(h: String, from: String?, states: Map<String, LinkApproval.State>?, choice: LinkChoiceUi?, onRemove: (() -> Unit)? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         // The switch first, in the same place on every row (its room is kept when it is missing).
         if (choice != null) {
@@ -3054,10 +3206,10 @@ private fun AddressRow(h: String, from: String?, states: Map<String, LinkApprova
         }
         Column(Modifier.weight(1f).padding(end = 8.dp)) {
             // An address reads left to right also in a right-to-left language ("*.int.example.net").
-            Text("\u2066${both.joinToString()}\u2069", style = MaterialTheme.typography.bodyLarge)
+            Text("\u2066$h\u2069", style = MaterialTheme.typography.bodyLarge)
             from?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            when (both.firstNotNullOfOrNull { choice?.mismatch?.invoke(it) }) {
-                true -> Text(both.firstNotNullOfOrNull { choice?.holder?.invoke(it) }?.let { stringResource(R.string.links_opens_in, it.label) } ?: stringResource(R.string.links_turn_on_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            when (choice?.mismatch?.invoke(h)) {
+                true -> Text(choice?.holder?.invoke(h)?.let { stringResource(R.string.links_opens_in, it.label) } ?: stringResource(R.string.links_turn_on_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 false -> Text(stringResource(R.string.links_turn_off_there), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 null -> LinkStateText(LinkApproval.of(states, h))
             }

@@ -140,7 +140,7 @@ class ShellLinkProvider : ContentProvider() {
             out.putString("kind", "site")
             out.putString("id", "site")
             p.site.label?.takeIf { it != record.label && Field.LABEL !in o }?.let { out.putString("newLabel", it) }
-            val newIcon = p.site.iconUrl != record.site.iconUrl && Field.ICON !in o &&
+            val newIcon = p.site.iconUrl != record.site.iconUrl && !record.iconIsUsers &&
                 !AppStore.sameAsSiteIcon(ctx, record.packageName, AppStore.pendingIcon(ctx, record.packageName))
             out.putBoolean("newIcon", newIcon)
             // Before and after, to show (launcher previews as drawn now).
@@ -176,6 +176,7 @@ class ShellLinkProvider : ContentProvider() {
 
     private fun preview(png: ByteArray?, maskable: Boolean, bg: Int?, r: AppRecord): ByteArray? = try {
         png?.let { Icons.launcherIcon(it, maskable, bg, r.iconShape, r.iconBackground != null, r.iconScale, r.iconCutout, r.iconTint, r.iconTintMode) }
+            ?.let { l -> context?.let { ThemedIcon.shown(it, l, r.minimalLook) } ?: l }
             ?.let { Icons.preview(it, 144) }
             ?.let { b -> java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() }
     } catch (_: Exception) {
@@ -280,7 +281,7 @@ class ShellLinkProvider : ContentProvider() {
             AppStore.save(ctx, record)
         }
         // Every picture it saw, for "Icons from the site" (signed in, it may see others than Wrappli).
-        AppStore.saveIconRefs(ctx, caller, meta.icons)
+        AppStore.saveIconRefs(ctx, caller, meta.icons + meta.monochrome)
         // Only a picture shaped like an icon: a site with no icon but its share picture would offer that banner.
         var icon = extras.getByteArray("icon")?.takeIf { it.size <= 1024 * 1024 }?.let(Icons::normalize)?.takeIf(SiteFetcher::iconShaped)
         var iconUrl = extras.getString("iconUrl")?.takeIf { icon != null }
@@ -293,7 +294,7 @@ class ShellLinkProvider : ContentProvider() {
         // Looked for whenever the icon Wrappli has is small, whatever the app sent (it sends one only when it read
         // one); not for an icon the user chose, which the site's are never offered in place of.
         val have = if (icon != null) maxOf(side, kept) else kept
-        if (have in 1 until SiteFetcher.SMALL_ICON && Field.ICON !in record.overrides) LargerIcons.lookLater(ctx, caller, record.startUrl, have)
+        if (have in 1 until SiteFetcher.SMALL_ICON && !record.iconIsUsers) LargerIcons.lookLater(ctx, caller, record.startUrl, have)
 
         val reported = SiteSnapshot(meta.label?.takeUnless { justHost(it, record) } ?: record.site.label, iconUrl ?: record.site.iconUrl, meta.themeColor, meta.backgroundColor)
         if (reported == record.site) return Bundle().apply { putBoolean("changed", false) }
@@ -383,7 +384,7 @@ object LargerIcons {
     private fun offer(ctx: Context, pkg: String, found: SiteFetcher.LargerIcon) {
         val r = AppStore.get(ctx, pkg) ?: return
         // An icon the user chose stays: the site's are not offered in its place.
-        if (found.url == r.site.iconUrl || Field.ICON in r.overrides || AppStore.declined(r, found.url, found.png)) return
+        if (found.url == r.site.iconUrl || r.iconIsUsers || AppStore.declined(r, found.url, found.png)) return
         val reported = r.site.copy(iconUrl = found.url)
         if (siteChanges(ctx, r, reported, AppStore.sameAsSiteIcon(ctx, pkg, found.png)).isNotEmpty()) AppStore.savePending(ctx, PendingUpdate(pkg, reported, found.maskable), found.png)
         else AppStore.save(ctx, r.copy(site = reported), siteIconPng = found.png)

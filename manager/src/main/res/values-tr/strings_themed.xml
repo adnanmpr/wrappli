@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Varsayılan</string>
+    <string name="themed_themed">Minimalist</string>
+    <string name="themed_unclear">Tek renkte net değil</string>
+    <string name="themed_note_98">Uygulamanın simgesi duvar kâğıdının renklerinde olabilir: uygulamanın ayarlarında, simge ekranında.</string>
+    <string name="away_note_99">Uygulama ekranda değilken yüklenmesi kesilen sayfa, geri döndüğünüzde hata göstermek yerine yeniden yüklenir.</string>
+    <string name="video_note_100">Tam ekran videodan çıkınca sayfanın başına değil, kaldığınız yere dönersiniz.</string>
+    <string name="video_note_101">Tam ekran videoda ekran dönerken görüntü artık kesilmiyor veya yanlış yerde görünmüyor.</string>
+    <string name="style_title">Stil</string>
+    <string name="style_colors">Renkler</string>
+    <string name="style_phone_colors">Telefonun renkleri</string>
+    <string name="style_logo_color">Logo rengi</string>
+    <string name="style_default_desc">Simgenin kendi renkleri. Ana ekranda telefonun simge stiline uyar.</string>
+    <string name="style_minimal_desc">Logo her zaman tek renkte.</string>
+    <string name="style_custom_note">Telefonun simge stili minimalist ise ana ekranda telefonun renkleri görünür.</string>
+    <string name="style_shades">Tonlar</string>
+</resources>

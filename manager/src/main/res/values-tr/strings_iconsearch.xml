@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Daha fazla simge ara</string>
+    <string name="iconsearch_label">Site veya marka adı</string>
+    <string name="iconsearch_none">Bu adla simge bulunamadı.</string>
+    <string name="iconsearch_failed">Simge koleksiyonlarına ulaşılamadı. Bağlantıyı kontrol edip yeniden deneyin.</string>
+</resources>

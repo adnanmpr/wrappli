@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Padrão</string>
+    <string name="themed_themed">Minimalista</string>
+    <string name="themed_unclear">Pouco claro em uma só cor</string>
+    <string name="themed_note_98">O ícone do app pode ter as cores do papel de parede: nas configurações do app, no ícone.</string>
+    <string name="away_note_99">Uma página cujo carregamento foi interrompido enquanto o app não estava na tela é recarregada quando você volta, em vez de mostrar um erro.</string>
+    <string name="video_note_100">Ao sair de um vídeo em tela cheia, você volta ao ponto da página em que estava, e não ao topo.</string>
+    <string name="video_note_101">A tela gira de forma limpa em um vídeo em tela cheia: a imagem não aparece mais cortada nem fora do lugar.</string>
+    <string name="style_title">Estilo</string>
+    <string name="style_colors">Cores</string>
+    <string name="style_phone_colors">Cores do telefone</string>
+    <string name="style_logo_color">Cor do logotipo</string>
+    <string name="style_default_desc">As cores próprias do ícone. Na tela inicial, ele segue o estilo de ícones do telefone.</string>
+    <string name="style_minimal_desc">O logotipo em uma só cor, sempre.</string>
+    <string name="style_custom_note">Se o estilo de ícones do telefone for minimalista, a tela inicial mostra as cores do telefone.</string>
+    <string name="style_shades">Tons</string>
+</resources>

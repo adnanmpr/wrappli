@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">아이콘 더 찾기</string>
+    <string name="iconsearch_label">사이트 또는 브랜드 이름</string>
+    <string name="iconsearch_none">이 이름의 아이콘을 찾지 못했습니다.</string>
+    <string name="iconsearch_failed">아이콘 모음에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+</resources>

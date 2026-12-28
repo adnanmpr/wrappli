@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Standaard</string>
+    <string name="themed_themed">Minimalistisch</string>
+    <string name="themed_unclear">Niet duidelijk in één kleur</string>
+    <string name="themed_note_98">Het app-icoon kan de kleuren van de achtergrond krijgen: in de instellingen van de app, bij het icoon.</string>
+    <string name="away_note_99">Een pagina waarvan het laden werd afgebroken terwijl de app niet op het scherm was, laadt opnieuw als je terugkomt, in plaats van een fout te tonen.</string>
+    <string name="video_note_100">Na een video op volledig scherm kom je terug op de plek waar je op de pagina was, niet bovenaan.</string>
+    <string name="video_note_101">Als het scherm draait bij een video op volledig scherm, is het beeld niet meer afgesneden of op de verkeerde plek.</string>
+    <string name="style_title">Stijl</string>
+    <string name="style_colors">Kleuren</string>
+    <string name="style_phone_colors">Kleuren van de telefoon</string>
+    <string name="style_logo_color">Logokleur</string>
+    <string name="style_default_desc">De eigen kleuren van het pictogram. Op het startscherm volgt het de pictogramstijl van de telefoon.</string>
+    <string name="style_minimal_desc">Het logo altijd in één kleur.</string>
+    <string name="style_custom_note">Als de pictogramstijl van de telefoon minimalistisch is, toont het startscherm de kleuren van de telefoon.</string>
+    <string name="style_shades">Tinten</string>
+</resources>

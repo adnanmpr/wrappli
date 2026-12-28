@@ -48,6 +48,15 @@ object LanguageSetting {
         return base.createConfigurationContext(config)
     }
 
+    /**
+     * For each screen's onCreate (before Android 13): right to left or left to right by its language. A window takes its
+     * direction from the phone's language, and when the screen is made again it keeps the one it had.
+     */
+    fun direct(activity: android.app.Activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+        activity.window.decorView.layoutDirection = activity.resources.configuration.layoutDirection
+    }
+
     /** "Deutsch", "עברית", "中文（台灣）"… */
     fun name(tag: String): String {
         val l = Locale.forLanguageTag(tag)

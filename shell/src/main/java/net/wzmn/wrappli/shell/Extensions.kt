@@ -922,7 +922,10 @@ object Extensions {
 
         private fun tab(w: WebView) = JSONObject().put("id", tabId(w)).put("index", 0).put("windowId", 1).put("active", true).put("highlighted", true).put("pinned", false)
             .put("incognito", false).put("discarded", false).put("status", "complete").apply { val u = w.url.orEmpty(); if (seesAddress(u)) put("url", u).put("title", w.title.orEmpty()) }
-            .put("audible", false).put("mutedInfo", JSONObject().put("muted", WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO) && WebViewCompat.isAudioMuted(w)))
+            .put("audible", false).put("mutedInfo", JSONObject().put("muted", WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO) && muted(w)))
+
+        /** A page closed a moment ago has no engine behind it any more, and asking it throws. */
+        private fun muted(w: WebView) = runCatching { WebViewCompat.isAudioMuted(w) }.getOrDefault(false)
 
         /** Its background, when it has one and is not the one asking. */
         private fun background(from: Place) = if (from.frame != -1 && (worker != null || starting)) listOf("") else emptyList()
@@ -985,8 +988,8 @@ object Extensions {
                     val w = webs().firstOrNull { a.isNull("id") || tabId(it) == a.optInt("id") }
                     val o = a.getJSONObject("o")
                     if (w != null && o.has("muted") && WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO)) {
-                        if (WebViewCompat.isAudioMuted(w) != o.getBoolean("muted")) Log.i(TAG, "extension $id: ${if (o.getBoolean("muted")) "muted" else "unmuted"} the app")
-                        WebViewCompat.setAudioMuted(w, o.getBoolean("muted"))
+                        if (muted(w) != o.getBoolean("muted")) Log.i(TAG, "extension $id: ${if (o.getBoolean("muted")) "muted" else "unmuted"} the app")
+                        runCatching { WebViewCompat.setAudioMuted(w, o.getBoolean("muted")) }
                     }
                     answer(w?.let(::tab), null)
                 }

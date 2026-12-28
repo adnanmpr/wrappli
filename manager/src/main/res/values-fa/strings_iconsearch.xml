@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">جستجوی آیکون‌های بیشتر</string>
+    <string name="iconsearch_label">نام سایت یا برند</string>
+    <string name="iconsearch_none">آیکونی با این نام پیدا نشد.</string>
+    <string name="iconsearch_failed">دسترسی به مجموعه‌های آیکون ممکن نشد. اتصال را بررسی کنید و دوباره تلاش کنید.</string>
+</resources>

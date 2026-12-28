@@ -118,9 +118,9 @@ extensions.
 - **APK**: download [`wrappli.apk`](https://github.com/arikw/wrappli/releases/latest/download/wrappli.apk) from the latest release.
 - **F-Droid**: planned.
 
-Android 10 or later, on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
+Android 9 or later (9 from 0.1.14, on trial), on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
 the sites you ask it to read, to what you turn on yourself (filter lists, extensions, notifications), to
-Wikidata when you look for a site by its name, and once a day to GitHub to see if there is a new Wrappli version (it
+Wikidata when you look for a site by its name, to public icon collections (through jsDelivr) when you search them for an icon, and once a day to GitHub to see if there is a new Wrappli version (it
 sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's settings). Installed with
 Obtainium or a store such as F-Droid's, this check starts off.
 

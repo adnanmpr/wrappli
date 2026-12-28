@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Szukaj więcej ikon</string>
+    <string name="iconsearch_label">Nazwa strony lub marki</string>
+    <string name="iconsearch_none">Nie znaleziono ikon o tej nazwie.</string>
+    <string name="iconsearch_failed">Nie można połączyć się ze zbiorami ikon. Sprawdź połączenie i spróbuj ponownie.</string>
+</resources>

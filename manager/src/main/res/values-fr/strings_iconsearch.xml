@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Rechercher d’autres icônes</string>
+    <string name="iconsearch_label">Nom d’un site ou d’une marque</string>
+    <string name="iconsearch_none">Aucune icône trouvée pour ce nom.</string>
+    <string name="iconsearch_failed">Impossible d’accéder aux collections d’icônes. Vérifiez la connexion et réessayez.</string>
+</resources>

@@ -37,6 +37,7 @@ object WebManifestParser {
             themeColor = CssColor.parse(m["theme_color"] as? String),
             backgroundColor = CssColor.parse(m["background_color"] as? String),
             icons = icons(m["icons"], manifestUrl),
+            monochrome = icons(m["icons"], manifestUrl, monochrome = true),
             shortcuts = shortcuts(m["shortcuts"], manifestUrl, scope),
             shareTarget = shareTarget(m["share_target"], manifestUrl, scope),
             protocolHandlers = protocolHandlers(m["protocol_handlers"], manifestUrl),
@@ -91,17 +92,19 @@ object WebManifestParser {
 
     private fun text(v: Any?): String? = (v as? String)?.trim()?.ifEmpty { null }
 
-    private fun icons(v: Any?, base: String): List<IconRef> = (v as? List<*>).orEmpty().mapNotNull { i ->
+    /** The icons to show as they are, or with [monochrome] only those made as a one-color silhouette and nothing else. */
+    private fun icons(v: Any?, base: String, monochrome: Boolean = false): List<IconRef> = (v as? List<*>).orEmpty().mapNotNull { i ->
         val o = i as? Map<*, *> ?: return@mapNotNull null
         val url = Urls.resolve(base, o["src"] as? String) ?: return@mapNotNull null
         val purposes = (o["purpose"] as? String ?: "any").lowercase().split(' ', '\t', '\n').filter { it.isNotEmpty() }
+        val asIs = "any" in purposes || "maskable" in purposes || purposes.isEmpty()
         IconRef(
             url = url,
             size = Sizes.largest(o["sizes"] as? String),
             type = (o["type"] as? String)?.lowercase(),
             maskable = "maskable" in purposes,
-            source = IconSource.MANIFEST,
-        ).takeIf { "any" in purposes || "maskable" in purposes || purposes.isEmpty() }
+            source = if (monochrome) IconSource.MONOCHROME else IconSource.MANIFEST,
+        ).takeIf { if (monochrome) !asIs && "monochrome" in purposes else asIs }
     }
 }
 

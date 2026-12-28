@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Знайти інші значки</string>
+    <string name="iconsearch_label">Назва сайту або бренду</string>
+    <string name="iconsearch_none">Значків із такою назвою не знайдено.</string>
+    <string name="iconsearch_failed">Не вдалося підключитися до колекцій значків. Перевірте з’єднання та спробуйте ще раз.</string>
+</resources>

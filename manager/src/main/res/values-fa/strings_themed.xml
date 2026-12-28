@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">پیش‌فرض</string>
+    <string name="themed_themed">مینیمال</string>
+    <string name="themed_unclear">در یک رنگ واضح نیست</string>
+    <string name="themed_note_98">نماد برنامه می‌تواند به رنگ‌های کاغذدیواری باشد: در تنظیمات برنامه، بخش نماد.</string>
+    <string name="away_note_99">صفحه‌ای که بارگذاری آن هنگام نبودن برنامه روی نمایشگر قطع شده، با بازگشت دوباره بارگذاری می‌شود و خطا نشان داده نمی‌شود.</string>
+    <string name="video_note_100">با خروج از ویدیوی تمام‌صفحه به همان جای صفحه که بودید برمی‌گردید، نه به بالای آن.</string>
+    <string name="video_note_101">هنگام چرخش صفحه در ویدیوی تمام‌صفحه، تصویر دیگر بریده یا در جای نادرست دیده نمی‌شود.</string>
+    <string name="style_title">سبک</string>
+    <string name="style_colors">رنگ‌ها</string>
+    <string name="style_phone_colors">رنگ‌های تلفن</string>
+    <string name="style_logo_color">رنگ لوگو</string>
+    <string name="style_default_desc">رنگ‌های خود نماد. در صفحهٔ اصلی از سبک نمادهای تلفن پیروی می‌کند.</string>
+    <string name="style_minimal_desc">لوگو همیشه در یک رنگ.</string>
+    <string name="style_custom_note">اگر سبک نمادهای تلفن مینیمال باشد، صفحهٔ اصلی رنگ‌های تلفن را نشان می‌دهد.</string>
+    <string name="style_shades">سایه‌های رنگ</string>
+</resources>

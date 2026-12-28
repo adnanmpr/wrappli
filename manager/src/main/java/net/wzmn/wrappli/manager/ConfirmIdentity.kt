@@ -16,6 +16,7 @@ import android.os.CancellationSignal
 object ConfirmIdentity {
     fun ask(activity: Activity, title: String, subtitle: String, onConfirmed: () -> Unit) {
         if (activity.getSystemService(KeyguardManager::class.java)?.isDeviceSecure != true) { onConfirmed(); return }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) { ScreenLockQuestion.ask(activity, title, subtitle, onConfirmed); return }
         val b = BiometricPrompt.Builder(activity).setTitle(title).setSubtitle(subtitle)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)

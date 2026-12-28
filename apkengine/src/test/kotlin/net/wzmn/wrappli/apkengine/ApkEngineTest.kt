@@ -101,6 +101,37 @@ class ApkEngineTest {
         }
     }
 
+    /** The one-color layer is in the icon's own file only when there is one: launchers use it whenever it is there. */
+    @Test fun oneColorIconOnlyWhenGiven() {
+        fun icon(name: String, mono: ByteArray?): Triple<ByteArray, ByteArray, ByteArray> {
+            val apk = File(tmp, name)
+            ApkEngine.build(template, ShellSpec(pkg, "X", 1, config, "example.com", LauncherIcon(byteArrayOf(1), byteArrayOf(2), mono)), key, apk)
+            return ZipFile(apk).use { z ->
+                val table = z.getInputStream(z.getEntry("resources.arsc")).use { com.reandroid.arsc.chunk.TableBlock.load(it) }
+                fun read(type: String, n: String) = z.getInputStream(z.getEntry(ApkEngine.resourcePaths(table, type, n).single())).readBytes()
+                Triple(read("mipmap", "ic_launcher"), read("mipmap", "ic_launcher_themed"), read("drawable", ApkEngine.ICON_MONOCHROME))
+            }
+        }
+        val (plain, themedFile, _) = icon("mono-none.apk", null)
+        assertFalse(plain.contentEquals(themedFile))
+        val (used, themed, png) = icon("mono.apk", byteArrayOf(9, 8))
+        assertArrayEquals(themed, used)
+        assertArrayEquals(byteArrayOf(9, 8), png)
+    }
+
+    /** Always in the wallpaper's colors: the icon's own file, and Android's opening screen follows the wallpaper too. */
+    @Test fun wallpaperIconIsTheApps() {
+        val apk = File(tmp, "wallpaper.apk")
+        ApkEngine.build(template, ShellSpec(pkg, "X", 1, config, "example.com", LauncherIcon(byteArrayOf(1), byteArrayOf(2), byteArrayOf(9), alwaysWallpaper = true)), key, apk)
+        ZipFile(apk).use { z ->
+            val table = z.getInputStream(z.getEntry("resources.arsc")).use { com.reandroid.arsc.chunk.TableBlock.load(it) }
+            fun read(n: String) = z.getInputStream(z.getEntry(ApkEngine.resourcePaths(table, "mipmap", n).single())).readBytes()
+            assertArrayEquals(read("ic_launcher_wallpaper"), read("ic_launcher"))
+            val plate = table.getLocalResource("color", "icon_plate")!!.resourceId
+            assertEquals(setOf(plate), table.getLocalResource("color", ApkEngine.SPLASH_ICON_BACKGROUND)!!.iterator().asSequence().map { it.resValue.data }.toSet())
+        }
+    }
+
     /** The opening screen's icon background is a color in the resource table; the rest of the table stays as it was. */
     @Test fun splashIconBackgroundIsWritten() {
         fun splash(apk: File): Pair<Set<Int>, Int> = ZipFile(apk).use { z ->

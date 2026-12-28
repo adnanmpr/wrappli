@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">Domyślny</string>
+    <string name="themed_themed">Minimalistyczny</string>
+    <string name="themed_unclear">Niewyraźna w jednym kolorze</string>
+    <string name="themed_note_98">Ikona aplikacji może mieć kolory tapety: w ustawieniach aplikacji, przy ikonie.</string>
+    <string name="away_note_99">Strona, której wczytywanie przerwano, gdy aplikacji nie było na ekranie, wczytuje się ponownie po powrocie, zamiast pokazywać błąd.</string>
+    <string name="video_note_100">Po wyjściu z filmu na pełnym ekranie strona wraca do tego samego miejsca, a nie na początek.</string>
+    <string name="video_note_101">Obrót ekranu przy filmie na pełnym ekranie jest czysty: obraz nie jest już ucięty ani w złym miejscu.</string>
+    <string name="style_title">Styl</string>
+    <string name="style_colors">Kolory</string>
+    <string name="style_phone_colors">Kolory telefonu</string>
+    <string name="style_logo_color">Kolor logo</string>
+    <string name="style_default_desc">Własne kolory ikony. Na ekranie głównym ikona stosuje styl ikon telefonu.</string>
+    <string name="style_minimal_desc">Logo zawsze w jednym kolorze.</string>
+    <string name="style_custom_note">Jeśli styl ikon telefonu jest minimalistyczny, ekran główny pokazuje kolory telefonu.</string>
+    <string name="style_shades">Odcienie</string>
+</resources>

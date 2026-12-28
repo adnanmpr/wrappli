@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iconsearch_button">Weitere Symbole suchen</string>
+    <string name="iconsearch_label">Name einer Website oder Marke</string>
+    <string name="iconsearch_none">Keine Symbole zu diesem Namen gefunden.</string>
+    <string name="iconsearch_failed">Die Symbolsammlungen sind nicht erreichbar. Prüfe die Verbindung und versuche es erneut.</string>
+</resources>

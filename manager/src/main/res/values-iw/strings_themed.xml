@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">ברירת מחדל</string>
+    <string name="themed_themed">מינימליסטי</string>
+    <string name="themed_unclear">לא ברור בצבע אחד</string>
+    <string name="themed_note_98">האייקון של אפליקציה יכול להיות בצבעי הטפט: בהגדרות האפליקציה, במסך האייקון.</string>
+    <string name="away_note_99">דף שהטעינה שלו נקטעה בזמן שהאפליקציה לא הייתה על המסך נטען מחדש כשחוזרים, במקום להציג שגיאה.</string>
+    <string name="video_note_100">יציאה מסרטון במסך מלא מחזירה למקום שבו הייתם בדף, ולא לתחילתו.</string>
+    <string name="video_note_101">סיבוב המסך בסרטון במסך מלא נקי: התמונה כבר לא נחתכת או קופצת למקום אחר בדרך.</string>
+    <string name="style_title">סגנון</string>
+    <string name="style_colors">צבעים</string>
+    <string name="style_phone_colors">צבעי הטלפון</string>
+    <string name="style_logo_color">צבע הלוגו</string>
+    <string name="style_default_desc">הצבעים של האייקון עצמו. במסך הבית הוא לפי סגנון האייקונים של הטלפון.</string>
+    <string name="style_minimal_desc">הלוגו בצבע אחד, תמיד.</string>
+    <string name="style_custom_note">אם סגנון האייקונים של הטלפון הוא מינימליסטי, במסך הבית יופיעו צבעי הטלפון.</string>
+    <string name="style_shades">גוונים</string>
+</resources>

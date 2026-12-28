@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">기본</string>
+    <string name="themed_themed">미니멀</string>
+    <string name="themed_unclear">한 가지 색으로는 뚜렷하지 않음</string>
+    <string name="themed_note_98">앱 아이콘을 배경화면 색상으로 할 수 있습니다(앱 설정의 아이콘 화면).</string>
+    <string name="away_note_99">앱이 화면에 없는 동안 로드가 끊긴 페이지는 돌아오면 오류를 표시하지 않고 다시 로드됩니다.</string>
+    <string name="video_note_100">전체 화면 동영상을 닫으면 페이지 맨 위가 아니라 보던 위치로 돌아갑니다.</string>
+    <string name="video_note_101">전체 화면 동영상에서 화면이 회전할 때 영상이 잘리거나 엉뚱한 위치에 나타나지 않습니다.</string>
+    <string name="style_title">스타일</string>
+    <string name="style_colors">색상</string>
+    <string name="style_phone_colors">휴대전화 색상</string>
+    <string name="style_logo_color">로고 색상</string>
+    <string name="style_default_desc">아이콘 고유의 색상입니다. 홈 화면에서는 휴대전화의 아이콘 스타일을 따릅니다.</string>
+    <string name="style_minimal_desc">로고를 항상 한 가지 색으로 표시합니다.</string>
+    <string name="style_custom_note">휴대전화의 아이콘 스타일이 미니멀이면 홈 화면에 휴대전화 색상이 표시됩니다.</string>
+    <string name="style_shades">명암</string>
+</resources>

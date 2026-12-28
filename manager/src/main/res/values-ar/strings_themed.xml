@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="themed_regular">تلقائي</string>
+    <string name="themed_themed">بسيط</string>
+    <string name="themed_unclear">غير واضحة بلون واحد</string>
+    <string name="themed_note_98">يمكن أن تكون أيقونة التطبيق بألوان الخلفية: الإعدادات ← تفاصيل التطبيق ← الأيقونة.</string>
+    <string name="away_note_99">الصفحة التي انقطع تحميلها أثناء غياب التطبيق عن الشاشة تُحمَّل من جديد عند العودة، بدلاً من عرض خطأ.</string>
+    <string name="video_note_100">عند الخروج من فيديو بملء الشاشة تعود إلى المكان الذي كنت فيه في الصفحة، وليس إلى أعلاها.</string>
+    <string name="video_note_101">تدوير الشاشة أثناء فيديو بملء الشاشة أصبح سلسًا: لم تعد الصورة تظهر مقطوعة أو في غير مكانها.</string>
+    <string name="style_title">النمط</string>
+    <string name="style_colors">الألوان</string>
+    <string name="style_phone_colors">ألوان الهاتف</string>
+    <string name="style_logo_color">لون الشعار</string>
+    <string name="style_default_desc">ألوان الأيقونة نفسها. على الشاشة الرئيسية تتبع نمط أيقونات الهاتف.</string>
+    <string name="style_minimal_desc">الشعار بلون واحد دائمًا.</string>
+    <string name="style_custom_note">إذا كان نمط أيقونات الهاتف بسيطًا، تعرض الشاشة الرئيسية ألوان الهاتف.</string>
+    <string name="style_shades">تدرجات اللون</string>
+</resources>

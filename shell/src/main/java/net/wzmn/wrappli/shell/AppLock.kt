@@ -45,6 +45,8 @@ object AppLock {
     private const val TRIP_MS = 5 * 60_000L
     /** The question on the screen now, if any: a late answer to an earlier one must not count as this one's end. */
     private var prompt: Any? = null
+    /** Android 9: the answer was no, and its screen has just closed: not asked again at once, the Unlock button is there. */
+    private var refused = false
     /** A screen is being made again (changed settings, language): not a way out of the app and back. */
     private var remaking = false
     private val covers = WeakHashMap<Activity, View>()
@@ -98,12 +100,21 @@ object AppLock {
         if (!on || !secure) { unlocked = true; uncoverAll(); return }
         if (unlocked) { uncover(a); return }
         cover(a)
-        prompt(a)
+        if (refused) refused = false else prompt(a)
     }
 
     private fun prompt(a: Activity) {
         if (prompt != null || a.isFinishing) return
         val name = config(a)?.name ?: a.title?.toString().orEmpty()
+        if (Android9.here) {
+            val mine = Any()
+            prompt = mine
+            Android9.confirm(a, a.getString(R.string.lock_prompt_title, name), null) { yes ->
+                if (prompt === mine) prompt = null
+                if (yes == true) opened() else refused = yes == false
+            }
+            return
+        }
         val b = BiometricPrompt.Builder(a).setTitle(a.getString(R.string.lock_prompt_title, name))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
@@ -116,9 +127,7 @@ object AppLock {
             b.build().authenticate(CancellationSignal(), a.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     prompt = null
-                    unlocked = true
-                    unlockedAt = SystemClock.elapsedRealtime()
-                    uncoverAll()
+                    opened()
                 }
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                     // Cancelled or failed: the cover stays, with its Unlock button.
@@ -128,6 +137,12 @@ object AppLock {
         } catch (_: Exception) {
             prompt = null
         }
+    }
+
+    private fun opened() {
+        unlocked = true
+        unlockedAt = SystemClock.elapsedRealtime()
+        uncoverAll()
     }
 
     private fun cover(a: Activity) {

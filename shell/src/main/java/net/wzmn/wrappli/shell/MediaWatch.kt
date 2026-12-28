@@ -242,6 +242,14 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
                   M.port.postMessage(JSON.stringify({full: v ? [v.videoWidth, v.videoHeight] : [0, 0]}));
                 };
                 document.addEventListener('fullscreenchange', M.tellFull, true);
+                // The engine moves the page to its top as full screen begins. Put back in the same frame, before the page
+                // is laid out: a feed that drops what is far from sight, or loads by it, never sees it at the top.
+                // ([KeptScroll] is for what this misses.)
+                M.at = [0, 0];
+                window.addEventListener('scroll', function(){ if (!document.fullscreenElement) M.at = [window.scrollX, window.scrollY]; }, {capture: true, passive: true});
+                document.addEventListener('fullscreenchange', function(){
+                  if (document.fullscreenElement && window.scrollY === 0 && M.at[1] > 0) window.scrollTo({left: M.at[0], top: M.at[1], behavior: 'instant'});
+                }, true);
                 ['loadedmetadata', 'resize'].forEach(function(t){ document.addEventListener(t, function(e){ if (e.target === M.full()) M.tellFull(); }, true); });
                 // The engine leaves full screen when the phone is turned away from the video's shape ("done watching"):
                 // to landscape under a tall one, upright under a wide one; and enters it when turned to the shape, so
