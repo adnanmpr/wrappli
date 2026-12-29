@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">在網站顯示內容之前，會顯示其圖示和載入環，而不是白色頁面。</string>
     <string name="ext_note_70">擴充功能可由所有應用程式共用：其設定和資料只在 Wrappli 中保存一份。</string>
+    <string name="ext_engine_old">擴充功能無法在此裝置上執行：它們需要較新的瀏覽器引擎。目前的引擎是 %1$s %2$s。如果應用程式商店提供更新，更新後或許就能運作。</string>
 </resources>

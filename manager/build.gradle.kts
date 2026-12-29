@@ -16,10 +16,10 @@ android {
         // Android 9. What it lacks is behind version checks (lint, NewApi, finds a missing one).
         minSdk = 28
         targetSdk = 36
-        versionCode = 54
+        versionCode = 55
         // Only for test builds: a newer number, so a launcher that keeps old icons draws them again.
         (findProperty("wrappli.versionCode") as String?)?.let { versionCode = it.toInt() }
-        versionName = "0.1.14-beta.2"
+        versionName = "0.1.14-beta.3"
         (findProperty("wrappli.versionName") as String?)?.let { versionName = it }
     }
 
@@ -124,5 +124,6 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
     implementation(libs.coroutines.android)
+    implementation(libs.webkit)
     testImplementation(libs.junit)
 }

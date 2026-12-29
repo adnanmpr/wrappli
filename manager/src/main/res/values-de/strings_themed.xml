@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Das Logo immer in einer Farbe.</string>
     <string name="style_custom_note">Ist der Symbolstil des Telefons minimalistisch, zeigt der Startbildschirm die Farben des Telefons.</string>
     <string name="style_shades">Farbabstufungen</string>
+    <string name="download_note_102">Mehr Downloads funktionieren: Dateien, die eine Website selbst erzeugt, etwa Audio, werden auch bei Websites mit strengen Regeln gespeichert, und zwar mit dem richtigen Namen.</string>
+    <string name="extension_note_103">Mehr Erweiterungen funktionieren, darunter Seitenübersetzer wie TWP - Translate Web Pages.</string>
 </resources>

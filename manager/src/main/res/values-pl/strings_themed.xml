@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Logo zawsze w jednym kolorze.</string>
     <string name="style_custom_note">Jeśli styl ikon telefonu jest minimalistyczny, ekran główny pokazuje kolory telefonu.</string>
     <string name="style_shades">Odcienie</string>
+    <string name="download_note_102">Działa więcej pobrań: pliki tworzone przez samą stronę, np. wygenerowany dźwięk, zapisują się także ze stron o surowych zasadach i pod właściwą nazwą.</string>
+    <string name="extension_note_103">Działa więcej rozszerzeń, w tym tłumacze stron, np. TWP - Translate Web Pages.</string>
 </resources>

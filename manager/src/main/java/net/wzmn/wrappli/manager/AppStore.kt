@@ -458,7 +458,10 @@ object AppStore {
             runCatching {
                 val m = Json.parseObject(f.readText())
                 PendingUpdate(m["packageName"] as String, snapshot(m["site"]), m["iconMaskable"] == true)
-            }.getOrNull()
+            }.getOrNull()?.takeUnless { p ->
+                // Waiting from before guessed icons were left out: dropped the same way.
+                (get(ctx, p.packageName)?.let { onlyGuessed(ctx, it, p.site.iconUrl) } == true).also { if (it) { f.delete(); png.delete() } }
+            }
         }
 
     fun pendingIcon(ctx: Context, pkg: String): ByteArray? =
@@ -466,6 +469,19 @@ object AppStore {
 
     private const val MAX_DECLINED = 20
     private fun iconHash(png: ByteArray) = "sha256:" + java.security.MessageDigest.getInstance("SHA-256").digest(png).take(16).joinToString("") { "%02x".format(it) }
+
+    /**
+     * [offered] is only the guessed `/favicon.ico` that the site's page does not name, while the app already has an icon
+     * of the site ([current]): never offered in its place. The guess can be another site's (www.n12.co.il's leads to
+     * mako.co.il's), and an app built before it learned to check that still reports it. [refs]: what the page named.
+     */
+    fun onlyGuessed(current: String?, offered: String?, refs: List<net.wzmn.wrappli.webmanifest.IconRef>): Boolean {
+        if (current == null || offered == null || offered == current) return false
+        if (runCatching { java.net.URI(offered).path }.getOrNull() != "/favicon.ico") return false
+        return refs.none { it.url == offered && it.source != net.wzmn.wrappli.webmanifest.IconSource.FAVICON }
+    }
+
+    fun onlyGuessed(ctx: Context, r: AppRecord, offered: String?) = onlyGuessed(r.site.iconUrl, offered, iconRefs(ctx, r.packageName))
 
     /** The user said no to this icon before. */
     fun declined(r: AppRecord, url: String?, png: ByteArray?): Boolean =

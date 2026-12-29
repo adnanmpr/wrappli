@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Логотип завжди в одному кольорі.</string>
     <string name="style_custom_note">Якщо стиль значків телефона мінімалістичний, на головному екрані будуть кольори телефона.</string>
     <string name="style_shades">Відтінки</string>
+    <string name="download_note_102">Працює більше завантажень: файли, які створює сам сайт, як-от згенерований звук, зберігаються і з сайтів із суворими правилами, і з правильною назвою.</string>
+    <string name="extension_note_103">Працює більше розширень, зокрема перекладачі сторінок, як-от TWP - Translate Web Pages.</string>
 </resources>

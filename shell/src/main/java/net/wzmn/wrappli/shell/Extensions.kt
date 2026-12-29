@@ -57,6 +57,8 @@ object Extensions {
     /** Everything the extensions save is written and read here, one thing after another. */
     private val disk = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "wrappli-ext-disk") }
 
+    /** From here on a language found by the text is taken as it is. */
+    private const val SURE = 0.7f
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var loaded: Map<String, Extension>? = null
     /** The config's list the loaded ones are from; null: not read yet, or some are missing. */
@@ -692,7 +694,7 @@ object Extensions {
             attachFrames(w)
             // Not in the extensions' own pages inside a site.
             WebViewCompat.addJavaScriptOnEvent(w, "if (!location.hostname.endsWith('$SUFFIX')) {\n${setup(page = false)}\n}", WebViewCompat.INJECTION_EVENT_DOCUMENT_START, any, world)
-            manifest.optJSONArray("content_scripts")?.let { for (i in 0 until it.length()) add(w, it.getJSONObject(i)) }
+            manifest.optJSONArray("content_scripts")?.let { for (i in 0 until it.length()) add(w, it.getJSONObject(i), entryNames[i]) }
             handlers[w] = HashMap<String, List<ScriptHandler>>().also { h -> for (id in registered.keys()) h[id] = add(w, registered.getJSONObject(id)) }
         }
 
@@ -798,8 +800,19 @@ object Extensions {
 
         private fun seesAddress(url: String) = asks("tabs") || mayAct(url)
 
-        /** One entry of content scripts into [w]'s pages, from the next page on. */
-        private fun add(w: WebView, e: JSONObject): List<ScriptHandler> = buildList {
+        /**
+         * Per entry of the manifest's content scripts, the names it may declare that another entry uses. In a browser the
+         * entries share their top level; here each runs inside an `if` (its addresses), which keeps `const`, `let` and
+         * `class` to itself (TWP, a translator, found none of its own settings, 2026-12-28).
+         */
+        private val entryNames: List<Set<String>> by lazy {
+            val codes = manifest.optJSONArray("content_scripts")?.let { l -> (0 until l.length()).map { l.getJSONObject(it) } }.orEmpty()
+                .map { e -> if (e.optString("world") == "MAIN") "" else e.optJSONArray("js").strings().joinToString("\n;\n", transform = ::text) }
+            SharedNames.of(codes)
+        }
+
+        /** One entry of content scripts into [w]'s pages, from the next page on; [names]: see [entryNames]. */
+        private fun add(w: WebView, e: JSONObject, names: Set<String> = emptySet()): List<ScriptHandler> = buildList {
                 val any = setOf("*")
                 val world = WebViewCompat.getExecutionWorld(w, "ext-$id")
                 val page = WebViewCompat.getExecutionWorld(w, "")
@@ -811,8 +824,9 @@ object Extensions {
                     this += WebViewCompat.addJavaScriptOnEvent(w, "if ($test) { (function(){ var s = new CSSStyleSheet({baseURL: ${JSONObject.quote("$origin/")}}); s.replaceSync(${JSONObject.quote(sheet)}); document.adoptedStyleSheets.push(s); })(); }",
                         WebViewCompat.INJECTION_EVENT_DOCUMENT_START, any, world)
                 }
-                val code = (e.optJSONArray("js").strings().map(::text) + e.optJSONArray("code").strings()).joinToString("\n;\n")
-                if (code.isEmpty()) return@buildList
+                val own = (e.optJSONArray("js").strings().map(::text) + e.optJSONArray("code").strings()).joinToString("\n;\n")
+                if (own.isEmpty()) return@buildList
+                val code = SharedNames.export(names) + own
                 val start = e.optString("run_at") == "document_start"
                 val idle = !start && e.optString("run_at") != "document_end"
                 val body = if (idle) "setTimeout(function(){\n$code\n}, 0);" else code
@@ -983,6 +997,23 @@ object Extensions {
                     answer(JSONArray(found), null)
                 }
                 "tabs.get" -> webs().firstOrNull { tabId(it) == a.optInt("id") }?.let { answer(tab(it), null) } ?: answer(null, "No tab with id: ${a.optInt("id")}.")
+                "i18n.detectLanguage" -> thread(name = "wrappli-language") {
+                    val found = TextLanguage.of(app, a.optString("text"))
+                    answer(JSONObject().put("isReliable", (found.firstOrNull()?.second ?: 0f) >= SURE)
+                        .put("languages", JSONArray(found.take(3).map { (l, c) -> JSONObject().put("language", l).put("percentage", (c * 100).toInt()) })), null)
+                }
+                // By the page's text, else by what the page says of itself.
+                "tabs.detectLanguage" -> {
+                    val w = webs().firstOrNull { a.isNull("id") || tabId(it) == a.optInt("id") }
+                    if (w == null) answer(null, "No tab with id: ${a.optInt("id")}.")
+                    else w.evaluateJavascript("JSON.stringify([document.documentElement.lang || '', document.body ? document.body.innerText.trim().slice(0, 2000) : ''])") { r ->
+                        thread(name = "wrappli-language") {
+                            val said = runCatching { JSONArray(JSONArray("[$r]").getString(0)) }.getOrNull()
+                            val sure = TextLanguage.of(app, said?.optString(1).orEmpty()).firstOrNull()?.takeIf { it.second >= SURE }?.first
+                            answer(sure ?: said?.optString(0)?.ifBlank { null }?.let(TextLanguage::chromeTag) ?: "und", null)
+                        }
+                    }
+                }
                 // Mostly a welcome page after it was added: not opened.
                 "tabs.update" -> {
                     val w = webs().firstOrNull { a.isNull("id") || tabId(it) == a.optInt("id") }

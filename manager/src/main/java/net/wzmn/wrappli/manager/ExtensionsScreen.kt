@@ -3,6 +3,7 @@
 package net.wzmn.wrappli.manager
 
 import androidx.compose.foundation.layout.FlowRow
+import android.webkit.WebView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -17,6 +18,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -38,6 +41,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.webkit.WebViewFeature
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** "1 of 3 on" for an app's settings list. */
 @Composable
@@ -88,6 +94,7 @@ internal fun ExtensionsPage(m: ExtensionsModel, app: AppRecord?, apps: List<AppR
     val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) m.offerFile(uri, app?.packageName) }
     SettingsFrame(stringResource(R.string.ext_title), onBack = onBack) {
         Text(stringResource(if (app == null) R.string.ext_intro else R.string.ext_intro_app), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        EngineTooOld()
         if (app != null && !supported(app)) NeedsUpdateRow(stringResource(R.string.ext_title), onUpdate)
         if (list.isEmpty()) Text(stringResource(R.string.ext_none), style = MaterialTheme.typography.bodyLarge)
         for (e in list) {
@@ -118,6 +125,25 @@ internal fun ExtensionsPage(m: ExtensionsModel, app: AppRecord?, apps: List<AppR
     }
     if (askLink) LinkDialog({ askLink = false }) { m.offerUrl(it, app?.packageName) }
     if (app != null) m.offer?.takeIf { it.forPackage == app.packageName }?.let { ExtensionOfferDialog(m, it, app.label) }
+}
+
+/** Says so when the device's browser engine cannot run extensions: the apps then leave them out (`Extensions.supported` in the shell, the same three). */
+@Composable
+private fun EngineTooOld() {
+    val ctx = LocalContext.current
+    val engine by produceState<Pair<String, String>?>(null) {
+        value = withContext(Dispatchers.Default) {
+            val runs = listOf(WebViewFeature.JS_INJECTION_IN_FRAME_AND_WORLD, WebViewFeature.WEB_MESSAGE_LISTENER, WebViewFeature.SERVICE_WORKER_BASIC_USAGE)
+                .all(WebViewFeature::isFeatureSupported)
+            val p = if (runs) null else WebView.getCurrentWebViewPackage()
+            p?.let { (it.applicationInfo?.loadLabel(ctx.packageManager)?.toString() ?: it.packageName) to it.versionName.orEmpty().substringBefore('.') }
+        }
+    }
+    engine?.let { (name, version) ->
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+            Text(stringResource(R.string.ext_engine_old, name, version), modifier = Modifier.fillMaxWidth().padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+        }
+    }
 }
 
 @Composable

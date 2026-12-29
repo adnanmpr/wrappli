@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">サイトが表示されるまで、白いページの代わりにアイコンと読み込み中のリングが表示されます。</string>
     <string name="ext_note_70">拡張機能をすべてのアプリで共有できます。設定とデータは Wrappli に一度だけ保存されます。</string>
+    <string name="ext_engine_old">このデバイスでは拡張機能を実行できません。より新しいブラウザ エンジンが必要です。現在のエンジンは %1$s %2$s です。アプリストアに更新があれば、更新後に使えるようになる可能性があります。</string>
 </resources>

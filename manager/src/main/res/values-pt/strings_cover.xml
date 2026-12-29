@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Até o site mostrar algo, aparece o ícone dele com um anel de carregamento em vez de uma página branca.</string>
     <string name="ext_note_70">Uma extensão pode ser compartilhada por todos os apps: suas configurações e dados ficam guardados uma só vez, no Wrappli.</string>
+    <string name="ext_engine_old">As extensões não podem funcionar neste dispositivo: precisam de um motor de navegador mais recente. O daqui é %1$s %2$s. Se a loja de aplicativos oferecer uma atualização, talvez funcionem depois.</string>
 </resources>

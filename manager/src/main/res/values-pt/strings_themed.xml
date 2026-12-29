@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">O logotipo em uma só cor, sempre.</string>
     <string name="style_custom_note">Se o estilo de ícones do telefone for minimalista, a tela inicial mostra as cores do telefone.</string>
     <string name="style_shades">Tons</string>
+    <string name="download_note_102">Mais downloads funcionam: arquivos criados pelo próprio site, como áudio gerado, são salvos também em sites com regras rígidas e com o nome certo.</string>
+    <string name="extension_note_103">Mais extensões funcionam, entre elas tradutores de páginas como TWP - Translate Web Pages.</string>
 </resources>

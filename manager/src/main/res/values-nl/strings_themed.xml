@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Het logo altijd in één kleur.</string>
     <string name="style_custom_note">Als de pictogramstijl van de telefoon minimalistisch is, toont het startscherm de kleuren van de telefoon.</string>
     <string name="style_shades">Tinten</string>
+    <string name="download_note_102">Meer downloads werken: bestanden die een site zelf maakt, zoals gegenereerde audio, worden ook bij sites met strenge regels opgeslagen, en met de juiste naam.</string>
+    <string name="extension_note_103">Meer extensies werken, waaronder paginavertalers zoals TWP - Translate Web Pages.</string>
 </resources>

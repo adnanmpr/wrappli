@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">ロゴを常に 1 色で表示します。</string>
     <string name="style_custom_note">スマートフォンのアイコンスタイルがミニマルの場合、ホーム画面にはスマートフォンの色が表示されます。</string>
     <string name="style_shades">濃淡</string>
+    <string name="download_note_102">ダウンロードできるファイルが増えました。生成された音声など、サイト自身が作るファイルを、制限の厳しいサイトからも正しい名前で保存できます。</string>
+    <string name="extension_note_103">使える拡張機能が増えました。TWP - Translate Web Pages などのページ翻訳も動作します。</string>
 </resources>

@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Il logo in un solo colore, sempre.</string>
     <string name="style_custom_note">Se lo stile delle icone del telefono è minimalista, la schermata Home mostra i colori del telefono.</string>
     <string name="style_shades">Sfumature</string>
+    <string name="download_note_102">Funzionano più download: i file creati dal sito stesso, come un audio generato, vengono salvati anche dai siti con regole rigide e con il nome giusto.</string>
+    <string name="extension_note_103">Funzionano più estensioni, tra cui i traduttori di pagine come TWP - Translate Web Pages.</string>
 </resources>

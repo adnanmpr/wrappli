@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Hingga situs menampilkan sesuatu, ikonnya muncul dengan cincin pemuatan, bukan halaman putih.</string>
     <string name="ext_note_70">Ekstensi dapat dibagikan ke semua aplikasi: pengaturan dan datanya disimpan sekali saja, di Wrappli.</string>
+    <string name="ext_engine_old">Ekstensi tidak dapat berjalan di perangkat ini: ekstensi memerlukan mesin browser yang lebih baru. Mesin di sini adalah %1$s %2$s. Jika toko aplikasi menawarkan pembaruannya, ekstensi mungkin akan berfungsi.</string>
 </resources>

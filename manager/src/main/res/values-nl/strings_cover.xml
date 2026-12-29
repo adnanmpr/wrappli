@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Totdat een site iets toont, verschijnt het pictogram met een laadring in plaats van een witte pagina.</string>
     <string name="ext_note_70">Een extensie kan door alle apps gedeeld worden: de instellingen en gegevens staan maar één keer in Wrappli.</string>
+    <string name="ext_engine_old">Extensies werken niet op dit apparaat: ze hebben een nieuwere browserengine nodig. Hier is dat %1$s %2$s. Als de appstore er een update voor heeft, werken ze daarna misschien wel.</string>
 </resources>

@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Until a site shows something, its icon appears with a loading ring instead of a white page.</string>
     <string name="ext_note_70">An extension can be shared by all the apps: its settings and data are kept once, in Wrappli.</string>
+    <string name="ext_engine_old">Extensions can\'t run on this device: they need a newer browser engine. The one here is %1$s %2$s. If the app store offers an update for it, extensions may start working.</string>
 </resources>

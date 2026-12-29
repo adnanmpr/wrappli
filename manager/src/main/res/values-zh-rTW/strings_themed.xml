@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">標誌一律為單一顏色。</string>
     <string name="style_custom_note">如果手機的圖示樣式為極簡，主畫面會顯示手機的顏色。</string>
     <string name="style_shades">深淺層次</string>
+    <string name="download_note_102">更多下載可用：網站自行產生的檔案（例如產生的音訊）現在也能從規則嚴格的網站儲存，並使用正確的名稱。</string>
+    <string name="extension_note_103">更多擴充功能可用，包括 TWP - Translate Web Pages 等網頁翻譯工具。</string>
 </resources>

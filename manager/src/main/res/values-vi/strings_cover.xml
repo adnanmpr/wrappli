@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Cho đến khi trang web hiển thị, biểu tượng của trang cùng vòng tải sẽ xuất hiện thay cho trang trắng.</string>
     <string name="ext_note_70">Một tiện ích có thể dùng chung cho mọi ứng dụng: cài đặt và dữ liệu của nó chỉ được lưu một lần, trong Wrappli.</string>
+    <string name="ext_engine_old">Tiện ích không thể chạy trên thiết bị này: chúng cần công cụ trình duyệt mới hơn. Công cụ ở đây là %1$s %2$s. Nếu cửa hàng ứng dụng có bản cập nhật, sau đó chúng có thể hoạt động.</string>
 </resources>

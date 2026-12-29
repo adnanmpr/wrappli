@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">在网站显示内容之前，会显示其图标和加载环，而不是白色页面。</string>
     <string name="ext_note_70">扩展程序可由所有应用共享：其设置和数据只在 Wrappli 中保存一份。</string>
+    <string name="ext_engine_old">扩展程序无法在此设备上运行：它们需要更新的浏览器引擎。当前引擎是 %1$s %2$s。如果应用商店提供更新，更新后或许就能运行。</string>
 </resources>

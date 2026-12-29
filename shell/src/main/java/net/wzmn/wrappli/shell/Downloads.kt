@@ -53,7 +53,10 @@ class Downloads(private val activity: Activity) {
             return
         }
         when {
-            url.startsWith("data:", ignoreCase = true) -> thread(name = "wrappli-download") { saveData(url, guessed, mimeType) }
+            url.startsWith("data:", ignoreCase = true) -> web.evaluateJavascript(DownloadHooks.query(url)) { result ->
+                val name = linkName(result)
+                thread(name = "wrappli-download") { saveData(url, name, mimeType) }
+            }
             url.startsWith("blob:", ignoreCase = true) -> fromBlob(web, url, mimeType)
             url.startsWith("https://", ignoreCase = true) || url.startsWith("http://", ignoreCase = true) -> {
                 // The link's own file name, and the form behind the download if there was one.
@@ -73,14 +76,23 @@ class Downloads(private val activity: Activity) {
         }
     }
 
-    /** A `blob:` file, read by the page itself and sent over a message port in chunks. */
+    /** The name the link gives its file, from the answer to [DownloadHooks.query]; null: none. */
+    private fun linkName(answer: String?): String? =
+        runCatching { Json.parseObject(Json.parse(answer!!) as String)["name"] as? String }.getOrNull()?.takeIf { it.isNotBlank() }?.let(::safeName)
+
+    /** A name for a file that came without one, by its [type]. */
+    private fun nameFor(type: String?): String = URLUtil.guessFileName("https://x/download", null, type).let {
+        // Sound made by a page is mostly this, and older Androids know it by another type only.
+        if (it.endsWith(".bin") && type?.lowercase() in setOf("audio/wav", "audio/wave", "audio/x-wav", "audio/vnd.wave")) "download.wav" else it
+    }
+
+    /** A `blob:` file, read by the page itself (or the frame that made it) and sent over a message port in chunks. */
     private fun fromBlob(web: WebView, url: String, mimeType: String?) {
-        val origin = Uri.parse(url.removePrefix("blob:")).let { "${it.scheme}://${it.authority}" }
         val token = "wrappli-blob-" + java.util.UUID.randomUUID()
         val channel = web.createWebMessageChannel()
         val writer = java.util.concurrent.Executors.newSingleThreadExecutor()
         var sink: PendingFile? = null
-        var name = URLUtil.guessFileName(url, null, mimeType)
+        var name = nameFor(mimeType)
         channel[0].setWebMessageCallback(object : WebMessagePort.WebMessageCallback() {
             override fun onMessage(port: WebMessagePort, message: WebMessage) {
                 val data = message.data ?: return
@@ -89,7 +101,7 @@ class Downloads(private val activity: Activity) {
                         val h = runCatching { Json.parseObject(data) }.getOrNull() ?: return
                         val type = (h["type"] as? String)?.ifEmpty { null } ?: mimeType
                         name = (h["name"] as? String)?.takeIf { it.isNotBlank() }?.let(::safeName)
-                            ?: URLUtil.guessFileName(url, null, type)
+                            ?: nameFor(type)
                         toast(activity.getString(R.string.download_started, name))
                         val n = name
                         sink = PendingFile(n, type)
@@ -116,7 +128,7 @@ class Downloads(private val activity: Activity) {
             }
         })
         web.evaluateJavascript(DownloadHooks.readBlob(url, token)) {
-            web.postWebMessage(WebMessage(token, arrayOf(channel[1])), Uri.parse(origin))
+            web.postWebMessage(WebMessage(token, arrayOf(channel[1])), Uri.EMPTY)
         }
     }
 
@@ -178,13 +190,13 @@ class Downloads(private val activity: Activity) {
         return bytes to header.substringBefore(';').ifEmpty { null }
     }
 
-    private fun saveData(url: String, name: String, mimeType: String?) {
+    private fun saveData(url: String, linkName: String?, mimeType: String?) {
         try {
             val (bytes, own) = dataOf(url)
             val type = own ?: mimeType
-            save(bytes.inputStream(), if (name.endsWith(".bin") && own != null) URLUtil.guessFileName("https://x/image", null, own) else name, type)
+            save(bytes.inputStream(), linkName ?: nameFor(type), type)
         } catch (_: Exception) {
-            toast(activity.getString(R.string.download_failed, name))
+            toast(activity.getString(R.string.download_failed, linkName ?: nameFor(mimeType)))
         }
     }
 

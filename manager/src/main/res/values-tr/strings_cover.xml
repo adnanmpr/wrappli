@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Site bir şey gösterene kadar beyaz sayfa yerine simgesi bir yükleme halkasıyla görünür.</string>
     <string name="ext_note_70">Bir eklenti tüm uygulamalarca paylaşılabilir: ayarları ve verileri Wrappli\'de yalnızca bir kez tutulur.</string>
+    <string name="ext_engine_old">Uzantılar bu cihazda çalışamaz: daha yeni bir tarayıcı motoruna ihtiyaç duyarlar. Buradaki motor: %1$s %2$s. Uygulama mağazasında güncellemesi varsa, sonrasında çalışabilirler.</string>
 </resources>

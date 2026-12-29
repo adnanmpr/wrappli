@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">الشعار بلون واحد دائمًا.</string>
     <string name="style_custom_note">إذا كان نمط أيقونات الهاتف بسيطًا، تعرض الشاشة الرئيسية ألوان الهاتف.</string>
     <string name="style_shades">تدرجات اللون</string>
+    <string name="download_note_102">تنزيلات أكثر تعمل: الملفات التي ينشئها الموقع بنفسه، مثل الصوت المولَّد، تُحفظ أيضًا من المواقع ذات القواعد الصارمة وباسمها الصحيح.</string>
+    <string name="extension_note_103">إضافات أكثر تعمل، ومنها إضافات ترجمة الصفحات مثل TWP - Translate Web Pages.</string>
 </resources>

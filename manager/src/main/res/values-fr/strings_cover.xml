@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">En attendant que le site s\'affiche, son icône apparaît avec un anneau de chargement au lieu d\'une page blanche.</string>
     <string name="ext_note_70">Une extension peut être partagée par toutes les applis : ses réglages et ses données sont gardés une seule fois, dans Wrappli.</string>
+    <string name="ext_engine_old">Les extensions ne peuvent pas fonctionner sur cet appareil : elles ont besoin d\'un moteur de navigateur plus récent. Celui-ci est %1$s %2$s. Si le magasin d\'applications propose une mise à jour, elles fonctionneront peut-être ensuite.</string>
 </resources>

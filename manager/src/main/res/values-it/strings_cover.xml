@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Finché il sito non mostra qualcosa, appare la sua icona con un anello di caricamento invece di una pagina bianca.</string>
     <string name="ext_note_70">Un\'estensione può essere condivisa da tutte le app: impostazioni e dati sono conservati una sola volta, in Wrappli.</string>
+    <string name="ext_engine_old">Le estensioni non possono funzionare su questo dispositivo: serve un motore del browser più recente. Quello presente è %1$s %2$s. Se lo store offre un aggiornamento, dopo potrebbero funzionare.</string>
 </resources>

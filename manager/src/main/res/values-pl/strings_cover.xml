@@ -2,4 +2,5 @@
 <resources>
     <string name="cover_note_69">Zanim strona coś wyświetli, zamiast białego ekranu widać jej ikonę z pierścieniem ładowania.</string>
     <string name="ext_note_70">Rozszerzenie może być wspólne dla wszystkich aplikacji: jego ustawienia i dane są przechowywane raz, w Wrappli.</string>
+    <string name="ext_engine_old">Rozszerzenia nie mogą działać na tym urządzeniu: wymagają nowszego silnika przeglądarki. Tutaj jest to %1$s %2$s. Jeśli sklep z aplikacjami oferuje jego aktualizację, być może potem zaczną działać.</string>
 </resources>

@@ -63,6 +63,19 @@ class AppRecordJsonTest {
         )) assertTrue(r.toString(), r.iconIsUsers)
     }
 
+    @Test fun aGuessedFaviconIsNotOfferedInPlaceOfTheSitesIcon() {
+        val named = "https://rcs.mako.co.il/images/N12favicon/favicon.ico"
+        val guess = "https://www.n12.co.il/favicon.ico"
+        fun ref(url: String, s: net.wzmn.wrappli.webmanifest.IconSource) = net.wzmn.wrappli.webmanifest.IconRef(url, 0, null, false, s)
+        val refs = listOf(ref(named, net.wzmn.wrappli.webmanifest.IconSource.LINK), ref(guess, net.wzmn.wrappli.webmanifest.IconSource.FAVICON))
+        assertTrue(AppStore.onlyGuessed(named, guess, refs))
+        assertTrue(AppStore.onlyGuessed(named, guess, emptyList()))
+        // The way back, an app with no icon yet, and a page that names its /favicon.ico itself.
+        assertEquals(false, AppStore.onlyGuessed(guess, named, refs))
+        assertEquals(false, AppStore.onlyGuessed(null, guess, refs))
+        assertEquals(false, AppStore.onlyGuessed(named, guess, listOf(ref(guess, net.wzmn.wrappli.webmanifest.IconSource.LINK))))
+    }
+
     @Test fun aSizeChosenBeforeKeepsItsPlainPlate() {
         val sized = full.copy(iconMaskable = false, iconBackground = null, backgroundColor = null, iconShape = IconShape.FULL, iconTint = null, iconCutout = IconCutout.UNSET, iconScale = 1.6f)
         fun read(r: AppRecord, old: Boolean) = AppStore.fromJson(Json.parseObject(Json.write(AppStore.toJson(r).let { if (old) it - AppStore.SIZING else it })))

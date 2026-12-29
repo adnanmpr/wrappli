@@ -205,7 +205,7 @@
     i18n: {
       getMessage: message, getUILanguage: function () { return cfg.lang; },
       getAcceptLanguages: function (cb) { return now([cfg.lang], cb); },
-      detectLanguage: function (_, cb) { return now({ isReliable: false, languages: [] }, cb); },
+      detectLanguage: function (text, cb) { return call('i18n.detectLanguage', { text: String(text).slice(0, 2000) }, cb); },
     },
     extension: { getURL: url, inIncognitoContext: false, isAllowedFileSchemeAccess: function (cb) { return now(false, cb); }, isAllowedIncognitoAccess: function (cb) { return now(false, cb); } },
   };
@@ -234,6 +234,7 @@
       connect: function (id, o) { o = o || {}; var a = { tab: id, name: o.name || '' }; if (o.frameId != null) a.frameId = o.frameId; return connect(a); },
       getCurrent: function (cb) { return now(undefined, cb); },
       update: function (id, o, cb) { if (typeof id !== 'number') { cb = o; o = id; id = null; } return call('tabs.update', { id: id, o: o || {} }, cb); },
+      detectLanguage: function (id, cb) { return call('tabs.detectLanguage', { id: typeof id === 'number' ? id : null }, fn(arguments)); },
       reload: function (id, o, cb) { return call('tabs.reload', { id: typeof id === 'number' ? id : null }, fn(arguments)); },
       remove: noop, TAB_ID_NONE: -1,
       onUpdated: event('tabs.onUpdated'), onRemoved: event('tabs.onRemoved'), onActivated: event('tabs.onActivated'), onCreated: event('tabs.onCreated'), onReplaced: event('tabs.onReplaced'),

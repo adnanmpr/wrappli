@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">로고를 항상 한 가지 색으로 표시합니다.</string>
     <string name="style_custom_note">휴대전화의 아이콘 스타일이 미니멀이면 홈 화면에 휴대전화 색상이 표시됩니다.</string>
     <string name="style_shades">명암</string>
+    <string name="download_note_102">더 많은 다운로드가 작동합니다. 생성된 오디오처럼 사이트가 직접 만드는 파일이 규칙이 엄격한 사이트에서도 올바른 이름으로 저장됩니다.</string>
+    <string name="extension_note_103">TWP - Translate Web Pages 같은 페이지 번역기를 포함해 더 많은 확장 프로그램이 작동합니다.</string>
 </resources>

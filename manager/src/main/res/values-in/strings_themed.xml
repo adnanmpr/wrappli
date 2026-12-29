@@ -15,4 +15,6 @@
     <string name="style_minimal_desc">Logo selalu dalam satu warna.</string>
     <string name="style_custom_note">Jika gaya ikon ponsel minimalis, layar utama menampilkan warna ponsel.</string>
     <string name="style_shades">Gradasi warna</string>
+    <string name="download_note_102">Lebih banyak unduhan berfungsi: file yang dibuat situs itu sendiri, seperti audio buatan, tersimpan juga dari situs dengan aturan ketat, dan dengan nama yang benar.</string>
+    <string name="extension_note_103">Lebih banyak ekstensi berfungsi, termasuk penerjemah halaman seperti TWP - Translate Web Pages.</string>
 </resources>
