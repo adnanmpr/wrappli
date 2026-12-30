@@ -1359,6 +1359,7 @@ private val FINDABLE = listOf(
     Findable(R.string.main_pull_gesture, R.string.main_what_pulling_does, SettingsPage.BEHAVIOR),
     Findable(R.string.reader_always, R.string.reader_always_desc, SettingsPage.BEHAVIOR),
     Findable(R.string.reader_links, R.string.reader_links_desc, SettingsPage.BEHAVIOR),
+    Findable(R.string.ask_download, R.string.ask_download_desc, SettingsPage.BEHAVIOR),
     Findable(R.string.refresh_auto, R.string.refresh_auto_short, SettingsPage.BEHAVIOR),
     Findable(R.string.refresh_away, R.string.refresh_away_detail, SettingsPage.BEHAVIOR),
     Findable(R.string.refresh_saver, R.string.refresh_saver_desc, SettingsPage.BEHAVIOR),
@@ -1707,6 +1708,9 @@ private fun SettingsGroup(
             // Every page already opens in it: nothing left to choose.
             if (!s.readerAlways) Gated(g, "readerLinks", stringResource(R.string.reader_links)) {
                 SwitchRow(stringResource(R.string.reader_links), stringResource(R.string.reader_links_desc), s.readerLinks) { s.readerLinks = it; changed("readerLinks") }
+            }
+            Gated(g, "askDownload", stringResource(R.string.ask_download)) {
+                SwitchRow(stringResource(R.string.ask_download), stringResource(R.string.ask_download_desc), s.askDownload) { s.askDownload = it; changed("askDownload") }
             }
             Gated(g, "autoRefresh", stringResource(R.string.refresh_auto)) { AutoRefreshRows(s, g, changed) }
         }
@@ -3837,6 +3841,7 @@ private fun defaultsLineName(line: String, extNames: Map<String, String>): Strin
         "pull" -> R.string.main_pull_gesture
         "readerAlways" -> R.string.reader_always
         "readerLinks" -> R.string.reader_links
+        "askDownload" -> R.string.ask_download
         "autoRefresh" -> R.string.refresh_auto
         "autoRefreshSaver" -> R.string.refresh_saver
         "theme" -> R.string.main_theme
@@ -3871,6 +3876,7 @@ private fun defaultsLineValue(line: String, s: AppSettingsState, ext: Set<String
         "pull" -> if (s.pullOn) pullLabel(s.pullAction) else onOff(false)
         "readerAlways" -> onOff(s.readerAlways)
         "readerLinks" -> onOff(s.readerLinks)
+        "askDownload" -> onOff(s.askDownload)
         "autoRefresh" -> if (!s.autoRefresh) onOff(false) else {
             val locale = LocalContext.current.resources.configuration.locales[0]
             val v = s.autoRefreshEvery

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">İndirmeden önce sor</string>
+    <string name="ask_download_desc">Dosyanın adını ve boyutunu gösterir, yalnızca onayınızdan sonra indirir</string>
+    <string name="download_note_105">İndirmeler: uygulama bir dosyayı indirmeden önce sorar, adını ve boyutunu gösterir. Kapatmak için: Ayarlar, “Davranış”.</string>
+</resources>

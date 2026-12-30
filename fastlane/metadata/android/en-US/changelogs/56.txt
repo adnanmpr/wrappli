@@ -1,0 +1,1 @@
+Pre-release of 0.1.14. Your apps now ask before a file is downloaded (each app's Settings → Behavior turns it off). A bar at the bottom shows the download's progress, then lets you open the file or the Downloads folder. The extensions screens are translated into all of Wrappli's languages. After updating, tap Update all in Wrappli.

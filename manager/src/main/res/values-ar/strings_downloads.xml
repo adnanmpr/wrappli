@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">السؤال قبل التنزيل</string>
+    <string name="ask_download_desc">يعرض اسم الملف وحجمه، ولا يُنزَّل إلا بعد موافقتك</string>
+    <string name="download_note_105">التنزيلات: يسأل التطبيق قبل تنزيل ملف، ويعرض اسمه وحجمه. يمكن إيقاف ذلك من الإعدادات، «السلوك».</string>
+</resources>

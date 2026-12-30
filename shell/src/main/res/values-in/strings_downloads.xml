@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Mengunduh… %1$s dari %2$s</string>
+    <string name="download_progress_unknown">Mengunduh… %1$s</string>
+    <string name="download_saved">Disimpan di Download · %1$s</string>
+    <string name="download_failed_short">Gagal mengunduh</string>
+    <string name="download_open">Buka</string>
+    <string name="download_folder">Folder Download</string>
+    <string name="download_no_app">Tidak ada aplikasi di perangkat ini yang membuka jenis file ini</string>
+    <string name="download_no_folder">Tidak dapat membuka folder Download</string>
+    <string name="download_ask">Unduh file?</string>
+    <string name="download_ask_many">Unduh file-file ini?</string>
+</resources>

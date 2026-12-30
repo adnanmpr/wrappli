@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">جارٍ التنزيل… %1$s من %2$s</string>
+    <string name="download_progress_unknown">جارٍ التنزيل… %1$s</string>
+    <string name="download_saved">تم الحفظ في التنزيلات · %1$s</string>
+    <string name="download_failed_short">تعذّر التنزيل</string>
+    <string name="download_open">فتح</string>
+    <string name="download_folder">مجلد التنزيلات</string>
+    <string name="download_no_app">لا يوجد على هذا الجهاز تطبيق يفتح هذا النوع من الملفات</string>
+    <string name="download_no_folder">تعذّر فتح مجلد التنزيلات</string>
+    <string name="download_ask">هل تريد تنزيل الملف؟</string>
+    <string name="download_ask_many">هل تريد تنزيل هذه الملفات؟</string>
+</resources>

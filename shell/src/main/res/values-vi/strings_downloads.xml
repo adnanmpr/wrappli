@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Đang tải xuống… %1$s / %2$s</string>
+    <string name="download_progress_unknown">Đang tải xuống… %1$s</string>
+    <string name="download_saved">Đã lưu vào Tải xuống · %1$s</string>
+    <string name="download_failed_short">Tải xuống không thành công</string>
+    <string name="download_open">Mở</string>
+    <string name="download_folder">Thư mục Tải xuống</string>
+    <string name="download_no_app">Không có ứng dụng nào trên thiết bị này mở được loại tệp này</string>
+    <string name="download_no_folder">Không thể mở thư mục Tải xuống</string>
+    <string name="download_ask">Tải tệp xuống?</string>
+    <string name="download_ask_many">Tải các tệp này xuống?</string>
+</resources>

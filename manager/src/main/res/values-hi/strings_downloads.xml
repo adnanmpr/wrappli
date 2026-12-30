@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">डाउनलोड करने से पहले पूछें</string>
+    <string name="ask_download_desc">फ़ाइल का नाम और आकार दिखाता है, और आपकी पुष्टि के बाद ही डाउनलोड करता है</string>
+    <string name="download_note_105">डाउनलोड: ऐप फ़ाइल डाउनलोड करने से पहले पूछता है और उसका नाम और आकार दिखाता है। बंद करने के लिए: सेटिंग, “व्यवहार”।</string>
+</resources>

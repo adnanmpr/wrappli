@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">डाउनलोड हो रहा है… %2$s में से %1$s</string>
+    <string name="download_progress_unknown">डाउनलोड हो रहा है… %1$s</string>
+    <string name="download_saved">डाउनलोड में सहेजा गया · %1$s</string>
+    <string name="download_failed_short">डाउनलोड नहीं हो सका</string>
+    <string name="download_open">खोलें</string>
+    <string name="download_folder">डाउनलोड फ़ोल्डर</string>
+    <string name="download_no_app">इस डिवाइस पर कोई ऐप इस तरह की फ़ाइल नहीं खोलता</string>
+    <string name="download_no_folder">डाउनलोड फ़ोल्डर नहीं खुल सका</string>
+    <string name="download_ask">फ़ाइल डाउनलोड करें?</string>
+    <string name="download_ask_many">ये फ़ाइलें डाउनलोड करें?</string>
+</resources>

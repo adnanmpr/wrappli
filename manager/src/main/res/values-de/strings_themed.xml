@@ -17,4 +17,5 @@
     <string name="style_shades">Farbabstufungen</string>
     <string name="download_note_102">Mehr Downloads funktionieren: Dateien, die eine Website selbst erzeugt, etwa Audio, werden auch bei Websites mit strengen Regeln gespeichert, und zwar mit dem richtigen Namen.</string>
     <string name="extension_note_103">Mehr Erweiterungen funktionieren, darunter Seitenübersetzer wie TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Downloads: Eine Leiste unten zeigt den Fortschritt und bleibt stehen, wenn die Datei gespeichert ist, mit Schaltflächen zum Öffnen der Datei oder des Downloads-Ordners.</string>
 </resources>

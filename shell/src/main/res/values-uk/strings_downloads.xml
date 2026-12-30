@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Завантаження… %1$s із %2$s</string>
+    <string name="download_progress_unknown">Завантаження… %1$s</string>
+    <string name="download_saved">Збережено в «Завантаження» · %1$s</string>
+    <string name="download_failed_short">Не вдалося завантажити</string>
+    <string name="download_open">Відкрити</string>
+    <string name="download_folder">Папка «Завантаження»</string>
+    <string name="download_no_app">На цьому пристрої немає застосунку, який відкриває такі файли</string>
+    <string name="download_no_folder">Не вдалося відкрити папку «Завантаження»</string>
+    <string name="download_ask">Завантажити файл?</string>
+    <string name="download_ask_many">Завантажити ці файли?</string>
+</resources>

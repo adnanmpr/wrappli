@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">Спрашивать перед загрузкой</string>
+    <string name="ask_download_desc">Показывает имя и размер файла и загружает его только после подтверждения</string>
+    <string name="download_note_105">Загрузки: приложение спрашивает, прежде чем загрузить файл, и показывает его имя и размер. Отключить: Настройки, «Поведение».</string>
+</resources>

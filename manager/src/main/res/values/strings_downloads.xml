@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">Ask before downloading</string>
+    <string name="ask_download_desc">Shows the file\'s name and size, and downloads it only after you confirm</string>
+    <string name="download_note_105">Downloads: the app asks before it downloads a file, and shows its name and size. To turn it off: Settings, Behavior.</string>
+</resources>

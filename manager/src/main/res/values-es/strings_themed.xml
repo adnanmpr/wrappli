@@ -17,4 +17,5 @@
     <string name="style_shades">Tonos</string>
     <string name="download_note_102">Funcionan más descargas: los archivos que crea el propio sitio, como audio generado, se guardan también en sitios con reglas estrictas y con su nombre correcto.</string>
     <string name="extension_note_103">Funcionan más extensiones, entre ellas traductores de páginas como TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Descargas: una barra en la parte inferior muestra el progreso y se queda cuando el archivo está guardado, con botones para abrirlo o abrir la carpeta de descargas.</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">Demander avant de télécharger</string>
+    <string name="ask_download_desc">Affiche le nom et la taille du fichier, et ne le télécharge qu\'après votre accord</string>
+    <string name="download_note_105">Téléchargements : l\'application demande avant de télécharger un fichier et affiche son nom et sa taille. Pour désactiver : Paramètres, « Comportement ».</string>
+</resources>

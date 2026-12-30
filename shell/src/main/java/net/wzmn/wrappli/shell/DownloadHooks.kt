@@ -62,21 +62,24 @@ object DownloadHooks {
           var submit = HTMLFormElement.prototype.submit;
           HTMLFormElement.prototype.submit = function(){ record(this, null); return submit.apply(this, arguments); };
 
-          // The file as a JSON header (type, size, name), then base64 chunks prefixed "D", then "END" (or "ERR").
+          // The file as a JSON header (type, size, name); once the app answers "GO" (the user may be asked first),
+          // base64 chunks prefixed "D", then "END" (or "ERR"). Held here meanwhile, also if the page revokes its address.
           function give(b, u, port){
-            port.postMessage(JSON.stringify({type: b.type || '', size: b.size, name: D.names[u] || ''}));
             var CH = 512 * 1024, off = 0;
-            (function next(){
+            function next(){
               if (off >= b.size) { port.postMessage('END'); return; }
               var fr = new FileReader();
               fr.onload = function(){ var s = fr.result; port.postMessage('D' + s.substring(s.indexOf(',') + 1)); off += CH; next(); };
               fr.onerror = function(){ port.postMessage('ERR'); };
               fr.readAsDataURL(b.slice(off, off + CH));
-            })();
+            }
+            port.onmessage = function(e){ if (e.data === 'GO') { port.onmessage = null; next(); } };
+            port.postMessage(JSON.stringify({type: b.type || '', size: b.size, name: D.names[u] || ''}));
           }
           // The file is in one of the frames, or in a frame of theirs: the one that has it answers.
           function ask(u, port){
             var from = null;
+            port.onmessage = function(e){ if (from) from.port1.postMessage(e.data); };
             for (var i = 0; i < window.frames.length; i++) (function(w){
               var c = new MessageChannel();
               c.port1.onmessage = function(e){ if (!from) from = c; if (from === c) port.postMessage(e.data); };

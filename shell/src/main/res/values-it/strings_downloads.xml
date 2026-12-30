@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Download in corso… %1$s di %2$s</string>
+    <string name="download_progress_unknown">Download in corso… %1$s</string>
+    <string name="download_saved">Salvato in Download · %1$s</string>
+    <string name="download_failed_short">Download non riuscito</string>
+    <string name="download_open">Apri</string>
+    <string name="download_folder">Cartella Download</string>
+    <string name="download_no_app">Nessuna app su questo dispositivo apre questo tipo di file</string>
+    <string name="download_no_folder">Impossibile aprire la cartella Download</string>
+    <string name="download_ask">Scaricare il file?</string>
+    <string name="download_ask_many">Scaricare questi file?</string>
+</resources>

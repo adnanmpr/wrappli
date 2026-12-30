@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">در حال بارگیری… %1$s از %2$s</string>
+    <string name="download_progress_unknown">در حال بارگیری… %1$s</string>
+    <string name="download_saved">در بارگیری‌ها ذخیره شد · %1$s</string>
+    <string name="download_failed_short">بارگیری ناموفق بود</string>
+    <string name="download_open">باز کردن</string>
+    <string name="download_folder">پوشهٔ بارگیری‌ها</string>
+    <string name="download_no_app">هیچ برنامه‌ای در این دستگاه این نوع فایل را باز نمی‌کند</string>
+    <string name="download_no_folder">پوشهٔ بارگیری‌ها باز نشد</string>
+    <string name="download_ask">فایل بارگیری شود؟</string>
+    <string name="download_ask_many">این فایل‌ها بارگیری شوند؟</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Pobieranie… %1$s z %2$s</string>
+    <string name="download_progress_unknown">Pobieranie… %1$s</string>
+    <string name="download_saved">Zapisano w Pobranych · %1$s</string>
+    <string name="download_failed_short">Nie udało się pobrać</string>
+    <string name="download_open">Otwórz</string>
+    <string name="download_folder">Folder Pobrane</string>
+    <string name="download_no_app">Żadna aplikacja na tym urządzeniu nie otwiera plików tego typu</string>
+    <string name="download_no_folder">Nie udało się otworzyć folderu Pobrane</string>
+    <string name="download_ask">Pobrać plik?</string>
+    <string name="download_ask_many">Pobrać te pliki?</string>
+</resources>

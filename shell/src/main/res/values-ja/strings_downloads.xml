@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">ダウンロード中… %1$s / %2$s</string>
+    <string name="download_progress_unknown">ダウンロード中… %1$s</string>
+    <string name="download_saved">ダウンロードに保存しました · %1$s</string>
+    <string name="download_failed_short">ダウンロードできませんでした</string>
+    <string name="download_open">開く</string>
+    <string name="download_folder">ダウンロード フォルダ</string>
+    <string name="download_no_app">この種類のファイルを開けるアプリがこのデバイスにありません</string>
+    <string name="download_no_folder">ダウンロード フォルダを開けませんでした</string>
+    <string name="download_ask">ファイルをダウンロードしますか？</string>
+    <string name="download_ask_many">これらのファイルをダウンロードしますか？</string>
+</resources>

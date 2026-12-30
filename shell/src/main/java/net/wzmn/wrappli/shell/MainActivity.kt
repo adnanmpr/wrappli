@@ -109,7 +109,7 @@ open class MainActivity : Activity(), PageFeatures {
     /** What the page plays now (audible), for the "now playing" card and the floating window. */
     private var media: MediaWatch.State? = null
     private val mediaWatch = MediaWatch({ at, inPage -> if (floats && (inPage || fullscreen.isOn)) floating?.show(at) }, { w, h -> fullscreen.onSize(w, h) }) { s -> onMedia(s) }
-    private val downloads by lazy { Downloads(this) }
+    private val downloads by lazy { Downloads(this) { config.askDownload } }
     private val sitePermissions by lazy { SitePermissions(this, config) }
     private val problems by lazy { ConnectionProblems(this, config, ::openExternally, ::openManager) }
     /** A plain-http address being tried as https; a failure there means the site has no https. */
@@ -829,7 +829,7 @@ open class MainActivity : Activity(), PageFeatures {
                 val name = w.title?.takeIf { it.isNotBlank() } ?: config.name
                 runCatching { getSystemService(android.print.PrintManager::class.java)?.print(name, w.createPrintDocumentAdapter(name), null) }
             }
-            R.string.download -> (popups.webView ?: web).let { w -> w.url?.let { downloads.start(w, it, w.settings.userAgentString, null, null) } }
+            R.string.download -> (popups.webView ?: web).let { w -> w.url?.let { downloads.start(w, it, w.settings.userAgentString, null, null, chosen = true) } }
             R.string.update_app -> updates.confirmFromMenu()
             R.string.app_settings -> updates.openSettings(::openManager)
             R.string.extensions -> Extensions.openFrom(this)
@@ -1040,8 +1040,8 @@ open class MainActivity : Activity(), PageFeatures {
         w.setOnLongClickListener { longPress.onLongPress(w) }
         (w as? ShellWebView)?.selectionItems = { menu, mode -> longPress.selectionItems(w, menu, mode) }
         CookieManager.getInstance().setAcceptThirdPartyCookies(w, false)
-        w.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
-            downloads.start(w, url, userAgent, contentDisposition, mimeType)
+        w.setDownloadListener { url, userAgent, contentDisposition, mimeType, size ->
+            downloads.start(w, url, userAgent, contentDisposition, mimeType, size)
         }
         Appearance.applyTo(w, config)
         TextAndZoom.applyTo(w)

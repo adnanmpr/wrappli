@@ -17,4 +17,5 @@
     <string name="style_shades">Tonlar</string>
     <string name="download_note_102">Daha fazla indirme çalışıyor: oluşturulan ses gibi sitenin kendi ürettiği dosyalar, katı kuralları olan sitelerden de doğru adlarıyla kaydedilir.</string>
     <string name="extension_note_103">TWP - Translate Web Pages gibi sayfa çevirmenleri dahil daha fazla uzantı çalışıyor.</string>
+    <string name="download_note_104">İndirmeler: alttaki çubuk ilerlemeyi gösterir ve dosya kaydedilince ekranda kalır; dosyayı veya İndirilenler klasörünü açan düğmeleri vardır.</string>
 </resources>

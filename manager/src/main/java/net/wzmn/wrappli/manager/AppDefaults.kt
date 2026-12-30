@@ -34,6 +34,7 @@ object AppDefaults {
         "pull" to listOf("pullOn", "pullAction"),
         "readerAlways" to listOf("readerAlways"),
         "readerLinks" to listOf("readerLinks"),
+        "askDownload" to listOf("askDownload"),
         "autoRefresh" to listOf("autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshHidden"),
         "autoRefreshSaver" to listOf("autoRefreshSaver"),
         "theme" to listOf("theme"),
@@ -146,7 +147,7 @@ object AppDefaults {
         val r = current(ctx).record
         s.theme = r.theme; s.darkenSites = r.darkenSites; s.backgroundPlay = r.backgroundPlay; s.pictureInPicture = r.pictureInPicture; s.videoTurn = r.videoTurn
         s.fullScreen = r.fullScreen; s.safeBrowsing = r.safeBrowsing; s.keepNavigationBar = r.keepNavigationBar
-        s.readerAlways = r.readerAlways; s.readerLinks = r.readerLinks; s.tvLinks = r.tvLinks; s.clearOnOpen = r.clearOnOpen
+        s.readerAlways = r.readerAlways; s.readerLinks = r.readerLinks; s.askDownload = r.askDownload; s.tvLinks = r.tvLinks; s.clearOnOpen = r.clearOnOpen
         s.otherSitesBrowser = r.otherSitesBrowser; s.otherSubdomains = r.otherSubdomains; s.incognito = r.incognito; s.passkeys = r.passkeys; s.passwords = r.passwords; s.passwordsAuto = r.passwordsAuto
         s.autoRefresh = r.autoRefresh; s.autoRefreshEvery = r.autoRefreshEvery; s.autoRefreshBackground = r.autoRefreshBackground
         s.autoRefreshHidden = r.autoRefreshHidden; s.autoRefreshSaver = r.autoRefreshSaver; s.headerTap = r.headerTap; s.headerPull = r.headerPull; s.menuHidden = r.menuHidden
@@ -175,7 +176,7 @@ object AppDefaults {
 internal fun AppRecord.withSettings(s: AppSettingsState): AppRecord = copy(
     theme = s.theme, darkenSites = s.darkenSites, backgroundPlay = s.backgroundPlay, pictureInPicture = s.pictureInPicture, videoTurn = s.videoTurn,
     fullScreen = s.fullScreen, safeBrowsing = s.safeBrowsing, keepNavigationBar = s.keepNavigationBar,
-    readerAlways = s.readerAlways, readerLinks = s.readerLinks, tvLinks = s.tvLinks, clearOnOpen = s.clearOnOpen,
+    readerAlways = s.readerAlways, readerLinks = s.readerLinks, askDownload = s.askDownload, tvLinks = s.tvLinks, clearOnOpen = s.clearOnOpen,
     otherSitesBrowser = s.otherSitesBrowser, otherSubdomains = s.otherSubdomains, incognito = s.incognito, passkeys = s.passkeys, passwords = s.passwords, passwordsAuto = s.passwordsAuto,
     autoRefresh = s.autoRefresh, autoRefreshEvery = s.autoRefreshEvery, autoRefreshBackground = s.autoRefreshBackground,
     autoRefreshHidden = s.autoRefreshHidden, autoRefreshSaver = s.autoRefreshSaver, headerTap = s.headerTap, headerPull = s.headerPull, menuHidden = s.menuHidden,

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">İndiriliyor… %1$s / %2$s</string>
+    <string name="download_progress_unknown">İndiriliyor… %1$s</string>
+    <string name="download_saved">İndirilenlere kaydedildi · %1$s</string>
+    <string name="download_failed_short">İndirilemedi</string>
+    <string name="download_open">Aç</string>
+    <string name="download_folder">İndirilenler klasörü</string>
+    <string name="download_no_app">Bu cihazda bu tür dosyaları açan bir uygulama yok</string>
+    <string name="download_no_folder">İndirilenler klasörü açılamadı</string>
+    <string name="download_ask">Dosya indirilsin mi?</string>
+    <string name="download_ask_many">Bu dosyalar indirilsin mi?</string>
+</resources>

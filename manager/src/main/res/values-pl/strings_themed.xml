@@ -17,4 +17,5 @@
     <string name="style_shades">Odcienie</string>
     <string name="download_note_102">Działa więcej pobrań: pliki tworzone przez samą stronę, np. wygenerowany dźwięk, zapisują się także ze stron o surowych zasadach i pod właściwą nazwą.</string>
     <string name="extension_note_103">Działa więcej rozszerzeń, w tym tłumacze stron, np. TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Pobieranie: pasek na dole pokazuje postęp i pozostaje po zapisaniu pliku, z przyciskami otwierającymi plik lub folder Pobrane.</string>
 </resources>

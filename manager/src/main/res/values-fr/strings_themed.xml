@@ -17,4 +17,5 @@
     <string name="style_shades">Nuances</string>
     <string name="download_note_102">Davantage de téléchargements fonctionnent : les fichiers créés par le site lui-même, comme un son généré, sont enregistrés même sur les sites aux règles strictes, et avec le bon nom.</string>
     <string name="extension_note_103">Davantage d’extensions fonctionnent, dont des traducteurs de pages comme TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Téléchargements : une barre en bas montre la progression et reste affichée une fois le fichier enregistré, avec des boutons pour l\'ouvrir ou ouvrir le dossier Téléchargements.</string>
 </resources>

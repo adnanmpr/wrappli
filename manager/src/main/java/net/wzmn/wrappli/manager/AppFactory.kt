@@ -129,6 +129,7 @@ object AppFactory {
         "localFile" to (record.localFile != null),
         "autoRefreshEvery" to record.autoRefreshEvery,
         "readerLinks" to record.readerLinks,
+        "askDownload" to record.askDownload,
         "tvLinks" to record.tvLinks,
         "clearOnOpen" to record.clearOnOpen,
         "otherSitesBrowser" to record.otherSitesBrowser,

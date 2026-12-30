@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">다운로드 중… %1$s / %2$s</string>
+    <string name="download_progress_unknown">다운로드 중… %1$s</string>
+    <string name="download_saved">다운로드 폴더에 저장됨 · %1$s</string>
+    <string name="download_failed_short">다운로드하지 못했습니다</string>
+    <string name="download_open">열기</string>
+    <string name="download_folder">다운로드 폴더</string>
+    <string name="download_no_app">이 기기에 이 유형의 파일을 여는 앱이 없습니다</string>
+    <string name="download_no_folder">다운로드 폴더를 열 수 없습니다</string>
+    <string name="download_ask">파일을 다운로드하시겠습니까?</string>
+    <string name="download_ask_many">이 파일들을 다운로드하시겠습니까?</string>
+</resources>

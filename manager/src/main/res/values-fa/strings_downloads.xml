@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">پرسش پیش از بارگیری</string>
+    <string name="ask_download_desc">نام و اندازهٔ فایل را نشان می‌دهد و فقط پس از تأیید شما بارگیری می‌کند</string>
+    <string name="download_note_105">بارگیری‌ها: برنامه پیش از بارگیری فایل می‌پرسد و نام و اندازهٔ آن را نشان می‌دهد. برای خاموش کردن: تنظیمات، «رفتار».</string>
+</resources>

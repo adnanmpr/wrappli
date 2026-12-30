@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Загрузка… %1$s из %2$s</string>
+    <string name="download_progress_unknown">Загрузка… %1$s</string>
+    <string name="download_saved">Сохранено в «Загрузках» · %1$s</string>
+    <string name="download_failed_short">Не удалось загрузить</string>
+    <string name="download_open">Открыть</string>
+    <string name="download_folder">Папка «Загрузки»</string>
+    <string name="download_no_app">На этом устройстве нет приложения, которое открывает такие файлы</string>
+    <string name="download_no_folder">Не удалось открыть папку «Загрузки»</string>
+    <string name="download_ask">Загрузить файл?</string>
+    <string name="download_ask_many">Загрузить эти файлы?</string>
+</resources>

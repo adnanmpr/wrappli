@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Téléchargement… %1$s sur %2$s</string>
+    <string name="download_progress_unknown">Téléchargement… %1$s</string>
+    <string name="download_saved">Enregistré dans Téléchargements · %1$s</string>
+    <string name="download_failed_short">Échec du téléchargement</string>
+    <string name="download_open">Ouvrir</string>
+    <string name="download_folder">Dossier Téléchargements</string>
+    <string name="download_no_app">Aucune application de cet appareil n\'ouvre ce type de fichier</string>
+    <string name="download_no_folder">Impossible d\'ouvrir le dossier Téléchargements</string>
+    <string name="download_ask">Télécharger le fichier ?</string>
+    <string name="download_ask_many">Télécharger ces fichiers ?</string>
+</resources>

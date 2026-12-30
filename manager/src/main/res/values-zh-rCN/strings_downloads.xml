@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">下载前询问</string>
+    <string name="ask_download_desc">显示文件的名称和大小，确认后才下载</string>
+    <string name="download_note_105">下载：应用在下载文件前会先询问，并显示文件的名称和大小。如需关闭：设置 &gt;“行为”。</string>
+</resources>

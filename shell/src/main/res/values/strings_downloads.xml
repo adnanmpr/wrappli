@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Downloading… %1$s of %2$s</string>
+    <string name="download_progress_unknown">Downloading… %1$s</string>
+    <string name="download_saved">Saved to Downloads · %1$s</string>
+    <string name="download_failed_short">Download failed</string>
+    <string name="download_open">Open</string>
+    <string name="download_folder">Downloads folder</string>
+    <string name="download_no_app">No app on this device opens this kind of file</string>
+    <string name="download_no_folder">Could not open the Downloads folder</string>
+    <string name="download_ask">Download file?</string>
+    <string name="download_ask_many">Download these files?</string>
+</resources>

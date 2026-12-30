@@ -17,4 +17,5 @@
     <string name="style_shades">Shades</string>
     <string name="download_note_102">More downloads work: files a site makes itself, such as generated audio, are saved also from sites with strict rules, and with their right name.</string>
     <string name="extension_note_103">More extensions work, among them page translators such as TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Downloads: a bar at the bottom shows the progress and stays when the file is saved, with buttons to open it or the Downloads folder.</string>
 </resources>

@@ -17,4 +17,5 @@
     <string name="style_shades">深浅层次</string>
     <string name="download_note_102">更多下载可用：网站自行生成的文件（例如生成的音频）现在也能从规则严格的网站保存，并使用正确的名称。</string>
     <string name="extension_note_103">更多扩展程序可用，包括 TWP - Translate Web Pages 等网页翻译工具。</string>
+    <string name="download_note_104">下载：底部的栏会显示进度，并在文件保存后保留，可用其中的按钮打开文件或“下载”文件夹。</string>
 </resources>

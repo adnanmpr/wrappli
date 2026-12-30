@@ -17,4 +17,5 @@
     <string name="style_shades">Tinten</string>
     <string name="download_note_102">Meer downloads werken: bestanden die een site zelf maakt, zoals gegenereerde audio, worden ook bij sites met strenge regels opgeslagen, en met de juiste naam.</string>
     <string name="extension_note_103">Meer extensies werken, waaronder paginavertalers zoals TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Downloads: een balk onderaan toont de voortgang en blijft staan als het bestand is opgeslagen, met knoppen om het bestand of de map Downloads te openen.</string>
 </resources>

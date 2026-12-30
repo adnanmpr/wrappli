@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">Запитувати перед завантаженням</string>
+    <string name="ask_download_desc">Показує назву й розмір файлу та завантажує його лише після підтвердження</string>
+    <string name="download_note_105">Завантаження: застосунок запитує, перш ніж завантажити файл, і показує його назву та розмір. Вимкнути: Налаштування, «Поведінка».</string>
+</resources>

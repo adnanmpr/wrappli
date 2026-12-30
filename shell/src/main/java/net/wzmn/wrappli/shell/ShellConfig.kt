@@ -90,6 +90,8 @@ data class ShellConfig(
     /** Reader view by itself ([AutoReader]): on every page; on pages reached from a link in it. */
     val readerAlways: Boolean = false,
     val readerLinks: Boolean = true,
+    /** [Downloads]: asks before a file the site offers is downloaded. */
+    val askDownload: Boolean = true,
     /** [TvRemote]: the arrows jump between links, or move a pointer. */
     val tvLinks: Boolean = true,
     /** Opening the app from its icon takes its notifications away ([WebPush.clearShown]). */
@@ -171,7 +173,7 @@ data class ShellConfig(
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
             "backgroundPlay", "pictureInPicture", "videoTurn", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
-            "userScripts", "readerAlways", "readerLinks", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "otherSubdomains", "linkExceptions", "incognito", "passkeys", "passwords", "passwordsAuto",
+            "userScripts", "readerAlways", "readerLinks", "askDownload", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "otherSubdomains", "linkExceptions", "incognito", "passkeys", "passwords", "passwordsAuto",
         )
 
         private fun liveFile(context: Context) = java.io.File(context.filesDir, LIVE_FILE)
@@ -270,6 +272,7 @@ data class ShellConfig(
                 blockAds = json["blockAds"] as? Boolean,
                 readerAlways = json["readerAlways"] == true,
                 readerLinks = json["readerLinks"] != false,
+                askDownload = json["askDownload"] != false,
                 tvLinks = json["tvLinks"] != false,
                 clearOnOpen = json["clearOnOpen"] == true,
                 otherSitesBrowser = json["otherSitesBrowser"] == true,

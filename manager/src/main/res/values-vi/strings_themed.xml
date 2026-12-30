@@ -17,4 +17,5 @@
     <string name="style_shades">Sắc độ</string>
     <string name="download_note_102">Nhiều lượt tải xuống hoạt động hơn: tệp do chính trang web tạo ra, như âm thanh được tạo, được lưu cả từ những trang có quy tắc nghiêm ngặt và với đúng tên.</string>
     <string name="extension_note_103">Nhiều tiện ích hoạt động hơn, trong đó có trình dịch trang như TWP - Translate Web Pages.</string>
+    <string name="download_note_104">Tải xuống: một thanh ở phía dưới cho thấy tiến trình và vẫn ở đó khi tệp đã được lưu, với các nút để mở tệp hoặc thư mục Tải xuống.</string>
 </resources>

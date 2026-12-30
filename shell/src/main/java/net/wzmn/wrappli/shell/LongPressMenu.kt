@@ -116,7 +116,7 @@ class LongPressMenu(
         if (address) item(rows, R.drawable.ic_link, R.string.copy_image_address) { copy(src) }
     }
 
-    private fun download(web: WebView, url: String) = downloads.start(web, url, web.settings.userAgentString, null, null)
+    private fun download(web: WebView, url: String) = downloads.start(web, url, web.settings.userAgentString, null, null, chosen = true)
 
     private fun picture(web: WebView, src: String, then: (Uri) -> Unit) = downloads.picture(web, src) { if (!activity.isFinishing && !activity.isDestroyed) then(it) }
 

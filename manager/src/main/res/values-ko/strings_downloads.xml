@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">다운로드 전에 확인</string>
+    <string name="ask_download_desc">파일의 이름과 크기를 보여 주고, 확인한 후에만 다운로드합니다</string>
+    <string name="download_note_105">다운로드: 앱이 파일을 다운로드하기 전에 이름과 크기를 보여 주고 확인합니다. 끄려면 설정의 ‘동작’에서 변경하세요.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_download">Hỏi trước khi tải xuống</string>
+    <string name="ask_download_desc">Cho thấy tên và kích thước tệp, và chỉ tải xuống sau khi bạn xác nhận</string>
+    <string name="download_note_105">Tải xuống: ứng dụng hỏi trước khi tải một tệp xuống, và cho thấy tên cùng kích thước. Để tắt: Cài đặt, “Hành vi”.</string>
+</resources>

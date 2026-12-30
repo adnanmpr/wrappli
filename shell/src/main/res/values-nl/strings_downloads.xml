@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">Downloaden… %1$s van %2$s</string>
+    <string name="download_progress_unknown">Downloaden… %1$s</string>
+    <string name="download_saved">Opgeslagen in Downloads · %1$s</string>
+    <string name="download_failed_short">Downloaden mislukt</string>
+    <string name="download_open">Openen</string>
+    <string name="download_folder">Map Downloads</string>
+    <string name="download_no_app">Geen app op dit apparaat opent dit soort bestand</string>
+    <string name="download_no_folder">Kan de map Downloads niet openen</string>
+    <string name="download_ask">Bestand downloaden?</string>
+    <string name="download_ask_many">Deze bestanden downloaden?</string>
+</resources>

@@ -17,4 +17,5 @@
     <string name="style_shades">גוונים</string>
     <string name="download_note_102">יותר הורדות עובדות: קבצים שהאתר יוצר בעצמו, כמו קטע שמע, נשמרים גם מאתרים עם הגבלות מחמירות, ובשם הנכון.</string>
     <string name="extension_note_103">יותר תוספים עובדים, ביניהם תוספים לתרגום דפים כמו TWP - Translate Web Pages.</string>
+    <string name="download_note_104">הורדות: חלונית בתחתית המסך מראה את ההתקדמות, ונשארת כשהקובץ נשמר, עם כפתורים לפתיחת הקובץ או תיקיית ההורדות.</string>
 </resources>

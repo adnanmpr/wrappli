@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_progress">正在下载… %1$s / %2$s</string>
+    <string name="download_progress_unknown">正在下载… %1$s</string>
+    <string name="download_saved">已保存到“下载” · %1$s</string>
+    <string name="download_failed_short">下载失败</string>
+    <string name="download_open">打开</string>
+    <string name="download_folder">“下载”文件夹</string>
+    <string name="download_no_app">此设备上没有可打开这类文件的应用</string>
+    <string name="download_no_folder">无法打开“下载”文件夹</string>
+    <string name="download_ask">要下载文件吗？</string>
+    <string name="download_ask_many">要下载这些文件吗？</string>
+</resources>

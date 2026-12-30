@@ -69,6 +69,7 @@ interface AppSettingsState {
     var menuHidden: Boolean
     var autoRefreshEvery: Int
     var readerLinks: Boolean
+    var askDownload: Boolean
     var tvLinks: Boolean
     var clearOnOpen: Boolean
     var otherSitesBrowser: Boolean
@@ -203,6 +204,7 @@ class Draft(val inputUrl: String) : AppSettingsState {
     override var menuHidden by mutableStateOf(false)
     override var autoRefreshEvery by mutableStateOf(60)
     override var readerLinks by mutableStateOf(true)
+    override var askDownload by mutableStateOf(true)
     override var tvLinks by mutableStateOf(true)
     override var clearOnOpen by mutableStateOf(false)
     override var otherSitesBrowser by mutableStateOf(false)
@@ -281,6 +283,7 @@ class EditState(record0: AppRecord, icon: ByteArray?, val copiedFrom: String? = 
     override var menuHidden by mutableStateOf(record.menuHidden)
     override var autoRefreshEvery by mutableStateOf(record.autoRefreshEvery)
     override var readerLinks by mutableStateOf(record.readerLinks)
+    override var askDownload by mutableStateOf(record.askDownload)
     override var tvLinks by mutableStateOf(record.tvLinks)
     override var clearOnOpen by mutableStateOf(record.clearOnOpen)
     override var otherSitesBrowser by mutableStateOf(record.otherSitesBrowser)
@@ -901,6 +904,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             menuHidden = d.menuHidden,
             autoRefreshEvery = d.autoRefreshEvery,
             readerLinks = d.readerLinks,
+            askDownload = d.askDownload,
             tvLinks = d.tvLinks,
             clearOnOpen = d.clearOnOpen,
             otherSitesBrowser = d.otherSitesBrowser,
@@ -1376,6 +1380,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             menuHidden = e.menuHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
+            askDownload = e.askDownload,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
             otherSitesBrowser = e.otherSitesBrowser,
@@ -1498,6 +1503,7 @@ class ManagerController(private val ctx: Context, private val scope: CoroutineSc
             menuHidden = e.menuHidden,
             autoRefreshEvery = e.autoRefreshEvery,
             readerLinks = e.readerLinks,
+            askDownload = e.askDownload,
             tvLinks = e.tvLinks,
             clearOnOpen = e.clearOnOpen,
             otherSitesBrowser = e.otherSitesBrowser,
