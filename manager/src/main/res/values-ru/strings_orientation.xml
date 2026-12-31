@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Ориентация экрана</string>
+    <string name="orientation_site">По умолчанию для сайта</string>
+    <string name="orientation_site_desc">Как просит сайт; большинство ничего не просит и поворачивается вместе с телефоном</string>
+    <string name="orientation_system">Как в системе</string>
+    <string name="orientation_system_desc">По автоповороту Android, что бы ни просил сайт</string>
+    <string name="orientation_portrait">Книжная</string>
+    <string name="orientation_portrait_desc">Всегда вертикально</string>
+    <string name="orientation_landscape">Альбомная</string>
+    <string name="orientation_landscape_desc">Всегда горизонтально</string>
+    <string name="orientation_note_107">Ориентация экрана: приложение следует тому, что просит сайт (в основном игры), или остаётся в книжной или альбомной. Выбрать: Настройки, «Экран и меню».</string>
+</resources>

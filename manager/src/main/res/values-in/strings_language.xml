@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Bahasa…</string>
     <string name="lang_title">Bahasa</string>
-    <string name="lang_system">Seperti ponsel</string>
+    <string name="lang_system">Default sistem</string>
     <string name="lang_note_44">Setiap aplikasi dapat memiliki bahasanya sendiri (Setelan → Tampilan → Bahasa), terpisah dari ponsel.</string>
     <string name="lang_scope_title">Ubah juga bahasa aplikasi?</string>
     <string name="lang_scope_text">Wrappli akan memakai %1$s. Aplikasi bisa tetap seperti sekarang, atau semuanya beralih ke %1$s (pilihan masing-masing aplikasi diganti).</string>

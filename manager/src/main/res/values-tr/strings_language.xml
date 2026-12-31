@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Dil…</string>
     <string name="lang_title">Dil</string>
-    <string name="lang_system">Telefondaki gibi</string>
+    <string name="lang_system">Sistem varsayılanı</string>
     <string name="lang_note_44">Her uygulamanın telefondan ayrı kendi dili olabilir (Ayarlar → Görünüm → Dil).</string>
     <string name="lang_scope_title">Uygulamaların dili de değişsin mi?</string>
     <string name="lang_scope_text">Wrappli %1$s olacak. Uygulamalar olduğu gibi kalabilir ya da hepsi %1$s diline geçebilir (her uygulamanın kendi seçimi değiştirilir).</string>

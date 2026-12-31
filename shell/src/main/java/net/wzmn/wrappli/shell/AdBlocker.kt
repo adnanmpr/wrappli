@@ -13,6 +13,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import java.io.ByteArrayInputStream
 import net.wzmn.wrappli.webmanifest.AdFilters
+import net.wzmn.wrappli.webmanifest.AdRulesFile
 import net.wzmn.wrappli.webmanifest.DomainSet
 
 /**
@@ -81,7 +82,7 @@ internal object AdBlocker {
             val version = answer?.getLong("version", 0) ?: 0L
             // Only the version is wanted here: close what was handed over.
             @Suppress("DEPRECATION")
-            for (key in listOf("domains", "filters")) runCatching { answer?.getParcelable<ParcelFileDescriptor>(key)?.close() }
+            for (key in listOf("domains", "rules", "filters")) runCatching { answer?.getParcelable<ParcelFileDescriptor>(key)?.close() }
             Handler(Looper.getMainLooper()).post {
                 checking = false
                 Log.i(TAG, "ad blocking: Wrappli has version $version (answer ${answer != null}), the app has $loadedVersion, lists ${filters != null}")
@@ -108,17 +109,23 @@ internal object AdBlocker {
         if (answer.getLong("version", 0) == 0L) return null
         loadedVersion = answer.getLong("version", 0)
         val t = System.currentTimeMillis()
+        val domains = map(answer, "domains")?.let { DomainSet.read(it) }
+        // The rules ready in a file all the apps map; the text is read only without one that is whole.
+        val mapped = runCatching { map(answer, "rules")?.let { AdRulesFile.read(it) } }.getOrNull()
         @Suppress("DEPRECATION")
-        val domains = answer.getParcelable<ParcelFileDescriptor>("domains")?.let { fd ->
-            fd.use { java.io.FileInputStream(it.fileDescriptor).channel.use { ch -> DomainSet.read(ch.map(java.nio.channels.FileChannel.MapMode.READ_ONLY, 0, ch.size())) } }
-        }
-        @Suppress("DEPRECATION")
-        val filters = answer.getParcelable<ParcelFileDescriptor>("filters")?.let { fd ->
-            ParcelFileDescriptor.AutoCloseInputStream(fd).use { AdFilters.parse(it.readBytes().toString(Charsets.UTF_8)) }
+        val filters = answer.getParcelable<ParcelFileDescriptor>("filters").let { fd ->
+            if (mapped != null) { runCatching { fd?.close() }; mapped }
+            else fd?.let { ParcelFileDescriptor.AutoCloseInputStream(it).use { s -> AdFilters.parse(s.readBytes().toString(Charsets.UTF_8)) } }
         }
         if (domains == null && filters == null) return null
-        Log.i(TAG, "ad blocking: ${domains?.size ?: 0} domains, ${filters?.size ?: 0} rules, read in ${System.currentTimeMillis() - t} ms")
+        Log.i(TAG, "ad blocking: ${domains?.size ?: 0} domains, ${filters?.size ?: 0} rules (${if (mapped != null) "shared" else "own"}), read in ${System.currentTimeMillis() - t} ms")
         return Lists(domains, filters, appHost?.let(AdFilters::registrable))
+    }
+
+    /** A file the manager handed over, mapped: its pages are shared by all the apps that map it. */
+    @Suppress("DEPRECATION")
+    private fun map(answer: android.os.Bundle, key: String): java.nio.ByteBuffer? = answer.getParcelable<ParcelFileDescriptor>(key)?.use { fd ->
+        java.io.FileInputStream(fd.fileDescriptor).channel.use { ch -> ch.map(java.nio.channels.FileChannel.MapMode.READ_ONLY, 0, ch.size()) }
     }
 
     private class Lists(val domains: DomainSet?, val filters: AdFilters?, val appSite: String?) {
@@ -145,7 +152,9 @@ internal object AdBlocker {
         val url = request.url.toString()
         val host = request.url.host?.lowercase() ?: return null
         if (!url.startsWith("http")) return null
-        if (!f.blocks(url, host, pageHost)) return null
+        // Whatever goes wrong with the lists, the page still loads.
+        val ad = runCatching { f.blocks(url, host, pageHost) }.onFailure { Log.w(TAG, "ad blocking: a request could not be checked", it) }.getOrDefault(false)
+        if (!ad) return null
         return WebResourceResponse("text/plain", "utf-8", 403, "Blocked", emptyMap(), ByteArrayInputStream(ByteArray(0)))
     }
 

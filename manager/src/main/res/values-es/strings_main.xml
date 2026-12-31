@@ -58,7 +58,7 @@
     <string name="main_theme">Tema</string>
     <string name="main_notifications">Notificaciones</string>
     <string name="main_off">Desactivado</string>
-    <string name="main_theme_system">Como el teléfono</string>
+    <string name="main_theme_system">Predeterminado del sistema</string>
     <string name="main_theme_light">Claro</string>
     <string name="main_theme_dark">Oscuro</string>
     <string name="main_install_all">Instalar todas</string>

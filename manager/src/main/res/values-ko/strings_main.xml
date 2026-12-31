@@ -58,7 +58,7 @@
     <string name="main_theme">테마</string>
     <string name="main_notifications">알림</string>
     <string name="main_off">사용 안함</string>
-    <string name="main_theme_system">휴대전화 설정과 동일</string>
+    <string name="main_theme_system">시스템 기본값</string>
     <string name="main_theme_light">라이트</string>
     <string name="main_theme_dark">다크</string>
     <string name="main_install_all">모두 설치</string>

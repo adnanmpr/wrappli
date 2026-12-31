@@ -42,6 +42,8 @@ class MetadataReporter(
     private val config: ShellConfig,
     private val actions: SiteActions,
     private val link: ManagerLink,
+    /** The site asks for another screen orientation than before ([ScreenTurn]); called on the main thread. */
+    private val onOrientation: () -> Unit = {},
     /** The manager has something new to offer; called on the main thread. */
     private val onChanged: () -> Unit,
 ) {
@@ -167,6 +169,7 @@ class MetadataReporter(
             actions.apply(manifest) { url -> fetch(url, userAgent, MAX_ICON_BYTES) }
         }
         val meta = SiteMetadataResolver.resolve(page, manifest)
+        if (ScreenTurn.keep(context, config, meta.orientation)) Handler(context.mainLooper).post(onOrientation)
 
         var iconPng: ByteArray? = null
         var iconUrl: String? = null

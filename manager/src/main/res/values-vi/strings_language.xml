@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Ngôn ngữ…</string>
     <string name="lang_title">Ngôn ngữ</string>
-    <string name="lang_system">Giống điện thoại</string>
+    <string name="lang_system">Mặc định của hệ thống</string>
     <string name="lang_note_44">Mỗi ứng dụng có thể có ngôn ngữ riêng (Cài đặt → Giao diện → Ngôn ngữ), khác với điện thoại.</string>
     <string name="lang_scope_title">Đổi cả ngôn ngữ của các ứng dụng?</string>
     <string name="lang_scope_text">Wrappli sẽ dùng %1$s. Các ứng dụng có thể giữ nguyên, hoặc tất cả chuyển sang %1$s (lựa chọn riêng của từng ứng dụng sẽ bị thay thế).</string>

@@ -1,0 +1,1 @@
+Pre-release of 0.1.14. Apps follow the screen orientation their site asks for (games, mostly), or stay in portrait or landscape: each app's Settings, Screen and menu. Ad blocking works from the moment an app opens and takes less memory: Wrappli prepares the blocking rules once, for all your apps. After updating, tap Update all in Wrappli.

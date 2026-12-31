@@ -138,6 +138,10 @@ data class AppRecord(
     val pictureInPicture: Boolean = false,
     /** How the screen turns for a video in full screen, one of [VideoTurn.ALL]. */
     val videoTurn: String = VideoTurn.VIDEO,
+    /** How the app's screen turns, one of [ScreenOrientation.ALL]. */
+    val screenOrientation: String = ScreenOrientation.SITE,
+    /** What the site's manifest asked for when the app was made; the app itself follows later changes. */
+    val siteOrientation: String? = null,
     /** The app covers the whole screen: Android's bars hidden, no header bar, the floating menu button. */
     val fullScreen: Boolean = false,
     /** Google Safe Browsing in the app's pages: warns before dangerous sites, checking addresses with Google. */
@@ -270,8 +274,8 @@ fun siteChanges(ctx: android.content.Context, r: AppRecord, s: SiteSnapshot, sam
     val o = r.overrides
     if (s.label != null && s.label != r.label && !justHost(s.label, r) && Field.LABEL !in o) add(ctx.getString(R.string.core_change_name, s.label))
     if (!sameIcon && s.iconUrl != r.site.iconUrl && !r.iconIsUsers) add(ctx.getString(R.string.core_change_icon))
-    if (s.themeColor != null && s.themeColor != r.themeColor && Field.COLOR !in o) add(ctx.getString(R.string.core_change_color, CssColor.toHex(s.themeColor)))
-    else if (backgroundShows(r, s)) add(ctx.getString(R.string.core_change_background, CssColor.toHex(s.backgroundColor!!)))
+    if (s.themeColor != null && s.themeColor != r.themeColor && Field.COLOR !in o) add(ctx.getString(R.string.core_change_color, "\u2066${CssColor.toHex(s.themeColor)}\u2069"))
+    else if (backgroundShows(r, s)) add(ctx.getString(R.string.core_change_background, "\u2066${CssColor.toHex(s.backgroundColor!!)}\u2069"))
 }
 
 /**
@@ -606,7 +610,7 @@ object AppStore {
         "packageName" to r.packageName, "label" to r.label, "startUrl" to r.startUrl, "scope" to r.scope,
         "display" to r.display, "themeColor" to color(r.themeColor), "backgroundColor" to color(r.backgroundColor),
         "iconMaskable" to r.iconMaskable, "iconBackground" to color(r.iconBackground), "iconShape" to r.iconShape, "iconScale" to r.iconScale, SIZING to SIZING_ALL, "iconCutout" to r.iconCutout, "iconFromFile" to r.iconFromFile, "iconTint" to color(r.iconTint), "iconTintMode" to r.iconTintMode, "iconWallpaper" to r.iconWallpaper, "iconPlate" to color(r.iconPlate), "iconInk" to color(r.iconInk), "iconFlat" to r.iconFlat,
-        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "videoTurn" to r.videoTurn, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "askDownload" to r.askDownload, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "otherSubdomains" to r.otherSubdomains, "linkExceptions" to net.wzmn.wrappli.webmanifest.LinkException.toJson(r.linkExceptions), "siteFiles" to net.wzmn.wrappli.webmanifest.FileHandler.toJson(r.siteFiles), "openFiles" to r.openFiles, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
+        "menuStyle" to r.menuStyle, "desktop" to r.desktop, "plainHttp" to r.plainHttp, "userAgentMode" to r.userAgentMode, "userAgentCustom" to r.userAgentCustom, "blockedPermissions" to r.blockedPermissions.sorted(), "theme" to r.theme, "darkenSites" to r.darkenSites, "backgroundPlay" to r.backgroundPlay, "pictureInPicture" to r.pictureInPicture, "videoTurn" to r.videoTurn, "screenOrientation" to r.screenOrientation, "siteOrientation" to r.siteOrientation, "fullScreen" to r.fullScreen, "safeBrowsing" to r.safeBrowsing, "keepNavigationBar" to r.keepNavigationBar, "readerAlways" to r.readerAlways, "readerLinks" to r.readerLinks, "askDownload" to r.askDownload, "tvLinks" to r.tvLinks, "clearOnOpen" to r.clearOnOpen, "otherSitesBrowser" to r.otherSitesBrowser, "otherSubdomains" to r.otherSubdomains, "linkExceptions" to net.wzmn.wrappli.webmanifest.LinkException.toJson(r.linkExceptions), "siteFiles" to net.wzmn.wrappli.webmanifest.FileHandler.toJson(r.siteFiles), "openFiles" to r.openFiles, "incognito" to r.incognito, "passkeys" to r.passkeys, "passwords" to r.passwords, "passwordsAuto" to r.passwordsAuto, "offlineCopy" to r.offlineCopy, "offlineOnly" to r.offlineOnly, "autoRefresh" to r.autoRefresh, "autoRefreshEvery" to r.autoRefreshEvery, "autoRefreshBackground" to r.autoRefreshBackground, "autoRefreshSaver" to r.autoRefreshSaver, "autoRefreshHidden" to r.autoRefreshHidden, "headerTap" to r.headerTap, "headerPull" to r.headerPull, "menuHidden" to r.menuHidden, "screen2" to true, "localFile" to r.localFile, "cameraSpace" to r.cameraSpace, "cameraSpaceTall" to r.cameraSpaceTall, "appLock" to r.appLock, "appLockAfter" to r.appLockAfter, "language" to r.language, "headerShown" to r.headerShown, "showAddress" to r.showAddress, "pullAction" to r.pullAction, "pullOn" to r.pullOn, "blockAds" to r.blockAds, "linkHandlers" to LinkHandler.toJson(r.linkHandlers), "extraHosts" to r.extraHosts, "userHosts" to r.userHosts, "siteHosts" to r.siteHosts, "builtHosts" to r.builtHosts, "linkPatterns" to net.wzmn.wrappli.webmanifest.LinkPattern.toJson(r.linkPatterns), "versionCode" to r.versionCode, "needsMetadata" to r.needsMetadata,
         "site" to snapshotJson(r.site), "templateVersion" to r.templateVersion, "notesSeen" to r.notesSeen, "declinedIcons" to r.declinedIcons, "overrides" to r.overrides.sorted(), "createdAt" to r.createdAt, "updatedAt" to r.updatedAt,
     )
 
@@ -646,6 +650,8 @@ object AppStore {
         backgroundPlay = m["backgroundPlay"] == true,
         pictureInPicture = m["pictureInPicture"] != false,
         videoTurn = (m["videoTurn"] as? String)?.takeIf { it in VideoTurn.ALL } ?: VideoTurn.VIDEO,
+        screenOrientation = (m["screenOrientation"] as? String)?.takeIf { it in ScreenOrientation.ALL } ?: ScreenOrientation.SITE,
+        siteOrientation = m["siteOrientation"] as? String,
         fullScreen = m["fullScreen"] == true,
         safeBrowsing = m["safeBrowsing"] == true,
         keepNavigationBar = m["keepNavigationBar"] == true,
@@ -713,6 +719,17 @@ object VideoTurn {
     /** As everywhere on the phone. */
     const val PHONE = "phone"
     val ALL = listOf(VIDEO, TILT, PHONE)
+}
+
+/** How an app's screen turns. */
+object ScreenOrientation {
+    /** As the site's manifest asks; one that asks for nothing turns as the phone does. */
+    const val SITE = "site"
+    /** By Android's auto-rotate, whatever the site asks for. */
+    const val SYSTEM = "system"
+    const val PORTRAIT = "portrait"
+    const val LANDSCAPE = "landscape"
+    val ALL = listOf(SITE, SYSTEM, PORTRAIT, LANDSCAPE)
 }
 
 /** In full screen, the strip by the camera cut-out: none, or its color. */

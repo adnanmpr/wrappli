@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">اللغة…</string>
     <string name="lang_title">اللغة</string>
-    <string name="lang_system">مثل الهاتف</string>
+    <string name="lang_system">الإعداد التلقائي للنظام</string>
     <string name="lang_note_44">يمكن أن تكون لكل تطبيق لغته الخاصة (الإعدادات ← المظهر ← اللغة)، بمعزل عن لغة الهاتف.</string>
     <string name="lang_scope_title">هل تغيّر لغة التطبيقات أيضًا؟</string>
     <string name="lang_scope_text">ستكون Wrappli باللغة %1$s. يمكن أن تبقى التطبيقات كما هي، أو تنتقل كلها إلى %1$s (يُستبدل اختيار كل تطبيق).</string>

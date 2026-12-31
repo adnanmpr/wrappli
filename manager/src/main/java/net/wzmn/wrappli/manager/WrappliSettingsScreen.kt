@@ -77,7 +77,7 @@ internal fun WrappliSettingsScreen(c: ManagerController, onBack: () -> Unit) {
     SettingsFrame(stringResource(R.string.main_settings), onBack) {
         StatusLine(c)
         var search by rememberSaveable { mutableStateOf("") }
-        val theme = stringResource(when (ThemeSetting.value) {
+        val theme = stringResource(when (ThemeSetting.onTv(ctx, ThemeSetting.value)) {
             ThemeSetting.LIGHT -> R.string.main_theme_light
             ThemeSetting.DARK -> R.string.main_theme_dark
             else -> R.string.main_theme_system

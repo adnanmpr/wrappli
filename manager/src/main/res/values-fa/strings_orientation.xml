@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">جهت صفحه</string>
+    <string name="orientation_site">پیش‌فرض سایت</string>
+    <string name="orientation_site_desc">آن‌طور که سایت بخواهد؛ بیشتر سایت‌ها چیزی نمی‌خواهند و با گوشی می‌چرخند</string>
+    <string name="orientation_system">پیش‌فرض سیستم</string>
+    <string name="orientation_system_desc">از چرخش خودکار Android پیروی می‌کند، هرچه سایت بخواهد</string>
+    <string name="orientation_portrait">عمودی</string>
+    <string name="orientation_portrait_desc">همیشه عمودی</string>
+    <string name="orientation_landscape">افقی</string>
+    <string name="orientation_landscape_desc">همیشه افقی</string>
+    <string name="orientation_note_107">جهت صفحه: برنامه از خواستهٔ سایت پیروی می‌کند (بیشتر بازی‌ها)، یا عمودی یا افقی می‌ماند. برای انتخاب: تنظیمات، «صفحه و منو».</string>
+</resources>

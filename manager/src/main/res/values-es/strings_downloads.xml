@@ -3,4 +3,5 @@
     <string name="ask_download">Preguntar antes de descargar</string>
     <string name="ask_download_desc">Muestra el nombre y el tamaño del archivo, y lo descarga solo si lo confirmas</string>
     <string name="download_note_105">Descargas: la app pregunta antes de descargar un archivo y muestra su nombre y tamaño. Para desactivarlo: Ajustes, «Comportamiento».</string>
+    <string name="adblock_note_106">Bloqueo de anuncios: funciona desde que se abre la app, y cada app usa menos memoria.</string>
 </resources>

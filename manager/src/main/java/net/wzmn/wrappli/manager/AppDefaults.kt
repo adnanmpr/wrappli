@@ -43,6 +43,7 @@ object AppDefaults {
         "backgroundPlay" to listOf("backgroundPlay"),
         "pictureInPicture" to listOf("pictureInPicture"),
         "videoTurn" to listOf("videoTurn"),
+        "screenOrientation" to listOf("screenOrientation"),
         "blockedPermissions" to listOf("blockedPermissions"),
         "clearOnOpen" to listOf("clearOnOpen"),
         "otherSitesBrowser" to listOf("otherSitesBrowser", "otherSubdomains"),
@@ -146,6 +147,7 @@ object AppDefaults {
     fun fill(ctx: Context, s: AppSettingsState) {
         val r = current(ctx).record
         s.theme = r.theme; s.darkenSites = r.darkenSites; s.backgroundPlay = r.backgroundPlay; s.pictureInPicture = r.pictureInPicture; s.videoTurn = r.videoTurn
+        s.screenOrientation = r.screenOrientation
         s.fullScreen = r.fullScreen; s.safeBrowsing = r.safeBrowsing; s.keepNavigationBar = r.keepNavigationBar
         s.readerAlways = r.readerAlways; s.readerLinks = r.readerLinks; s.askDownload = r.askDownload; s.tvLinks = r.tvLinks; s.clearOnOpen = r.clearOnOpen
         s.otherSitesBrowser = r.otherSitesBrowser; s.otherSubdomains = r.otherSubdomains; s.incognito = r.incognito; s.passkeys = r.passkeys; s.passwords = r.passwords; s.passwordsAuto = r.passwordsAuto
@@ -175,6 +177,7 @@ object AppDefaults {
 /** [this] record with the settings of [s] (a form of them: a new app's, an app's, the defaults'). */
 internal fun AppRecord.withSettings(s: AppSettingsState): AppRecord = copy(
     theme = s.theme, darkenSites = s.darkenSites, backgroundPlay = s.backgroundPlay, pictureInPicture = s.pictureInPicture, videoTurn = s.videoTurn,
+    screenOrientation = s.screenOrientation,
     fullScreen = s.fullScreen, safeBrowsing = s.safeBrowsing, keepNavigationBar = s.keepNavigationBar,
     readerAlways = s.readerAlways, readerLinks = s.readerLinks, askDownload = s.askDownload, tvLinks = s.tvLinks, clearOnOpen = s.clearOnOpen,
     otherSitesBrowser = s.otherSitesBrowser, otherSubdomains = s.otherSubdomains, incognito = s.incognito, passkeys = s.passkeys, passwords = s.passwords, passwordsAuto = s.passwordsAuto,

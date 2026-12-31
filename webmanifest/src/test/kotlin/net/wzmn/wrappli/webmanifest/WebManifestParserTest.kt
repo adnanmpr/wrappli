@@ -139,4 +139,12 @@ class ManifestActionsTest {
             m.protocolHandlers[1].target("mailto:a@b.c?subject=hi there"),
         )
     }
+
+    @Test fun orientation() {
+        fun of(json: String) = WebManifestParser.parse(json, manifestUrl, doc).orientation
+        assertEquals("landscape", of("""{"orientation":" Landscape "}"""))
+        assertEquals("portrait-primary", of("""{"orientation":"portrait-primary"}"""))
+        // Asking for any is asking for nothing; so is a value no browser knows.
+        for (none in listOf("""{}""", """{"orientation":"any"}""", """{"orientation":"sideways"}""", """{"orientation":1}""")) assertEquals(null, of(none))
+    }
 }

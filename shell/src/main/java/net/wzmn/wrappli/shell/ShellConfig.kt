@@ -44,6 +44,10 @@ data class ShellConfig(
     val pictureInPicture: Boolean = true,
     /** How the screen turns for a video in full screen: [Fullscreen.BY_VIDEO], [Fullscreen.BY_TILT] or [Fullscreen.BY_PHONE]. */
     val videoTurn: String = Fullscreen.BY_VIDEO,
+    /** [ScreenTurn]: by the site, by the phone's auto-rotate, or always one way. */
+    val screenOrientation: String = ScreenTurn.SITE,
+    /** The manifest's `orientation` when the app was made; the app's own later reading comes before it. */
+    val siteOrientation: String? = null,
     /** The app covers the whole screen: Android's bars hidden, the floating menu button instead of the header bar. */
     val fullScreen: Boolean = false,
     /** In full screen, keep Android's navigation bar (only the status bar is hidden). */
@@ -171,7 +175,7 @@ data class ShellConfig(
         val LIVE_KEYS = setOf(
             "startUrl", "scope", "themeColor", "backgroundColor", "needsMetadata", "menuStyle", "desktop",
             "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
-            "backgroundPlay", "pictureInPicture", "videoTurn", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
+            "backgroundPlay", "pictureInPicture", "videoTurn", "screenOrientation", "headerShown", "showAddress", "pullAction", "blockAds", "pullKind",
             "fullScreen", "safeBrowsing", "keepNavigationBar", "cameraSpace", "cameraSpaceTall", "appLock", "appLockAfter", "language",
             "userScripts", "readerAlways", "readerLinks", "askDownload", "tvLinks", "clearOnOpen", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshSaver", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "extensions", "offlineCopy", "offlineOnly", "otherSitesBrowser", "otherSubdomains", "linkExceptions", "incognito", "passkeys", "passwords", "passwordsAuto",
         )
@@ -245,6 +249,8 @@ data class ShellConfig(
                 backgroundPlay = json["backgroundPlay"] == true,
                 pictureInPicture = json["pictureInPicture"] != false,
                 videoTurn = (json["videoTurn"] as? String)?.takeIf { it == Fullscreen.BY_TILT || it == Fullscreen.BY_PHONE } ?: Fullscreen.BY_VIDEO,
+                screenOrientation = (json["screenOrientation"] as? String)?.takeIf { it in listOf(ScreenTurn.SYSTEM, ScreenTurn.PORTRAIT, ScreenTurn.LANDSCAPE) } ?: ScreenTurn.SITE,
+                siteOrientation = json["siteOrientation"] as? String,
                 blockedPermissions = (json["blockedPermissions"] as? List<*>).orEmpty().filterIsInstance<String>().toSet(),
                 userAgentMode = json["userAgentMode"] as? String ?: net.wzmn.wrappli.webmanifest.UserAgents.MODE_CHROME,
                 userAgentCustom = (json["userAgentCustom"] as? String)?.takeIf { it.isNotBlank() && it.length < 1024 && it.none { c -> c < ' ' } },

@@ -3,4 +3,5 @@
     <string name="ask_download">Pytaj przed pobraniem</string>
     <string name="ask_download_desc">Pokazuje nazwę i rozmiar pliku i pobiera go dopiero po potwierdzeniu</string>
     <string name="download_note_105">Pobieranie: aplikacja pyta przed pobraniem pliku i pokazuje jego nazwę oraz rozmiar. Aby wyłączyć: Ustawienia, „Zachowanie”.</string>
+    <string name="adblock_note_106">Blokowanie reklam: działa od chwili otwarcia aplikacji, a każda aplikacja zużywa mniej pamięci.</string>
 </resources>

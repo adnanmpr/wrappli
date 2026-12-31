@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">اتجاه الشاشة</string>
+    <string name="orientation_site">الإعداد التلقائي للموقع</string>
+    <string name="orientation_site_desc">كما يطلب الموقع؛ معظم المواقع لا تطلب شيئًا وتدور مع الهاتف</string>
+    <string name="orientation_system">الإعداد التلقائي للنظام</string>
+    <string name="orientation_system_desc">يتبع التدوير التلقائي في Android مهما طلب الموقع</string>
+    <string name="orientation_portrait">عمودي</string>
+    <string name="orientation_portrait_desc">عمودي دائمًا</string>
+    <string name="orientation_landscape">أفقي</string>
+    <string name="orientation_landscape_desc">أفقي دائمًا</string>
+    <string name="orientation_note_107">اتجاه الشاشة: يتبع التطبيق ما يطلبه الموقع (الألعاب غالبًا)، أو يبقى عموديًا أو أفقيًا. للاختيار: الإعدادات، «الشاشة والقائمة».</string>
+</resources>

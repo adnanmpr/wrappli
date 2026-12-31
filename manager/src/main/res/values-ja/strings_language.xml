@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">言語…</string>
     <string name="lang_title">言語</string>
-    <string name="lang_system">スマートフォンと同じ</string>
+    <string name="lang_system">システムのデフォルト</string>
     <string name="lang_note_44">アプリごとにスマートフォンとは別の言語を設定できます（設定 → 外観 → 言語）。</string>
     <string name="lang_scope_title">アプリの言語も変更しますか？</string>
     <string name="lang_scope_text">Wrappli は %1$s になります。アプリはそのままにするか、すべて %1$s に切り替えられます（各アプリの設定は置き換えられます）。</string>

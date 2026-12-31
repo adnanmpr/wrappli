@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Orientação da tela</string>
+    <string name="orientation_site">Padrão do site</string>
+    <string name="orientation_site_desc">Como o site pede; a maioria não pede nada e gira com o celular</string>
+    <string name="orientation_system">Padrão do sistema</string>
+    <string name="orientation_system_desc">Segue a rotação automática do Android, seja qual for o pedido do site</string>
+    <string name="orientation_portrait">Retrato</string>
+    <string name="orientation_portrait_desc">Sempre em retrato</string>
+    <string name="orientation_landscape">Paisagem</string>
+    <string name="orientation_landscape_desc">Sempre em paisagem</string>
+    <string name="orientation_note_107">Orientação da tela: o app segue o que o site pede (principalmente jogos) ou fica em retrato ou paisagem. Para escolher: Configurações, \"Tela e menu\".</string>
+</resources>

@@ -3,4 +3,5 @@
     <string name="ask_download">לשאול לפני הורדה</string>
     <string name="ask_download_desc">מציג את שם הקובץ והגודל, ומוריד רק אחרי אישור</string>
     <string name="download_note_105">הורדות: האפליקציה שואלת לפני שהיא מורידה קובץ, ומראה את השם והגודל שלו. אפשר לכבות בהגדרות, תחת \"התנהגות\".</string>
+    <string name="adblock_note_106">חסימת פרסומות: עובדת מרגע שהאפליקציה נפתחת, וכל אפליקציה תופסת פחות זיכרון.</string>
 </resources>

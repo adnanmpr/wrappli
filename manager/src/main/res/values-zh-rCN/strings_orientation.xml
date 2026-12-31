@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">屏幕方向</string>
+    <string name="orientation_site">网站默认设置</string>
+    <string name="orientation_site_desc">按网站的要求；多数网站没有要求，会随手机旋转</string>
+    <string name="orientation_system">系统默认设置</string>
+    <string name="orientation_system_desc">无论网站有何要求，都遵循 Android 自动旋转</string>
+    <string name="orientation_portrait">纵向</string>
+    <string name="orientation_portrait_desc">始终纵向</string>
+    <string name="orientation_landscape">横向</string>
+    <string name="orientation_landscape_desc">始终横向</string>
+    <string name="orientation_note_107">屏幕方向：应用会遵循网站的要求（主要是游戏），也可固定为纵向或横向。如需选择：设置 &gt;“屏幕和菜单”。</string>
+</resources>

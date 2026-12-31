@@ -3,4 +3,5 @@
     <string name="ask_download">下載前先詢問</string>
     <string name="ask_download_desc">顯示檔案的名稱和大小，確認後才下載</string>
     <string name="download_note_105">下載：應用程式在下載檔案前會先詢問，並顯示檔案的名稱和大小。如要關閉：設定 &gt;「行為」。</string>
+    <string name="adblock_note_106">廣告封鎖：開啟應用程式即刻生效，每個應用程式占用的記憶體也更少。</string>
 </resources>

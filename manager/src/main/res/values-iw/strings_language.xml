@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">שפה…</string>
     <string name="lang_title">שפה</string>
-    <string name="lang_system">כמו בטלפון</string>
+    <string name="lang_system">ברירת המחדל של המערכת</string>
     <string name="lang_note_44">לכל אפליקציה יכולה להיות שפה משלה (הגדרות ← מראה ← שפה), בלי קשר לשפת הטלפון.</string>
     <string name="lang_scope_title">לשנות גם את שפת האפליקציות?</string>
     <string name="lang_scope_text">Wrappli תהיה ב%1$s. האפליקציות יכולות להישאר כמו שהן, או לעבור כולן ל%1$s (הבחירה של כל אפליקציה תוחלף).</string>

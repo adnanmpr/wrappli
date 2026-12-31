@@ -3,4 +3,5 @@
     <string name="ask_download">Demander avant de télécharger</string>
     <string name="ask_download_desc">Affiche le nom et la taille du fichier, et ne le télécharge qu\'après votre accord</string>
     <string name="download_note_105">Téléchargements : l\'application demande avant de télécharger un fichier et affiche son nom et sa taille. Pour désactiver : Paramètres, « Comportement ».</string>
+    <string name="adblock_note_106">Blocage des publicités : actif dès l\'ouverture de l\'application, et chaque application utilise moins de mémoire.</string>
 </resources>

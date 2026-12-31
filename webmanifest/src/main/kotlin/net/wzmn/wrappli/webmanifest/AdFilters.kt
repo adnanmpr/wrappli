@@ -10,30 +10,38 @@ package net.wzmn.wrappli.webmanifest
  * the WebView does not say what a request is for), page exceptions (`@@…$document`, `$elemhide`,
  * `$generichide`), and element hiding (`##`, `domain##`, `#@#`). Rules with anything else (pop-ups,
  * rewrites, scriptlets, extended selectors) are left out: better to miss an ad than to break a page.
+ *
+ * The rules come from a list's text ([parse]), all of them in memory, or from an [AdRulesFile] made
+ * of it once, which an app maps and takes only the few rules it needs from.
  */
-class AdFilters private constructor(
-    private val hostRules: Map<String, List<NetRule>>,
-    private val hostExceptions: Map<String, List<NetRule>>,
-    private val tokenRules: Map<String, List<NetRule>>,
-    private val looseRules: List<NetRule>,
-    private val tokenExceptions: Map<String, List<NetRule>>,
-    private val looseExceptions: List<NetRule>,
-    private val pageExceptions: Map<String, List<PageException>>,
-    private val generic: List<String>,
-    private val siteHides: Map<String, List<Hide>>,
-    private val hideExceptions: Map<String, Set<String>>,
-    private val genericExceptions: Set<String>,
+class AdFilters internal constructor(private val rules: Rules) {
+    /** Where the rules are kept. */
+    internal interface Rules {
+        val size: Int
+        /** Rules (or exceptions) for one host, as in `||host…`. */
+        fun ofHost(host: String, exception: Boolean): List<NetRule>
+        /** Rules whose address must contain the word [token]. */
+        fun ofToken(token: String, exception: Boolean): List<NetRule>
+        /** Rules with no such word, tried on every address. */
+        fun loose(exception: Boolean): List<NetRule>
+        fun pageExceptions(host: String): List<PageException>
+        fun hides(host: String): List<Hide>
+        fun hideExceptions(host: String): Collection<String>
+        fun generic(): List<String>
+        fun genericExceptions(): Collection<String>
+    }
+
     /** Rules taken from the lists. */
-    val size: Int,
-) {
+    val size: Int get() = rules.size
+
     /** Whether a request for [url], made by a page on [pageHost], should be refused. */
     fun blocks(url: String, pageHost: String?): Boolean {
         val u = Address.of(url) ?: return false
         val page = pageHost?.lowercase()
         if (page != null && pageExempt(page, PAGE_DOCUMENT)) return false
         val third = page != null && registrable(u.host) != registrable(page)
-        if (matching(u, page, third, hostRules, tokenRules, looseRules) == null) return false
-        return matching(u, page, third, hostExceptions, tokenExceptions, looseExceptions) == null
+        if (matching(u, page, third, false) == null) return false
+        return matching(u, page, third, true) == null
     }
 
     /** An exception rule (`@@`) lets [url] through on [pageHost], whatever blocks it. */
@@ -42,7 +50,7 @@ class AdFilters private constructor(
         val page = pageHost?.lowercase()
         if (page != null && pageExempt(page, PAGE_DOCUMENT)) return true
         val third = page != null && registrable(u.host) != registrable(page)
-        return matching(u, page, third, hostExceptions, tokenExceptions, looseExceptions) != null
+        return matching(u, page, third, true) != null
     }
 
     /** The rule that blocks [url] on [pageHost], for checking a list. */
@@ -50,7 +58,7 @@ class AdFilters private constructor(
         val u = Address.of(url) ?: return null
         val page = pageHost?.lowercase()
         val third = page != null && registrable(u.host) != registrable(page)
-        return matching(u, page, third, hostRules, tokenRules, looseRules)?.source
+        return matching(u, page, third, false)?.source
     }
 
     /** No ad blocking at all on this page (`@@||site^$document`). */
@@ -60,12 +68,12 @@ class AdFilters private constructor(
     fun hiding(pageHost: String): List<String> {
         val host = pageHost.lowercase()
         if (pageExempt(host, PAGE_DOCUMENT) || pageExempt(host, PAGE_ELEMHIDE)) return emptyList()
-        val except = HashSet<String>(genericExceptions)
-        suffixes(host).forEach { d -> hideExceptions[d]?.let(except::addAll) }
+        val except = HashSet<String>(rules.genericExceptions())
+        suffixes(host).forEach { d -> except.addAll(rules.hideExceptions(d)) }
         val out = ArrayList<String>()
-        if (!pageExempt(host, PAGE_GENERICHIDE)) generic.filterTo(out) { it !in except }
+        if (!pageExempt(host, PAGE_GENERICHIDE)) rules.generic().filterTo(out) { it !in except }
         val seen = HashSet<String>()
-        for (d in suffixes(host)) for (h in siteHides[d].orEmpty()) {
+        for (d in suffixes(host)) for (h in rules.hides(d)) {
             if (h.selector in except || !seen.add(h.selector)) continue
             if (h.notOn.any { host == it || host.endsWith(".$it") }) continue
             out += h.selector
@@ -74,19 +82,16 @@ class AdFilters private constructor(
     }
 
     private fun pageExempt(host: String, kind: Int): Boolean =
-        suffixes(host).any { d -> pageExceptions[d].orEmpty().any { it.kinds and kind != 0 && it.rule.appliesOn(host, false) } }
+        suffixes(host).any { d -> rules.pageExceptions(d).any { it.kinds and kind != 0 && it.rule.appliesOn(host, false) } }
 
-    private fun matching(
-        u: Address, page: String?, third: Boolean,
-        byHost: Map<String, List<NetRule>>, byToken: Map<String, List<NetRule>>, loose: List<NetRule>,
-    ): NetRule? {
-        for (d in suffixes(u.host)) for (r in byHost[d].orEmpty()) {
+    private fun matching(u: Address, page: String?, third: Boolean, exception: Boolean): NetRule? {
+        for (d in suffixes(u.host)) for (r in rules.ofHost(d, exception)) {
             if (r.appliesOn(page, third) && r.matchesRest(u.rest)) return r
         }
-        for (t in tokens(u.full)) for (r in byToken[t].orEmpty()) {
+        for (t in tokens(u.full)) for (r in rules.ofToken(t, exception)) {
             if (r.appliesOn(page, third) && r.matchesWhole(u.full)) return r
         }
-        return loose.firstOrNull { it.appliesOn(page, third) && it.matchesWhole(u.full) }
+        return rules.loose(exception).firstOrNull { it.appliesOn(page, third) && it.matchesWhole(u.full) }
     }
 
     private class Address(val full: String, val host: String, val rest: String) {
@@ -130,9 +135,63 @@ class AdFilters private constructor(
         fun matchesWhole(url: String): Boolean = regex?.containsMatchIn(url) ?: true
     }
 
-    private class Hide(val selector: String, val notOn: List<String>)
+    internal class Hide(val selector: String, val notOn: List<String>)
 
-    private class PageException(val rule: NetRule, val kinds: Int)
+    internal class PageException(val rule: NetRule, val kinds: Int)
+
+    /** What one line of a list says. */
+    internal sealed interface Line {
+        /** Hide [selector] on the sites [on] (empty = everywhere), or with [exception], do not. */
+        class Cosmetic(val selector: String, val on: List<String>, val notOn: List<String>, val exception: Boolean) : Line
+        class Page(val host: String, val rule: PageException) : Line
+        /** An address rule: found by its [host], else by its [token], else (neither) always tried. */
+        class Net(val rule: NetRule, val host: String?, val token: String?, val exception: Boolean) : Line
+    }
+
+    /** All the rules of a list, in memory. */
+    private class InMemory : Rules {
+        val hostRules = HashMap<String, MutableList<NetRule>>()
+        val hostExceptions = HashMap<String, MutableList<NetRule>>()
+        val tokenRules = HashMap<String, MutableList<NetRule>>()
+        val tokenExceptions = HashMap<String, MutableList<NetRule>>()
+        val looseRules = ArrayList<NetRule>()
+        val looseExceptions = ArrayList<NetRule>()
+        val pages = HashMap<String, MutableList<PageException>>()
+        val everywhere = LinkedHashSet<String>()
+        val siteHides = HashMap<String, MutableList<Hide>>()
+        val notHidden = HashMap<String, MutableSet<String>>()
+        val neverHidden = HashSet<String>()
+        override var size = 0
+
+        fun add(l: Line) {
+            size++
+            when (l) {
+                is Line.Cosmetic -> if (l.exception) {
+                    if (l.on.isEmpty()) neverHidden += l.selector else l.on.forEach { notHidden.getOrPut(it) { HashSet() } += l.selector }
+                } else if (l.on.isEmpty()) {
+                    everywhere += l.selector
+                    l.notOn.forEach { notHidden.getOrPut(it) { HashSet() } += l.selector }
+                } else {
+                    l.on.forEach { siteHides.getOrPut(it) { ArrayList() } += Hide(l.selector, l.notOn) }
+                }
+                is Line.Page -> pages.getOrPut(l.host) { ArrayList() } += l.rule
+                is Line.Net -> when {
+                    l.host != null -> (if (l.exception) hostExceptions else hostRules).getOrPut(l.host) { ArrayList() } += l.rule
+                    l.token != null -> (if (l.exception) tokenExceptions else tokenRules).getOrPut(l.token) { ArrayList() } += l.rule
+                    else -> (if (l.exception) looseExceptions else looseRules) += l.rule
+                }
+            }
+        }
+
+        override fun ofHost(host: String, exception: Boolean) = (if (exception) hostExceptions else hostRules)[host].orEmpty()
+        override fun ofToken(token: String, exception: Boolean) = (if (exception) tokenExceptions else tokenRules)[token].orEmpty()
+        override fun loose(exception: Boolean) = if (exception) looseExceptions else looseRules
+        override fun pageExceptions(host: String) = pages[host].orEmpty()
+        override fun hides(host: String) = siteHides[host].orEmpty()
+        override fun hideExceptions(host: String): Collection<String> = notHidden[host].orEmpty()
+        override fun generic() = everywhere.toList()
+        override fun genericExceptions(): Collection<String> = neverHidden
+    }
 
     companion object {
         private const val PAGE_DOCUMENT = 1
@@ -165,107 +224,78 @@ class AdFilters private constructor(
         }
 
         fun parse(text: String): AdFilters {
-            val hostRules = HashMap<String, MutableList<NetRule>>()
-            val hostExceptions = HashMap<String, MutableList<NetRule>>()
-            val tokenRules = HashMap<String, MutableList<NetRule>>()
-            val tokenExceptions = HashMap<String, MutableList<NetRule>>()
-            val looseRules = ArrayList<NetRule>()
-            val looseExceptions = ArrayList<NetRule>()
-            val pageExceptions = HashMap<String, MutableList<PageException>>()
-            val generic = LinkedHashSet<String>()
-            val siteHides = HashMap<String, MutableList<Hide>>()
-            val hideExceptions = HashMap<String, MutableSet<String>>()
-            val genericExceptions = HashSet<String>()
-            var size = 0
+            val rules = InMemory()
+            for (raw in text.lineSequence()) line(raw)?.let(rules::add)
+            return AdFilters(rules)
+        }
 
-            for (raw in text.lineSequence()) {
-                val line = raw.trim()
-                if (line.isEmpty() || line.startsWith("!") || line.startsWith("[")) continue
-                val cosmetic = COSMETIC.find(line)
-                if (cosmetic != null) {
-                    val (domainsPart, sep, rawSelector) = cosmetic.destructured
-                    if (sep != "##" && sep != "#@#") continue
-                    if (rawSelector.isBlank() || rawSelector.startsWith("+js(")) continue
-                    // "selector:style(declarations)": a style for it rather than hiding it, kept as a CSS rule.
-                    val selector = styleRule(rawSelector) ?: if (rawSelector.contains(":style(")) continue else rawSelector
-                    if (EXTENDED.any { selector.substringBefore('{').contains(it) }) continue
-                    val domains = domainsPart.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
-                    val on = domains.filterNot { it.startsWith("~") }
-                    val notOn = domains.filter { it.startsWith("~") }.map { it.substring(1) }
-                    if (sep == "#@#") {
-                        if (on.isEmpty()) genericExceptions += selector else on.forEach { hideExceptions.getOrPut(it) { HashSet() } += selector }
-                    } else if (on.isEmpty()) {
-                        generic += selector
-                        notOn.forEach { hideExceptions.getOrPut(it) { HashSet() } += selector }
-                    } else {
-                        on.forEach { siteHides.getOrPut(it) { ArrayList() } += Hide(selector, notOn) }
-                    }
-                    size++
-                    continue
-                }
-                val exception = line.startsWith("@@")
-                var body = if (exception) line.substring(2) else line
-                // A regular expression rule (/…/): left out.
-                if (body.startsWith("/") && body.endsWith("/") && body.length > 2) continue
-                var options = emptyList<String>()
-                val dollar = body.lastIndexOf('$')
-                if (dollar >= 0 && !(body.startsWith("/") && body.indexOf('/', 1) > dollar)) {
-                    options = body.substring(dollar + 1).split(',').map { it.trim().lowercase() }
-                    body = body.substring(0, dollar)
-                }
-                var third: Boolean? = null
-                val on = HashSet<String>()
-                val notOn = HashSet<String>()
-                var page = 0
-                var skip = false
-                val types = HashSet<String>()
-                for (o in options) {
-                    when {
-                        o.isEmpty() -> Unit
-                        o == "third-party" || o == "3p" -> third = true
-                        o == "~third-party" || o == "~3p" || o == "first-party" || o == "1p" -> third = false
-                        o.startsWith("domain=") -> o.substringAfter('=').split('|').forEach { d ->
-                            if (d.startsWith("~")) notOn += d.substring(1) else if (d.isNotEmpty()) on += d
-                        }
-                        o == "match-case" -> Unit
-                        o.startsWith("~") && o.substring(1) in TYPES -> Unit
-                        o in TYPES -> types += o
-                        exception && (o == "document" || o == "doc") -> page = page or PAGE_DOCUMENT
-                        exception && (o == "elemhide" || o == "ehide") -> page = page or PAGE_ELEMHIDE
-                        exception && (o == "generichide" || o == "ghide") -> page = page or PAGE_GENERICHIDE
-                        else -> skip = true
-                    }
-                }
-                // Only for kinds of requests that never pass through the app (WebSockets, pings): left out.
-                if (types.isNotEmpty() && types.none { it in SEEN_TYPES }) skip = true
-                if (skip || body.isEmpty()) continue
-                // Most rules have no domains: one shared empty set, not two new ones each.
-                val onSet: Set<String> = if (on.isEmpty()) emptySet() else on
-                val notOnSet: Set<String> = if (notOn.isEmpty()) emptySet() else notOn
-                if (page != 0) {
-                    val host = hostOf(body) ?: continue
-                    pageExceptions.getOrPut(host.first) { ArrayList() } += PageException(NetRule(null, true, third, onSet, notOnSet), page)
-                    size++
-                    continue
-                }
-                val anchored = hostOf(body)
-                if (anchored != null) {
-                    val (host, rest) = anchored
-                    val r = NetRule(rest.takeUnless { it.isEmpty() || it == "^" || it == "^|" }, true, third, onSet, notOnSet, line)
-                    (if (exception) hostExceptions else hostRules).getOrPut(host) { ArrayList() } += r
-                } else {
-                    if (body.length < 4 && !body.startsWith("|")) continue // too short to mean anything ("ad", "*")
-                    val r = NetRule(body, false, third, onSet, notOnSet, line)
-                    val token = bestToken(body)
-                    if (token == null) (if (exception) looseExceptions else looseRules) += r
-                    else (if (exception) tokenExceptions else tokenRules).getOrPut(token) { ArrayList() } += r
-                }
-                size++
+        /** What [raw], one line of a list, says; null when nothing we use. */
+        internal fun line(raw: String): Line? {
+            val line = raw.trim()
+            if (line.isEmpty() || line.startsWith("!") || line.startsWith("[")) return null
+            val cosmetic = COSMETIC.find(line)
+            if (cosmetic != null) {
+                val (domainsPart, sep, rawSelector) = cosmetic.destructured
+                if (sep != "##" && sep != "#@#") return null
+                if (rawSelector.isBlank() || rawSelector.startsWith("+js(")) return null
+                // "selector:style(declarations)": a style for it rather than hiding it, kept as a CSS rule.
+                val selector = styleRule(rawSelector) ?: if (rawSelector.contains(":style(")) return null else rawSelector
+                if (EXTENDED.any { selector.substringBefore('{').contains(it) }) return null
+                val domains = domainsPart.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
+                val on = domains.filterNot { it.startsWith("~") }
+                val notOn = domains.filter { it.startsWith("~") }.map { it.substring(1) }
+                return Line.Cosmetic(selector, on, notOn, exception = sep == "#@#")
             }
-            return AdFilters(
-                hostRules, hostExceptions, tokenRules, looseRules, tokenExceptions, looseExceptions, pageExceptions,
-                generic.toList(), siteHides, hideExceptions, genericExceptions, size,
-            )
+            val exception = line.startsWith("@@")
+            var body = if (exception) line.substring(2) else line
+            // A regular expression rule (/…/): left out.
+            if (body.startsWith("/") && body.endsWith("/") && body.length > 2) return null
+            var options = emptyList<String>()
+            val dollar = body.lastIndexOf('$')
+            if (dollar >= 0 && !(body.startsWith("/") && body.indexOf('/', 1) > dollar)) {
+                options = body.substring(dollar + 1).split(',').map { it.trim().lowercase() }
+                body = body.substring(0, dollar)
+            }
+            var third: Boolean? = null
+            val on = HashSet<String>()
+            val notOn = HashSet<String>()
+            var page = 0
+            var skip = false
+            val types = HashSet<String>()
+            for (o in options) {
+                when {
+                    o.isEmpty() -> Unit
+                    o == "third-party" || o == "3p" -> third = true
+                    o == "~third-party" || o == "~3p" || o == "first-party" || o == "1p" -> third = false
+                    o.startsWith("domain=") -> o.substringAfter('=').split('|').forEach { d ->
+                        if (d.startsWith("~")) notOn += d.substring(1) else if (d.isNotEmpty()) on += d
+                    }
+                    o == "match-case" -> Unit
+                    o.startsWith("~") && o.substring(1) in TYPES -> Unit
+                    o in TYPES -> types += o
+                    exception && (o == "document" || o == "doc") -> page = page or PAGE_DOCUMENT
+                    exception && (o == "elemhide" || o == "ehide") -> page = page or PAGE_ELEMHIDE
+                    exception && (o == "generichide" || o == "ghide") -> page = page or PAGE_GENERICHIDE
+                    else -> skip = true
+                }
+            }
+            // Only for kinds of requests that never pass through the app (WebSockets, pings): left out.
+            if (types.isNotEmpty() && types.none { it in SEEN_TYPES }) skip = true
+            if (skip || body.isEmpty()) return null
+            // Most rules have no domains: one shared empty set, not two new ones each.
+            val onSet: Set<String> = if (on.isEmpty()) emptySet() else on
+            val notOnSet: Set<String> = if (notOn.isEmpty()) emptySet() else notOn
+            if (page != 0) {
+                val host = hostOf(body) ?: return null
+                return Line.Page(host.first, PageException(NetRule(null, true, third, onSet, notOnSet), page))
+            }
+            val anchored = hostOf(body)
+            if (anchored != null) {
+                val (host, rest) = anchored
+                return Line.Net(NetRule(rest.takeUnless { it.isEmpty() || it == "^" || it == "^|" }, true, third, onSet, notOnSet, line), host, null, exception)
+            }
+            if (body.length < 4 && !body.startsWith("|")) return null // too short to mean anything ("ad", "*")
+            return Line.Net(NetRule(body, false, third, onSet, notOnSet, line), null, bestToken(body), exception)
         }
 
         private val COSMETIC = Regex("""^([^#/|$@]*)(##|#@#|#\?#|#@\?#|#\$#|#@\$#|#%#|#@%#)(.+)$""")

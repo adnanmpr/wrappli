@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Bildschirmausrichtung</string>
+    <string name="orientation_site">Standard der Website</string>
+    <string name="orientation_site_desc">Wie es die Website verlangt; die meisten verlangen nichts und drehen sich mit dem Handy</string>
+    <string name="orientation_system">Systemstandard</string>
+    <string name="orientation_system_desc">Folgt der automatischen Drehung von Android, egal was die Website verlangt</string>
+    <string name="orientation_portrait">Hochformat</string>
+    <string name="orientation_portrait_desc">Immer im Hochformat</string>
+    <string name="orientation_landscape">Querformat</string>
+    <string name="orientation_landscape_desc">Immer im Querformat</string>
+    <string name="orientation_note_107">Bildschirmausrichtung: Eine App folgt dem, was ihre Website verlangt (meist Spiele), oder bleibt im Hoch- oder Querformat. Auswählen: Einstellungen, „Bildschirm und Menü“.</string>
+</resources>

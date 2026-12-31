@@ -3,4 +3,5 @@
     <string name="ask_download">Ask before downloading</string>
     <string name="ask_download_desc">Shows the file\'s name and size, and downloads it only after you confirm</string>
     <string name="download_note_105">Downloads: the app asks before it downloads a file, and shows its name and size. To turn it off: Settings, Behavior.</string>
+    <string name="adblock_note_106">Ad blocking: works from the moment the app opens, and each app takes less memory.</string>
 </resources>

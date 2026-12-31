@@ -58,7 +58,7 @@
     <string name="main_theme">Thema</string>
     <string name="main_notifications">Meldingen</string>
     <string name="main_off">Uit</string>
-    <string name="main_theme_system">Zoals de telefoon</string>
+    <string name="main_theme_system">Systeemstandaard</string>
     <string name="main_theme_light">Licht</string>
     <string name="main_theme_dark">Donker</string>
     <string name="main_install_all">Alles installeren</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Orientation de l\'écran</string>
+    <string name="orientation_site">Valeur par défaut du site</string>
+    <string name="orientation_site_desc">Selon la demande du site ; la plupart ne demandent rien et tournent avec le téléphone</string>
+    <string name="orientation_system">Valeur par défaut du système</string>
+    <string name="orientation_system_desc">Suit la rotation automatique d\'Android, quoi que demande le site</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_portrait_desc">Toujours en portrait</string>
+    <string name="orientation_landscape">Paysage</string>
+    <string name="orientation_landscape_desc">Toujours en paysage</string>
+    <string name="orientation_note_107">Orientation de l\'écran : l\'application suit ce que demande son site (surtout des jeux), ou reste en portrait ou en paysage. Pour choisir : Paramètres, « Écran et menu ».</string>
+</resources>

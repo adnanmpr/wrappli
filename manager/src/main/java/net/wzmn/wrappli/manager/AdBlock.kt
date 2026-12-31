@@ -6,7 +6,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import net.wzmn.wrappli.webmanifest.AdFilters
+import net.wzmn.wrappli.webmanifest.AdRulesFile
 import net.wzmn.wrappli.webmanifest.DomainSet
 import org.json.JSONArray
 import org.json.JSONObject
@@ -23,7 +23,8 @@ import org.json.JSONObject
  *
  * Nothing is downloaded on its own: only when the user turns this on, opens the list choice
  * (the catalog), or taps "Update now". The apps get the result from [ShellLinkProvider] when they
- * start: `domains.bin` ([DomainSet]) and `filters.txt` ([AdFilters]).
+ * start: `domains.bin` ([DomainSet]) and the page rules, ready to be mapped by all of them
+ * ([AdRulesFile]) and as text (`filters.txt`, for apps made before that file, or when it cannot be read).
  */
 object AdBlock {
     const val CATALOG_URL = "https://raw.githubusercontent.com/serverless-dns/blocklists/main/config.json"
@@ -81,9 +82,35 @@ object AdBlock {
     private fun dir(ctx: Context) = File(ctx.filesDir, "adblock")
     fun domainsFile(ctx: Context) = File(dir(ctx), "domains.bin")
     fun filtersFile(ctx: Context) = File(dir(ctx), "filters.txt")
+    fun rulesFile(ctx: Context) = File(dir(ctx), "rules${AdRulesFile.FORMAT}.bin")
     private fun catalogFile(ctx: Context) = File(dir(ctx), "catalog.json")
 
+    /** Held while the page rules' two files are written. */
+    private val rulesLock = Any()
+    @Volatile private var makingRules = false
+
+    /** Makes the apps' rules file from the text, when there is none yet: lists of an earlier Wrappli, or another format. */
+    fun makeRules(ctx: Context) {
+        val app = ctx.applicationContext
+        if (makingRules || !filtersFile(app).isFile || rulesFile(app).isFile) return
+        makingRules = true
+        Thread {
+            runCatching {
+                synchronized(rulesLock) {
+                    if (rulesFile(app).isFile) return@synchronized
+                    val tmp = File(dir(app), "rules.tmp")
+                    val text = filtersFile(app).readText()
+                    tmp.outputStream().use { AdRulesFile.write(text, it) }
+                    dir(app).listFiles { f -> f.name.startsWith("rules") && f.name.endsWith(".bin") }?.forEach { it.delete() }
+                    check(tmp.renameTo(rulesFile(app)))
+                }
+            }.onFailure { android.util.Log.w("Wrappli", "ad blocking: cannot make the rules file", it) }
+            makingRules = false
+        }.start()
+    }
+
     fun load(ctx: Context) {
+        makeRules(ctx)
         val p = prefs(ctx)
         val catalog = _state.value.catalog.ifEmpty { runCatching { parseCatalog(catalogFile(ctx).readText()) }.getOrDefault(emptyList()) }
         _state.value = _state.value.let { s ->
@@ -212,13 +239,20 @@ object AdBlock {
         }
         busy(ctx.getString(R.string.core_ab_preparing))
         check(domains.count > 0 || filters.isNotEmpty()) { if (failed.isNotEmpty()) ctx.getString(R.string.core_ab_could_not_download, failed.joinToString()) else ctx.getString(R.string.core_ab_no_list) }
-        val rules = if (filters.isNotEmpty()) AdFilters.parse(filters.toString()).size else 0
         dir(ctx).mkdirs()
         val tmpD = File(dir(ctx), "domains.tmp")
         val unique = tmpD.outputStream().use { domains.write(it) }
-        val tmpF = File(dir(ctx), "filters.tmp")
-        tmpF.writeText(filters.toString())
-        check(tmpD.renameTo(domainsFile(ctx)) && tmpF.renameTo(filtersFile(ctx))) { ctx.getString(R.string.core_ab_cannot_save) }
+        val rules = synchronized(rulesLock) {
+            val text = filters.toString()
+            val tmpF = File(dir(ctx), "filters.tmp")
+            tmpF.writeText(text)
+            val tmpR = File(dir(ctx), "rules.tmp")
+            val n = tmpR.outputStream().use { AdRulesFile.write(text, it) }
+            // The old rules go first: stopped midway, there is none, and it is made from the text ([makeRules]).
+            rulesFile(ctx).delete()
+            check(tmpD.renameTo(domainsFile(ctx)) && tmpF.renameTo(filtersFile(ctx)) && tmpR.renameTo(rulesFile(ctx))) { ctx.getString(R.string.core_ab_cannot_save) }
+            n
+        }
         p.edit().putLong("updatedAt", System.currentTimeMillis()).putInt("domains", unique).putInt("rules", rules).putBoolean("stale", false).apply()
         if (failed.isNotEmpty()) throw Partial(ctx.getString(R.string.core_ab_partial, failed.distinct().joinToString()))
     }

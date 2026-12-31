@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">語言…</string>
     <string name="lang_title">語言</string>
-    <string name="lang_system">跟隨手機</string>
+    <string name="lang_system">系統預設</string>
     <string name="lang_note_44">每個應用程式都能使用與手機不同的語言（設定 → 外觀 → 語言）。</string>
     <string name="lang_scope_title">也變更應用程式的語言嗎？</string>
     <string name="lang_scope_text">Wrappli 將使用%1$s。應用程式可以維持不變，也可以全部改為%1$s（會取代每個應用程式自己的選擇）。</string>

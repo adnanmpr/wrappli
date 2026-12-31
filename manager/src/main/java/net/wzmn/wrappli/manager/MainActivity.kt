@@ -1369,6 +1369,7 @@ private val FINDABLE = listOf(
     Findable(R.string.bars_title, R.string.bars_none_detail, SettingsPage.SCREEN),
     Findable(R.string.main_camera_space, null, SettingsPage.SCREEN),
     Findable(R.string.main_show_address, R.string.address_under, SettingsPage.SCREEN),
+    Findable(R.string.orientation_title, R.string.orientation_system_desc, SettingsPage.SCREEN),
     Findable(R.string.main_app_color, null, SettingsPage.LOOK),
     Findable(R.string.main_theme, null, SettingsPage.LOOK),
     Findable(R.string.lang_title, null, SettingsPage.LOOK),
@@ -1525,6 +1526,14 @@ private fun videoTurnLabel(v: String) = stringResource(when (v) {
 })
 
 @Composable
+private fun orientationLabel(v: String) = stringResource(when (v) {
+    ScreenOrientation.SYSTEM -> R.string.orientation_system
+    ScreenOrientation.PORTRAIT -> R.string.orientation_portrait
+    ScreenOrientation.LANDSCAPE -> R.string.orientation_landscape
+    else -> R.string.orientation_site
+})
+
+@Composable
 private fun barsLabel(k: BarsKind) = stringResource(when (k) {
     BarsKind.SHOWN -> R.string.bars_shown
     BarsKind.STATUS -> R.string.bars_status
@@ -1619,6 +1628,16 @@ private fun ScreenAndMenu(s: AppSettingsState, g: Gate, changed: (String) -> Uni
         }
     }
     if (!combos) NeedsUpdateRow(stringResource(R.string.bars_title), g.onUpdate)
+    // A television does not turn.
+    if (!Tv.isTv(LocalContext.current)) Gated(g, "screenOrientation", stringResource(R.string.orientation_title)) {
+        RadioRows(stringResource(R.string.orientation_title), ScreenOrientation.ALL, s.screenOrientation, { orientationLabel(it) },
+            detail = { stringResource(when (it) {
+                ScreenOrientation.SYSTEM -> R.string.orientation_system_desc
+                ScreenOrientation.PORTRAIT -> R.string.orientation_portrait_desc
+                ScreenOrientation.LANDSCAPE -> R.string.orientation_landscape_desc
+                else -> R.string.orientation_site_desc
+            }) }) { s.screenOrientation = it; changed("screenOrientation") }
+    }
 }
 
 @Composable
@@ -3850,6 +3869,7 @@ private fun defaultsLineName(line: String, extNames: Map<String, String>): Strin
         "backgroundPlay" -> R.string.main_bg_play
         "pictureInPicture" -> R.string.main_floating_video
         "videoTurn" -> R.string.video_turn
+        "screenOrientation" -> R.string.orientation_title
         "blockedPermissions" -> R.string.main_site_permissions
         "clearOnOpen" -> R.string.notif_clear
         "otherSitesBrowser" -> R.string.links_out_title
@@ -3894,6 +3914,7 @@ private fun defaultsLineValue(line: String, s: AppSettingsState, ext: Set<String
         "backgroundPlay" -> onOff(s.backgroundPlay)
         "pictureInPicture" -> onOff(s.pictureInPicture)
         "videoTurn" -> videoTurnLabel(s.videoTurn)
+        "screenOrientation" -> orientationLabel(s.screenOrientation)
         "clearOnOpen" -> onOff(s.clearOnOpen)
         "otherSitesBrowser" -> linksOutLabel(linksOutOf(s))
         "incognito" -> onOff(s.incognito)

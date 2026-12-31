@@ -175,6 +175,8 @@ class PushBootReceiver : BroadcastReceiver() {
         runCatching { LegacyPushNames.update(context) }
         PushListenerService.start(context)
         runCatching { SaverRefresh.schedule(context) }
+        // The page rules in the form the apps of this version map.
+        runCatching { AdBlock.makeRules(context) }
         runCatching { SelfUpdate.schedule(context); SelfUpdate.load(context) }
     }
 }

@@ -55,7 +55,7 @@ object ShareLink {
         "label", "startUrl", "scope", "display", "themeColor",
         "iconBackground", "iconShape", "iconScale", "iconCutout", "iconTint", "iconTintMode", "iconWallpaper", "iconPlate", "iconInk", "iconFlat",
         "desktop", "userAgentMode", "userAgentCustom", "blockedPermissions", "theme", "darkenSites",
-        "backgroundPlay", "pictureInPicture", "videoTurn", "fullScreen", "safeBrowsing", "keepNavigationBar",
+        "backgroundPlay", "pictureInPicture", "videoTurn", "screenOrientation", "fullScreen", "safeBrowsing", "keepNavigationBar",
         "readerAlways", "readerLinks", "askDownload", "tvLinks", "clearOnOpen", "otherSitesBrowser", "otherSubdomains", "linkExceptions", "incognito", "autoRefresh", "autoRefreshEvery", "autoRefreshBackground", "autoRefreshHidden", "headerTap", "headerPull", "menuHidden", "screen2",
         "cameraSpace", "cameraSpaceTall", "headerShown", "showAddress", "pullAction", "pullOn", "blockAds",
         "userHosts",
@@ -165,6 +165,7 @@ object ShareLink {
         d.blockedPermissions = r.blockedPermissions
         d.theme = r.theme; d.darkenSites = r.darkenSites
         d.backgroundPlay = r.backgroundPlay; d.pictureInPicture = r.pictureInPicture; d.videoTurn = r.videoTurn
+        d.screenOrientation = r.screenOrientation
         d.fullScreen = r.fullScreen; d.safeBrowsing = r.safeBrowsing; d.keepNavigationBar = r.keepNavigationBar
         d.readerAlways = r.readerAlways; d.readerLinks = r.readerLinks; d.askDownload = r.askDownload; d.tvLinks = r.tvLinks
         d.clearOnOpen = r.clearOnOpen

@@ -3,4 +3,5 @@
     <string name="ask_download">ダウンロード前に確認する</string>
     <string name="ask_download_desc">ファイルの名前とサイズを表示し、確認後にのみダウンロードします</string>
     <string name="download_note_105">ダウンロード: ファイルをダウンロードする前にアプリが確認し、名前とサイズを表示します。オフにするには、設定の「動作」を開きます。</string>
+    <string name="adblock_note_106">広告ブロック: アプリを開いた瞬間から機能し、各アプリのメモリ使用量も減りました。</string>
 </resources>

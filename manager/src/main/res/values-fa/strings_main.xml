@@ -58,7 +58,7 @@
     <string name="main_theme">زمینه</string>
     <string name="main_notifications">اعلان‌ها</string>
     <string name="main_off">خاموش</string>
-    <string name="main_theme_system">مانند گوشی</string>
+    <string name="main_theme_system">پیش‌فرض سیستم</string>
     <string name="main_theme_light">روشن</string>
     <string name="main_theme_dark">تیره</string>
     <string name="main_install_all">نصب همه</string>

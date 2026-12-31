@@ -106,7 +106,7 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
 
     /** The size of the video now in full screen (0, 0: not known yet, or nothing there is a video). */
     private fun full(l: List<*>) {
-        val n = l.map { (it as? Number)?.toInt()?.coerceIn(0, 100_000) ?: return }
+        val n = l.map { (it as? Number)?.toInt()?.coerceIn(-1, 100_000) ?: return }
         if (n.size == 2) onFull(n[0], n[1])
     }
 
@@ -239,7 +239,7 @@ class MediaWatch(private val onFloat: (RectF, mainFrame: Boolean) -> Unit, priva
                 M.tellFull = function(){
                   var f = document.fullscreenElement; if (!f || f.tagName === 'IFRAME' || !M.port) return;
                   var v = M.full();
-                  M.port.postMessage(JSON.stringify({full: v ? [v.videoWidth, v.videoHeight] : [0, 0]}));
+                  M.port.postMessage(JSON.stringify({full: v ? [v.videoWidth, v.videoHeight] : [-1, -1]}));
                 };
                 document.addEventListener('fullscreenchange', M.tellFull, true);
                 // The engine moves the page to its top as full screen begins. Put back in the same frame, before the page

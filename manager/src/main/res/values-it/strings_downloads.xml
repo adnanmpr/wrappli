@@ -3,4 +3,5 @@
     <string name="ask_download">Chiedi prima di scaricare</string>
     <string name="ask_download_desc">Mostra il nome e le dimensioni del file e lo scarica solo dopo la tua conferma</string>
     <string name="download_note_105">Download: l\'app chiede prima di scaricare un file e ne mostra nome e dimensioni. Per disattivare: Impostazioni, \"Comportamento\".</string>
+    <string name="adblock_note_106">Blocco degli annunci: funziona dal momento in cui si apre l\'app, e ogni app usa meno memoria.</string>
 </resources>

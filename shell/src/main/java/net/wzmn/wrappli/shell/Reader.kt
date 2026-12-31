@@ -182,6 +182,7 @@ class ReaderActivity : Activity() {
         if (a == null || url == null) { finish(); return }
         val config = ShellConfig.load(this)
         Appearance.applyTheme(this, config)
+        ScreenTurn.apply(this, config)
         val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val bg = background(night)
         val fg = if (night) 0xffe6e1e5.toInt() else 0xff1c1b1f.toInt()

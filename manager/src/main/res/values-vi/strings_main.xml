@@ -58,7 +58,7 @@
     <string name="main_theme">Giao diện</string>
     <string name="main_notifications">Thông báo</string>
     <string name="main_off">Tắt</string>
-    <string name="main_theme_system">Theo điện thoại</string>
+    <string name="main_theme_system">Mặc định của hệ thống</string>
     <string name="main_theme_light">Sáng</string>
     <string name="main_theme_dark">Tối</string>
     <string name="main_install_all">Cài đặt tất cả</string>

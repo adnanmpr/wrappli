@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Язык…</string>
     <string name="lang_title">Язык</string>
-    <string name="lang_system">Как на телефоне</string>
+    <string name="lang_system">Как в системе</string>
     <string name="lang_note_44">У каждого приложения может быть свой язык (Настройки → Оформление → Язык), независимо от телефона.</string>
     <string name="lang_scope_title">Сменить язык и в приложениях?</string>
     <string name="lang_scope_text">Wrappli будет на языке: %1$s. Приложения могут остаться как есть или все перейти на %1$s (выбор каждого приложения будет заменён).</string>

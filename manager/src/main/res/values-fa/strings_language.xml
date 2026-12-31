@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">زبان…</string>
     <string name="lang_title">زبان</string>
-    <string name="lang_system">مانند گوشی</string>
+    <string name="lang_system">پیش‌فرض سیستم</string>
     <string name="lang_note_44">هر برنامه می‌تواند زبان خودش را داشته باشد (تنظیمات ← ظاهر ← زبان)، جدا از زبان گوشی.</string>
     <string name="lang_scope_title">زبان برنامه‌ها هم عوض شود؟</string>
     <string name="lang_scope_text">Wrappli به %1$s خواهد بود. برنامه‌ها می‌توانند همان‌طور بمانند، یا همه به %1$s بروند (انتخاب هر برنامه جایگزین می‌شود).</string>

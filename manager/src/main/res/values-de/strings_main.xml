@@ -58,7 +58,7 @@
     <string name="main_theme">Design</string>
     <string name="main_notifications">Benachrichtigungen</string>
     <string name="main_off">Aus</string>
-    <string name="main_theme_system">Wie das Smartphone</string>
+    <string name="main_theme_system">Systemstandard</string>
     <string name="main_theme_light">Hell</string>
     <string name="main_theme_dark">Dunkel</string>
     <string name="main_install_all">Alle installieren</string>

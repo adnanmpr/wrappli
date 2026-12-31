@@ -3,4 +3,5 @@
     <string name="ask_download">Vragen vóór het downloaden</string>
     <string name="ask_download_desc">Toont de naam en grootte van het bestand en downloadt het pas nadat je dit bevestigt</string>
     <string name="download_note_105">Downloads: de app vraagt het voordat een bestand wordt gedownload en toont de naam en grootte. Uitzetten: Instellingen, \'Gedrag\'.</string>
+    <string name="adblock_note_106">Advertenties blokkeren: werkt zodra de app opent, en elke app gebruikt minder geheugen.</string>
 </resources>

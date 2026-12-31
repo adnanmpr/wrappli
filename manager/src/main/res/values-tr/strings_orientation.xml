@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Ekran yönü</string>
+    <string name="orientation_site">Site varsayılanı</string>
+    <string name="orientation_site_desc">Sitenin istediği gibi; çoğu site bir şey istemez ve telefonla birlikte döner</string>
+    <string name="orientation_system">Sistem varsayılanı</string>
+    <string name="orientation_system_desc">Site ne isterse istesin Android\'in otomatik döndürmesine uyar</string>
+    <string name="orientation_portrait">Dikey</string>
+    <string name="orientation_portrait_desc">Her zaman dikey</string>
+    <string name="orientation_landscape">Yatay</string>
+    <string name="orientation_landscape_desc">Her zaman yatay</string>
+    <string name="orientation_note_107">Ekran yönü: uygulama sitesinin istediğine uyar (çoğunlukla oyunlar) ya da dikey veya yatay kalır. Seçmek için: Ayarlar, “Ekran ve menü”.</string>
+</resources>

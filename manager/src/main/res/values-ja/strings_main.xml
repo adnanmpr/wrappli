@@ -58,7 +58,7 @@
     <string name="main_theme">テーマ</string>
     <string name="main_notifications">通知</string>
     <string name="main_off">オフ</string>
-    <string name="main_theme_system">端末の設定に合わせる</string>
+    <string name="main_theme_system">システムのデフォルト</string>
     <string name="main_theme_light">ライト</string>
     <string name="main_theme_dark">ダーク</string>
     <string name="main_install_all">すべてインストール</string>

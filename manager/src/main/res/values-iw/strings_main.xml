@@ -58,7 +58,7 @@
     <string name="main_theme">ערכת נושא</string>
     <string name="main_notifications">התראות</string>
     <string name="main_off">כבוי</string>
-    <string name="main_theme_system">כמו הטלפון</string>
+    <string name="main_theme_system">ברירת המחדל של המערכת</string>
     <string name="main_theme_light">בהירה</string>
     <string name="main_theme_dark">כהה</string>
     <string name="main_install_all">התקנת הכול</string>

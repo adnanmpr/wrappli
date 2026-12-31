@@ -59,7 +59,7 @@
     <string name="main_theme">Theme</string>
     <string name="main_notifications">Notifications</string>
     <string name="main_off">Off</string>
-    <string name="main_theme_system">Like the phone</string>
+    <string name="main_theme_system">System default</string>
     <string name="main_theme_light">Light</string>
     <string name="main_theme_dark">Dark</string>
     <string name="main_install_all">Install all</string>

@@ -58,7 +58,7 @@
     <string name="main_theme">Motyw</string>
     <string name="main_notifications">Powiadomienia</string>
     <string name="main_off">Wyłączone</string>
-    <string name="main_theme_system">Jak w telefonie</string>
+    <string name="main_theme_system">Domyślny systemu</string>
     <string name="main_theme_light">Jasny</string>
     <string name="main_theme_dark">Ciemny</string>
     <string name="main_install_all">Zainstaluj wszystkie</string>

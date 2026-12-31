@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Langue…</string>
     <string name="lang_title">Langue</string>
-    <string name="lang_system">Comme le téléphone</string>
+    <string name="lang_system">Valeur par défaut du système</string>
     <string name="lang_note_44">Chaque application peut avoir sa propre langue (Paramètres → Apparence → Langue), indépendamment du téléphone.</string>
     <string name="lang_scope_title">Changer aussi la langue des applications ?</string>
     <string name="lang_scope_text">Wrappli sera en %1$s. Les applications peuvent rester telles quelles, ou toutes passer en %1$s (le choix propre à chaque application est remplacé).</string>

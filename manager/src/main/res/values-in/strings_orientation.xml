@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Orientasi layar</string>
+    <string name="orientation_site">Default situs</string>
+    <string name="orientation_site_desc">Sesuai permintaan situs; sebagian besar tidak meminta apa pun dan berputar bersama ponsel</string>
+    <string name="orientation_system">Default sistem</string>
+    <string name="orientation_system_desc">Mengikuti putar otomatis Android, apa pun permintaan situs</string>
+    <string name="orientation_portrait">Potret</string>
+    <string name="orientation_portrait_desc">Selalu potret</string>
+    <string name="orientation_landscape">Lanskap</string>
+    <string name="orientation_landscape_desc">Selalu lanskap</string>
+    <string name="orientation_note_107">Orientasi layar: aplikasi mengikuti permintaan situsnya (kebanyakan game), atau tetap potret atau lanskap. Untuk memilih: Setelan, “Layar dan menu”.</string>
+</resources>

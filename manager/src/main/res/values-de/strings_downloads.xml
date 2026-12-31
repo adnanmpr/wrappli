@@ -3,4 +3,5 @@
     <string name="ask_download">Vor dem Herunterladen fragen</string>
     <string name="ask_download_desc">Zeigt Name und Größe der Datei und lädt sie erst nach Bestätigung herunter</string>
     <string name="download_note_105">Downloads: Die App fragt, bevor sie eine Datei herunterlädt, und zeigt Name und Größe. Ausschalten: Einstellungen, „Verhalten“.</string>
+    <string name="adblock_note_106">Werbeblocker: wirkt sofort beim Öffnen der App, und jede App braucht weniger Arbeitsspeicher.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Taal…</string>
     <string name="lang_title">Taal</string>
-    <string name="lang_system">Zoals de telefoon</string>
+    <string name="lang_system">Systeemstandaard</string>
     <string name="lang_note_44">Elke app kan een eigen taal hebben (Instellingen → Weergave → Taal), los van de telefoon.</string>
     <string name="lang_scope_title">Ook de taal van de apps wijzigen?</string>
     <string name="lang_scope_text">Wrappli wordt %1$s. De apps kunnen blijven zoals ze zijn, of allemaal overschakelen naar %1$s (de eigen keuze van elke app wordt vervangen).</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">화면 방향</string>
+    <string name="orientation_site">사이트 기본값</string>
+    <string name="orientation_site_desc">사이트가 요청하는 대로 표시합니다. 대부분은 요청이 없어 휴대전화와 함께 회전합니다</string>
+    <string name="orientation_system">시스템 기본값</string>
+    <string name="orientation_system_desc">사이트 요청과 관계없이 Android 자동 회전을 따릅니다</string>
+    <string name="orientation_portrait">세로 모드</string>
+    <string name="orientation_portrait_desc">항상 세로로 표시</string>
+    <string name="orientation_landscape">가로 모드</string>
+    <string name="orientation_landscape_desc">항상 가로로 표시</string>
+    <string name="orientation_note_107">화면 방향: 앱이 사이트의 요청(주로 게임)을 따르거나, 세로 또는 가로로 고정됩니다. 선택하려면 설정의 ‘화면 및 메뉴’로 이동하세요.</string>
+</resources>

@@ -3,4 +3,5 @@
     <string name="ask_download">Tanya sebelum mengunduh</string>
     <string name="ask_download_desc">Menampilkan nama dan ukuran file, dan mengunduhnya hanya setelah Anda setuju</string>
     <string name="download_note_105">Unduhan: aplikasi bertanya sebelum mengunduh file, dan menampilkan nama serta ukurannya. Untuk menonaktifkan: Setelan, “Perilaku”.</string>
+    <string name="adblock_note_106">Pemblokiran iklan: langsung bekerja sejak aplikasi dibuka, dan setiap aplikasi memakai lebih sedikit memori.</string>
 </resources>

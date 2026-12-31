@@ -3,4 +3,5 @@
     <string name="ask_download">下载前询问</string>
     <string name="ask_download_desc">显示文件的名称和大小，确认后才下载</string>
     <string name="download_note_105">下载：应用在下载文件前会先询问，并显示文件的名称和大小。如需关闭：设置 &gt;“行为”。</string>
+    <string name="adblock_note_106">广告拦截：打开应用即刻生效，每个应用占用的内存也更少。</string>
 </resources>

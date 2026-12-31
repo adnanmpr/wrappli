@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Hướng màn hình</string>
+    <string name="orientation_site">Mặc định của trang web</string>
+    <string name="orientation_site_desc">Theo yêu cầu của trang web; đa số không yêu cầu gì và xoay theo điện thoại</string>
+    <string name="orientation_system">Mặc định của hệ thống</string>
+    <string name="orientation_system_desc">Theo tính năng tự động xoay của Android, dù trang web yêu cầu gì</string>
+    <string name="orientation_portrait">Dọc</string>
+    <string name="orientation_portrait_desc">Luôn dọc</string>
+    <string name="orientation_landscape">Ngang</string>
+    <string name="orientation_landscape_desc">Luôn ngang</string>
+    <string name="orientation_note_107">Hướng màn hình: ứng dụng làm theo yêu cầu của trang web (chủ yếu là trò chơi), hoặc luôn dọc hay ngang. Để chọn: Cài đặt, “Màn hình và menu”.</string>
+</resources>

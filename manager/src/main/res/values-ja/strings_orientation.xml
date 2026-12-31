@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">画面の向き</string>
+    <string name="orientation_site">サイトのデフォルト</string>
+    <string name="orientation_site_desc">サイトの指定に従います。指定がないサイトが多く、その場合はスマートフォンに合わせて回転します</string>
+    <string name="orientation_system">システムのデフォルト</string>
+    <string name="orientation_system_desc">サイトの指定にかかわらず、Android の自動回転に従います</string>
+    <string name="orientation_portrait">縦向き</string>
+    <string name="orientation_portrait_desc">常に縦向き</string>
+    <string name="orientation_landscape">横向き</string>
+    <string name="orientation_landscape_desc">常に横向き</string>
+    <string name="orientation_note_107">画面の向き: アプリはサイトの指定（主にゲーム）に従うか、縦向きまたは横向きのままになります。選択するには、設定の「画面とメニュー」を開きます。</string>
+</resources>

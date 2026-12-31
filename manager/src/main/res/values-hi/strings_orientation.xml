@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">स्क्रीन ओरिएंटेशन</string>
+    <string name="orientation_site">साइट की डिफ़ॉल्ट सेटिंग</string>
+    <string name="orientation_site_desc">जैसा साइट कहे; ज़्यादातर साइटें कुछ नहीं कहतीं और फ़ोन के साथ घूमती हैं</string>
+    <string name="orientation_system">सिस्टम की डिफ़ॉल्ट सेटिंग</string>
+    <string name="orientation_system_desc">Android के ऑटो-रोटेट के हिसाब से, साइट चाहे कुछ भी कहे</string>
+    <string name="orientation_portrait">पोर्ट्रेट</string>
+    <string name="orientation_portrait_desc">हमेशा पोर्ट्रेट</string>
+    <string name="orientation_landscape">लैंडस्केप</string>
+    <string name="orientation_landscape_desc">हमेशा लैंडस्केप</string>
+    <string name="orientation_note_107">स्क्रीन ओरिएंटेशन: ऐप वही करता है जो उसकी साइट कहे (ज़्यादातर गेम), या पोर्ट्रेट या लैंडस्केप में रहता है। चुनने के लिए: सेटिंग, “स्क्रीन और मेनू”।</string>
+</resources>

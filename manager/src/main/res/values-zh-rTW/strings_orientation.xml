@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">螢幕方向</string>
+    <string name="orientation_site">網站預設</string>
+    <string name="orientation_site_desc">依網站的要求；多數網站沒有要求，會隨手機旋轉</string>
+    <string name="orientation_system">系統預設</string>
+    <string name="orientation_system_desc">無論網站有何要求，都依照 Android 自動旋轉</string>
+    <string name="orientation_portrait">直向</string>
+    <string name="orientation_portrait_desc">一律直向</string>
+    <string name="orientation_landscape">橫向</string>
+    <string name="orientation_landscape_desc">一律橫向</string>
+    <string name="orientation_note_107">螢幕方向：應用程式會依照網站的要求（主要是遊戲），也可固定為直向或橫向。如要選擇：設定 &gt;「螢幕和選單」。</string>
+</resources>

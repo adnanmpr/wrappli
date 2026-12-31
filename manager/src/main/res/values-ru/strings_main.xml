@@ -58,7 +58,7 @@
     <string name="main_theme">Тема</string>
     <string name="main_notifications">Уведомления</string>
     <string name="main_off">Выкл.</string>
-    <string name="main_theme_system">Как в телефоне</string>
+    <string name="main_theme_system">Как в системе</string>
     <string name="main_theme_light">Светлая</string>
     <string name="main_theme_dark">Тёмная</string>
     <string name="main_install_all">Установить все</string>

@@ -152,6 +152,7 @@ open class MainActivity : Activity(), PageFeatures {
         // A new language from Wrappli: Android makes the screen again in it (Android 13+).
         AppLanguage.apply(this, config)
         Appearance.applyTheme(this, config)
+        ScreenTurn.apply(this, config)
         title = config.name
         actions = SiteActions(applicationContext)
         // Long-press actions of earlier versions (copy, share, open in browser); only the site's own stay.
@@ -164,7 +165,7 @@ open class MainActivity : Activity(), PageFeatures {
         UserScriptRunner.sync(applicationContext, config, link)
         Extensions.sync(applicationContext, config, link)
         // A report that changed something means the manager now has an update to offer.
-        reporter = MetadataReporter(applicationContext, config, actions, link) { updates.check() }
+        reporter = MetadataReporter(applicationContext, config, actions, link, { applyOrientation() }) { updates.check() }
         otherAddresses = OtherAddresses(applicationContext, config, link)
         appHosts = AppHosts(applicationContext) { config }
         config.backgroundColor?.let { window.decorView.setBackgroundColor(it) }
@@ -978,6 +979,12 @@ open class MainActivity : Activity(), PageFeatures {
         header?.view?.visibility = if (showHeader) android.view.View.VISIBLE else android.view.View.GONE
         updateMenuTab()
         window.decorView.requestApplyInsets()
+    }
+
+    /** The site was read and asks for another orientation: at once, or when the full-screen video ends. */
+    private fun applyOrientation() {
+        if (isDestroyed) return
+        if (fullscreen.isOn) fullscreen.turnAfter(ScreenTurn.of(this, config)) else ScreenTurn.apply(this, config)
     }
 
     /** In full screen the page may use the strip beside the camera (Android 9–14; later ones always let it). */

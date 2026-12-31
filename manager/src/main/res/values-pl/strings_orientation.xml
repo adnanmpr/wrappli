@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Orientacja ekranu</string>
+    <string name="orientation_site">Domyślna witryny</string>
+    <string name="orientation_site_desc">Tak, jak prosi witryna; większość o nic nie prosi i obraca się z telefonem</string>
+    <string name="orientation_system">Domyślna systemu</string>
+    <string name="orientation_system_desc">Zgodnie z autoobracaniem Androida, niezależnie od witryny</string>
+    <string name="orientation_portrait">Pionowa</string>
+    <string name="orientation_portrait_desc">Zawsze pionowo</string>
+    <string name="orientation_landscape">Pozioma</string>
+    <string name="orientation_landscape_desc">Zawsze poziomo</string>
+    <string name="orientation_note_107">Orientacja ekranu: aplikacja robi to, o co prosi witryna (głównie gry), albo pozostaje w pionie lub w poziomie. Aby wybrać: Ustawienia, „Ekran i menu”.</string>
+</resources>

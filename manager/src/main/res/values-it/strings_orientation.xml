@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Orientamento dello schermo</string>
+    <string name="orientation_site">Predefinito del sito</string>
+    <string name="orientation_site_desc">Come chiede il sito; la maggior parte non chiede nulla e ruota con il telefono</string>
+    <string name="orientation_system">Predefinito di sistema</string>
+    <string name="orientation_system_desc">Segue la rotazione automatica di Android, qualunque cosa chieda il sito</string>
+    <string name="orientation_portrait">Verticale</string>
+    <string name="orientation_portrait_desc">Sempre in verticale</string>
+    <string name="orientation_landscape">Orizzontale</string>
+    <string name="orientation_landscape_desc">Sempre in orizzontale</string>
+    <string name="orientation_note_107">Orientamento dello schermo: l\'app segue ciò che chiede il suo sito (soprattutto giochi), oppure resta in verticale o in orizzontale. Per scegliere: Impostazioni, \"Schermo e menu\".</string>
+</resources>

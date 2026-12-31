@@ -7,6 +7,11 @@ package net.wzmn.wrappli.webmanifest
 object WebManifestParser {
     private val DISPLAY = setOf("fullscreen", "standalone", "minimal-ui", "browser")
 
+    /** "any" is the same as asking for nothing. */
+    private val ORIENTATIONS = setOf("natural", "portrait", "portrait-primary", "portrait-secondary", "landscape", "landscape-primary", "landscape-secondary")
+
+    internal fun orientation(v: Any?): String? = (v as? String)?.trim()?.lowercase()?.takeIf { it in ORIENTATIONS }
+
     /**
      * @param manifestUrl absolute URL the manifest was fetched from (relative URLs resolve against it).
      * @param documentUrl absolute URL of the page that linked it.
@@ -34,6 +39,7 @@ object WebManifestParser {
             startUrl = start,
             scope = scope,
             display = display,
+            orientation = orientation(m["orientation"]),
             themeColor = CssColor.parse(m["theme_color"] as? String),
             backgroundColor = CssColor.parse(m["background_color"] as? String),
             icons = icons(m["icons"], manifestUrl),

@@ -58,7 +58,7 @@
     <string name="main_theme">Tema</string>
     <string name="main_notifications">Bildirimler</string>
     <string name="main_off">Kapalı</string>
-    <string name="main_theme_system">Telefon gibi</string>
+    <string name="main_theme_system">Sistem varsayılanı</string>
     <string name="main_theme_light">Açık</string>
     <string name="main_theme_dark">Koyu</string>
     <string name="main_install_all">Tümünü yükle</string>

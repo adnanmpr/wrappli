@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">Schermstand</string>
+    <string name="orientation_site">Standaard van de site</string>
+    <string name="orientation_site_desc">Zoals de site vraagt; de meeste vragen niets en draaien mee met de telefoon</string>
+    <string name="orientation_system">Systeemstandaard</string>
+    <string name="orientation_system_desc">Volgt automatisch draaien van Android, wat de site ook vraagt</string>
+    <string name="orientation_portrait">Staand</string>
+    <string name="orientation_portrait_desc">Altijd staand</string>
+    <string name="orientation_landscape">Liggend</string>
+    <string name="orientation_landscape_desc">Altijd liggend</string>
+    <string name="orientation_note_107">Schermstand: een app volgt wat de site vraagt (vooral games), of blijft staand of liggend. Kiezen: Instellingen, \'Scherm en menu\'.</string>
+</resources>

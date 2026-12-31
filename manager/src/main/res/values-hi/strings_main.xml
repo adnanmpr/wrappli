@@ -58,7 +58,7 @@
     <string name="main_theme">थीम</string>
     <string name="main_notifications">सूचनाएँ</string>
     <string name="main_off">बंद</string>
-    <string name="main_theme_system">फ़ोन जैसी</string>
+    <string name="main_theme_system">सिस्टम की डिफ़ॉल्ट सेटिंग</string>
     <string name="main_theme_light">लाइट</string>
     <string name="main_theme_dark">डार्क</string>
     <string name="main_install_all">सभी इंस्टॉल करें</string>

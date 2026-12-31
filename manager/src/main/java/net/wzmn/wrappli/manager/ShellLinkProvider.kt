@@ -117,6 +117,7 @@ class ShellLinkProvider : ContentProvider() {
                 runCatching { android.os.ParcelFileDescriptor.open(it, android.os.ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
             }
             open(AdBlock.domainsFile(ctx))?.let { out.putParcelable("domains", it) }
+            open(AdBlock.rulesFile(ctx))?.let { out.putParcelable("rules", it) } ?: AdBlock.makeRules(ctx)
             open(AdBlock.filtersFile(ctx))?.let { out.putParcelable("filters", it) }
         }
         return out

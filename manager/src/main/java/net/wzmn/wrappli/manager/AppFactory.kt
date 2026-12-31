@@ -115,6 +115,8 @@ object AppFactory {
         "backgroundPlay" to record.backgroundPlay,
         "pictureInPicture" to record.pictureInPicture,
         "videoTurn" to record.videoTurn,
+        "screenOrientation" to record.screenOrientation,
+        "siteOrientation" to record.siteOrientation,
         "fullScreen" to record.fullScreen,
         "safeBrowsing" to record.safeBrowsing,
         "keepNavigationBar" to record.keepNavigationBar,

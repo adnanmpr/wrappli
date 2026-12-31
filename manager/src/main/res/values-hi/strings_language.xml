@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">भाषा…</string>
     <string name="lang_title">भाषा</string>
-    <string name="lang_system">फ़ोन के जैसी</string>
+    <string name="lang_system">सिस्टम की डिफ़ॉल्ट सेटिंग</string>
     <string name="lang_note_44">हर ऐप की अपनी भाषा हो सकती है (सेटिंग → दिखावट → भाषा), फ़ोन की भाषा से अलग।</string>
     <string name="lang_scope_title">क्या ऐप्स की भाषा भी बदलें?</string>
     <string name="lang_scope_text">Wrappli %1$s में होगा। ऐप्स जैसे हैं वैसे रह सकते हैं, या सभी %1$s में बदल सकते हैं (हर ऐप की अपनी पसंद बदल दी जाएगी)।</string>

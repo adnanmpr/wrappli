@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orientation_title">כיוון המסך</string>
+    <string name="orientation_site">ברירת המחדל של האתר</string>
+    <string name="orientation_site_desc">לפי מה שהאתר מבקש. רוב האתרים לא מבקשים כלום, והמסך מסתובב כרגיל</string>
+    <string name="orientation_system">ברירת המחדל של המערכת</string>
+    <string name="orientation_system_desc">לפי הסיבוב האוטומטי של Android, בלי קשר למה שהאתר מבקש</string>
+    <string name="orientation_portrait">לאורך</string>
+    <string name="orientation_portrait_desc">תמיד לאורך</string>
+    <string name="orientation_landscape">לרוחב</string>
+    <string name="orientation_landscape_desc">תמיד לרוחב</string>
+    <string name="orientation_note_107">כיוון המסך: האפליקציה פועלת לפי מה שהאתר מבקש (בעיקר משחקים), או נשארת לאורך או לרוחב. לבחירה: הגדרות, \"מסך ותפריט\".</string>
+</resources>

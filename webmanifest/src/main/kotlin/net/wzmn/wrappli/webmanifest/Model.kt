@@ -121,6 +121,8 @@ data class WebManifest(
     val fileHandlers: List<FileHandler> = emptyList(),
     /** Icons made only as a one-color silhouette (`"purpose": "monochrome"`): never taken by themselves, only offered. */
     val monochrome: List<IconRef> = emptyList(),
+    /** `orientation`, as [WebManifestParser.orientation] reads it; null: the site asks for nothing. */
+    val orientation: String? = null,
 )
 
 /** The final answer for one site: everything needed to build its app. */
@@ -143,11 +145,13 @@ data class SiteMetadata(
     val fileHandlers: List<FileHandler>? = null,
     /** One-color silhouettes ([IconSource.MONOCHROME]), for the user to choose; not among [icons]. */
     val monochrome: List<IconRef> = emptyList(),
+    /** The screen orientation the site asks for (manifest `orientation`); null: none. */
+    val orientation: String? = null,
 ) {
     fun toJson(): Map<String, Any?> = mapOf(
         "label" to label, "startUrl" to startUrl, "scope" to scope, "display" to display,
         "themeColor" to themeColor?.let(CssColor::toHex), "backgroundColor" to backgroundColor?.let(CssColor::toHex),
-        "hasManifest" to hasManifest, "scopeHosts" to scopeHosts,
+        "hasManifest" to hasManifest, "scopeHosts" to scopeHosts, "orientation" to orientation,
         "fileHandlers" to fileHandlers?.let(FileHandler::toJson),
         // Every picture the site names (addresses only), for "Icons from the site".
         "icons" to iconsJson(icons.take(24)), "monochrome" to iconsJson(monochrome.take(4)),
@@ -169,6 +173,7 @@ data class SiteMetadata(
             hasManifest = m["hasManifest"] == true,
             scopeHosts = (m["scopeHosts"] as? List<*>).orEmpty().filterIsInstance<String>().mapNotNull(HostPatterns::normalize).distinct().take(HostPatterns.MAX),
             fileHandlers = m["fileHandlers"]?.let(FileHandler::fromJson),
+            orientation = WebManifestParser.orientation(m["orientation"]),
         )
 
         private fun iconRefs(v: Any?, max: Int): List<IconRef> = (v as? List<*>).orEmpty().take(max).mapNotNull { i ->

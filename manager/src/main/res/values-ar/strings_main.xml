@@ -58,7 +58,7 @@
     <string name="main_theme">السمة</string>
     <string name="main_notifications">الإشعارات</string>
     <string name="main_off">متوقف</string>
-    <string name="main_theme_system">مثل الهاتف</string>
+    <string name="main_theme_system">الإعداد التلقائي للنظام</string>
     <string name="main_theme_light">فاتحة</string>
     <string name="main_theme_dark">داكنة</string>
     <string name="main_install_all">تثبيت الكل</string>

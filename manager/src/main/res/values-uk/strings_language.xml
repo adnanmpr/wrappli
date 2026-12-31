@@ -2,7 +2,7 @@
 <resources>
     <string name="lang_menu">Мова…</string>
     <string name="lang_title">Мова</string>
-    <string name="lang_system">Як на телефоні</string>
+    <string name="lang_system">Як у системі</string>
     <string name="lang_note_44">Кожен застосунок може мати власну мову (Налаштування → Вигляд → Мова), незалежно від телефона.</string>
     <string name="lang_scope_title">Змінити мову й у застосунках?</string>
     <string name="lang_scope_text">Wrappli буде мовою: %1$s. Застосунки можуть залишитися як є або всі перейти на %1$s (вибір кожного застосунку буде замінено).</string>
