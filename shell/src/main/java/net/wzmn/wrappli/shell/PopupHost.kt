@@ -165,7 +165,10 @@ class PopupHost(
             }
         }
         web.webViewClient = object : PageClient(features) {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = route(view, request.url, request.hasGesture())
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (request.isForMainFrame) gate.redirect(request.url.toString())
+                return route(view, request.url, request.hasGesture())
+            }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
                 if (request.isForMainFrame) upgradeFailed(request.url)
@@ -189,6 +192,7 @@ class PopupHost(
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                super.onPageStarted(view, url, favicon)
                 onNavigated(view, null)
                 url?.let(Uri::parse)?.takeIf { it.scheme == "https" || it.scheme == "http" }?.let { requested = it }
                 reveal()

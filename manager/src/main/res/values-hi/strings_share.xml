@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">शेयर करें</string>
     <string name="share_title">%1$s शेयर करें</string>
-    <string name="share_text">जिसे लिंक मिलेगा, वह आपकी सेटिंग के साथ यह ऐप अपने Wrappli में बना सकता है। लिंक में नाम, पता और सेटिंग हैं; आपके साइन-इन नहीं। लिंक वाला हर व्यक्ति यह पता देख सकता है:</string>
-    <string name="share_icon">आपका चुना हुआ आइकॉन नहीं भेजा जाता; उन्हें साइट का अपना आइकॉन मिलेगा।</string>
+    <string name="share_text">लिंक में नाम, पता और सेटिंग हैं; आपके साइन-इन नहीं।</string>
+    <string name="share_icon">आपका चुना हुआ आइकॉन नहीं भेजा जाता।</string>
     <string name="share_from">किसी ने यह ऐप आपके साथ शेयर किया है। पक्का करें कि यह वही साइट है जिसकी आपको उम्मीद है: %1$s</string>
     <string name="share_bad">यह लिंक अधूरा है या Wrappli का लिंक नहीं है</string>
     <string name="share_scripts">यूज़र स्क्रिप्ट भी भेजें</string>
-    <string name="share_scripts_desc">सिर्फ़ उनके पते भेजे जाते हैं: दूसरा फ़ोन पूछने के बाद उन्हें डाउनलोड करता है। फ़ाइल से जोड़ी गई स्क्रिप्ट नहीं भेजी जातीं।</string>
+    <string name="share_scripts_desc">फ़ाइल से जोड़ी गई स्क्रिप्ट नहीं भेजी जातीं।</string>
     <string name="share_add_scripts">लिंक की यूज़र स्क्रिप्ट भी जोड़ें</string>
     <string name="share_add_scripts_desc">स्क्रिप्ट इस साइट पर सब कुछ पढ़ और बदल सकती है, साइन इन होने पर भी। तभी चालू करें जब आप लिंक भेजने वाले पर भरोसा करते हों।</string>
+    <string name="share_login">यूज़रनेम और पासवर्ड भी भेजें</string>
+    <string name="share_login_desc">जिसके पास भी लिंक होगा, वह इन्हें पढ़ सकता है।</string>
+    <string name="login_note_108">ऐप के पते में उपयोगकर्ता नाम और पासवर्ड: ऐसी साइटों के जो हिस्से लोड नहीं होते थे, वे अब काम करते हैं, और पासवर्ड सिर्फ़ उसी साइट को भेजा जाता है।</string>
 </resources>

@@ -698,6 +698,7 @@ open class MainActivity : Activity(), PageFeatures {
     }
 
     override val permissions: SitePermissions get() = sitePermissions
+    override val login get() = config.login
     override fun showFullScreen(view: android.view.View, callback: WebChromeClient.CustomViewCallback) = fullscreen.show(view, callback)
     override fun hideFullScreen() = fullscreen.hide()
 
@@ -1134,6 +1135,7 @@ open class MainActivity : Activity(), PageFeatures {
             problems.onSslError(view, handler, error, pageHost, requestedHost)
 
         override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+            super.onPageStarted(view, url, favicon)
             pageHost = url?.let { Uri.parse(it).host }
             if (view === web) loginWatch.onPageStarted()
             if (view === web) mediaWatch.onPageStarted(media)
@@ -1150,6 +1152,7 @@ open class MainActivity : Activity(), PageFeatures {
             if (!request.isForMainFrame) return false
             val url = request.url
             requestedHost = url.host
+            gate.redirect(url.toString())
             when (url.scheme?.lowercase()) {
                 // Every web page stays in the app, as in an installed web app: sign-in through
                 // another site ("Login with GitHub") must keep its cookies here, and the browser

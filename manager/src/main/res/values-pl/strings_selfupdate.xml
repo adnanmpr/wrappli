@@ -19,4 +19,8 @@
     <string name="upd_pre">Uwzględniaj wersje przedpremierowe</string>
     <string name="upd_pre_desc">Wersje testowe, zanim trafią do wszystkich. Mogą zawierać błędy.</string>
     <string name="upd_waiting">Instalowanie… Android może poprosić o potwierdzenie.</string>
+    <string name="upd_ask_title">Sprawdzać nowe wersje Wrappli?</string>
+    <string name="upd_ask_text">Raz dziennie Wrappli poszuka nowej wersji na GitHubie. Nic o Tobie ani o Twoich aplikacjach nie jest wysyłane. GitHub widzi Twój adres IP, jak każda strona.\n\nMożesz to później zmienić w ustawieniach.</string>
+    <string name="upd_ask_yes">Włącz</string>
+    <string name="upd_ask_no">Nie, dziękuję</string>
 </resources>

@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">مشاركة</string>
     <string name="share_title">مشاركة %1$s</string>
-    <string name="share_text">من يحصل على الرابط يمكنه إنشاء هذا التطبيق في Wrappli لديه بإعداداتك. يحتوي الرابط على الاسم والعنوان والإعدادات، دون تسجيلات دخولك. كل من لديه الرابط يرى هذا العنوان:</string>
-    <string name="share_icon">لا تُرسل الأيقونة التي اخترتها؛ ستظهر لديهم أيقونة الموقع.</string>
+    <string name="share_text">يحتوي الرابط على الاسم والعنوان والإعدادات، دون تسجيلات دخولك.</string>
+    <string name="share_icon">لا تُرسل الأيقونة التي اخترتها.</string>
     <string name="share_from">شارك أحدهم هذا التطبيق معك. تأكد من أن هذا هو الموقع الذي تتوقعه: %1$s</string>
     <string name="share_bad">هذا الرابط غير مكتمل أو ليس رابط Wrappli</string>
     <string name="share_scripts">إرسال نصوص المستخدم البرمجية أيضًا</string>
-    <string name="share_scripts_desc">تُرسل عناوينها فقط: ينزّلها الهاتف الآخر بعد أن يسأل. النصوص المضافة من ملف لا تُرسل.</string>
+    <string name="share_scripts_desc">النصوص المضافة من ملف لا تُرسل.</string>
     <string name="share_add_scripts">إضافة نصوص المستخدم البرمجية من الرابط أيضًا</string>
     <string name="share_add_scripts_desc">يمكن للنص البرمجي قراءة كل شيء في هذا الموقع وتغييره، حتى وأنت مسجّل الدخول. فعّله فقط إذا كنت تثق بمن أرسل الرابط.</string>
+    <string name="share_login">إرسال اسم المستخدم وكلمة المرور أيضًا</string>
+    <string name="share_login_desc">يمكن لأي شخص لديه الرابط قراءتهما.</string>
+    <string name="login_note_108">اسم مستخدم وكلمة مرور في عنوان التطبيق: أجزاء هذه المواقع التي لم تكن تُحمَّل تعمل الآن، ولا تُرسل كلمة المرور إلا إلى الموقع نفسه.</string>
 </resources>

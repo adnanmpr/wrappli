@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Chia sẻ</string>
     <string name="share_title">Chia sẻ %1$s</string>
-    <string name="share_text">Người nhận liên kết có thể tạo ứng dụng này trong Wrappli của họ với cài đặt của bạn. Liên kết chứa tên, địa chỉ và cài đặt; không có thông tin đăng nhập của bạn. Bất kỳ ai có liên kết đều thấy địa chỉ này:</string>
-    <string name="share_icon">Biểu tượng bạn chọn không được gửi; họ sẽ thấy biểu tượng của trang web.</string>
+    <string name="share_text">Liên kết chứa tên, địa chỉ và cài đặt; không có thông tin đăng nhập của bạn.</string>
+    <string name="share_icon">Biểu tượng bạn chọn không được gửi.</string>
     <string name="share_from">Ai đó đã chia sẻ ứng dụng này với bạn. Hãy chắc chắn đây là trang web bạn mong đợi: %1$s</string>
     <string name="share_bad">Liên kết này bị cắt hoặc không phải liên kết Wrappli</string>
     <string name="share_scripts">Gửi cả tập lệnh người dùng</string>
-    <string name="share_scripts_desc">Chỉ gửi địa chỉ của chúng: điện thoại kia tải xuống sau khi hỏi. Tập lệnh thêm từ tệp không được gửi.</string>
+    <string name="share_scripts_desc">Tập lệnh thêm từ tệp không được gửi.</string>
     <string name="share_add_scripts">Thêm cả tập lệnh người dùng từ liên kết</string>
     <string name="share_add_scripts_desc">Tập lệnh có thể đọc và thay đổi mọi thứ trên trang này, kể cả khi bạn đã đăng nhập. Chỉ bật nếu bạn tin người gửi liên kết.</string>
+    <string name="share_login">Gửi cả tên người dùng và mật khẩu</string>
+    <string name="share_login_desc">Bất kỳ ai có đường liên kết đều đọc được.</string>
+    <string name="login_note_108">Tên người dùng và mật khẩu trong địa chỉ ứng dụng: những phần trước đây không tải được của các trang web này nay đã hoạt động, và mật khẩu chỉ được gửi đến trang web đó.</string>
 </resources>

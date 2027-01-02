@@ -291,6 +291,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     controller.sharedLink?.let { SharedLinkDialog(controller, it) }
+                    if (screen == Screen.HOME && controller.loaded && !controller.busy && !intentOpen() && SelfUpdate.shouldAsk(context, controller.apps.isNotEmpty())) UpdateQuestion()
                     // An extension added in Wrappli's settings, or shared with Wrappli: its page opens next.
                     controller.extensions.offer?.takeIf { it.forPackage == null }?.let { ExtensionOfferDialog(controller.extensions, it, null) }
                     // A script shared or opened with Wrappli: which app it goes into.
@@ -485,7 +486,7 @@ private fun HomeScreen(c: ManagerController) {
 
             newVersion?.let { r ->
                 item(key = "newVersion") {
-                    ActionCard(stringResource(R.string.upd_available, r.version), stringResource(R.string.main_whats_new), enabled = true, onClick = { c.showUpdates = true })
+                    ActionCard(stringResource(R.string.upd_available, SelfUpdate.ltr(r.version)), stringResource(R.string.main_whats_new), enabled = true, onClick = { c.showUpdates = true })
                 }
             }
 
@@ -756,7 +757,7 @@ private fun EmptyHome(c: ManagerController, newVersion: SelfUpdate.Release?, mod
         newVersion?.let { r ->
             Spacer(Modifier.height(12.dp))
             Box(Modifier.graphicsLayer { alpha = fade }) {
-                ActionCard(stringResource(R.string.upd_available, r.version), stringResource(R.string.main_whats_new), enabled = true, onClick = { c.showUpdates = true })
+                ActionCard(stringResource(R.string.upd_available, SelfUpdate.ltr(r.version)), stringResource(R.string.main_whats_new), enabled = true, onClick = { c.showUpdates = true })
             }
         }
         ConfirmInstallButton(c)
@@ -1320,7 +1321,7 @@ private fun DraftScreen(c: ManagerController, d: Draft) {
                 }
             }
             if (d.scriptAddresses.isNotEmpty()) {
-                ScriptsCheck(d.addScripts, stringResource(R.string.share_add_scripts), stringResource(R.string.share_add_scripts_desc), d.scriptAddresses) { c.setSharedScripts(d, it) }
+                ShareCheck(d.addScripts, stringResource(R.string.share_add_scripts), stringResource(R.string.share_add_scripts_desc), d.scriptAddresses) { c.setSharedScripts(d, it) }
                 if (d.scriptsLoading) Text(stringResource(R.string.upd_checking), style = MaterialTheme.typography.bodySmall)
                 if (d.scripts.isNotEmpty()) Text(d.scripts.joinToString(" · ") { "✓ " + it.meta.name }, style = MaterialTheme.typography.bodyMedium)
                 d.scriptError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

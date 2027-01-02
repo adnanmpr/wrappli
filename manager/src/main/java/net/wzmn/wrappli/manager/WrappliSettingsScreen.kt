@@ -105,8 +105,8 @@ internal fun WrappliSettingsScreen(c: ManagerController, onBack: () -> Unit) {
             ),
             listOf(
                 Item(UiIcons.Download, stringResource(R.string.upd_menu),
-                    updates.available?.let { stringResource(R.string.upd_available, it.version) }
-                        ?: stringResource(R.string.upd_installed, SelfUpdate.installedVersion(ctx)),
+                    updates.available?.let { stringResource(R.string.upd_available, SelfUpdate.ltr(it.version)) }
+                        ?: stringResource(R.string.upd_installed, SelfUpdate.ltr(SelfUpdate.installedVersion(ctx))),
                     more = more(R.string.upd_switch, R.string.upd_pre, R.string.upd_check)) { c.showUpdates = true },
             ),
         )

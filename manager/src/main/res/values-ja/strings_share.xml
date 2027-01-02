@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">共有</string>
     <string name="share_title">%1$s を共有</string>
-    <string name="share_text">リンクを受け取った人は、自分の Wrappli であなたの設定のままこのアプリを作れます。リンクには名前、アドレス、設定が含まれ、ログイン情報は含まれません。リンクを持つ人は誰でもこのアドレスを見られます:</string>
-    <string name="share_icon">選んだアイコンは送信されません。相手にはサイトのアイコンが表示されます。</string>
+    <string name="share_text">リンクには名前、アドレス、設定が含まれ、ログイン情報は含まれません。</string>
+    <string name="share_icon">選んだアイコンは送信されません。</string>
     <string name="share_from">このアプリは誰かから共有されました。想定したサイトか確認してください: %1$s</string>
     <string name="share_bad">このリンクは途中で切れているか、Wrappli のリンクではありません</string>
     <string name="share_scripts">ユーザースクリプトも送る</string>
-    <string name="share_scripts_desc">送られるのはアドレスだけで、相手のスマートフォンが確認のうえダウンロードします。ファイルから追加したスクリプトは送られません。</string>
+    <string name="share_scripts_desc">ファイルから追加したスクリプトは送られません。</string>
     <string name="share_add_scripts">リンクのユーザースクリプトも追加する</string>
     <string name="share_add_scripts_desc">スクリプトは、ログイン中も含め、このサイトのすべてを読み取り、変更できます。リンクの送信者を信頼できる場合だけオンにしてください。</string>
+    <string name="share_login">ユーザー名とパスワードも送る</string>
+    <string name="share_login_desc">リンクを持っている人は誰でも読めます。</string>
+    <string name="login_note_108">アプリのアドレスに含まれるユーザー名とパスワード: 読み込めなかったサイトの一部が動作するようになり、パスワードはそのサイトにだけ送信されます。</string>
 </resources>

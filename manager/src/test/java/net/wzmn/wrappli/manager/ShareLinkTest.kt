@@ -74,4 +74,21 @@ class ShareLinkTest {
 
     @Test fun httpAddressAtHome() =
         assertEquals(PlainHttp.LOCAL, ShareLink.read(ShareLink.of(record("startUrl" to "http://192.168.1.5:8080/", "scope" to "http://192.168.1.5:8080/")))!!.plainHttp)
+
+    @Test fun loginGoesOnlyWhenChosen() {
+        val r = record("startUrl" to "http://me:p@ss@192.168.1.5:8080/a", "scope" to "http://192.168.1.5:8080/")
+        assertEquals("http://192.168.1.5:8080/a", data(ShareLink.of(r))["startUrl"])
+        assertFalse("p@ss" in Json.write(data(ShareLink.of(r, listOf("https://example.org/a.user.js"), true))))
+        val got = ShareLink.read(ShareLink.of(r, login = true))!!
+        assertEquals("http://me:p@ss@192.168.1.5:8080/a", got.startUrl)
+        assertEquals("http://192.168.1.5:8080/", got.scope); assertEquals(PlainHttp.LOCAL, got.plainHttp)
+        assertFalse("me:" in data(ShareLink.of(record("startUrl" to "https://me:x@example.org/", "scope" to "https://me:x@example.org/"))).toString())
+    }
+
+    @Test fun anAtSignElsewhereIsNotALogin() {
+        for (url in listOf("https://example.org/@me", "https://example.org?to=a@b.c", "https://example.org/#a@b")) {
+            assertFalse(ShareLink.hasLogin(url)); assertEquals(url, ShareLink.withoutLogin(url))
+        }
+        assertNull(ShareLink.read(link(mapOf("label" to "x", "startUrl" to "https://good.example\\@evil.example/", "scope" to ""))))
+    }
 }

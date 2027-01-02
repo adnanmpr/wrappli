@@ -19,4 +19,8 @@
     <string name="upd_pre">Bao gồm bản phát hành trước</string>
     <string name="upd_pre_desc">Các phiên bản thử nghiệm, trước khi đến với mọi người. Có thể có lỗi.</string>
     <string name="upd_waiting">Đang cài đặt… Android có thể yêu cầu xác nhận.</string>
+    <string name="upd_ask_title">Kiểm tra phiên bản mới của Wrappli?</string>
+    <string name="upd_ask_text">Mỗi ngày một lần, Wrappli sẽ tìm phiên bản mới trên GitHub. Không có thông tin nào về bạn hay ứng dụng của bạn được gửi đi. GitHub thấy địa chỉ IP của bạn, như mọi trang web.\n\nBạn có thể thay đổi điều này sau trong phần cài đặt.</string>
+    <string name="upd_ask_yes">Bật</string>
+    <string name="upd_ask_no">Không, cảm ơn</string>
 </resources>

@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Delen</string>
     <string name="share_title">%1$s delen</string>
-    <string name="share_text">Wie de link krijgt, kan deze app met jouw instellingen in de eigen Wrappli maken. De link bevat de naam, het adres en de instellingen, maar niet je aanmeldingen. Iedereen met de link ziet dit adres:</string>
-    <string name="share_icon">Het pictogram dat je koos wordt niet verzonden; zij krijgen het pictogram van de site.</string>
+    <string name="share_text">De link bevat de naam, het adres en de instellingen, maar niet je aanmeldingen.</string>
+    <string name="share_icon">Het pictogram dat je koos wordt niet verzonden.</string>
     <string name="share_from">Iemand heeft deze app met je gedeeld. Controleer of dit de site is die je verwacht: %1$s</string>
     <string name="share_bad">Deze link is afgekapt of geen Wrappli-link</string>
     <string name="share_scripts">Ook de gebruikersscripts verzenden</string>
-    <string name="share_scripts_desc">Alleen hun adressen worden verzonden: de andere telefoon downloadt ze na een vraag. Scripts uit een bestand worden niet verzonden.</string>
+    <string name="share_scripts_desc">Scripts uit een bestand worden niet verzonden.</string>
     <string name="share_add_scripts">Ook de gebruikersscripts uit de link toevoegen</string>
     <string name="share_add_scripts_desc">Een script kan alles op deze site lezen en wijzigen, ook als je bent aangemeld. Zet dit alleen aan als je de afzender van de link vertrouwt.</string>
+    <string name="share_login">Ook de gebruikersnaam en het wachtwoord verzenden</string>
+    <string name="share_login_desc">Iedereen die de link heeft, kan ze lezen.</string>
+    <string name="login_note_108">Gebruikersnaam en wachtwoord in het adres van een app: delen van zulke sites die niet laadden, werken nu, en het wachtwoord gaat alleen naar die site.</string>
 </resources>

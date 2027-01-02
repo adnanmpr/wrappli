@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">שיתוף</string>
     <string name="share_title">שיתוף %1$s</string>
-    <string name="share_text">מי שיקבל את הקישור יוכל ליצור את האפליקציה הזאת ב-Wrappli שלו, עם ההגדרות שלכם. בקישור יש את השם, הכתובת וההגדרות, בלי ההתחברויות שלכם. כל מי שיש לו את הקישור רואה את הכתובת הזאת:</string>
-    <string name="share_icon">האייקון שבחרתם לא נשלח. אצל המקבל יופיע האייקון של האתר.</string>
+    <string name="share_text">בקישור יש את השם, הכתובת וההגדרות, בלי ההתחברויות שלכם.</string>
+    <string name="share_icon">האייקון שבחרתם לא נשלח.</string>
     <string name="share_from">מישהו שיתף איתכם את האפליקציה הזאת. ודאו שזה האתר שציפיתם לו: %1$s</string>
     <string name="share_bad">הקישור לא שלם, או שהוא לא קישור של Wrappli</string>
     <string name="share_scripts">לשלוח גם את סקריפטי המשתמש</string>
-    <string name="share_scripts_desc">נשלחות רק הכתובות שלהם: הטלפון השני מוריד אותם, אחרי ששאל. סקריפטים שהוספתם מקובץ לא נשלחים.</string>
+    <string name="share_scripts_desc">סקריפטים שהוספתם מקובץ לא נשלחים.</string>
     <string name="share_add_scripts">להוסיף גם את סקריפטי המשתמש מהקישור</string>
     <string name="share_add_scripts_desc">סקריפט יכול לקרוא ולשנות כל דבר באתר הזה, גם כשאתם מחוברים. הפעילו רק אם אתם סומכים על מי ששלח את הקישור.</string>
+    <string name="share_login">לשלוח גם את שם המשתמש והסיסמה</string>
+    <string name="share_login_desc">כל מי שהקישור אצלו יכול לקרוא אותם.</string>
+    <string name="login_note_108">שם משתמש וסיסמה בכתובת של אפליקציה: חלקים באתרים כאלה שלא נטענו עובדים עכשיו, והסיסמה נשלחת רק לאתר עצמו.</string>
 </resources>

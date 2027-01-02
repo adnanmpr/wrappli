@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
@@ -58,8 +59,9 @@ import java.security.MessageDigest
 import kotlin.concurrent.thread
 
 /**
- * New versions of Wrappli itself: once a day (can be turned off) it reads the latest release on
- * GitHub, and tells about a newer one in a notification of its own channel and on the home screen.
+ * New versions of Wrappli itself: once a day, unless turned off, it reads the latest release on GitHub, and tells
+ * about a newer one in a notification of its own channel and on the home screen. Installed by an app store it starts
+ * off; F-Droid's users are asked once if they want it ([UpdateQuestion]).
  * Nothing is downloaded or installed until the user says so; Android then accepts the file only if
  * it is signed with the same key.
  */
@@ -73,10 +75,13 @@ object SelfUpdate {
     private const val DAY_MS = 24 * 60 * 60 * 1000L
     private const val MAX_APK = 100L * 1024 * 1024
 
+    /** F-Droid's own app and others that install from it: nothing is checked without the user's yes, so they are asked. */
+    private val FDROID = listOf("org.fdroid.", "com.looker.droidify", "com.machiav3lli.fdroid")
+
     /** App stores that tell about new versions themselves: installed by one, the check starts off. */
-    private val STORES = listOf(
-        "dev.imranr.obtainium", "org.fdroid.", "com.looker.droidify", "com.machiav3lli.fdroid",
-        "com.aurora.", "app.accrescent.client", "com.android.vending", "com.samsung.android.vending", "com.sec.android.app.samsungapps",
+    private val STORES = FDROID + listOf(
+        "dev.imranr.obtainium", "com.aurora.", "app.accrescent.client",
+        "com.android.vending", "com.samsung.android.vending", "com.sec.android.app.samsungapps",
     )
 
     class Release(val version: String, val notes: String, val url: String, val sha256: String?)
@@ -95,16 +100,38 @@ object SelfUpdate {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("selfUpdate", Context.MODE_PRIVATE)
 
+    /** A version inside a text: "0.1.14-beta.5" keeps its order in right-to-left languages. */
+    fun ltr(version: String) = "\u2066$version\u2069"
+
     fun installedVersion(ctx: Context): String =
         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty()
 
-    /** On unless a store installed Wrappli; decided once, as later updates change who installed it. */
-    @Synchronized
+    /** On, unless the user turned it off or Wrappli came from an app store. */
     fun enabled(ctx: Context): Boolean {
         val p = prefs(ctx)
         if (!p.contains("enabled")) p.edit().putBoolean("enabled", !isStore(installer(ctx))).apply()
         return p.getBoolean("enabled", true)
     }
+
+    fun isStore(installer: String?) = isOneOf(installer, STORES)
+    fun isFDroid(installer: String?) = isOneOf(installer, FDROID)
+    private fun isOneOf(installer: String?, names: List<String>) =
+        installer != null && names.any { installer == it || installer.startsWith(it.trimEnd('.') + ".") }
+
+    private fun installer(ctx: Context): String? = runCatching {
+        if (Build.VERSION.SDK_INT >= 30) ctx.packageManager.getInstallSourceInfo(ctx.packageName).installingPackageName
+        else @Suppress("DEPRECATION") ctx.packageManager.getInstallerPackageName(ctx.packageName)
+    }.getOrNull()
+
+    /** The first run ever, or the question was closed without an answer: not (again) in this run. */
+    private var firstRun = false
+    private var closed by mutableStateOf(false)
+
+    /** Is it time for the question (F-Droid's users only)? A new user first makes an app, or comes back another time. */
+    fun shouldAsk(ctx: Context, hasApps: Boolean) =
+        !closed && (hasApps || !firstRun) && !prefs(ctx).getBoolean("asked", false) && !enabled(ctx) && isFDroid(installer(ctx))
+
+    fun closeQuestion() { closed = true }
 
     /** Pre-releases (test versions) are offered too (owner, 2026-12-19). Off unless chosen. */
     fun preReleases(ctx: Context): Boolean = prefs(ctx).getBoolean("preReleases", false)
@@ -115,22 +142,20 @@ object SelfUpdate {
     }
 
     fun setEnabled(ctx: Context, on: Boolean) {
-        prefs(ctx).edit().putBoolean("enabled", on).apply()
+        prefs(ctx).edit().putBoolean("enabled", on).putBoolean("asked", true).apply()
+        closed = true
         schedule(ctx)
         if (on) check(ctx)
         else ctx.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION)
     }
 
-    fun isStore(installer: String?) = installer != null && STORES.any { installer == it || installer.startsWith(it.trimEnd('.') + ".") }
-
-    private fun installer(ctx: Context): String? = runCatching {
-        if (Build.VERSION.SDK_INT >= 30) ctx.packageManager.getInstallSourceInfo(ctx.packageName).installingPackageName
-        else @Suppress("DEPRECATION") ctx.packageManager.getInstallerPackageName(ctx.packageName)
-    }.getOrNull()
-
     /** Wrappli started, was updated, or the phone restarted: the daily check as the user set it. */
     fun schedule(ctx: Context) {
         val app = ctx.applicationContext
+        if (!prefs(app).contains("opened")) {
+            firstRun = !prefs(app).contains("enabled")
+            prefs(app).edit().putBoolean("opened", true).apply()
+        }
         val jobs = app.getSystemService(JobScheduler::class.java)
         if (!enabled(app)) { jobs.cancel(JOB); return }
         makeChannel(app)
@@ -324,7 +349,7 @@ object SelfUpdate {
         ctx.getSystemService(NotificationManager::class.java).notify(
             NOTIFICATION,
             Notification.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_update)
-                .setContentTitle(s.getString(R.string.upd_available, r.version))
+                .setContentTitle(s.getString(R.string.upd_available, SelfUpdate.ltr(r.version)))
                 .setContentText(s.getString(R.string.upd_notif_text))
                 .setContentIntent(open).setAutoCancel(true).build(),
         )
@@ -357,6 +382,19 @@ class SelfUpdateJob : JobService() {
     override fun onStopJob(params: JobParameters) = true
 }
 
+/** Asked once: may Wrappli look for new versions by itself? Closed without an answer, it is asked in another run. */
+@Composable
+internal fun UpdateQuestion() {
+    val ctx = LocalContext.current
+    AlertDialog(
+        onDismissRequest = SelfUpdate::closeQuestion,
+        title = { Text(stringResource(R.string.upd_ask_title)) },
+        text = { Text(stringResource(R.string.upd_ask_text)) },
+        confirmButton = { TextButton(onClick = { SelfUpdate.setEnabled(ctx, true) }) { Text(stringResource(R.string.upd_ask_yes)) } },
+        dismissButton = { TextButton(onClick = { SelfUpdate.setEnabled(ctx, false) }) { Text(stringResource(R.string.upd_ask_no)) } },
+    )
+}
+
 @Composable
 internal fun SelfUpdateScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
@@ -376,10 +414,10 @@ internal fun SelfUpdateScreen(onBack: () -> Unit) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val r = s.available
             if (r != null) {
-                Text(stringResource(R.string.upd_available, r.version), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.upd_available, SelfUpdate.ltr(r.version)), style = MaterialTheme.typography.titleLarge)
                 if (s.percent == null && !s.waiting) Button(onClick = { SelfUpdate.install(ctx) }, enabled = !s.busy) { Text(stringResource(R.string.main_update)) }
             }
-            Text(stringResource(R.string.upd_installed, remember { SelfUpdate.installedVersion(ctx) }), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.upd_installed, remember { SelfUpdate.ltr(SelfUpdate.installedVersion(ctx)) }), style = MaterialTheme.typography.bodyMedium)
             if (r == null && s.checked) Text(stringResource(R.string.upd_latest), style = MaterialTheme.typography.bodyMedium)
             s.percent?.let { p ->
                 Text(stringResource(R.string.upd_downloading, p), style = MaterialTheme.typography.bodyMedium)

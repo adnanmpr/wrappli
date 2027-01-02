@@ -1,0 +1,1 @@
+Pre-release of 0.1.14. Apps whose address has a user name and password (http://user:password@host): parts of the site that did not load now work, and the login goes only to that exact address. Sharing such an app leaves the login out unless you choose to include it. After updating, tap Update all in Wrappli.

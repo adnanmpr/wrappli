@@ -19,4 +19,8 @@
     <string name="upd_pre">Ön sürümleri de dahil et</string>
     <string name="upd_pre_desc">Herkese ulaşmadan önce test sürümleri. Hata içerebilirler.</string>
     <string name="upd_waiting">Yükleniyor… Android onay isteyebilir.</string>
+    <string name="upd_ask_title">Wrappli\'nin yeni sürümleri denetlensin mi?</string>
+    <string name="upd_ask_text">Wrappli günde bir kez GitHub\'da yeni sürüm arar. Siz veya uygulamalarınız hakkında hiçbir şey gönderilmez. GitHub, her site gibi IP adresinizi görür.\n\nBunu daha sonra ayarlardan değiştirebilirsiniz.</string>
+    <string name="upd_ask_yes">Aç</string>
+    <string name="upd_ask_no">Hayır, teşekkürler</string>
 </resources>

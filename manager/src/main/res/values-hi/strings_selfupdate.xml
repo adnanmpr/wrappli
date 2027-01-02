@@ -19,4 +19,8 @@
     <string name="upd_pre">प्री-रिलीज़ भी शामिल करें</string>
     <string name="upd_pre_desc">सबसे पहले परीक्षण संस्करण, सबके पास पहुँचने से पहले। इनमें गड़बड़ियाँ हो सकती हैं।</string>
     <string name="upd_waiting">इंस्टॉल हो रहा है… Android पुष्टि माँग सकता है।</string>
+    <string name="upd_ask_title">Wrappli के नए वर्शन देखें?</string>
+    <string name="upd_ask_text">Wrappli दिन में एक बार GitHub पर नया वर्शन देखेगा। आपके या आपके ऐप्स के बारे में कुछ भी नहीं भेजा जाता। किसी भी साइट की तरह, GitHub को आपका IP पता दिखता है।\n\nइसे बाद में सेटिंग में बदला जा सकता है।</string>
+    <string name="upd_ask_yes">चालू करें</string>
+    <string name="upd_ask_no">नहीं, धन्यवाद</string>
 </resources>

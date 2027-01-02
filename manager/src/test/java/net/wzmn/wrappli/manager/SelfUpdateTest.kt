@@ -31,4 +31,13 @@ class SelfUpdateTest {
         assertFalse(SelfUpdate.isStore("org.fdroidish.app"))
         assertFalse(SelfUpdate.isStore(null))
     }
+
+    @Test fun onlyFDroidUsersAreAsked() {
+        assertTrue(SelfUpdate.isFDroid("org.fdroid.fdroid"))
+        assertTrue(SelfUpdate.isFDroid("org.fdroid.basic"))
+        assertTrue(SelfUpdate.isFDroid("com.looker.droidify"))
+        assertFalse(SelfUpdate.isFDroid("dev.imranr.obtainium"))
+        assertFalse(SelfUpdate.isFDroid("com.android.packageinstaller"))
+        assertFalse(SelfUpdate.isFDroid(null))
+    }
 }

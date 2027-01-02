@@ -72,11 +72,14 @@ object ShareLink {
     /**
      * @param scripts the addresses of user scripts to send along ([scriptAddresses]).
      * @param ownPicture the icon is the user's own picture: it stays here, with the settings made for it, and the site's icon goes instead.
+     * @param login the user name and password written in the app's address go along: only when the sender chose it.
      */
-    fun of(r: AppRecord, scripts: List<String> = emptyList(), ownPicture: Boolean = false): String {
+    fun of(r: AppRecord, scripts: List<String> = emptyList(), ownPicture: Boolean = false, login: Boolean = false): String {
         val defaults = AppStore.toJson(record(ALWAYS.associateWith { "" }))
         val all = AppStore.toJson(r)
-        val m = KEYS.filter { !(ownPicture && it in PICTURE) }.filter { it in ALWAYS || (all[it] != null && all[it] != defaults[it]) }.associateWith { all[it] }
+        val m = KEYS.filter { !(ownPicture && it in PICTURE) }.filter { it in ALWAYS || (all[it] != null && all[it] != defaults[it]) }.associateWith { k ->
+            all[k].let { if (!login && it is String && (k == "startUrl" || k == "scope")) withoutLogin(it) else it }
+        }
         val more = buildMap {
             // The very picture this app has: read from outside, a site often gives another one or none.
             r.site.iconUrl?.takeIf(::isIconAddress)?.let { put("icon", it); if (r.iconMaskable && !ownPicture) put("iconMaskable", true) }
@@ -110,6 +113,12 @@ object ShareLink {
     /** The page's link, or the one its button opens. */
     fun isOne(link: String?) = link != null && (link.trim().startsWith("$PAGE#") || link.trim().startsWith("$SCHEME:"))
 
+    private val LOGIN = Regex("""^(https?://)[^/?#\\]*@""", RegexOption.IGNORE_CASE)
+
+    /** [url] without the user name and password it may be written with (`https://name:password@host/`). */
+    fun withoutLogin(url: String): String = LOGIN.replace(url, "$1")
+    fun hasLogin(url: String): Boolean = LOGIN.containsMatchIn(url)
+
     private fun origin(url: String): String? = runCatching {
         val u = java.net.URL(url)
         if (u.host.isEmpty() || u.userInfo != null) null
@@ -126,14 +135,16 @@ object ShareLink {
     fun read(link: String): AppRecord? = runCatching {
         val got = content(link)
         val r = record(got.filterKeys { it in KEYS })
-        val origin = requireNotNull(origin(r.startUrl))
+        // The address may carry a login; the form names the host itself, so it cannot pass for another site.
+        val address = withoutLogin(r.startUrl)
+        val origin = requireNotNull(origin(address))
         require(origin.startsWith("https://") || origin.startsWith("http://"))
         val d = record(ALWAYS.associateWith { "" })
         val home = java.net.URL(origin).host.removePrefix("www.")
         r.copy(
             // No line breaks, invisible or direction-changing characters: they can make a name read as another.
             label = r.label.filter { it >= ' ' && it.category != CharCategory.FORMAT && it.category != CharCategory.CONTROL }.trim().take(60),
-            scope = r.scope.takeIf { r.startUrl.startsWith(it) && origin(it) == origin }.orEmpty(),
+            scope = r.scope.takeIf { address.startsWith(it) && origin(it) == origin }.orEmpty(),
             display = r.display.takeIf { it in listOf("standalone", "fullscreen", "minimal-ui", "browser") } ?: d.display,
             theme = r.theme.takeIf { it in listOf("system", "light", "dark") } ?: d.theme,
             iconScale = if (r.iconScale.isNaN()) 1f else r.iconScale.coerceIn(0.5f, 2.5f),
@@ -181,8 +192,8 @@ object ShareLink {
         d.userHosts = r.userHosts
     }
 
-    fun send(ctx: Context, r: AppRecord, scripts: List<String>, ownPicture: Boolean) {
-        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.label).putExtra(Intent.EXTRA_TEXT, of(r, scripts, ownPicture))
+    fun send(ctx: Context, r: AppRecord, scripts: List<String>, ownPicture: Boolean, login: Boolean) {
+        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, r.label).putExtra(Intent.EXTRA_TEXT, of(r, scripts, ownPicture, login))
         ctx.startActivity(Intent.createChooser(i, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }
@@ -194,31 +205,34 @@ internal fun ShareDialog(r: AppRecord, close: () -> Unit) {
     val scripts = remember { ShareLink.scriptAddresses(ctx, r) }
     val ownPicture = remember { AppStore.hasOwnPicture(ctx, r) }
     var withScripts by remember { mutableStateOf(false) }
+    val hasLogin = remember { ShareLink.hasLogin(r.startUrl) }
+    var withLogin by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.share_title, r.label)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.share_text))
-                Text(r.startUrl, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Text("\u2066${if (withLogin) r.startUrl else ShareLink.withoutLogin(r.startUrl)}\u2069", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 if (ownPicture) Text(stringResource(R.string.share_icon))
-                if (scripts.isNotEmpty()) ScriptsCheck(withScripts, stringResource(R.string.share_scripts), stringResource(R.string.share_scripts_desc), scripts) { withScripts = it }
+                if (hasLogin) ShareCheck(withLogin, stringResource(R.string.share_login), stringResource(R.string.share_login_desc), emptyList()) { withLogin = it }
+                if (scripts.isNotEmpty()) ShareCheck(withScripts, stringResource(R.string.share_scripts), stringResource(R.string.share_scripts_desc), scripts) { withScripts = it }
             }
         },
-        confirmButton = { TextButton(onClick = { close(); ShareLink.send(ctx, r, if (withScripts) scripts else emptyList(), ownPicture) }) { Text(stringResource(R.string.share_menu)) } },
+        confirmButton = { TextButton(onClick = { close(); ShareLink.send(ctx, r, if (withScripts) scripts else emptyList(), ownPicture, withLogin) }) { Text(stringResource(R.string.share_menu)) } },
         dismissButton = { TextButton(onClick = close) { Text(stringResource(R.string.scr_cancel)) } },
     )
 }
 
-/** "Also the user scripts", with their addresses: the same for the sender and for who gets the link. */
+/** "Also the user scripts" with their [addresses] (the same for the sender and for who gets the link), or the login. */
 @Composable
-internal fun ScriptsCheck(on: Boolean, title: String, desc: String, addresses: List<String>, set: (Boolean) -> Unit) {
+internal fun ShareCheck(on: Boolean, title: String, desc: String, addresses: List<String>, set: (Boolean) -> Unit) {
     Column(Modifier.fillMaxWidth().toggleable(on, role = Role.Checkbox, onValueChange = set)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = on, onCheckedChange = null, modifier = Modifier.padding(end = 12.dp, top = 8.dp, bottom = 8.dp))
             Text(title, style = MaterialTheme.typography.bodyLarge)
         }
         Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        for (a in addresses) Text(a, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        for (a in addresses) Text("\u2066$a\u2069", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
 }

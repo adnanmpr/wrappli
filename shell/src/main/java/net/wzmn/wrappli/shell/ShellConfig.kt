@@ -3,6 +3,7 @@ package net.wzmn.wrappli.shell
 import android.content.Context
 import android.net.Uri
 import net.wzmn.wrappli.webmanifest.PlainHttp
+import net.wzmn.wrappli.webmanifest.SiteLogin
 import net.wzmn.wrappli.webmanifest.CssColor
 import net.wzmn.wrappli.webmanifest.Json
 import net.wzmn.wrappli.webmanifest.LinkHandler
@@ -14,6 +15,7 @@ import net.wzmn.wrappli.webmanifest.LinkHandler
  */
 data class ShellConfig(
     val name: String,
+    /** Without the login it may have been written with: that is [login]. */
     val startUrl: Uri,
     val scope: Uri,
     val themeColor: Int?,
@@ -133,6 +135,8 @@ data class ShellConfig(
     val userScripts: String = "",
     /** The app's extensions ([Extensions]): `id:sha256` of each package, `id:` for one turned off, separated by commas. */
     val extensions: String = "",
+    /** The user name and password written in the app's address, for when the site asks ([PageClient]). */
+    val login: SiteLogin? = null,
     /** The live settings this config was read with (raw text, "" for none): to notice a change. */
     val live: String = "",
 ) {
@@ -224,12 +228,14 @@ data class ShellConfig(
                     json[k] = v
                 }
             }
-            val start = Uri.parse(json["startUrl"] as String)
+            val (address, login) = SiteLogin.split(json["startUrl"] as String)
+            val start = Uri.parse(address)
             val scope = (json["scope"] as? String)?.takeIf { it.isNotEmpty() }?.let(Uri::parse)
                 ?: start.buildUpon().path("/").clearQuery().fragment(null).build()
             return ShellConfig(
                 name = json["name"] as? String ?: "",
                 startUrl = start,
+                login = login,
                 scope = scope,
                 themeColor = CssColor.parse(json["themeColor"] as? String),
                 backgroundColor = CssColor.parse(json["backgroundColor"] as? String),

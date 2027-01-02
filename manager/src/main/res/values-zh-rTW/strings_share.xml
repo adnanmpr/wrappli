@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">分享</string>
     <string name="share_title">分享 %1$s</string>
-    <string name="share_text">收到連結的人可以在自己的 Wrappli 中用你的設定建立此應用程式。連結包含名稱、網址和設定，不包含你的登入資訊。任何擁有連結的人都能看到這個網址：</string>
-    <string name="share_icon">你選擇的圖示不會傳送；對方會看到網站自己的圖示。</string>
+    <string name="share_text">連結包含名稱、網址和設定，不包含你的登入資訊。</string>
+    <string name="share_icon">你選擇的圖示不會傳送。</string>
     <string name="share_from">有人與你分享了這個應用程式。請確認這是你預期的網站：%1$s</string>
     <string name="share_bad">此連結不完整或不是 Wrappli 連結</string>
     <string name="share_scripts">一併傳送使用者腳本</string>
-    <string name="share_scripts_desc">只會傳送腳本網址：對方手機會在詢問後下載。從檔案加入的腳本不會傳送。</string>
+    <string name="share_scripts_desc">從檔案加入的腳本不會傳送。</string>
     <string name="share_add_scripts">一併加入連結中的使用者腳本</string>
     <string name="share_add_scripts_desc">腳本可以讀取和變更此網站上的所有內容，包括你登入時。只有信任連結傳送者時才開啟。</string>
+    <string name="share_login">一併傳送使用者名稱和密碼</string>
+    <string name="share_login_desc">任何擁有連結的人都能看到。</string>
+    <string name="login_note_108">應用程式網址中的使用者名稱和密碼：這類網站原本無法載入的部分現在可以正常使用，且密碼只會傳送給該網站。</string>
 </resources>

@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Share</string>
     <string name="share_title">Share %1$s</string>
-    <string name="share_text">Anyone with this link can create this app in their own Wrappli, with your settings. The link includes the app\'s name, address and settings, but not your sign-ins. Anyone who has it can see this address:</string>
-    <string name="share_icon">The icon you chose isn\'t included. They\'ll get the site\'s own icon.</string>
+    <string name="share_text">The link includes the app\'s name, address and settings, but not your sign-ins.</string>
+    <string name="share_icon">The icon you chose isn\'t included.</string>
     <string name="share_from">Someone shared this app with you. Make sure this is the site you expect: %1$s</string>
     <string name="share_bad">This link is incomplete or isn\'t a Wrappli link</string>
     <string name="share_scripts">Include user scripts</string>
-    <string name="share_scripts_desc">Only the scripts\' addresses are sent. The other phone asks before downloading them. Scripts you added from a file aren\'t included.</string>
+    <string name="share_scripts_desc">Scripts you added from a file aren\'t included.</string>
     <string name="share_add_scripts">Add the user scripts from this link</string>
     <string name="share_add_scripts_desc">A script can read and change everything on this site, even while you\'re signed in. Turn this on only if you trust the person who sent the link.</string>
+    <string name="share_login">Include the user name and password</string>
+    <string name="share_login_desc">Anyone who has the link can read them.</string>
+    <string name="login_note_108">A user name and password in an app\'s address: parts of such sites that didn\'t load now work, and the password goes only to that site.</string>
 </resources>

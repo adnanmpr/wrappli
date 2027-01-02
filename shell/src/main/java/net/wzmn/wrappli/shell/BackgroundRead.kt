@@ -10,6 +10,7 @@ import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import net.wzmn.wrappli.webmanifest.LoginGate
 
 /**
  * "Read the site again" in the manager asks the app first ([ReadSiteReceiver]): the app is signed
@@ -51,8 +52,18 @@ class BackgroundRead(
         var reading = false
         w.webViewClient = object : WebViewClient() {
             override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail) = RendererGone.survive()
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
-                !request.url.scheme.equals("https", ignoreCase = true)
+            private val gate = LoginGate()
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {
+                gate.request(request.url.toString(), request.isForMainFrame, request.method)
+                return null
+            }
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (request.isForMainFrame) gate.redirect(request.url.toString())
+                return !request.url.scheme.equals("https", ignoreCase = true)
+            }
+            override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) = gate.shown()
+            override fun onReceivedHttpAuthRequest(view: WebView, handler: android.webkit.HttpAuthHandler, host: String, realm: String?) =
+                gate.answer(config.login, handler, host)
 
             override fun onPageFinished(view: WebView, url: String?) {
                 if (reading || url == null || !config.inScope(Uri.parse(url))) return

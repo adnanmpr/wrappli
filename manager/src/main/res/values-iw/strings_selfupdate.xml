@@ -19,4 +19,8 @@
     <string name="upd_pre">גם גרסאות ניסיון (פרה-ריליס)</string>
     <string name="upd_pre_desc">גרסאות לבדיקה, לפני שהן יוצאות לכולם. ייתכנו בהן תקלות.</string>
     <string name="upd_waiting">מתקין… ייתכן שאנדרואיד יבקש אישור.</string>
+    <string name="upd_ask_title">לבדוק אם יש גרסאות חדשות של Wrappli?</string>
+    <string name="upd_ask_text">פעם ביום Wrappli תחפש גרסה חדשה בגיטהאב. לא נשלח שום מידע עליכם או על האפליקציות שלכם. גיטהאב רואה את כתובת ה-IP שלכם, כמו כל אתר.\n\nאפשר לשנות את זה אחר כך בהגדרות.</string>
+    <string name="upd_ask_yes">הפעלה</string>
+    <string name="upd_ask_no">לא, תודה</string>
 </resources>

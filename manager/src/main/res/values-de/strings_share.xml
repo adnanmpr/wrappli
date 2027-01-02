@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Teilen</string>
     <string name="share_title">%1$s teilen</string>
-    <string name="share_text">Wer den Link bekommt, kann diese App mit deinen Einstellungen im eigenen Wrappli erstellen. Der Link enthält Name, Adresse und Einstellungen, aber nicht deine Anmeldungen. Jeder mit dem Link sieht diese Adresse:</string>
-    <string name="share_icon">Das von dir gewählte Symbol wird nicht gesendet; dort erscheint das Symbol der Website.</string>
+    <string name="share_text">Der Link enthält Name, Adresse und Einstellungen, aber nicht deine Anmeldungen.</string>
+    <string name="share_icon">Das von dir gewählte Symbol wird nicht gesendet.</string>
     <string name="share_from">Jemand hat diese App mit dir geteilt. Prüfe, ob das die erwartete Website ist: %1$s</string>
     <string name="share_bad">Dieser Link ist unvollständig oder kein Wrappli-Link</string>
     <string name="share_scripts">Auch die Benutzerskripte senden</string>
-    <string name="share_scripts_desc">Nur ihre Adressen werden gesendet: Das andere Telefon lädt sie nach einer Rückfrage herunter. Aus einer Datei hinzugefügte Skripte werden nicht gesendet.</string>
+    <string name="share_scripts_desc">Aus einer Datei hinzugefügte Skripte werden nicht gesendet.</string>
     <string name="share_add_scripts">Auch die Benutzerskripte aus dem Link hinzufügen</string>
     <string name="share_add_scripts_desc">Ein Skript kann auf dieser Website alles lesen und ändern, auch wenn du angemeldet bist. Nur einschalten, wenn du dem Absender vertraust.</string>
+    <string name="share_login">Auch Benutzername und Passwort senden</string>
+    <string name="share_login_desc">Jeder, der den Link hat, kann sie lesen.</string>
+    <string name="login_note_108">Benutzername und Passwort in der Adresse einer App: Teile solcher Websites, die nicht geladen wurden, funktionieren jetzt, und das Passwort geht nur an diese Website.</string>
 </resources>

@@ -19,4 +19,8 @@
     <string name="upd_pre">包含搶先版</string>
     <string name="upd_pre_desc">在推出給所有人之前的測試版本，可能有問題。</string>
     <string name="upd_waiting">正在安裝… Android 可能會要求確認。</string>
+    <string name="upd_ask_title">檢查 Wrappli 的新版本？</string>
+    <string name="upd_ask_text">Wrappli 每天會在 GitHub 上尋找一次新版本。不會傳送任何關於您或您的應用程式的資訊。與任何網站一樣，GitHub 會看到您的 IP 位址。\n\n之後可以在設定中變更。</string>
+    <string name="upd_ask_yes">開啟</string>
+    <string name="upd_ask_no">不用了</string>
 </resources>

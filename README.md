@@ -30,7 +30,7 @@ home-screen shortcut:
 - **Quick setup**: share a link, or type an address or a site's name, and the name, icon and colors are filled in
 - **HTML files**: make an app from an HTML file on your phone
 - **Multiple accounts**: each app has its own sign-ins and storage, and you can make copies of an app
-- **Icon editor**: one of the site's icons or your own picture, with background, size, shape and color
+- **Icon editor**: one of the site's icons, one you search for by name, or your own picture, with background, size, shape, color and style
 - **Default settings**: what new apps start with, also for the apps you already have
 - **Sharing**: send an app with its settings as a link
 - **Updates**: update all your apps at once and stay signed in
@@ -39,13 +39,13 @@ home-screen shortcut:
 
 **Reading and browsing**
 
-- **Layout**: a header bar, a floating menu button or no menu at all, with or without the system bars
+- **Layout**: a header bar, a floating menu button or no menu at all, with or without the system bars, in the screen orientation you choose
 - **Dark mode**: for each app, also on sites that don't have one
 - **Reader view**: only the article's text and pictures
 - **Zoom and text size**: pinch to zoom works on every site
 - **Find in page**: search for words on the page you're reading
 - **Print**: print a page or save it as a PDF
-- **Downloads and uploads**: save files, pictures and videos, and send files to sites
+- **Downloads and uploads**: save files, pictures and videos, with a question first and a progress bar, and send files to sites
 - **Desktop site**: see the version made for computers
 - **Auto refresh**: reloads the page at the interval you set
 - **Offline use (experimental)**: pages you visited can open without a connection
@@ -61,12 +61,12 @@ home-screen shortcut:
 - **Push notifications**: from sites that offer them, also while the app is closed
 - **Background playback**: sound keeps playing with the screen off, with lock screen controls
 - **Picture-in-picture**: a video you're watching continues in a small floating window
-- **Full-screen video**: turns with the video's shape, or as you hold the phone (from 0.1.14)
+- **Full-screen video**: turns with the video's shape, or as you hold the phone
 
 **Links and files**
 
-- **Link handling**: links to a site open in its app, and links to other sites can open in their own apps or in the browser, with exceptions you set (exceptions from 0.1.14)
-- **File handling**: apps of sites that open files, such as Photopea, can appear in Android's "Open with" (from 0.1.14)
+- **Link handling**: links to a site open in its app, and links to other sites can open in their own apps or in the browser, with exceptions you set
+- **File handling**: apps of sites that open files, such as Photopea, can appear in Android's "Open with"
 
 **Privacy and security**
 
@@ -93,8 +93,22 @@ They are WebView apps, not full Progressive Web Apps:
   to it for all your apps, only if you allow a site to notify you. Each message is encrypted for the
   app on your phone.
 - Shared files are not passed to sites yet, only text and links.
-- Not yet: sites that ask for a password in a browser dialog (HTTP authentication).
+- Sites that ask for a password in a browser dialog (HTTP authentication) work only when the user name and password are in the app's address.
 - The floating video window does not work well with every site.
+
+## Extensions
+
+- **Chrome's and Firefox's both work.** They are built almost the same way: scripts and pages that use a
+  shared set of functions. Android's WebView can't run extensions, so Wrappli runs their scripts and
+  provides those functions. Nothing from Firefox's engine is in the apps: they run only on WebView,
+  which is Chromium.
+- **Experimental.** Not every function is covered, so some extensions won't work. They need Android
+  System WebView 146 or later, which Android 9 doesn't get.
+- **Off until you turn them on**, in each app you choose. Before adding an extension Wrappli shows what it
+  asks for, and an update that asks for more needs your approval first.
+- **Add only extensions you trust.** As in a browser, an extension can read and change the pages it runs
+  on. It can't reach the pages or sign-ins of your other apps, and its own settings and data are separate
+  in each app unless you choose to share them.
 
 ## The signing key: back it up
 
@@ -118,11 +132,11 @@ extensions.
 - **APK**: download [`wrappli.apk`](https://github.com/arikw/wrappli/releases/latest/download/wrappli.apk) from the latest release.
 - **F-Droid**: planned.
 
-Android 9 or later (9 from 0.1.14, on trial), on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
+Android 9 or later (9 on trial), on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
 the sites you ask it to read, to what you turn on yourself (filter lists, extensions, notifications), to
 Wikidata when you look for a site by its name, to public icon collections (through jsDelivr) when you search them for an icon, and once a day to GitHub to see if there is a new Wrappli version (it
-sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's settings). Installed with
-Obtainium or a store such as F-Droid's, this check starts off.
+sends nothing about you or your apps; turn it on or off under **Check for updates** in Wrappli's settings). Installed with
+Obtainium or an app store, this check starts off; if you installed from F-Droid, Wrappli asks once whether you want it.
 
 ### The APK is built from this code
 
@@ -138,8 +152,9 @@ gh attestation verify wrappli.apk --repo arikw/wrappli
 
 ## For developers
 
-How it is built: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md). Releases:
-[`docs/RELEASING.md`](docs/RELEASING.md). Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md): how Wrappli works inside, where to find things in the code, and how to build and change it
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): before a pull request
+- [`docs/RELEASING.md`](docs/RELEASING.md): how a release is made
 
 ## License
 

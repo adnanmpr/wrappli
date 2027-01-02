@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Compartilhar</string>
     <string name="share_title">Compartilhar %1$s</string>
-    <string name="share_text">Quem receber o link pode criar este app no próprio Wrappli, com suas configurações. O link contém o nome, o endereço e as configurações, mas não seus logins. Qualquer pessoa com o link vê este endereço:</string>
-    <string name="share_icon">O ícone que você escolheu não é enviado; a pessoa recebe o ícone do site.</string>
+    <string name="share_text">O link contém o nome, o endereço e as configurações, mas não seus logins.</string>
+    <string name="share_icon">O ícone que você escolheu não é enviado.</string>
     <string name="share_from">Alguém compartilhou este app com você. Confira se este é o site esperado: %1$s</string>
     <string name="share_bad">Este link está incompleto ou não é um link do Wrappli</string>
     <string name="share_scripts">Enviar também os scripts de usuário</string>
-    <string name="share_scripts_desc">Só os endereços são enviados: o outro telefone os baixa depois de perguntar. Scripts adicionados de um arquivo não são enviados.</string>
+    <string name="share_scripts_desc">Scripts adicionados de um arquivo não são enviados.</string>
     <string name="share_add_scripts">Adicionar também os scripts de usuário do link</string>
     <string name="share_add_scripts_desc">Um script pode ler e alterar tudo neste site, mesmo com sua conta conectada. Ative só se confiar em quem enviou o link.</string>
+    <string name="share_login">Enviar também o nome de usuário e a senha</string>
+    <string name="share_login_desc">Qualquer pessoa que tenha o link pode lê-los.</string>
+    <string name="login_note_108">Nome de usuário e senha no endereço de um app: as partes desses sites que não carregavam agora funcionam, e a senha é enviada só para esse site.</string>
 </resources>

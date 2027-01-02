@@ -2,12 +2,15 @@
 <resources>
     <string name="share_menu">Udostępnij</string>
     <string name="share_title">Udostępnij %1$s</string>
-    <string name="share_text">Kto dostanie link, może utworzyć tę aplikację w swoim Wrappli z Twoimi ustawieniami. Link zawiera nazwę, adres i ustawienia, ale nie Twoje logowania. Każdy, kto ma link, widzi ten adres:</string>
-    <string name="share_icon">Wybrana przez Ciebie ikona nie jest wysyłana; pojawi się ikona witryny.</string>
+    <string name="share_text">Link zawiera nazwę, adres i ustawienia, ale nie Twoje logowania.</string>
+    <string name="share_icon">Wybrana przez Ciebie ikona nie jest wysyłana.</string>
     <string name="share_from">Ktoś udostępnił Ci tę aplikację. Upewnij się, że to oczekiwana witryna: %1$s</string>
     <string name="share_bad">Ten link jest ucięty lub nie jest linkiem Wrappli</string>
     <string name="share_scripts">Wyślij też skrypty użytkownika</string>
-    <string name="share_scripts_desc">Wysyłane są tylko ich adresy: drugi telefon pobiera je po zapytaniu. Skrypty dodane z pliku nie są wysyłane.</string>
+    <string name="share_scripts_desc">Skrypty dodane z pliku nie są wysyłane.</string>
     <string name="share_add_scripts">Dodaj też skrypty użytkownika z linku</string>
     <string name="share_add_scripts_desc">Skrypt może czytać i zmieniać wszystko w tej witrynie, także gdy jesteś zalogowany. Włącz tylko, jeśli ufasz nadawcy linku.</string>
+    <string name="share_login">Wyślij też nazwę użytkownika i hasło</string>
+    <string name="share_login_desc">Każdy, kto ma link, może je odczytać.</string>
+    <string name="login_note_108">Nazwa użytkownika i hasło w adresie aplikacji: części takich witryn, które się nie wczytywały, teraz działają, a hasło jest wysyłane tylko do tej witryny.</string>
 </resources>

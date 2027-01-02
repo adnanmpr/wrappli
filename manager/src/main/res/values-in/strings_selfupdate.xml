@@ -19,4 +19,8 @@
     <string name="upd_pre">Sertakan pra-rilis</string>
     <string name="upd_pre_desc">Versi uji, sebelum semua orang mendapatkannya. Mungkin ada bug.</string>
     <string name="upd_waiting">Memasang… Android mungkin meminta konfirmasi.</string>
+    <string name="upd_ask_title">Periksa versi baru Wrappli?</string>
+    <string name="upd_ask_text">Sekali sehari, Wrappli akan mencari versi baru di GitHub. Tidak ada informasi tentang Anda atau aplikasi Anda yang dikirim. GitHub melihat alamat IP Anda, seperti situs lainnya.\n\nAnda dapat mengubahnya nanti di setelan.</string>
+    <string name="upd_ask_yes">Aktifkan</string>
+    <string name="upd_ask_no">Tidak, terima kasih</string>
 </resources>
